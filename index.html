@@ -439,6 +439,34 @@
   .shot-gif-layer{ position:absolute; left:0; top:0; right:0; bottom:0; z-index:5; display:flex; align-items:center; justify-content:center; overflow:hidden; border-radius:18px;
     background:#04070d; box-shadow:0 0 0 3px rgba(255,214,74,.7), 0 18px 40px rgba(0,0,0,.55); }
   .shot-gif-layer[hidden]{ display:none; }
+  /* Chọn người sút: thẻ chờ sút bên trái bóng (cầu thủ thuận chân phải); chân trái sẽ đứng bên phải bóng */
+  .shooter-card{ position:absolute; z-index:4; width:17%; top:var(--by,75.9%); pointer-events:none;
+    right:calc(100% - var(--bx,49.7%) + var(--bd,5.9%) * .5 + 1.5%); transform:translateY(-50%); filter:drop-shadow(0 6px 14px rgba(0,0,0,.6)); }
+  .shooter-card.side-right{ right:auto; left:calc(var(--bx,49.7%) + var(--bd,5.9%) * .5 + 1.5%); }
+  .shooter-card[hidden]{ display:none; }
+  .shooter-card .player-card{ width:100%; margin:0; }
+  .shooter-card.enter{ animation:shooter-in .45s cubic-bezier(.2,.8,.2,1) both; }
+  .shooter-card.side-right.enter{ animation-name:shooter-in-r; }
+  @keyframes shooter-in{ from{ opacity:0; transform:translate(-40px,-50%) scale(.85); } to{ opacity:1; transform:translate(0,-50%) scale(1); } }
+  @keyframes shooter-in-r{ from{ opacity:0; transform:translate(40px,-50%) scale(.85); } to{ opacity:1; transform:translate(0,-50%) scale(1); } }
+  .shoot-stage.showing-gif .shooter-card{ visibility:hidden; }
+  .shooter-row{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; margin:8px auto 0; }
+  .shooter-row[hidden]{ display:none; }
+  .shooter-pick-btn{ border:2px solid rgba(251,191,36,.7); background:rgba(251,191,36,.12); color:#FDE68A; border-radius:99px; padding:9px 18px; font-weight:800; font-size:14px; cursor:pointer; }
+  .shooter-pick-btn:active{ transform:scale(.97); }
+  .shooter-chip{ display:inline-flex; align-items:center; gap:8px; background:rgba(15,23,42,.75); border:1px solid rgba(251,191,36,.5); color:#F8FAFC; border-radius:99px; padding:6px 8px 6px 14px; font-weight:700; font-size:13px; }
+  .shooter-chip b{ color:#FDE68A; }
+  .shooter-chip button{ border:0; border-radius:99px; padding:5px 10px; font-weight:800; font-size:12px; cursor:pointer; background:rgba(148,163,184,.25); color:#E2E8F0; }
+  .shooter-modal-box{ width:min(760px,100%); max-height:92vh; max-height:92dvh; overflow-y:auto; }
+  .shooter-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:10px; }
+  .shooter-item{ position:relative; border:2px solid transparent; border-radius:12px; background:rgba(15,23,42,.35); padding:4px 4px 6px; cursor:pointer; text-align:center; color:#E2E8F0; font:inherit; }
+  .shooter-item:active{ transform:scale(.97); }
+  .shooter-item.picked{ border-color:#FBBF24; box-shadow:0 0 0 2px rgba(251,191,36,.35); }
+  .shooter-item.used{ opacity:.4; filter:grayscale(.8); cursor:not-allowed; }
+  .shooter-item .player-card{ pointer-events:none; width:100%; margin:0; }
+  .shooter-sho{ display:block; margin-top:4px; font-weight:900; font-size:13px; letter-spacing:.04em; color:#FDE68A; }
+  .shooter-item.used .shooter-sho{ color:#CBD5E1; }
+  .shooter-modal-btns{ display:flex; justify-content:center; gap:10px; margin-top:12px; }
   .shot-gif-layer.goal{ cursor:pointer; }
   /* bảng 5 lượt sút (sút đủ 5 lượt, ghi từ 3 bàn là thắng) */
   .shot-board{ display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; max-width:100%; padding:8px 12px; border-radius:14px;
@@ -10868,8 +10896,10 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
             <div id="month-ball-img" class="pump-ball-img" role="img" aria-label="Quả bóng đang được bơm"></div>
           </button>
           <div id="month-pct-label" class="month-pct-label">0%</div>
+          <div id="shooter-card" class="shooter-card" hidden></div>
           <div id="shot-gif-layer" class="shot-gif-layer" hidden></div>
         </div>
+        <div class="shooter-row" id="shooter-row" hidden></div>
         <p id="month-ball-hint" class="month-ball-hint">Hoàn thành nhiệm vụ mỗi ngày để bóng đầy dần nhé!</p>
         <div class="month-reward locked" id="month-goal-banner" aria-live="polite"></div>
       </div>
@@ -11229,6 +11259,14 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     <label>📅 Kỳ tính điểm hàng tháng bắt đầu từ ngày
       <input type="number" id="settings-period-start" min="1" max="31" step="1">
     </label>
+    <label>⚽ Cú sút quyết định — tỉ lệ sút vào khi bóng bơm dưới 50% (0–100%, mặc định 30)
+      <input type="number" id="settings-shot-low" min="0" max="100" step="1" value="30">
+    </label>
+    <label>🎴 Cú sút quyết định — hệ số cộng tỉ lệ theo chỉ số Sút của người sút được chọn (mặc định 0.03)
+      <input type="number" id="settings-shot-coef" min="0" max="1" step="0.005" value="0.03">
+    </label>
+    <p class="hint-text" style="margin:-6px 0 0">Tỉ lệ cộng thêm (%) = chỉ số Sút × hệ số này (ví dụ Sút 90 × 0.03 = +2,7%). Play Style sút bóng của chính người được chọn cộng dồn thêm, tối đa +15%.</p>
+    <p class="hint-text" style="margin:-6px 0 0">Từ 50% đến 100% tỉ lệ sút vào bằng mốc tròn chục của % bơm, làm tròn xuống (50–59% → 50%, 60–69% → 60% … 90–99% → 90%, đủ 100% → 100%). Người chơi không nhìn thấy các tỉ lệ này.</p>
     <p class="hint-text" id="settings-period-preview" style="margin:-6px 0 0"></p>
       </div>
       <div class="ap-card" data-save="1">
@@ -11723,6 +11761,19 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
   </div>
   <div class="sk-flash" id="sk-flash"></div>
   <canvas id="sk-fx"></canvas>
+</div>
+
+<div id="shooter-modal" class="modal">
+  <div id="shooter-backdrop" class="modal-backdrop"></div>
+  <div class="modal-box shooter-modal-box">
+    <h3>🎴 Chọn người sút</h3>
+    <p class="hint-text" id="shooter-modal-hint" style="margin:0 0 8px">Chọn 1 cầu thủ trong đội hình để hỗ trợ cú sút này. Mỗi cầu thủ chỉ được sút 1 lần trong kỳ.</p>
+    <div class="shooter-grid" id="shooter-grid"></div>
+    <div class="shooter-modal-btns">
+      <button type="button" class="btn-secondary" id="shooter-clear">Bỏ chọn</button>
+      <button type="button" class="btn-secondary" id="shooter-close">Đóng</button>
+    </div>
+  </div>
 </div>
 
 <div id="prize-modal" class="modal">
@@ -13088,6 +13139,8 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
   var settings = safeGet('kidchart_settings') || {};
   if(typeof settings.monthlyGoal !== 'number') settings.monthlyGoal = 2700;
   if(typeof settings.skillPoints !== 'number') settings.skillPoints = 500;
+  if(typeof settings.shotStatCoef !== 'number' || settings.shotStatCoef < 0 || settings.shotStatCoef > 1) settings.shotStatCoef = 0.03;   // Cú sút quyết định: hệ số cộng tỉ lệ theo chỉ số Sút người sút
+  if(typeof settings.shotLowChance !== 'number' || settings.shotLowChance < 0 || settings.shotLowChance > 100) settings.shotLowChance = 30;   // Cú sút quyết định: tỉ lệ vào khi bóng bơm dưới 50%
   // Điểm thưởng theo hạng hộp quà: Vàng / Bạc / Khích lệ (tự do trong khoảng min-max)
   if(typeof settings.skillGoldPts !== 'number') settings.skillGoldPts = settings.skillPoints;
   if(typeof settings.skillSilverPts !== 'number') settings.skillSilverPts = 200;
@@ -15993,7 +16046,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
       +   '<div class="pk-bg-layer"></div>'
       +   '<div class="pk-card-layer"></div>'
       + '</div>'
-      + '<button type="button" class="pk-skip" aria-label="Bỏ qua hiệu ứng">Bỏ qua ⏭</button>';
+      + '<button type="button" class="pk-skip" aria-label="Bỏ qua hiệu ứng" style="display:none">Bỏ qua ⏭</button>';
 
     // Tạo lớp .pk-plates đính thẳng vào box với z-index 60 để luôn nằm ở FRONT đè lên pack
     var plates = document.createElement('div');
@@ -16087,7 +16140,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
   /* Lấy CLB cuối cùng của thẻ khi thẻ tham gia nhiều CLB */
   function getCardLastClub(clubStr){
     if(!clubStr) return '';
-    var parts = String(clubStr).split(/·|,|\/|;/).map(function(s){ return s.trim(); }).filter(Boolean);
+    var parts = String(clubStr).split(/·|,|\/|;/).map(function(s){ return s.replace(/\s*\(\d{4}[^)]*\)/g, '').trim(); }).filter(Boolean);
     return parts.length ? parts[parts.length - 1] : String(clubStr).trim();
   }
 
@@ -16109,7 +16162,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
       });
     }
     var lastClub = (typeof getCardLastClub === 'function' ? getCardLastClub(base.club) : '') || base.club || '';
-    var lastClubLogo = (typeof findClubLogo === 'function' && lastClub ? findClubLogo(lastClub) : '') || base.clubLogo;
+    var lastClubLogo = base.clubLogo || (typeof findClubLogo === 'function' && lastClub ? findClubLogo(lastClub) : '');
     if(cdnReady() && (lastClubLogo || base.clubLogo)){
       var useClubLogo = lastClubLogo || base.clubLogo;
       list.push({
@@ -16358,6 +16411,13 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
 
     var skipped = false;
     var done = false;
+    var canSkip = false; // chỉ cho bỏ qua từ lúc clip bắt đầu chạy
+
+    function enableSkip(){
+      if(canSkip) return;
+      canSkip = true;
+      try{ if(fx.skip) fx.skip.style.display = ''; }catch(e){}
+    }
 
     function doSkip(){
       if(skipped || done) return;
@@ -16384,9 +16444,11 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
 
     fx.skip.onclick = function(e){
       e.stopPropagation();
+      if(!canSkip) return;
       doSkip();
     };
     fx.root.onclick = function(e){
+      if(!canSkip) return;
       doSkip();
     };
 
@@ -16477,7 +16539,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
       });
     }
     var lastClub = (typeof getCardLastClub === 'function' ? getCardLastClub(base.club) : '') || base.club || '';
-    var lastClubLogo = (typeof findClubLogo === 'function' && lastClub ? findClubLogo(lastClub) : '') || base.clubLogo;
+    var lastClubLogo = base.clubLogo || (typeof findClubLogo === 'function' && lastClub ? findClubLogo(lastClub) : '');
     if(cdnReady() && (lastClubLogo || base.clubLogo)){
       var useClubLogo = lastClubLogo || base.clubLogo;
       infoItems.push({
@@ -16518,8 +16580,10 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
         cell.style.opacity = 0;
       }
 
+      var videoWaitStart = Date.now();
       var checkVideoReady = function(){
         if(skipped || done) return;
+        if(Date.now() - videoWaitStart > 6000) enableSkip(); // clip tải quá lâu: không để user bị kẹt
         if(fx.video.readyState >= 3){
           startVideoPlay();
         } else {
@@ -16532,6 +16596,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     function startVideoPlay(){
       if(skipped || done) return;
       phase('video');
+      enableSkip();
       pkPlayVideo(fx.video, function(){
         if(!done && !skipped) doSkip();
       });
@@ -16934,7 +16999,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     }catch(err){ console.warn('Khong danh dau da nhan qua', err); }
     try{ renderWeek(); }catch(err){ console.warn('renderWeek loi', err); }
 
-    lead.innerHTML = '🎉 Con đã mở được <b>' + escHtml(base.name) + '</b>! Hãy ký hợp đồng hoặc chuyển thành mảnh nhé.';
+    lead.innerHTML = '';
     try{
       openCardFlow(base, {
         originCell: cell,
@@ -17688,7 +17753,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     var bg = (cdnReady() && base.background) ? '<img class="fc-bg" src="'+cdnUrl(base.background)+'" alt="" onerror="this.remove()">' : '';
     var flag = (cdnReady() && base.nationFlag) ? '<img src="'+cdnUrl(base.nationFlag)+'" alt="'+escHtml(base.nation||'')+'">' : '';
     var lastClub = (typeof getCardLastClub === 'function' ? getCardLastClub(base.club) : '') || base.club || '';
-    var lastClubLogo = (typeof findClubLogo === 'function' && lastClub ? findClubLogo(lastClub) : '') || base.clubLogo;
+    var lastClubLogo = base.clubLogo || (typeof findClubLogo === 'function' && lastClub ? findClubLogo(lastClub) : '');
     var clubLogo = (cdnReady() && (lastClubLogo || base.clubLogo)) ? '<img class="club" src="'+cdnUrl(lastClubLogo || base.clubLogo)+'" alt="'+escHtml(lastClub)+'">' : '';
 
     var ovr = base.realOvr || base.baseOvr || base.ovr || 0;
@@ -18785,8 +18850,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     try{ renderWeek(); }catch(err){ console.warn('renderWeek loi', err); }
 
     var isLast = skpFlipped >= skpNeeded;
-    document.getElementById('skp-lead').innerHTML = '🎉 Con đã nhận được <b>'+escHtml(base.name)+'</b>!'
-      + (isLast ? ' Vào "Kho cầu thủ" để xem thẻ nhé.' : ' Còn '+(skpNeeded - skpFlipped)+' thẻ nữa để lật!');
+    document.getElementById('skp-lead').innerHTML = '';
     try{
       openCardFlow(base, {
         originCell: cell,
@@ -24067,11 +24131,19 @@ function roadmapIcon(def, locked){
     document.getElementById('skill-count').textContent = opened+'/'+SKILL_DEFS.length+' đã mở';
   }
 
-  /* Tỉ lệ sút vào theo % bơm: dưới 50% chắc chắn trượt; từ 50% mỗi mốc 10% cộng thêm 20%
-     (50-59% → 0%, 60% → 20%, 70% → 40%, 80% → 60%, 90% → 80%, 100% → 100%). */
+  /* Tỉ lệ sút vào theo % bơm (KHÔNG hiển thị cho người chơi):
+     • Dưới 50%: dùng tỉ lệ Admin cấu hình (settings.shotLowChance, mặc định 30%).
+     • Từ 50% đến 100%: bằng mốc tròn chục của % bơm, làm tròn xuống
+       (50-59% → 50%, 60-69% → 60%, 70-79% → 70%, 80-89% → 80%, 90-99% → 90%, 100% → 100%). */
+  var SHOT_LOW_CHANCE_DEFAULT = 30;
+  function shotLowChance(){
+    var v = settings && settings.shotLowChance;
+    return (typeof v === 'number' && v >= 0 && v <= 100) ? Math.round(v) : SHOT_LOW_CHANCE_DEFAULT;
+  }
   function shotChance(rawPct){
     if(rawPct >= 100) return 100;
-    return Math.max(0, Math.min(100, (Math.floor(rawPct/10) - 5) * 20));
+    if(rawPct < 50) return shotLowChance();
+    return Math.max(0, Math.min(100, Math.floor(rawPct/10) * 10));
   }
   /* Chỉ được sút khi đã nhập đủ điểm thi tháng của cả 3 môn (Toán, Tiếng Anh, Tiếng Việt). */
   function missingExamSubjects(month){
@@ -24508,45 +24580,131 @@ function roadmapIcon(def, locked){
 
   window.appShootFxStart = shootFxStart;   // switchTab nằm ở phạm vi khác nên gọi qua window
   
-  /* ===== NỐI PENALTY_EXPERT & DEAD_BALL VỚI MENU SÚT QUYẾT ĐỊNH (Giai đoạn 6) ===== */
-  function getShootDecisionPlaystyleBonus(){
-    var squad = typeof loadSquad === 'function' ? loadSquad() : null;
-    if(!squad) return null;
-    var allIds = (squad.pitch || []).concat(squad.bench || []).filter(Boolean);
-    if(!allIds.length) return null;
-    
-    var bestTaker = null, bestBonus = 0, bestStyle = '', bestLevel = 1;
-    allIds.forEach(function(id){
-      var p = (typeof PLAYER_DB_BY_ID !== 'undefined' && PLAYER_DB_BY_ID[id]) || null;
-      if(!p || !Array.isArray(p.playstyles)) return;
-      var lv = typeof psLevelOf === 'function' ? psLevelOf(p) : 1;
-      var hasPen = p.playstyles.some(function(s){ return psCanon(s) === 'PENALTY_EXPERT'; });
-      var hasDead = p.playstyles.some(function(s){ return psCanon(s) === 'DEAD_BALL'; });
-      
-      if(hasPen){
-        var bonus = (lv === 3 ? 15 : (lv === 2 ? 10 : 5));
-        if(bonus > bestBonus || bestStyle !== 'PENALTY_EXPERT'){
-          bestBonus = bonus; bestTaker = p; bestStyle = 'PENALTY_EXPERT'; bestLevel = lv;
-        }
-      } else if(hasDead && bestStyle !== 'PENALTY_EXPERT'){
-        var bonus = (lv === 3 ? 12 : (lv === 2 ? 8 : 4));
-        if(bonus > bestBonus){
-          bestBonus = bonus; bestTaker = p; bestStyle = 'DEAD_BALL'; bestLevel = lv;
-        }
-      }
+  /* ===== CHỌN NGƯỜI SÚT TRONG SÚT QUYẾT ĐỊNH =====
+     • Trước mỗi lượt sút, user có thể chọn 1 cầu thủ trong đội hình (đá chính + dự bị) — không bắt buộc, mỗi người chỉ sút 1 lần/kỳ.
+     • Tỉ lệ vào = tỉ lệ gốc theo % bơm + (chỉ số Sút × settings.shotStatCoef, mặc định 0,03) + bonus Play Style của CHÍNH người được chọn
+       (cộng dồn các Play Style sút bóng, tối đa SHOT_PS_BONUS_CAP = +15%). Không hiển thị bất kỳ con số tỉ lệ nào cho người chơi.
+     • Thẻ người sút hiện bên trái bóng (thuận chân phải); khi CSDL có trường chân thuận 'left' thì đứng bên phải bóng. */
+  var SHOT_STAT_COEF_DEFAULT = 0.03;
+  var SHOT_PS_BONUS_CAP = 15;
+  var SHOT_PS_BONUS = {   // [cấp Bạc, cấp Vàng, cấp Tím]
+    PENALTY_EXPERT:[5,10,15], DEAD_BALL:[4,8,12], CLINICAL_FINISHER:[4,8,12],
+    POWER_FINESSE:[3,6,9], POWER_SHOT:[3,6,9], CHIP_MASTER:[2,4,6]
+  };
+  var shotPick = {key:'', id:null};
+  function shotStatCoef(){
+    var v = settings && settings.shotStatCoef;
+    return (typeof v === 'number' && v >= 0 && v <= 1) ? v : SHOT_STAT_COEF_DEFAULT;
+  }
+  function shooterCandidates(){
+    var sq = (typeof loadSquad === 'function') ? loadSquad() : null;
+    if(!sq) return [];
+    var ids = (sq.pitch || []).concat(sq.bench || []).filter(Boolean);
+    var by = {};
+    hydratePlayers(loadPlayers()).filter(Boolean).forEach(function(p){ by[p.id] = p; });
+    var seen = {};
+    return ids.filter(function(id){ if(seen[id]) return false; seen[id] = 1; return true; }).map(function(id){ return by[id]; }).filter(Boolean);
+  }
+  function shooterStat(p){
+    var st = (p && (p.stats || p.realStats)) || {};
+    return Math.round(+st.shooting || 0);
+  }
+  function shooterFootSide(p){   // chưa có trường chân thuận → mặc định thuận chân phải (thẻ bên trái bóng)
+    var f = String((p && (p.foot || p.preferredFoot || p.strongFoot)) || '').toLowerCase();
+    return (f === 'left' || f === 'l' || f === 'trái' || f === 'trai') ? 'right' : 'left';
+  }
+  function shotUsedShooters(month){
+    var used = {};
+    ((month && month.shots) || []).forEach(function(x){ if(x && x.shooterId) used[x.shooterId] = true; });
+    return used;
+  }
+  function shooterChosen(){
+    if(!shotPick.id || shotPick.key !== currentPeriod.key) return null;
+    var p = shooterCandidates().filter(function(x){ return x.id === shotPick.id; })[0] || null;
+    if(p && shotUsedShooters(loadMonth(currentPeriod.key))[p.id]) return null;
+    return p;
+  }
+  function shooterSetPick(id){ shotPick = {key:currentPeriod.key, id:id || null}; }
+  /* Bonus Play Style (chỉ của người được chọn). Trả về null nếu không có Play Style sút bóng nào. */
+  function getShootDecisionPlaystyleBonus(p){
+    p = p || shooterChosen();
+    if(!p || !Array.isArray(p.playstyles)) return null;
+    var total = 0, names = [], emoji = '', maxLv = 1, seen = {};
+    p.playstyles.forEach(function(code){
+      var c = psCanon(code);
+      if(!SHOT_PS_BONUS[c] || seen[c]) return;
+      seen[c] = 1;
+      var lv = (typeof psLevelOf === 'function') ? psLevelOf(p, code) : 1;
+      lv = Math.max(1, Math.min(3, lv));
+      total += SHOT_PS_BONUS[c][lv - 1];
+      var def = PLAYSTYLES.filter(function(d){ return d.code === c; })[0];
+      names.push(def ? def.name : c);
+      if(!emoji && def) emoji = def.emoji;
+      if(lv > maxLv) maxLv = lv;
     });
-    
-    if(!bestTaker) return null;
+    if(!total) return null;
     return {
-      player: bestTaker,
-      style: bestStyle,
-      styleName: bestStyle === 'PENALTY_EXPERT' ? 'Chuyên Gia Phạt Đền' : 'Chuyên Gia Đá Phạt',
-      emoji: bestStyle === 'PENALTY_EXPERT' ? '🥅' : '☄️',
-      level: bestLevel,
-      tierLabel: bestLevel === 3 ? 'Cấp Tím' : (bestLevel === 2 ? 'Cấp Vàng' : 'Cấp Bạc'),
-      bonusPct: bestBonus
+      player: p,
+      styleName: names.join(' · '),
+      emoji: emoji || '⚽',
+      level: maxLv,
+      bonusPct: Math.min(SHOT_PS_BONUS_CAP, total)
     };
   }
+  function shooterTotalBonus(p){
+    if(!p) return 0;
+    var ps = getShootDecisionPlaystyleBonus(p);
+    return shooterStat(p) * shotStatCoef() + (ps ? ps.bonusPct : 0);
+  }
+  function shooterCardShow(p){
+    var el = document.getElementById('shooter-card');
+    if(!el || !p) return 0;
+    var html = (typeof playerCardHTML === 'function') ? playerCardHTML(p, false) : '';
+    if(!html) return 0;
+    el.innerHTML = html;
+    var right = shooterFootSide(p) === 'right';
+    el.className = 'shooter-card' + (right ? ' side-right' : '');
+    el.hidden = false;
+    void el.offsetWidth;
+    el.classList.add('enter');
+    return reducedMotion() ? 0 : 650;   // chờ thẻ xuất hiện rồi mới đá
+  }
+  function shooterCardHide(){
+    var el = document.getElementById('shooter-card');
+    if(!el) return;
+    el.hidden = true; el.innerHTML = ''; el.className = 'shooter-card';
+  }
+  function renderShooterRow(canPick){
+    var row = document.getElementById('shooter-row');
+    if(!row) return;
+    if(!canPick){ row.hidden = true; row.innerHTML = ''; return; }
+    var p = shooterChosen();
+    row.hidden = false;
+    if(p){
+      row.innerHTML = '<span class="shooter-chip">⚽ <span>' + escHtml(p.name) + ' · SÚT <b>' + shooterStat(p) + '</b></span>'
+        + '<button type="button" data-shooter-act="change">Đổi</button><button type="button" data-shooter-act="clear" aria-label="Bỏ chọn">✕</button></span>';
+    } else {
+      row.innerHTML = '<button type="button" class="shooter-pick-btn" data-shooter-act="open">🎴 Chọn người sút</button>';
+    }
+  }
+  function openShooterModal(){
+    if(shootBusy) return;
+    var month = loadMonth(currentPeriod.key), used = shotUsedShooters(month), cur = shooterChosen();
+    var list = shooterCandidates().slice().sort(function(a, b){ return shooterStat(b) - shooterStat(a); });
+    var grid = document.getElementById('shooter-grid');
+    if(!list.length){
+      grid.innerHTML = '<p class="hint-text" style="grid-column:1/-1">Đội hình đang trống. Hãy xếp cầu thủ vào đội hình để chọn người sút nhé!</p>';
+    } else {
+      grid.innerHTML = list.map(function(p){
+        var u = !!used[p.id], cls = 'shooter-item' + (u ? ' used' : '') + ((cur && cur.id === p.id) ? ' picked' : '');
+        return '<button type="button" class="' + cls + '" data-shooter-id="' + escHtml(p.id) + '"' + (u ? ' disabled' : '') + '>'
+          + playerCardHTML(p, false)
+          + '<span class="shooter-sho">' + (u ? 'ĐÃ SÚT' : 'SÚT ' + shooterStat(p)) + '</span></button>';
+      }).join('');
+    }
+    openModalTop('shooter-modal');
+  }
+  function closeShooterModal(){ closeModal('shooter-modal'); }
 
   function renderMonthly(){
     var period = currentPeriod;
@@ -24565,7 +24723,6 @@ function roadmapIcon(def, locked){
     var ballBtn = document.getElementById('month-ball-btn');
     var st = shootState(month, shootBusy ? 1 : 0);   // đang sút dở thì chưa lộ kết quả cú vừa sút
     var isOpen = st.status === 'open', isWon = st.status === 'won', isLost = st.status === 'lost';
-    var chance = shotChance(reached ? 100 : monthRawPct(period));
     var missingExam = missingExamSubjects(month);
     var examOk = missingExam.length === 0;
     var readyNow = isWon || (isOpen && reached && examOk), spentNow = isLost;
@@ -24590,14 +24747,17 @@ function roadmapIcon(def, locked){
     } else if(!examOk){
       hintTxt = 'Nhập đủ điểm thi tháng (còn thiếu: ' + missingExam.join(', ') + ') để được sút nhé!';
     } else if(reached){
-      hintTxt = 'Bơm căng 100% — mỗi cú sút vào chắc chắn! Sút đủ ' + SHOOT_SHOTS + ' lượt, ghi từ ' + SHOOT_WIN_GOALS + ' bàn trở lên để thắng.' + prog;
+      hintTxt = 'Bóng đã bơm căng 100%! Sút đủ ' + SHOOT_SHOTS + ' lượt, ghi từ ' + SHOOT_WIN_GOALS + ' bàn trở lên để thắng.' + prog;
     } else if(pct>0){
-      hintTxt = 'Bóng bơm ' + pct + '% — mỗi cú sút vào ' + chance + '%. Sút đủ ' + SHOOT_SHOTS + ' lượt, ghi từ ' + SHOOT_WIN_GOALS + ' bàn trở lên để thắng!' + prog;
+      hintTxt = 'Bóng bơm ' + pct + '%. Sút đủ ' + SHOOT_SHOTS + ' lượt, ghi từ ' + SHOOT_WIN_GOALS + ' bàn trở lên để thắng! Chọn 1 cầu thủ trong đội hình để hỗ trợ cú sút nhé.' + prog;
     } else {
       hintTxt = 'Hoàn thành nhiệm vụ mỗi ngày để bóng đầy dần nhé!';
     }
     document.getElementById('month-ball-hint').textContent = hintTxt;
     var psDec = getShootDecisionPlaystyleBonus();
+    var canPickShooter = isOpen && examOk && pct > 0 && !shootBusy;
+    renderShooterRow(canPickShooter);
+    if(!shootBusy) shooterCardHide();
     var oldBanner = document.getElementById('shoot-ps-banner');
     if(oldBanner && oldBanner.parentNode) oldBanner.parentNode.removeChild(oldBanner);
     if(psDec && isOpen && !isWon && !isLost){
@@ -24605,8 +24765,8 @@ function roadmapIcon(def, locked){
       if(sb){
         var bDiv = document.createElement('div');
         bDiv.id = 'shoot-ps-banner';
-        bDiv.className = 'shoot-ps-banner ' + (psDec.style === 'PENALTY_EXPERT' ? 'pen' : 'dead');
-        bDiv.innerHTML = psDec.emoji + ' Người sút phạt: <b>' + escHtml(psDec.player.name) + '</b> (' + psDec.styleName + ' · ' + psDec.tierLabel + ') — <b>+' + psDec.bonusPct + '%</b> tỉ lệ ghi bàn!';
+        bDiv.className = 'shoot-ps-banner pen';
+        bDiv.innerHTML = psDec.emoji + ' Người sút: <b>' + escHtml(psDec.player.name) + '</b> (' + escHtml(psDec.styleName) + ') — phát huy sở trường, tăng tỉ lệ ghi bàn!';
         sb.parentNode.insertBefore(bDiv, sb.nextSibling);
       }
     }
@@ -24637,15 +24797,15 @@ function roadmapIcon(def, locked){
       } else if(!examOk){
         rState = 'locked'; rIcon = '📝';
         rTitle = 'Nhập đủ điểm thi tháng để được sút';
-        rSub = 'Còn thiếu: ' + missingExam.join(', ') + ' · mỗi cú sút vào hiện tại ' + chance + '%';
+        rSub = 'Còn thiếu: ' + missingExam.join(', ') + '';
       } else if(reached){
         rState = 'ready'; rIcon = '🔥';
         rTitle = 'Đủ mốc ' + goal + ' điểm rồi!';
-        rSub = 'Sút là vào chắc chắn · sút đủ ' + SHOOT_SHOTS + ' lượt, ghi từ ' + SHOOT_WIN_GOALS + ' bàn rồi quay thưởng 🎡';
+        rSub = 'Sút đủ ' + SHOOT_SHOTS + ' lượt, ghi từ ' + SHOOT_WIN_GOALS + ' bàn rồi quay thưởng 🎡';
       } else {
         rState = 'locked'; rIcon = '🎁';
-        rTitle = 'Mỗi cú sút vào: ' + chance + '%';
-        rSub = (chance>=100 ? '' : 'Dưới 50% sẽ trượt · mỗi +10% bơm thêm 20% cơ hội · ' + t.total + '/' + goal + ' điểm · ') + 'sút đủ ' + SHOOT_SHOTS + ' lượt, ghi từ ' + SHOOT_WIN_GOALS + ' bàn để thắng';
+        rTitle = 'Bóng đã bơm ' + pct + '%';
+        rSub = t.total + '/' + goal + ' điểm · sút đủ ' + SHOOT_SHOTS + ' lượt, ghi từ ' + SHOOT_WIN_GOALS + ' bàn để thắng';
       }
       banner.className = 'month-reward ' + rState;
       banner.innerHTML = '<div class="mr-icon">' + rIcon + '</div>'
@@ -25499,7 +25659,7 @@ function roadmapIcon(def, locked){
     desUpdateCounters(month);
     updateDesignatedDraftButton(monthKey);
     var lead = document.getElementById('des-lead');
-    if(lead) lead.innerHTML = '🎉 Con nhận được <b>' + escHtml(card.name || '') + '</b>!' + (isLast ? ' Đủ 5 thẻ rồi!' : ' Còn ' + newLeft + ' lượt nữa.');
+    if(lead) lead.innerHTML = '';
 
     // Mở thẻ bằng đúng hiệu ứng mở pack
     try{
@@ -25780,6 +25940,8 @@ function roadmapIcon(def, locked){
   function fillAdminFields(){
 
     document.getElementById('settings-goal').value = settings.monthlyGoal;
+    var elShotLow = document.getElementById('settings-shot-low'); if(elShotLow) elShotLow.value = shotLowChance();
+    var elShotCoef = document.getElementById('settings-shot-coef'); if(elShotCoef) elShotCoef.value = shotStatCoef();
     document.getElementById('settings-skill-gold').value = settings.skillGoldPts;
     document.getElementById('settings-skill-purple').value = settings.skillPurplePts;
     skcfgFill();
@@ -29463,25 +29625,48 @@ function roadmapIcon(def, locked){
     var rawPct = reached ? 100 : monthRawPct(period);
     if(!reached && rawPct <= 0) return;
     var chance = shotChance(rawPct);
-    var psDec = getShootDecisionPlaystyleBonus();
+    var shooter = shooterChosen();
+    var psDec = shooter ? getShootDecisionPlaystyleBonus(shooter) : null;
     var effChance = chance;
-    if(psDec){ effChance = Math.min(99, chance + psDec.bonusPct); }
+    if(shooter && chance < 100){ effChance = Math.min(99, chance + shooterTotalBonus(shooter)); }
     if(!reached && st.shots.length === 0){
       var shownPct = Math.min(99, rawPct);
-      var msg = 'Bóng mới bơm ' + shownPct + '%, mỗi cú sút vào ' + chance + '%';
-      if(psDec){ msg += ' (+' + psDec.bonusPct + '% từ ' + psDec.player.name + ' [' + psDec.styleName + '] = ' + effChance + '%)'; }
+      var msg = 'Bóng mới bơm ' + shownPct + '%';
       msg += '.\nMỗi kỳ có ' + SHOOT_SHOTS + ' lượt sút, sút đủ hết lượt và ghi từ ' + SHOOT_WIN_GOALS + ' bàn trở lên để thắng, được quay thưởng. Sút luôn nhé?';
       if(!confirm(msg)) return;
     }
     var isGoal = reached || (Math.random()*100 < effChance);
     if(psDec && typeof triggerToast === 'function'){
-      triggerToast('okay', psDec.emoji + ' ' + psDec.player.name + ' kích hoạt ' + psDec.styleName + ' (+' + psDec.bonusPct + '% tỉ lệ)!');
+      triggerToast('okay', psDec.emoji + ' ' + psDec.player.name + ' phát huy ' + psDec.styleName + '!');
     }
-    month.shots.push({pct: Math.min(100, rawPct), chance: chance, goal: isGoal, date: ymd(new Date())});
+    var shotRec = {pct: Math.min(100, rawPct), chance: chance, goal: isGoal, date: ymd(new Date())};
+    if(shooter){ shotRec.shooterId = shooter.id; shotRec.shooterName = shooter.name || ''; }
+    month.shots.push(shotRec);
     saveMonth(key);
-    shootMonthBall(isGoal);
+    shooterSetPick(null);
+    shootBusy = true;   // khóa bấm lặp & chưa lộ kết quả cú vừa sút trong lúc thẻ người sút xuất hiện
+    var waitMs = shooter ? shooterCardShow(shooter) : 0;
+    renderMonthly();
+    if(waitMs > 0) setTimeout(function(){ shootMonthBall(isGoal); }, waitMs);
+    else shootMonthBall(isGoal);
+  });
+
+  /* Chọn người sút: hàng nút dưới sân + cửa sổ chọn */
+  document.getElementById('shooter-row').addEventListener('click', function(e){
+    var b = e.target.closest('[data-shooter-act]'); if(!b || shootBusy) return;
+    var act = b.getAttribute('data-shooter-act');
+    if(act === 'clear'){ shooterSetPick(null); renderMonthly(); }
+    else openShooterModal();
+  });
+  document.getElementById('shooter-grid').addEventListener('click', function(e){
+    var it = e.target.closest('[data-shooter-id]'); if(!it || it.disabled || shootBusy) return;
+    shooterSetPick(it.getAttribute('data-shooter-id'));
+    closeShooterModal();
     renderMonthly();
   });
+  document.getElementById('shooter-clear').addEventListener('click', function(){ shooterSetPick(null); closeShooterModal(); renderMonthly(); });
+  document.getElementById('shooter-close').addEventListener('click', closeShooterModal);
+  document.getElementById('shooter-backdrop').addEventListener('click', closeShooterModal);
 
   /* Cú ĐÁ bóng: ngay khi bấm sút thì dừng rung/giật điện, quả bóng (ảnh 1.jpg) lùi nhẹ lấy đà rồi bị đá bay vào xa
      (vệt mờ phía sau + vòng xung kích lúc chạm). Vào: bay thẳng lên góc cầu môn; trượt: bay lệch ra ngoài cột dọc / xà ngang.
@@ -29493,10 +29678,10 @@ function roadmapIcon(def, locked){
     var sp = SHOOT_BALL_SPOT, W = stage.clientWidth, H = stage.clientHeight, D = img.offsetWidth || W * sp.d;
     var P = parseFloat(btn.style.getPropertyValue('--pump')); if(!(P >= 0)) P = 0;
     var S = 1 + SHOOT_PUMP_GAIN * Math.min(1, P);
+    /* Đường bay KHÔNG phụ thuộc kết quả (isGoal) để không lộ trước khi xem GIF: cùng một vùng đích hướng về khung thành,
+       bóng nhỏ dần, mờ đi và biến mất khi gần tới khung thành. */
     var dir = Math.random() < 0.5 ? -1 : 1, T = 1000, tx, ty;
-    if(isGoal){ tx = .5 + dir * (.12 + Math.random() * .22); ty = .30 + Math.random() * .12; }            // vào lưới: góc cầu môn phía xa
-    else if(Math.random() < .5){ tx = .5 + dir * (.10 + Math.random() * .30); ty = .04 + Math.random() * .06; }  // trượt: bay vượt xà ngang
-    else { tx = .5 + dir * (.50 + Math.random() * .04); ty = .30 + Math.random() * .10; }                // trượt: lệch ra ngoài cột dọc
+    tx = .5 + dir * (.06 + Math.random() * .22); ty = .26 + Math.random() * .10;
     var dx = (tx - sp.x) * W, dy = (ty - sp.y) * H, se = .42, sm = Math.max(.6, (S + se) / 2.2);
     function tf(x, y, rot, sx, sy){ return 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + Math.round(rot) + 'deg) scale(' + sx.toFixed(3) + ',' + sy.toFixed(3) + ')'; }
     var F0 = 'blur(0px) drop-shadow(0 0 0px rgba(253,224,71,0)) brightness(1)';
@@ -29507,9 +29692,9 @@ function roadmapIcon(def, locked){
         {offset:0,   transform:tf(0, 0, 0, S, S),                               filter:F0, opacity:m ? 0 : 1, easing:'ease-out'},
         {offset:.2,  transform:tf(0, D * .2, -10 * dir, S * .9, S * .88),       filter:F0, opacity:m ? 0 : 1, easing:'cubic-bezier(.2,0,.2,1)'},   // lùi lấy đà
         {offset:.27, transform:tf(dx * .03, dy * .04 - D * .1, 0, S * 1.1, S * .92), filter:FG, opacity:m ? 0 : 1, easing:'cubic-bezier(.12,.55,.3,1)'}, // chạm chân
-        {offset:.62, transform:tf(dx * .5, dy * .62, dir * 560, sm, sm),        filter:FB, opacity:m ? m : 1, easing:'ease-out'},
-        {offset:.9,  transform:tf(dx, dy, dir * 1000, se, se),                  filter:FB, opacity:m ? m * .6 : 1, easing:'linear'},
-        {offset:1,   transform:tf(dx, dy, dir * 1080, se * .95, se * .95),      filter:FB, opacity:0}
+        {offset:.55, transform:tf(dx * .5, dy * .62, dir * 560, sm, sm),        filter:FB, opacity:m ? m : 1, easing:'ease-out'},
+        {offset:.78, transform:tf(dx * .8, dy * .86, dir * 860, se * 1.1, se * 1.1), filter:FB, opacity:m ? m * .7 : .85, easing:'linear'},
+        {offset:1,   transform:tf(dx * .92, dy * .95, dir * 1000, se * .8, se * .8), filter:FB, opacity:0}
       ];
     }
     btn.classList.add('kicking'); stage.classList.add('kicking');
@@ -29796,6 +29981,10 @@ function roadmapIcon(def, locked){
   document.getElementById('settings-save').addEventListener('click', function(){
     var goal = parseInt(document.getElementById('settings-goal').value, 10);
     if(!isNaN(goal) && goal>0) settings.monthlyGoal = goal;
+    var elShotLowS = document.getElementById('settings-shot-low');
+    if(elShotLowS){ var slc = parseInt(elShotLowS.value, 10); if(!isNaN(slc) && slc>=0 && slc<=100) settings.shotLowChance = slc; }
+    var elShotCoefS = document.getElementById('settings-shot-coef');
+    if(elShotCoefS){ var scf = parseFloat(elShotCoefS.value); if(!isNaN(scf) && scf>=0 && scf<=1) settings.shotStatCoef = scf; }
     var pg = parseInt(document.getElementById('settings-skill-gold').value, 10);
     if(!isNaN(pg) && pg>=0) settings.skillGoldPts = pg;
     var psv = parseInt(document.getElementById('settings-skill-silver').value, 10);
