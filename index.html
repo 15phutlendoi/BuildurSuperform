@@ -29105,7 +29105,7 @@ function roadmapIcon(def, locked){
       var errReasons = [];
       if(!enVal) errReasons.push('Thiếu từ tiếng Anh');
       if(!viVal) errReasons.push('Thiếu nghĩa tiếng Việt');
-      if(enVal && enVal.length > 36) errReasons.push('Từ/cụm từ tiếng Anh quá dài (' + enVal.length + '/36 ký tự)');
+      if(enVal && enVal.length > 60) errReasons.push('Từ/cụm từ tiếng Anh quá dài (' + enVal.length + '/60 ký tự)');
       if(viVal && viVal.length > 260) errReasons.push('Nghĩa quá dài (' + viVal.length + '/260 ký tự, tối đa ~40 từ)');
       if(exVal && exVal.length > 180) errReasons.push('Ví dụ quá dài (' + exVal.length + '/180 ký tự)');
 
