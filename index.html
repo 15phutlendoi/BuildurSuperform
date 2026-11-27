@@ -9831,6 +9831,260 @@
 #season-view .frn-btn.ghost, #season-modal .frn-btn.ghost{ background:transparent; border-color:var(--glass-line); color:inherit }
 #season-view .frn-add{ width:100%; margin:2px 0 8px; font-size:15px }
 </style>
+<style id="dreamteam-v2-ui">
+/* DREAM TEAM 2.0 | FC x elemental arena | layout & presentation only. */
+:root{--dt-ink:#edf7ff;--dt-muted:#b5c9db;--dt-navy:#0a172b;--dt-surface:rgba(10,25,44,.9);--dt-line:rgba(131,184,213,.32);--dt-cyan:#62daf2;--dt-gold:#f1c978;--dt-mint:#50e4ad;--glass-panel:rgba(11,26,45,.86);--glass-soft:rgba(15,34,53,.75);--glass-strong:rgba(8,20,36,.92);--glass-line:var(--dt-line);--glass-blur:blur(2px);--night:#0a172b;--night-card:#142a42;--night-light:#28435e;--ink:#edf7ff;--ink-soft:#b5c9db;--line:#35516b;--stadium:#50dcb0;--stadium-light:#80edc7;--gold:#efbc63;--gold-light:#ffe4a1;--energy:#43bde9;--deep-text:#a6e9ff;--brand:#50dcb0;--grass:#50dcb0;--radius-md:16px;--radius-lg:20px;}
+body{background-color:#0a172b;isolation:isolate;}
+#bg-stage .bg-shade{z-index:3;}
+.bg-shade{background:linear-gradient(180deg,rgba(4,12,24,.36),rgba(5,15,28,.14) 50%,rgba(4,12,24,.52));}
+.app-header{background:linear-gradient(120deg,rgba(9,22,39,.98),rgba(19,45,66,.94));border-bottom:1px solid #3d617a;box-shadow:0 5px 24px #030a1680;padding-top:max(8px,env(safe-area-inset-top));}
+.app-header-inner,.app-main{max-width:1600px;}
+.app-header-inner{gap:8px 14px;}
+.hd-title-row h1{font-weight:800;letter-spacing:0;}
+.hd-day{background:#123e40;border-color:#368d7d;color:#a4ffe0;}
+.stat-chip{border-color:#a9864b;background:linear-gradient(150deg,#23394a,#101e32);}
+.panel,.card,.skill-room,.squad-body{border-color:var(--dt-line);box-shadow:0 5px 20px #020a1855;}
+.panel,.card{background:var(--glass-panel);}
+.panel-head h2,.panel-title{color:#f3f9ff;letter-spacing:-.025em;}
+.tab-bar{border:1px solid #526a80!important;background:linear-gradient(155deg,#182f48f5,#09172bf8)!important;box-shadow:0 8px 24px #0008,inset 0 1px 0 #ffffff18!important;}
+.tab-bar .tab-btn{background:transparent!important;color:#d4e8f7!important;border:1px solid transparent!important;gap:3px!important;}
+.tab-bar .tab-btn.active{background:linear-gradient(160deg,#285065,#123849)!important;border-color:#58d7dc!important;color:#e9ffff!important;box-shadow:inset 0 1px 0 #86ebf94d,0 3px 12px #0bc8c328!important;}
+.tab-bar .tab-ico{display:block!important;width:32px;height:32px;font-size:0!important;background-size:contain;background-position:center;background-repeat:no-repeat;flex:none;}
+#tabBtn-week .tab-ico{background-image:var(--dt-nav-week)}#tabBtn-skills .tab-ico{background-image:var(--dt-nav-skills)}#tabBtn-shoot .tab-ico{background-image:var(--dt-nav-shoot)}#tabBtn-squad .tab-ico{background-image:var(--dt-nav-squad)}#tabBtn-battle .tab-ico{background-image:var(--dt-nav-battle)}#tabBtn-badges .tab-ico{background-image:var(--dt-nav-badges)}
+#btn-admin-console,#btn-settings{font-size:0;background-size:29px 29px;background-position:center;background-repeat:no-repeat;min-width:44px;height:44px;}
+#btn-admin-console{background-image:var(--dt-admin)}#btn-settings{background-image:var(--dt-settings)}
+#month-power-badge>i,.skill-room-ico,.m-bal-icon,.vmg-ec-ico{display:inline-block!important;width:32px;height:32px;flex:none;font-size:0!important;background-size:contain;background-repeat:no-repeat;background-position:center;}
+#month-power-badge>i,.vmg-ec-ico{background-image:var(--dt-nav-badges)}.skill-room-ico{background-image:var(--dt-nav-skills)}.m-bal-icon{background-image:var(--dt-fragment)}
+button,input,select,textarea{touch-action:manipulation;}
+.btn-primary,.btn-gold,.btn-secondary,.nav-btn,.icon-btn,.squad-tab-btn,.rules-btn,.btn-mini,.shooter-pick-btn,.shooter-chip button{min-height:44px;}
+.btn-primary,.btn-mini,.nav-btn.today-btn{background:linear-gradient(150deg,#81efd4,#39caa1);color:#092d2d;border:1px solid #b5f5e0;box-shadow:inset 0 1px 0 #fff4;}
+.btn-gold{background:linear-gradient(155deg,#ffebac,#e3a746);color:#39270f;border:1px solid #ffe8a0;}
+.btn-secondary,.nav-btn,.squad-tab-btn{background:linear-gradient(145deg,#29465f,#172b43);border:1px solid #4c6880;color:#e4f2ff;}
+.squad-tab-btn.active{background:linear-gradient(140deg,#328ab2,#23557e);border-color:#80d9f7;color:#fff;}
+.btn-primary:active,.btn-gold:active,.btn-secondary:active,.nav-btn:active{transform:scale(.98);}
+input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:max(16px,1em);}
+.modal-box{max-height:calc(100vh - 32px);max-height:calc(100dvh - max(16px,env(safe-area-inset-top)) - max(16px,env(safe-area-inset-bottom)));overflow-y:auto;overscroll-behavior:contain;}
+.modal{padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));}
+.modal-box.pk-mode{max-height:none;}
+.chk-box{min-width:44px;min-height:44px;}
+.chk input:checked + .chk-box::after{content:'';width:30px;height:30px;background:var(--dt-check) center/contain no-repeat;}
+.pump-ball-img{background-image:var(--dt-ball-classic)!important;background-size:100% 100%!important;background-position:center!important;filter:var(--ballfx,none);border-radius:50%;}
+.pump-btn[data-dt-ball="charge"] .pump-ball-img{background-image:var(--dt-ball-charge)!important;}
+.pump-btn[data-dt-ball="gold"] .pump-ball-img{background-image:var(--dt-ball-gold)!important;}
+.pump-btn[data-dt-ball="moc"] .pump-ball-img{background-image:var(--dt-ball-moc)!important;}
+.pump-btn[data-dt-ball="thuy"] .pump-ball-img{background-image:var(--dt-ball-thuy)!important;}
+.pump-btn[data-dt-ball="hoa"] .pump-ball-img{background-image:var(--dt-ball-hoa)!important;}
+.pump-btn[data-dt-ball="tho"] .pump-ball-img{background-image:var(--dt-ball-tho)!important;}
+.pump-btn[data-dt-ball="kim"] .pump-ball-img{background-image:var(--dt-ball-kim)!important;}
+.pump-btn.ready::before{content:'';position:absolute;inset:-30%;border:2px solid #ffe2a1;border-radius:50%;box-shadow:0 0 14px #f7cc76;pointer-events:none;animation:dt2Halo 1.6s ease-out infinite;}
+@keyframes dt2Halo{0%{transform:scale(.85);opacity:.75}100%{transform:scale(2);opacity:0}}
+.shoot-stage{isolation:isolate;background-image:var(--shot-bg,var(--dt-penalty-stadium));border:1px solid #587d8e;}
+.month-ball-hint{background:linear-gradient(150deg,#1e3b4b,#172a40);border:1px solid #9e8555;color:#ffe7b0;box-shadow:none;}
+#season-match .mx-br{width:1em;height:1em;font-size:inherit;color:transparent!important;background:var(--dt-ball-classic) center/contain no-repeat;}
+#season-match .mx-ball.bl-fire .mx-br{background-image:var(--dt-ball-hoa)}#season-match .mx-ball.bl-curve .mx-br,#season-match .mx-ball.bl-pass .mx-br{background-image:var(--dt-ball-thuy)}#season-match .mx-ball.bl-speed .mx-br{background-image:var(--dt-ball-charge)}#season-match .mx-ball.bl-goal .mx-br,#season-match .mx-ball.bl-purple .mx-br{background-image:var(--dt-ball-gold)}
+.ball-emoji{font-size:0!important;background:var(--dt-ball-classic) center/90% no-repeat;}
+.sb-slot.goal{background:#174c43 var(--dt-ball-gold) center/74% no-repeat;font-size:0;}.sb-slot.goal::after{content:'✓';font-size:12px;color:#d7ffef;align-self:flex-end;transform:translate(7px,4px);text-shadow:0 1px 3px #000;}
+/* Additional reward and state artwork, without changing text or reward data. */
+.ds-gift-ico{font-size:0!important;display:inline-block;width:40px;height:40px;flex:none;background:var(--dt-gift) center/contain no-repeat;}
+.ds-gift.is-locked-gift .ds-gift-ico{background-image:var(--dt-lock)}.ds-gift.is-claimed .ds-gift-ico{background-image:var(--dt-check)}
+.cab-lock{font-size:0!important;width:18px;height:18px;background:var(--dt-lock) center/contain no-repeat;}
+.bt-die-wrap::before{content:'';position:absolute;width:28px;height:28px;left:-9px;top:-6px;background:var(--dt-dice) center/contain no-repeat;z-index:2;pointer-events:none;}
+.task-card.is-done .task-card-check{color:transparent!important;background:var(--dt-check) center/contain no-repeat!important;}
+/* The original cards remain intact; new icons only replace the elemental visual overlay. */
+.fc-card .fc-element[data-dt-el]{background-color:#0d2035;background-size:contain;background-repeat:no-repeat;background-position:center;border:0;clip-path:none;}
+.fc-card .fc-element[data-dt-el] svg{opacity:0;}
+.fc-element[data-dt-el="moc"]{background-image:var(--dt-element-moc)!important}.fc-element[data-dt-el="thuy"]{background-image:var(--dt-element-thuy)!important}.fc-element[data-dt-el="hoa"]{background-image:var(--dt-element-hoa)!important}.fc-element[data-dt-el="tho"]{background-image:var(--dt-element-tho)!important}.fc-element[data-dt-el="kim"]{background-image:var(--dt-element-kim)!important}
+/* Static glints in large collections: original full effects are retained in combat and reveal. */
+.card-grid .fc-card.rare::after,.card-grid .fc-card.icon::after,.card-grid .fc-card.sig::after,.card-grid .fc-card.sig::before,.card-grid .fc-card.sig,.card-grid .fc-card.up,.card-grid .fc-card .fc-beam-line,.card-grid .fc-card .fc-sig-fire path{animation:none!important;}
+.card-grid .fc-card.rare::after,.card-grid .fc-card.icon::after,.card-grid .fc-card.sig::after{background-position:50% 50%;opacity:.13;}
+.card-grid .fc-card .fc-icon-beam,.card-grid .fc-card .fc-sig-fire{opacity:.35;}
+.card-grid .fc-card{filter:drop-shadow(0 2px 5px #0006);}
+.card-grid .fc-card.icon{filter:drop-shadow(0 0 4px #efc16a70)}.card-grid .fc-card.sig{filter:drop-shadow(0 0 5px #c9a5f770)}
+.bt-arena{border:1px solid #5a8096;border-radius:20px;box-shadow:inset 0 0 0 1px #ffffff12,0 6px 24px #0005;}
+.battle-hp-track{height:16px;border-color:#b7d3e64d;}.battle-hp-fill{background:linear-gradient(90deg,#26af86,#89f5c8);}.battle-hp-fill.mid{background:linear-gradient(90deg,#dd9231,#ffe294)}.battle-hp-fill.low{background:linear-gradient(90deg,#d44e60,#ff9da3)}
+.bt-console{background:linear-gradient(150deg,#112b43,#101e32);border:1px solid #45617d;}
+.bt-opt{min-height:48px;font-size:16px;background:linear-gradient(160deg,#2a4966,#1a3049);border-color:#53708b;}
+.bt-opt.ok{background:#155d49;border-color:#57e4af;}.bt-opt.bad{background:#622c3e;border-color:#ff9b9b;}
+.bt-die-wrap{position:relative;}.bt-die{background:linear-gradient(160deg,#277394,#162c50);border:0;}.bt-die[data-v="crit"]{background:linear-gradient(145deg,#ffe6a0,#cc8731);}
+.bt-skill{max-width:90%;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(145deg,#fff3c2,#e5b960);border:1px solid #ffeaba;}
+.dt2-shot,.dt2-portrait,.dt2-signature,.dt2-impact{position:absolute;pointer-events:none;z-index:35;will-change:transform,opacity;}
+.dt2-shot{width:var(--dt-size,130px);height:calc(var(--dt-size,130px)*.5);margin-left:calc(var(--dt-size,130px)*-.78);margin-top:calc(var(--dt-size,130px)*-.25);transform-origin:78% 50%;}
+.dt2-shot .dt2-trail{position:absolute;inset:0;background:var(--dt-fx-trail) center/contain no-repeat;}
+.dt2-shot .dt2-core{position:absolute;left:64%;top:19%;width:32%;aspect-ratio:1;background:var(--dt-fx-ball) center/contain no-repeat;filter:drop-shadow(0 0 6px var(--dt-fx-color));}
+.dt2-portrait{width:var(--dt-portrait-w,130px);height:calc(var(--dt-portrait-w,130px)*1.3);margin-left:calc(var(--dt-portrait-w,130px)*-.5);margin-top:calc(var(--dt-portrait-w,130px)*-.65);background-size:contain;background-repeat:no-repeat;background-position:center bottom;filter:drop-shadow(0 0 8px var(--dt-fx-color));}
+.dt2-signature{padding:5px 12px;border:1px solid var(--dt-fx-color);background:#102137ed;border-radius:9px;color:#fff;font-size:clamp(11px,1.3vw,15px);font-weight:900;white-space:nowrap;box-shadow:0 0 13px #0008;}
+.dt2-impact{width:70px;height:70px;margin:-35px 0 0 -35px;border:2px solid var(--dt-fx-color);border-radius:50%;box-shadow:0 0 14px var(--dt-fx-color);}
+@media(min-width:900px) and (orientation:landscape){
+  body:not(.se-match):not(.is-quiz-active){--dt-rail:112px;}
+  body:not(.se-match):not(.is-quiz-active) .app-header,body:not(.se-match):not(.is-quiz-active) .app-main,body:not(.se-match):not(.is-quiz-active) .app-footer{padding-left:calc(var(--dt-rail) + max(10px,env(safe-area-inset-left)))!important;padding-right:max(16px,env(safe-area-inset-right))!important;}
+  body:not(.se-match):not(.is-quiz-active) .app-main{max-width:1680px;padding-top:12px!important;}
+  .app-header-inner{max-width:1680px;}
+  .tab-bar{left:max(8px,env(safe-area-inset-left))!important;width:94px!important;max-width:94px!important;height:min(540px,calc(100dvh - 24px))!important;border-radius:20px!important;padding:7px!important;gap:5px!important;}
+  .tab-bar .tab-btn{max-width:none!important;min-height:52px!important;border-radius:13px!important;}
+  .tab-bar .tab-btn .tab-ico{width:43px;height:43px;}
+  .tab-bar .tab-btn .tab-lbl-short{font-size:11px!important;max-width:78px!important;white-space:normal!important;line-height:1.15!important;}
+  #view-week.active{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);grid-template-rows:auto auto auto 1fr;align-items:start;gap:12px;}
+  #view-week>.panel-head{grid-column:1/-1;grid-row:1;}#day-lock-note{grid-column:1/-1;grid-row:2;}
+  #day-summary-panel{grid-column:1;grid-row:3;}#vmg-entry-panel{grid-column:1;grid-row:4;}#view-week>.panel:last-child{grid-column:2;grid-row:3/span 2;}
+  #view-week .day-summary{gap:12px;}
+  #view-skills .skill-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .shoot-panel{max-width:none;}.month-ball-scene{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(220px,1fr);grid-template-rows:auto auto auto 1fr;align-items:start;gap:12px;}
+  .month-ball-scene>.shoot-stage{grid-column:1;grid-row:1/span 5;width:min(100%,calc(73dvh * var(--ar,1.6)));max-width:none;align-self:center;margin:0 auto;}
+  .month-ball-scene>#shot-board{grid-column:2;grid-row:1;}.month-ball-scene>#shoot-ps-banner{grid-column:2;grid-row:2;}
+  .month-ball-scene>#shooter-row{grid-column:2;grid-row:3;}.month-ball-scene>#month-ball-hint{grid-column:2;grid-row:4;}.month-ball-scene>#month-goal-banner{grid-column:2;grid-row:5;max-width:none;}
+  .month-ball-scene .month-reward{margin:0;}.month-ball-scene #shot-board{width:100%;}
+  #view-squad .card-grid,#view-squad .market-grid{grid-template-columns:repeat(auto-fill,minmax(108px,1fr))!important;gap:12px!important;}
+  #view-squad .card-grid>.player-card,#view-squad .card-grid>.mkt-card-wrap{max-width:148px;}
+  #battle-arena-view:not(.bt3-mode):not([style*="display:none"]):not([style*="display: none"]){display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-areas:"arena console" "log controls" "result result";align-items:stretch;gap:12px;--bt-stage-h:300px;--bt-log-h:116px;padding:12px;}
+  #battle-arena-view:not(.bt3-mode)>.bt-arena{grid-area:arena;display:flex;align-items:center;justify-content:center;min-height:300px;}
+  #battle-arena-view:not(.bt3-mode)>.bt-arena>.battle-vs-row{width:100%;justify-content:space-around;}
+  #battle-arena-view:not(.bt3-mode) .battle-side{max-width:clamp(120px,15vw,210px);}
+  #battle-arena-view:not(.bt3-mode) .battle-side .player-card{max-width:clamp(115px,14vw,194px);}
+  #battle-arena-view:not(.bt3-mode)>#bt-console{grid-area:console;margin:0;min-width:0;}
+  #battle-arena-view:not(.bt3-mode)>#battle-log{grid-area:log;margin:0;}
+  #battle-arena-view:not(.bt3-mode)>#battle-controls{grid-area:controls;align-content:start;margin:0;}
+  #battle-arena-view:not(.bt3-mode)>#battle-result-zone{grid-area:result;min-width:0;}
+  body #battle-arena-view:not(.bt3-mode).bt-quizing{grid-template-areas:"arena console";grid-template-rows:minmax(320px,auto);overflow:visible!important;}
+  body #battle-arena-view:not(.bt3-mode).bt-quizing .bt-console{height:auto!important;}
+  body #battle-arena-view:not(.bt3-mode).bt-quizing .bt-stage{height:100%!important;min-height:320px!important;}
+  body #battle-arena-view:not(.bt3-mode).bt-quizing .bt-stage>.bt-quiz{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto;gap:7px!important;overflow:auto!important;}
+  body #battle-arena-view:not(.bt3-mode).bt-quizing .bt-quiz-qpane,body #battle-arena-view:not(.bt3-mode).bt-quizing .bt-quiz-optspane{grid-column:1!important;min-height:0!important;overflow:visible!important;}
+  body #battle-arena-view:not(.bt3-mode).bt-quizing .bt-quiz-qpane{grid-row:1;}
+  body #battle-arena-view:not(.bt3-mode).bt-quizing .bt-quiz-optspane{grid-row:2;}
+  body #battle-arena-view:not(.bt3-mode).bt-quizing .bt-quiz-q{font-size:clamp(18px,2vw,24px)!important;min-height:48px!important;}
+  body #battle-arena-view:not(.bt3-mode).bt-quizing .bt-quiz-opts{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+  body #battle-arena-view:not(.bt3-mode).bt-quizing .bt-opt{font-size:18px!important;min-height:54px!important;}
+}
+@media (orientation:portrait) and (max-width:699px){
+  .app-header{padding: max(8px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) 8px max(9px,env(safe-area-inset-left));}
+  .app-main{padding:10px max(10px,env(safe-area-inset-right)) 20px max(10px,env(safe-area-inset-left));}
+  .tab-bar{width:calc(100% - 12px)!important;gap:2px!important;padding:5px!important;bottom:max(6px,env(safe-area-inset-bottom))!important;border-radius:18px!important;}
+  .tab-bar .tab-btn{min-width:0!important;min-height:53px!important;padding:3px 1px!important;}
+  .tab-bar{height:auto;top:auto!important;max-height:76px;overflow:visible!important;}
+  .app-footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important;}
+  .hd-player{flex-basis:100%;}.hd-right{gap:6px;}
+  .tab-bar .tab-ico{width:29px;height:29px;}.tab-bar .tab-lbl-short{font-size:9px!important;white-space:normal!important;line-height:1.1!important;}
+  .panel,.card{padding:12px;border-radius:16px;}
+  .skill-grid{grid-template-columns:repeat(auto-fit,minmax(155px,1fr));}
+  #view-squad .card-grid,#view-squad .market-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))!important;gap:8px!important;}
+  #view-squad .card-grid>.player-card,#view-squad .card-grid>.mkt-card-wrap{max-width:140px;}
+  .shoot-panel .shoot-stage{width:100%;}.month-ball-scene .shot-board{width:100%;}
+  .bt-opt,body #battle-arena-view.bt-quizing .bt-opt{min-height:48px!important;font-size:16px!important;}
+}
+@media(orientation:landscape) and (max-height:500px){.tab-bar .tab-ico{width:25px;height:25px;}.tab-bar .tab-btn{gap:0!important;}.tab-bar .tab-lbl-short{font-size:9px!important;}.app-header-inner{gap:4px;}}
+@media(prefers-reduced-motion:reduce){.pump-btn.ready::before{animation:none;opacity:.4}.dt2-shot,.dt2-portrait,.dt2-signature,.dt2-impact{display:none!important;}.bg-layer{animation:none!important;}.tab-bar .tab-btn.active .tab-ico{transform:none!important;}}
+</style>
+<script id="dt2-asset-registry">
+/* DREAM TEAM 2.0 | Chỉ cấu hình ảnh giao diện. Không đọc/ghi Firebase hay localStorage. */
+(function(){
+  'use strict';
+  var files = {"nav_week":"nav_week.png","nav_skills":"nav_skills.png","nav_squad":"nav_squad.png","nav_battle":"nav_battle.png","nav_badges":"nav_badges.png","gift":"gift.png","coin":"coin.png","dice":"dice.png","settings":"settings.png","admin":"admin.png","fragment":"fragment.png","energy":"energy.png","lock":"lock.png","check":"check.png","ball_classic":"ball_classic.png","ball_charge":"ball_charge.png","ball_gold":"ball_gold.png","ball_moc":"ball_moc.png","ball_thuy":"ball_thuy.png","ball_hoa":"ball_hoa.png","ball_tho":"ball_tho.png","ball_kim":"ball_kim.png","nav_shoot":"nav_shoot.png","element_moc":"element_moc.png","trail_moc":"trail_moc.png","element_thuy":"element_thuy.png","trail_thuy":"trail_thuy.png","element_hoa":"element_hoa.png","trail_hoa":"trail_hoa.png","element_tho":"element_tho.png","trail_tho":"trail_tho.png","element_kim":"element_kim.png","trail_kim":"trail_kim.png","stadium_01":"stadium_01.webp","stadium_02":"stadium_02.webp","stadium_03":"stadium_03.webp","stadium_04":"stadium_04.webp","stadium_05":"stadium_05.webp","stadium_06":"stadium_06.webp","arena_01":"arena_01.webp","arena_02":"arena_02.webp","arena_03":"arena_03.webp","arena_04":"arena_04.webp","arena_05":"arena_05.webp","penalty_stadium":"penalty_stadium.webp"};
+  /* V6: phiên bản mới của người dùng. Không nhúng ảnh. Chỉ đổi lớp hiển thị sau khi ảnh tải thành công. */
+  var cloudBase = 'https://res.cloudinary.com/tgvj8prc/image/upload/';
+  var assetVersion = 'v1795749147';
+  var root = document.documentElement, loaded = Object.create(null), failed = Object.create(null), decoded = Object.create(null);
+  var priority = ['nav_week','nav_skills','nav_shoot','nav_squad','nav_battle','nav_badges','admin','settings','gift','check','lock','energy','fragment','coin','dice','ball_classic','ball_charge','ball_gold'];
+  function candidates(key){
+    if(!Object.prototype.hasOwnProperty.call(files,key)) return [];
+    var file = files[key], isBg = /^(stadium_|arena_|penalty_stadium)/.test(key);
+    var width = isBg ? 1600 : /^trail_/.test(key) ? 640 : /^ball_/.test(key) ? 384 : 192;
+    var transform = 'f_auto,q_auto,w_'+width+',c_limit/';
+    return [cloudBase+transform+assetVersion+'/'+file, cloudBase+assetVersion+'/'+file,
+      cloudBase+transform+'v1795743920/'+file, cloudBase+'v1795743920/'+file, cloudBase+file]
+      .filter(function(u,i,a){return a.indexOf(u)===i;});
+  }
+  function apply(key,url){root.style.setProperty('--dt-'+key.replace(/_/g,'-'),url ? 'url("'+url+'")' : 'none');}
+  var queue = priority.concat(Object.keys(files).filter(function(k){return priority.indexOf(k)<0 && !/^(stadium_|arena_|penalty_stadium)/.test(k);}));
+  var active = 0, maxActive = 4;
+  Object.keys(files).forEach(function(k){apply(k,'');root.classList.add('dt-missing-'+k);});
+  function pump(){
+    while(active<maxActive && queue.length){active++;load(queue.shift());}
+  }
+  function load(key){
+    var urls=candidates(key), i=0;
+    function attempt(){
+      var url=urls[i], im=new Image(), ended=false, timer;
+      im.decoding='async';
+      function finish(ok){
+        if(ended)return;ended=true;clearTimeout(timer);im.onload=im.onerror=null;
+        if(ok){loaded[key]=url;decoded[key]=im;apply(key,url);root.classList.remove('dt-missing-'+key);root.classList.add('dt-ready-'+key);}
+        else if(++i<urls.length){attempt();return;}
+        else {failed[key]=true;apply(key,'');root.classList.add('dt-missing-'+key);}
+        active--;pump();
+      }
+      im.onload=function(){finish(!!im.naturalWidth);};im.onerror=function(){finish(false);};
+      timer=setTimeout(function(){finish(false);},7000);im.src=url;
+    }
+    attempt();
+  }
+  window.DT2 = Object.freeze({
+    asset:function(k){return loaded[k] || (failed[k] ? '' : candidates(k)[0]) || '';},
+    candidates:function(k){var a=candidates(k);return loaded[k] ? [loaded[k]].concat(a.filter(function(u){return u!==loaded[k];})) : a;},
+    image:function(k){return decoded[k] || null;},
+    status:function(){return {version:assetVersion,loaded:Object.keys(loaded),failed:Object.keys(failed),pending:queue.length+active};},
+    files:Object.freeze(files)
+  });
+  pump();
+})();
+</script>
+
+<style id="dt5-online-fallback">
+.dt-element-icon{display:inline-flex;width:100%;height:100%;align-items:center;justify-content:center;background-size:contain;background-position:center;background-repeat:no-repeat;color:transparent;font-weight:900;font-size:.8em;line-height:1;}
+.fc-card .fc-element[data-dt-el] .dt-element-icon{width:100%;height:100%;}
+.dt-mascot-online{width:90%;height:90%;display:grid;place-items:center;font-size:0;background:var(--dt-ball-classic,none) center/contain no-repeat;animation:fan-spin 9s linear infinite;}
+html.dt-missing-ball_classic .dt-mascot-online{font-size:24px;animation:none;}
+@media(prefers-reduced-motion:reduce){.dt-mascot-online{animation:none;}}
+.dt-el-moc{background-image:var(--dt-element-moc,none);}
+html.dt-missing-element_moc .dt-el-moc{color:currentColor;color:#fff;}
+.dt-el-thuy{background-image:var(--dt-element-thuy,none);}
+html.dt-missing-element_thuy .dt-el-thuy{color:currentColor;color:#fff;}
+.dt-el-hoa{background-image:var(--dt-element-hoa,none);}
+html.dt-missing-element_hoa .dt-el-hoa{color:currentColor;color:#fff;}
+.dt-el-tho{background-image:var(--dt-element-tho,none);}
+html.dt-missing-element_tho .dt-el-tho{color:currentColor;color:#fff;}
+.dt-el-kim{background-image:var(--dt-element-kim,none);}
+html.dt-missing-element_kim .dt-el-kim{color:currentColor;color:#fff;}
+.fc-card .fc-element[data-dt-el]{background-image:none!important;}
+html.dt-missing-nav_week #tabBtn-week .tab-ico{font-size:22px!important;background-image:none;}
+html.dt-missing-nav_skills #tabBtn-skills .tab-ico{font-size:22px!important;background-image:none;}
+html.dt-missing-nav_shoot #tabBtn-shoot .tab-ico{font-size:22px!important;background-image:none;}
+html.dt-missing-nav_squad #tabBtn-squad .tab-ico{font-size:22px!important;background-image:none;}
+html.dt-missing-nav_battle #tabBtn-battle .tab-ico{font-size:22px!important;background-image:none;}
+html.dt-missing-nav_badges #tabBtn-badges .tab-ico{font-size:22px!important;background-image:none;}
+html.dt-missing-settings #btn-settings,html.dt-missing-admin #btn-admin-console{font-size:17px!important;}
+html.dt-missing-check .chk input:checked + .chk-box::after{content:'✓';display:grid;place-items:center;color:white;font-size:21px;}
+html.dt-missing-check .task-card.is-done .task-card-check{color:#fff!important;}
+html.dt-missing-ball_classic .ball-emoji{font-size:inherit!important;}
+html.dt-missing-ball_classic #season-match .mx-br{color:inherit!important;}
+html.dt-missing-gift .ds-gift-ico,html.dt-missing-lock .cab-lock,html.dt-missing-lock .ds-gift.is-locked-gift .ds-gift-ico,html.dt-missing-check .ds-gift.is-claimed .ds-gift-ico{font-size:22px!important;}
+html.dt-missing-ball_classic .pump-btn:not([data-dt-ball]) .pump-ball-img,html.dt-missing-ball_classic .pump-btn[data-dt-ball="classic"] .pump-ball-img{background-image:none!important;display:grid;place-items:center;}
+html.dt-missing-ball_classic .pump-btn:not([data-dt-ball]) .pump-ball-img::after,html.dt-missing-ball_classic .pump-btn[data-dt-ball="classic"] .pump-ball-img::after{content:"⚽";font-size:clamp(16px,4vw,42px);line-height:1;}
+html.dt-missing-ball_charge .pump-btn[data-dt-ball="charge"] .pump-ball-img{background-image:none!important;display:grid;place-items:center;}
+html.dt-missing-ball_charge .pump-btn[data-dt-ball="charge"] .pump-ball-img::after{content:"⚽";font-size:clamp(16px,4vw,42px);line-height:1;}
+html.dt-missing-ball_gold .pump-btn[data-dt-ball="gold"] .pump-ball-img{background-image:none!important;display:grid;place-items:center;}
+html.dt-missing-ball_gold .pump-btn[data-dt-ball="gold"] .pump-ball-img::after{content:"⚽";font-size:clamp(16px,4vw,42px);line-height:1;}
+html.dt-missing-ball_moc .pump-btn[data-dt-ball="moc"] .pump-ball-img{background-image:none!important;display:grid;place-items:center;}
+html.dt-missing-ball_moc .pump-btn[data-dt-ball="moc"] .pump-ball-img::after{content:"⚽";font-size:clamp(16px,4vw,42px);line-height:1;}
+html.dt-missing-ball_thuy .pump-btn[data-dt-ball="thuy"] .pump-ball-img{background-image:none!important;display:grid;place-items:center;}
+html.dt-missing-ball_thuy .pump-btn[data-dt-ball="thuy"] .pump-ball-img::after{content:"⚽";font-size:clamp(16px,4vw,42px);line-height:1;}
+html.dt-missing-ball_hoa .pump-btn[data-dt-ball="hoa"] .pump-ball-img{background-image:none!important;display:grid;place-items:center;}
+html.dt-missing-ball_hoa .pump-btn[data-dt-ball="hoa"] .pump-ball-img::after{content:"⚽";font-size:clamp(16px,4vw,42px);line-height:1;}
+html.dt-missing-ball_tho .pump-btn[data-dt-ball="tho"] .pump-ball-img{background-image:none!important;display:grid;place-items:center;}
+html.dt-missing-ball_tho .pump-btn[data-dt-ball="tho"] .pump-ball-img::after{content:"⚽";font-size:clamp(16px,4vw,42px);line-height:1;}
+html.dt-missing-ball_kim .pump-btn[data-dt-ball="kim"] .pump-ball-img{background-image:none!important;display:grid;place-items:center;}
+html.dt-missing-ball_kim .pump-btn[data-dt-ball="kim"] .pump-ball-img::after{content:"⚽";font-size:clamp(16px,4vw,42px);line-height:1;}
+</style>
+
+<style id="dt9-admin-daily-css">
+#admin-page .ap-foot button[hidden]{display:none!important}
+#admin-page .vmg-admin-jump{min-height:48px;text-align:left;color:#BAE6FD;border:1px solid #3B829A;font-weight:800;background:#15364B;padding:10px 14px;white-space:normal}
+#appane-daily #vmg-rules-panel,#appane-daily #vmg-voice-panel{margin-top:0!important}
+#admin-page #vmg-rules-panel label.vmg-rule-toggle{flex-direction:row;align-items:center}
+#appane-daily #vmg-rule-games input[type=checkbox]{flex:none;width:22px;height:22px}
+#admin-page #aptab-daily:not(.on){border-color:#38BDF8;color:#BAE6FD}
+@media(min-width:860px){#admin-page .ap-tabs{overflow-y:auto;overflow-x:hidden;min-height:0}}
+@media(max-width:480px){#admin-page #vmg-footer-save{font-size:12px;padding:8px 12px;white-space:normal}}
+</style>
 </head>
 <body>
 <!-- ===== MÀN TẢI TRƯỚC (preload): chỉ hiện ở lần đầu / khi có phiên bản tài nguyên mới ===== -->
@@ -10657,13 +10911,13 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
    Nhóm 2 (tải nền, không bắt chờ): ảnh nền Đấu Trường, toàn bộ thẻ trong kho, 7 file âm thanh.
    Đổi DBCD_ASSET_VER mỗi khi thay link ảnh/âm thanh để các máy tải lại. Tự bỏ qua nếu mất mạng hoặc bật tiết kiệm dữ liệu. */
 (function(){
-  var DBCD_ASSET_VER = '2026-10-30a', KEY = 'dbcd_asset_ver', MAXMS = 20000;
+  var DBCD_ASSET_VER = '2026-11-27-cloudinary-online-v6', KEY = 'dbcd_asset_ver', MAXMS = 20000;
   var CL = 'https://res.cloudinary.com/tgvj8prc/';
   var STATIC = [
     CL + 'image/upload/v1792032659/Top-Down_Soccer_Pitch_Diagram.png', CL + 'image/upload/v1792032506/Rain-Soaked_Soccer_Pitch_from_Above.png',
     CL + 'image/upload/v1792032506/Sun-Drenched_Soccer_Field.png', CL + 'image/upload/v1792032506/Frost-Covered_Soccer_Field_From_Above.png',
     CL + 'image/upload/v1792032568/Dusty_Drought-Stricken_Soccer_Pitch.png', CL + 'image/upload/v1792032505/Wind-Swept_Soccer_Field.png',
-    CL + 'image/upload/f_auto,q_auto,w_900,c_limit/v1791287953/1.jpg'
+    window.DT2.asset('penalty_stadium')
   ];
   var SOUNDS = ['v1793163785/Am_thanh_sut_vao_da_bong', 'v1793163786/Am_thanh_khong_vao_da_bong', 'v1793163786/tieng_on_san_van_dong_da_bong', 'v1793163785/Am_thanh_tieng_O_o_cua_khan_gia', 'v1793163785/Am_thanh_tieng_co_vu_tran_bong_da', 'v1793163785/tieng_thoi_coi_nhac_nho', 'v1793163785/tieng_sut_bong_sut_bong_vao_gon8230_khi_da_bong']
     .map(function(x){ return CL + 'video/upload/' + x + '-www_tiengdong_com.mp3'; });
@@ -10739,19 +10993,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     <div class="hd-player">
       <div id="mascot-avatar" class="mascot-avatar sway">
         <span class="mascot-num" title="Áo số 7">7</span>
-        <span id="mascot-face"><svg class="mascot-fan" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <ellipse cx="32" cy="58" rx="15" ry="3" fill="var(--ink-soft)" opacity=".3"></ellipse>
-        <rect x="29" y="35" width="6" height="20" rx="3" fill="var(--deep)"></rect>
-        <rect x="18" y="54" width="28" height="6" rx="3" fill="var(--deep)"></rect>
-        <circle cx="32" cy="24" r="21" fill="none" stroke="var(--deep)" stroke-width="3"></circle>
-        <circle cx="32" cy="24" r="21" fill="none" stroke="var(--deep)" stroke-width="1.5" stroke-dasharray="1.5 4.5" opacity=".45"></circle>
-        <g class="fan-blades">
-          <path d="M32 24 L32 7 Q41 7 41 18 Z" fill="var(--brand)"></path>
-          <path d="M32 24 L47 31 Q43 39 33 34 Z" fill="var(--brand)"></path>
-          <path d="M32 24 L21 36 Q13 31 19 21 Z" fill="var(--brand)"></path>
-        </g>
-        <circle cx="32" cy="24" r="4.5" fill="var(--gold)"></circle>
-      </svg></span>
+        <span id="mascot-face"><span class="dt-mascot-online" role="img" aria-label="Bóng đá">⚽</span></span>
       </div>
       <div class="hd-info">
         <div class="hd-title-row">
@@ -10842,7 +11084,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
       <div class="vmg-entry-card" id="vmg-entry-card">
         <div class="vmg-ec-left">
           <div class="vmg-ec-title"><span class="vmg-ec-ico">🏆</span> Thử Thách Hàng Ngày</div>
-          <div class="vmg-ec-sub">Nối từ &amp; Nghe-gõ xen kẽ mỗi ván: hoàn thành 12 từ để tích nước mở pack nhận thẻ cầu thủ!</div>
+          <div class="vmg-ec-sub">Hoàn thành 12 từ theo trò chơi được cấu hình để tích nước mở pack nhận thẻ cầu thủ!</div>
           <div class="vmg-ec-stats">
             <span class="vmg-stat-pill">🎴 Thẻ hôm nay <b id="vmg-ec-cards">0/3</b></span>
             <span class="vmg-stat-pill">🔥 Chuỗi thắng <b id="vmg-ec-streak">0/3</b></span>
@@ -10890,7 +11132,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
       <h2 class="panel-title penalty-kicker">🏆 Cú Sút Quyết Định — Thưởng Cuối Chu Kỳ</h2>
       <div class="month-ball-scene">
         <div class="shot-board" id="shot-board" aria-live="polite"></div>
-        <div class="shoot-stage" id="shoot-stage" style="--ar:1">
+        <div class="shoot-stage" id="shoot-stage" data-ar="1.6" style="--ar:1.6">
           <canvas id="shoot-fx" class="shoot-fx" aria-hidden="true"></canvas>
           <button id="month-ball-btn" class="pump-btn" type="button" aria-label="Ấn vào bóng để sút" style="--pump:0; --eager-speed:1.2s;">
             <div id="month-ball-img" class="pump-ball-img" role="img" aria-label="Quả bóng đang được bơm"></div>
@@ -11027,7 +11269,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
         <h2>⚔️ Đấu Trường</h2>
         <button type="button" class="rules-btn" data-rules="battle">❓ Luật chơi</button>
       </div>
-      <div class="rm-modes"><button type="button" class="rm-mode active" id="battle-mode-road">🗺️ Hành trình</button><button type="button" class="rm-mode" id="battle-mode-quick">🎲 Đấu nhanh</button><button type="button" class="rm-mode" id="battle-mode-season">🏆 Mùa giải</button><button type="button" class="rm-mode" id="battle-mode-wtour">🌍 World Tour</button></div>
+      <div class="rm-modes"><button type="button" class="rm-mode active" id="battle-mode-road">🗺️ Hành trình</button><button type="button" class="rm-mode" id="battle-mode-quick"><span class="dt6-icon dt6-dice" aria-hidden="true"><span>🎲</span></span> Đấu nhanh</button><button type="button" class="rm-mode" id="battle-mode-season">🏆 Mùa giải</button><button type="button" class="rm-mode" id="battle-mode-wtour">🌍 World Tour</button></div>
       <div class="rm-modes size-modes"><button type="button" class="rm-mode active" id="battle-size-1">⚔️ 1v1</button><button type="button" class="rm-mode" id="battle-size-3">🛡️ 3v3 · Đội 3 thẻ</button></div>
       <div class="rm-modes size-modes" id="season-subtabs" style="display:none"></div>
       <p class="battle-quota" id="battle-quota"></p>
@@ -11175,6 +11417,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     <nav class="ap-tabs" id="ap-tabs" role="tablist" aria-label="Nhóm cài đặt">
       <button type="button" class="ap-tab on" role="tab" id="aptab-system" data-ap="system" aria-controls="appane-system" aria-selected="true" tabindex="0"><span class="ap-tab-ico" aria-hidden="true">👤</span><span>Hồ sơ &amp; hệ thống</span></button>
       <button type="button" class="ap-tab" role="tab" id="aptab-tasks" data-ap="tasks" aria-controls="appane-tasks" aria-selected="false" tabindex="-1"><span class="ap-tab-ico" aria-hidden="true">📋</span><span>Nhiệm vụ</span></button>
+      <button type="button" class="ap-tab" role="tab" id="aptab-daily" data-ap="daily" aria-controls="appane-daily" aria-selected="false" tabindex="-1"><span class="ap-tab-ico" aria-hidden="true">🎮</span><span>Thử thách ngày</span></button>
       <button type="button" class="ap-tab" role="tab" id="aptab-points" data-ap="points" aria-controls="appane-points" aria-selected="false" tabindex="-1"><span class="ap-tab-ico" aria-hidden="true">🎯</span><span>Điểm &amp; mục tiêu</span></button>
       <button type="button" class="ap-tab" role="tab" id="aptab-rewards" data-ap="rewards" aria-controls="appane-rewards" aria-selected="false" tabindex="-1"><span class="ap-tab-ico" aria-hidden="true">🎁</span><span>Phần thưởng</span></button>
       <button type="button" class="ap-tab" role="tab" id="aptab-battle" data-ap="battle" aria-controls="appane-battle" aria-selected="false" tabindex="-1"><span class="ap-tab-ico" aria-hidden="true">⚔️</span><span>Đấu Trường</span></button>
@@ -11187,6 +11430,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     <div class="ap-body" id="ap-body">
     <section class="ap-pane" id="appane-system" role="tabpanel" aria-labelledby="aptab-system">
       <div><h3 class="ap-pane-title">👤 Hồ sơ &amp; hệ thống</h3><p class="ap-pane-desc">Chọn hồ sơ cần quản lý trước — mọi cài đặt ở các tab khác áp dụng riêng cho hồ sơ này.</p></div>
+      <button type="button" class="btn-secondary vmg-admin-jump" id="vmg-jump-from-system" data-ap-jump="daily">🎮 Cấu hình Thử thách ngày &amp; giọng đọc ›</button>
       <div class="ap-card">
         <h4>👤 Hồ sơ đang quản lý <span class="ap-chip-now">Chạm để chuyển hồ sơ</span></h4>
         <p class="hint-text" id="sync-status-2" style="margin:0">☁️ Đang kiểm tra đồng bộ…</p>
@@ -11465,6 +11709,85 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     <p class="hint-text" style="margin:0">⚔️ Lượt Đấu Trường mỗi ngày tự tính theo điểm nhiệm vụ trong ngày: có điểm +1 · mốc 50/60/70 mỗi mốc +2 · mốc 80/90 mỗi mốc +3 · mốc 100 +5.</p>
       </div>
     </section>
+    <section class="ap-pane" id="appane-daily" role="tabpanel" aria-labelledby="aptab-daily" hidden>
+      <div><h3 class="ap-pane-title">🎮 Thử thách hàng ngày</h3><p class="ap-pane-desc">Chọn quy tắc xuất hiện game, thông số ván chơi và giọng đọc cho hồ sơ đang quản lý. Bấm Lưu thông số trò chơi để áp dụng luật; giọng đọc có nút lưu riêng.</p></div>
+      <div class="ap-switch" data-apswitch></div>
+      <div class="ap-card" id="apcard-daily-settings">
+        <h4>Quy tắc trò chơi</h4>
+        <section id="vmg-rules-panel" aria-labelledby="vmg-rules-heading">
+          <h5 id="vmg-rules-heading">🎮 Quy tắc xuất hiện trò chơi</h5>
+          <p class="hint-text">Bật/tắt từng game, đặt số ván hoặc trọng số và thứ tự. Áp dụng từ ván tiếp theo sau khi lưu; không đặt lại thành tích hôm nay.</p>
+          <label class="vmg-rule-field">Chế độ chọn game<select id="vmg-cfg-mode-type"><option value="cycle">Luân phiên theo chu kỳ</option><option value="random">Ngẫu nhiên theo trọng số</option><option value="fixed">Chỉ chơi một game cố định</option><option value="weekly">Lịch từng ngày trong tuần</option></select></label>
+          <div id="vmg-rule-games"></div>
+          <p id="vmg-rule-help" class="hint-text"></p>
+          <div id="vmg-rule-fixed-wrap" hidden><label class="vmg-rule-field">Game cố định<select id="vmg-rule-fixed"></select></label></div>
+          <div id="vmg-rule-week-wrap" hidden><p class="hint-text">Chọn một game cho cả ngày, hoặc chọn theo chu kỳ chung. Thứ trong tuần tính theo ngày trên thiết bị.</p><div id="vmg-rule-week"></div></div>
+          <div class="vmg-rule-preview"><b>8 ván tiếp theo (tính từ tiến độ hôm nay)</b><div id="vmg-rule-preview" aria-live="polite"></div><p class="hint-text" id="vmg-rule-preview-note"></p></div>
+          <p id="vmg-rule-error" role="status" aria-live="polite"></p>
+          <button type="button" class="btn-secondary" id="vmg-rule-reset">Khôi phục luân phiên 1–1</button>
+        </section>
+        <style>
+        #vmg-rules-panel{margin-top:12px;padding:14px;background:rgba(15,23,42,.65);border:1px solid rgba(56,189,248,.3);border-radius:12px;color:#E2E8F0}
+        #vmg-rules-panel h5{margin:0 0 6px;color:#7DD3FC;font-size:15px} #vmg-rules-panel p{margin:7px 0}
+        #vmg-rules-panel .vmg-rule-field{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:#CBD5E1;min-width:0}
+        #vmg-rules-panel select,#vmg-rules-panel input[type=number]{background:#0F172A;color:#F8FAFC;border:1px solid #475569;border-radius:8px;padding:8px;min-height:44px;font-size:16px;width:100%;box-sizing:border-box}
+        #vmg-rule-games{display:grid;gap:8px;margin:10px 0} .vmg-rule-game{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end;padding:10px;background:#1E293B;border-radius:9px}
+        .vmg-rule-toggle{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:800;font-size:13px} .vmg-rule-toggle input{width:22px;height:22px;flex:none;accent-color:#2DD4BF}
+        #vmg-rule-week{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px} .vmg-rule-preview{background:#0F172A;padding:10px;border-radius:9px;margin:10px 0}
+        #vmg-rule-preview{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px} .vmg-rule-chip{display:inline-block;border:1px solid #3B6279;border-radius:7px;padding:6px 8px;font-size:12px;color:#BAE6FD} #vmg-rule-error{color:#FCA5A5;font-size:13px;min-height:1em} #vmg-rules-panel button{min-height:44px}
+        #vmg-rules-panel [hidden]{display:none!important} @media(max-width:480px){.vmg-rule-game{grid-template-columns:1fr 1fr}.vmg-rule-toggle{grid-column:1/-1}}
+        </style>
+        <h4>Thông số ván chơi &amp; phần thưởng</h4>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(130px, 1fr));gap:8px;margin-top:8px;background:rgba(15,23,42,0.6);padding:10px;border-radius:10px;border:1px solid rgba(148,163,184,0.15)">
+          <label style="font-size:11.5px;color:#94A3B8;display:flex;flex-direction:column;gap:2px">Số cặp từ / ván<input type="text" id="vmg-cfg-pairs" value="12 cặp (cố định)" disabled style="background:#1E293B;border:1px solid #334155;color:#94A3B8;padding:4px 6px;border-radius:6px;font-size:12px"></label>
+          <label style="font-size:11.5px;color:#94A3B8;display:flex;flex-direction:column;gap:2px">Còn nhầm (%)<input type="number" id="vmg-cfg-mix-confused" min="0" max="100" step="5" value="50" style="background:#0F172A;border:1px solid #334155;color:#F8FAFC;padding:4px 6px;border-radius:6px;font-size:12px"></label>
+          <label style="font-size:11.5px;color:#94A3B8;display:flex;flex-direction:column;gap:2px">Từ mới (%)<input type="number" id="vmg-cfg-mix-fresh" min="0" max="100" step="5" value="35" style="background:#0F172A;border:1px solid #334155;color:#F8FAFC;padding:4px 6px;border-radius:6px;font-size:12px"></label>
+          <label style="font-size:11.5px;color:#94A3B8;display:flex;flex-direction:column;gap:2px">Đã thuộc (%)<input type="number" id="vmg-cfg-mix-mastered" min="0" max="100" step="5" value="15" style="background:#0F172A;border:1px solid #334155;color:#F8FAFC;padding:4px 6px;border-radius:6px;font-size:12px"></label>
+          <label style="font-size:11.5px;color:#94A3B8;display:flex;flex-direction:column;gap:2px">Thời gian 1 ván (s)<input type="number" id="vmg-cfg-dur" min="60" max="360" step="10" value="180" style="background:#0F172A;border:1px solid #334155;color:#F8FAFC;padding:4px 6px;border-radius:6px;font-size:12px"></label>
+          <label style="font-size:11.5px;color:#94A3B8;display:flex;flex-direction:column;gap:2px">Phạt lần 1 (s)<input type="number" id="vmg-cfg-pen1" min="1" max="20" step="1" value="5" style="background:#0F172A;border:1px solid #334155;color:#F8FAFC;padding:4px 6px;border-radius:6px;font-size:12px"></label>
+          <label style="font-size:11.5px;color:#94A3B8;display:flex;flex-direction:column;gap:2px">Phạt lần 2 (s)<input type="number" id="vmg-cfg-pen2" min="1" max="25" step="1" value="8" style="background:#0F172A;border:1px solid #334155;color:#F8FAFC;padding:4px 6px;border-radius:6px;font-size:12px"></label>
+          <label style="font-size:11.5px;color:#94A3B8;display:flex;flex-direction:column;gap:2px">Phạt từ lần 3 (s)<input type="number" id="vmg-cfg-pen3" min="1" max="30" step="1" value="12" style="background:#0F172A;border:1px solid #334155;color:#F8FAFC;padding:4px 6px;border-radius:6px;font-size:12px"></label>
+          <label style="font-size:11.5px;color:#94A3B8;display:flex;flex-direction:column;gap:2px">Thẻ tối đa / ngày<input type="number" id="vmg-cfg-maxc" min="1" max="10" step="1" value="3" style="background:#0F172A;border:1px solid #334155;color:#F8FAFC;padding:4px 6px;border-radius:6px;font-size:12px"></label>
+        </div>
+        <p class="hint-text" style="margin:6px 0 0">🎴 <b>Thẻ tối đa / ngày</b>: số thẻ cầu thủ con nhận được tối đa mỗi ngày khi chơi Thử thách hàng ngày (1–10). Thẻ 1 = thắng ván đầu trong ngày; mỗi thẻ tiếp theo = thêm một chuỗi 3 ván thắng. Đạt mức này, con vẫn chơi được nhưng không nhận thêm thẻ.</p>
+        <div style="margin-top:8px;display:flex;align-items:center;justify-content:space-between">
+          <button type="button" id="btn-vbank-save-cfg" class="btn-primary" style="min-height:44px;padding:9px 14px;font-size:14px">💾 Lưu thông số trò chơi</button>
+          <span id="vbank-cfg-saved-msg" style="font-size:11.5px;color:#10B981;display:none">✓ Đã lưu cài đặt!</span>
+        </div>
+
+      </div>
+      <div class="ap-card" id="apcard-daily-voice">
+        <section id="vmg-voice-panel" style="margin-top:14px;padding:14px;border-radius:12px;background:rgba(15,23,42,.65);border:1px solid rgba(56,189,248,.28);color:#F8FAFC" aria-labelledby="vmg-voice-heading">
+          <h5 id="vmg-voice-heading" style="margin:0 0 6px;font-size:15px;color:#7DD3FC">🔊 Giọng đọc tiếng Anh</h5>
+          <p class="hint-text" style="margin:0 0 12px">Cài đặt riêng cho Nối từ, Nghe &amp; gõ, nghe ví dụ và ôn từ. Ưu tiên giọng tự nhiên có sẵn trên thiết bị.</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px">
+            <label class="vmg-voice-label">Giọng vùng miền<select id="vmg-voice-lang"><option value="en-GB">Anh – Anh (UK)</option><option value="en-US">Anh – Mỹ (US)</option><option value="en-AU">Anh – Úc (AU)</option><option value="en-CA">Anh – Canada (CA)</option><option value="en">Tiếng Anh bất kỳ</option></select></label>
+            <label class="vmg-voice-label">Giọng đọc cụ thể<select id="vmg-voice-name"><option value="">Tự động – ưu tiên tự nhiên</option></select></label>
+            <label class="vmg-voice-label">Tốc độ đọc <output id="vmg-voice-rate-val">0.85×</output><input type="range" id="vmg-voice-rate" min="0.65" max="1.10" step="0.05" value="0.85"></label>
+            <label class="vmg-voice-label">Cao độ giọng <output id="vmg-voice-pitch-val">1.00</output><input type="range" id="vmg-voice-pitch" min="0.80" max="1.20" step="0.05" value="1"></label>
+            <label class="vmg-voice-label">Âm lượng <output id="vmg-voice-volume-val">100%</output><input type="range" id="vmg-voice-volume" min="0.30" max="1" step="0.05" value="1"></label>
+          </div>
+          <p id="vmg-voice-info" class="hint-text" role="status" style="margin:10px 0;color:#A5D8EF;overflow-wrap:anywhere"></p>
+          <label class="vmg-voice-label">Nội dung nghe thử<input id="vmg-voice-sample" type="text" maxlength="180" value="Apple. Beautiful. I play football with my friends." autocomplete="off"></label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+            <button type="button" class="btn-secondary" id="vmg-voice-preview">🔊 Nghe thử</button>
+            <button type="button" class="btn-secondary" id="vmg-voice-stop">■ Dừng</button>
+            <button type="button" class="btn-secondary" id="vmg-voice-reset">Mặc định</button>
+            <button type="button" class="btn-primary" id="vmg-voice-save">💾 Lưu giọng đọc</button>
+          </div>
+          <p id="vmg-voice-status" role="status" aria-live="polite" class="hint-text" style="margin:8px 0 0;min-height:1.3em"></p>
+          <p class="hint-text" style="margin:5px 0 0">Gợi ý: 0.80–0.90× cho bé mới học. Danh sách giọng tùy iPhone/iPad/máy tính; nếu giọng đã chọn không có trên thiết bị khác, ứng dụng tự chọn giọng tiếng Anh phù hợp. Bấm Lưu giọng đọc để áp dụng.</p>
+        </section>
+        <style>
+          #vmg-voice-panel .vmg-voice-label{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:13px;color:#CBD5E1;font-weight:700}
+          #vmg-voice-panel select,#vmg-voice-panel input[type=text]{width:100%;min-width:0;min-height:44px;background:#0F172A;color:#F8FAFC;border:1px solid #475569;border-radius:8px;padding:8px;font-size:16px}
+          #vmg-voice-panel input[type=range]{width:100%;min-height:36px;accent-color:#38BDF8}
+          #vmg-voice-panel output{color:#7DD3FC;font-variant-numeric:tabular-nums}
+          #vmg-voice-panel button{min-height:44px;padding:8px 12px;font-size:13px}
+        </style>
+      </div>
+      <button type="button" class="btn-secondary vmg-admin-jump" id="vmg-jump-to-data" data-ap-jump="data">🗂️ Quản lý kho từ vựng ›</button>
+    </section>
     <section class="ap-pane" id="appane-data" role="tabpanel" aria-labelledby="aptab-data" hidden>
       <div><h3 class="ap-pane-title">🗂️ Dữ liệu</h3><p class="ap-pane-desc">Kho dùng chung trên Firebase. Chỉ cần cập nhật khi có file mới; các nút ở đây có tác dụng ngay, không cần bấm Lưu.</p></div>
       <div class="ap-card">
@@ -11488,7 +11811,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
       </div>
 
       <div class="ap-card" id="apcard-vocab">
-        <h4>🏆 Kho từ vựng &amp; «Thử thách hàng ngày» (Nối từ + Nghe &amp; gõ) <span class="ap-chip-now">Có tác dụng ngay</span></h4>
+        <h4>🏆 Kho từ vựng (Nối từ + Nghe &amp; gõ) <span class="ap-chip-now">Có tác dụng ngay</span></h4>
         <p class="hint-text" id="vbank-status" style="margin:2px 0 6px">Đang kiểm tra kho từ…</p>
         
         <div class="reward-row" style="margin-bottom:8px;flex-wrap:wrap;gap:6px">
@@ -11501,27 +11824,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
 
         <p class="hint-text" style="margin:4px 0 8px">Kho từ chung lưu tại Firebase node <code>/kidchart_vocab</code>. Hỗ trợ import Excel (.xlsx) hoặc CSV với các cột: <b>English Word | Meaning | Adventure Example</b>.</p>
         
-        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(130px, 1fr));gap:8px;margin-top:8px;background:rgba(15,23,42,0.6);padding:10px;border-radius:10px;border:1px solid rgba(148,163,184,0.15)">
-          <label style="font-size:11.5px;color:#94A3B8;display:flex;flex-direction:column;gap:2px">Số cặp từ / ván<input type="text" id="vmg-cfg-pairs" value="12 cặp (cố định)" disabled style="background:#1E293B;border:1px solid #334155;color:#94A3B8;padding:4px 6px;border-radius:6px;font-size:12px"></label>
-          <label style="font-size:11.5px;color:#94A3B8;display:flex;flex-direction:column;gap:2px">Còn nhầm (%)<input type="number" id="vmg-cfg-mix-confused" min="0" max="100" step="5" value="50" style="background:#0F172A;border:1px solid #334155;color:#F8FAFC;padding:4px 6px;border-radius:6px;font-size:12px"></label>
-          <label style="font-size:11.5px;color:#94A3B8;display:flex;flex-direction:column;gap:2px">Từ mới (%)<input type="number" id="vmg-cfg-mix-fresh" min="0" max="100" step="5" value="35" style="background:#0F172A;border:1px solid #334155;color:#F8FAFC;padding:4px 6px;border-radius:6px;font-size:12px"></label>
-          <label style="font-size:11.5px;color:#94A3B8;display:flex;flex-direction:column;gap:2px">Đã thuộc (%)<input type="number" id="vmg-cfg-mix-mastered" min="0" max="100" step="5" value="15" style="background:#0F172A;border:1px solid #334155;color:#F8FAFC;padding:4px 6px;border-radius:6px;font-size:12px"></label>
-          <label style="font-size:11.5px;color:#94A3B8;display:flex;flex-direction:column;gap:2px">Thời gian 1 ván (s)<input type="number" id="vmg-cfg-dur" min="60" max="360" step="10" value="180" style="background:#0F172A;border:1px solid #334155;color:#F8FAFC;padding:4px 6px;border-radius:6px;font-size:12px"></label>
-          <label style="font-size:11.5px;color:#94A3B8;display:flex;flex-direction:column;gap:2px">Phạt lần 1 (s)<input type="number" id="vmg-cfg-pen1" min="1" max="20" step="1" value="5" style="background:#0F172A;border:1px solid #334155;color:#F8FAFC;padding:4px 6px;border-radius:6px;font-size:12px"></label>
-          <label style="font-size:11.5px;color:#94A3B8;display:flex;flex-direction:column;gap:2px">Phạt lần 2 (s)<input type="number" id="vmg-cfg-pen2" min="1" max="25" step="1" value="8" style="background:#0F172A;border:1px solid #334155;color:#F8FAFC;padding:4px 6px;border-radius:6px;font-size:12px"></label>
-          <label style="font-size:11.5px;color:#94A3B8;display:flex;flex-direction:column;gap:2px">Phạt từ lần 3 (s)<input type="number" id="vmg-cfg-pen3" min="1" max="30" step="1" value="12" style="background:#0F172A;border:1px solid #334155;color:#F8FAFC;padding:4px 6px;border-radius:6px;font-size:12px"></label>
-          <label style="font-size:11.5px;color:#94A3B8;display:flex;flex-direction:column;gap:2px">Cách xen kẽ 2 trò<select id="vmg-cfg-mode-type" style="background:#0F172A;border:1px solid #334155;color:#F8FAFC;padding:4px 6px;border-radius:6px;font-size:12px"><option value="cycle">Lần lượt theo chu kỳ</option><option value="random">Ngẫu nhiên theo tỉ lệ</option></select></label>
-          <label style="font-size:11.5px;color:#94A3B8;display:flex;flex-direction:column;gap:2px">Số ván Nối từ<input type="number" id="vmg-cfg-mode-match" min="0" max="9" step="1" value="1" style="background:#0F172A;border:1px solid #334155;color:#F8FAFC;padding:4px 6px;border-radius:6px;font-size:12px"></label>
-          <label style="font-size:11.5px;color:#94A3B8;display:flex;flex-direction:column;gap:2px">Số ván Nghe &amp; gõ<input type="number" id="vmg-cfg-mode-listen" min="0" max="9" step="1" value="1" style="background:#0F172A;border:1px solid #334155;color:#F8FAFC;padding:4px 6px;border-radius:6px;font-size:12px"></label>
-          <label style="font-size:11.5px;color:#94A3B8;display:flex;flex-direction:column;gap:2px">Thẻ tối đa / ngày<input type="number" id="vmg-cfg-maxc" min="1" max="10" step="1" value="3" style="background:#0F172A;border:1px solid #334155;color:#F8FAFC;padding:4px 6px;border-radius:6px;font-size:12px"></label>
-        </div>
-        <p class="hint-text" style="margin:6px 0 0">🔀 <b>Cách xen kẽ</b>: <i>Lần lượt theo chu kỳ</i> — lặp “số ván Nối từ” rồi “số ván Nghe &amp; gõ” theo số ván con đã chơi trong ngày (mặc định 1–1: Nối từ, Nghe &amp; gõ, Nối từ…; 2–1: hai ván Nối từ rồi một ván Nghe &amp; gõ). <i>Ngẫu nhiên theo tỉ lệ</i> — mỗi ván bốc ngẫu nhiên, 1–1 là 50/50, 2–1 là Nối từ khoảng 2/3. Đặt một bên bằng 0 để chỉ chơi một cách.</p>
-        <p class="hint-text" style="margin:6px 0 0">🎴 <b>Thẻ tối đa / ngày</b>: số thẻ cầu thủ con nhận được tối đa mỗi ngày khi chơi Nối từ (1–10). Thẻ 1 = thắng ván đầu trong ngày; mỗi thẻ tiếp theo = thêm một chuỗi 3 ván thắng. Đạt mức này, con vẫn chơi được nhưng không nhận thêm thẻ.</p>
-        <div style="margin-top:8px;display:flex;align-items:center;justify-content:space-between">
-          <button type="button" id="btn-vbank-save-cfg" class="btn-primary" style="padding:5px 14px;font-size:12px">💾 Lưu thông số trò chơi</button>
-          <span id="vbank-cfg-saved-msg" style="font-size:11.5px;color:#10B981;display:none">✓ Đã lưu cài đặt!</span>
-        </div>
-
+        <button type="button" class="btn-secondary vmg-admin-jump" id="vmg-jump-from-data" data-ap-jump="daily">🎮 Cấu hình Thử thách ngày &amp; giọng đọc ›</button>
         <div style="margin-top:14px;border-top:1px solid rgba(148,163,184,0.18);padding-top:12px">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px">
             <h5 style="margin:0;font-size:13px;color:#F8FAFC">📋 Danh sách từ trong kho (<span id="vbank-count-display">0</span>)</h5>
@@ -11735,6 +12038,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
   <footer class="ap-foot">
     <span class="ap-dirty" id="ap-dirty" role="status" aria-live="polite">✓ Mọi thay đổi đã được lưu</span>
     <button type="button" id="settings-save" class="btn-primary">💾 Lưu cài đặt</button>
+    <button type="button" id="vmg-footer-save" class="btn-primary" hidden>💾 Lưu thông số trò chơi</button>
   </footer>
 </div>
 
@@ -11756,7 +12060,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     <div class="sk-info" id="sk-info"></div>
     <div class="modal-actions center sk-actions" id="sk-actions">
       <button type="button" id="sm-later" class="sk-btn-ghost">Để lát nữa</button>
-      <button type="button" id="sm-activate" class="btn-gold">🎁 MỞ SKILL NGAY!</button>
+      <button type="button" id="sm-activate" class="btn-gold"><span class="dt6-icon dt6-gift" aria-hidden="true"><span>🎁</span></span> MỞ SKILL NGAY!</button>
     </div>
   </div>
   <div class="sk-flash" id="sk-flash"></div>
@@ -11870,7 +12174,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     </div>
     <div class="vmg-lobby-body">
       <ul class="vmg-rules-list">
-        <li>Mỗi ván có <b>12 từ</b> và chơi <b>xen kẽ hai cách</b> theo thứ tự chương trình xếp sẵn.</li>
+        <li>Mỗi ván có <b>12 từ</b> và chọn trò chơi theo <b>quy tắc do Quản trị viên cài đặt</b>.</li>
         <li>🔗 <b>Nối từ</b>: ghép đúng 12 cặp từ tiếng Anh &amp; nghĩa tiếng Việt trên lưới 24 ô.</li>
         <li>🎧 <b>Nghe &amp; gõ</b>: nghe phát âm từ tiếng Anh rồi tự gõ lại bằng bàn phím. Gõ sai sẽ hiện gợi ý khoảng <b>20% chữ cái</b>, mỗi lần sai hiện thêm.</li>
         <li>Ô giữa là <b>Pack bí ẩn</b>: mỗi cặp ghép đúng sẽ <b>đổ thêm nước dâng dần</b> vào pack (8.33%/cặp).</li>
@@ -13848,7 +14152,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
         + '<input type="checkbox" class="task-check" data-date="'+ymd(d)+'" data-task="'+t.id+'" '+(checked?'checked':'')+(editable?'':' disabled')+'>'
         + '<span class="task-card-icon">'+uEsc(t.icon)+'</span>'
         + '<span class="task-card-body"><span class="task-card-name">'+uEsc(t.label)+'</span>'+(function(){ var h = pickHintForTask(t.id, d); return h ? '<span class="task-card-hint">💡 '+uEsc(h)+'</span>' : ''; })()+'</span>'
-        + '<span class="task-card-pts">⚡+'+t.points+'</span>'
+        + '<span class="task-card-pts"><span class="dt6-icon dt6-energy" aria-hidden="true"><span>⚡</span></span>+'+t.points+'</span>'
         + '<span class="task-card-check">'+(editable?'✓':'🔒')+'</span>'
         + '</label>';
     });
@@ -14891,28 +15195,12 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     var e = elementInfo(code);
     return e ? e.name : '';
   }
-  /* Icon SVG riêng cho từng Hệ — vẽ tay để vừa gợi đúng ngũ hành, vừa gợi đúng lối chơi
-     (Mộc=Biến Hóa, Thủy=Bão Tố, Hỏa=Công Phá, Thổ=Phòng Vệ, Kim=Điều Khiển), thay cho emoji
-     (emoji hiển thị không đồng nhất giữa các máy/font). fill dùng "currentColor" nên đổi
-     màu qua CSS bình thường; kích thước do CSS nơi dùng quyết định, không set cứng ở đây. */
-  var ELEMENT_ICON_SVG = {
-    // Mộc — Biến Hóa: cỏ 4 lá — 4 vòng đậm chồng khít, không dùng cuống mảnh (dễ mờ ở cỡ nhỏ)
-    moc: '<svg viewBox="0 0 24 24"><circle cx="12" cy="7.7" r="4.6"/><circle cx="16.3" cy="12" r="4.6"/><circle cx="12" cy="16.3" r="4.6"/><circle cx="7.7" cy="12" r="4.6"/></svg>',
-    // Thủy — Bão Tố: giọt nước đậm nét
-    thuy: '<svg viewBox="0 0 24 24"><path d="M12 2c4.2 5.4 7.6 9.8 7.6 13.9a7.6 7.6 0 1 1-15.2 0C4.4 11.8 7.8 7.4 12 2Z"/></svg>',
-    // Hỏa — Công Phá: ngọn lửa 2 lớp (có "lưỡi lửa" bên trong) — để không lẫn với giọt nước ở cỡ nhỏ
-    hoa: '<svg viewBox="0 0 24 24"><path d="M12.3 1.8c.6 2.4-.3 4-1.8 5.4C9 8.8 7.3 10.7 7.3 13.4a4.8 4.8 0 0 0 9.6 0c0-1.1-.4-2-.9-2.8.1 1.6-.9 2.5-2 2.3-1-.2-1.4-1.1-.9-2.2.7-1.5.3-2.8-.9-3.6.2 1.3-.4 2.2-1.4 3-.9.8-1.6 1.7-1.6 2.9a2.7 2.7 0 1 0 5.4 0c0-1-.4-1.9-1-2.7-.6 3.5 1.7 3.6 1.7 6a2.7 2.7 0 1 1-5.4 0c0-1.6 1-2.6 1.7-3.8Z"/></svg>',
-    // Thổ — Phòng Vệ: bức tường gạch (nét đậm, dễ nhận ở cỡ nhỏ)
-    tho: '<svg viewBox="0 0 24 24"><rect x="1" y="2.5" width="10" height="5.6" rx=".6"/><rect x="13" y="2.5" width="10" height="5.6" rx=".6"/><rect x="1" y="9.5" width="4.6" height="5.6" rx=".6"/><rect x="7" y="9.5" width="10" height="5.6" rx=".6"/><rect x="18.4" y="9.5" width="4.6" height="5.6" rx=".6"/><rect x="1" y="16.5" width="10" height="5.6" rx=".6"/><rect x="13" y="16.5" width="10" height="5.6" rx=".6"/></svg>',
-    // Kim — Điều Khiển: thanh kiếm khối đặc (lưỡi + chuôi + đốc)
-    // Kim — Điều Khiển: thanh kiếm khối đặc, lưỡi to bản để rõ ở cỡ nhỏ
-    kim: '<svg viewBox="0 0 24 24"><path d="M12 1.3 15.2 10.6 15.2 12.3 8.8 12.3 8.8 10.6Z"/><rect x="6" y="12.3" width="12" height="2.7" rx="1"/><rect x="9.8" y="15.3" width="4.4" height="7.4" rx="1.4"/></svg>'
-  };
-  function elementIcon(code){ return ELEMENT_ICON_SVG[code] || ''; }
-  /* Bản icon nhỏ dùng cạnh chữ (modal chi tiết, nút lọc Hệ...) — không dùng elementIcon() trần
-     ở những chỗ này vì <svg> không có width/height cố định sẽ bị trình duyệt tự đặt kích thước
-     bất định tùy ngữ cảnh. Bọc trong span kích thước theo em + fill:currentColor riêng. */
-  function elementIconInline(code){ return '<span class="el-icon-inline">'+elementIcon(code)+'</span>'; }
+  /* V5: icon ngũ hành dùng asset Cloudinary trong mọi ngữ cảnh. */
+  var ELEMENT_ICON_TEXT = {moc:'M',thuy:'T',hoa:'H',tho:'Đ',kim:'K'};
+  function elementIcon(code){
+    return Object.prototype.hasOwnProperty.call(ELEMENT_ICON_TEXT,code) ? '<span class="dt-element-icon dt-el-'+code+'" aria-hidden="true">'+ELEMENT_ICON_TEXT[code]+'</span>' : '';
+  }
+  function elementIconInline(code){return '<span class="el-icon-inline">'+elementIcon(code)+'</span>';}
   /* Cặp màu gradient riêng cho huy hiệu từng Hệ (đè lên tam giác xám trang trí ở đáy thẻ) */
   var ELEMENT_COLORS = {
     moc:  ['#43A047', '#1B5E20'],
@@ -17884,7 +18172,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
       +     '<div class="sg-sign-zone">'
       +       '<div class="sg-sign-actions">'
       +         '<button type="button" class="sg-sign-btn" id="sg-sign-btn">✍️ Ký Hợp Đồng Gia Nhập Đội</button>'
-      +         (extra && extra.noFragBtn ? '' : '<button type="button" class="sg-frag-btn" id="sg-frag-btn">🧩 Chuyển thành +' + fragPrice(base) + ' mảnh</button>')
+      +         (extra && extra.noFragBtn ? '' : '<button type="button" class="sg-frag-btn" id="sg-frag-btn"><span class="dt6-icon dt6-fragment" aria-hidden="true"><span>🧩</span></span> Chuyển thành +' + fragPrice(base) + ' mảnh</button>')
       +       '</div>'
       +       '<div class="sg-tap-sub">(hoặc chạm màn hình để nhận thẻ)</div>'
       +     '</div>'
@@ -18962,7 +19250,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     var club = p.clubLogo ? '<img class="fc-club" src="'+cdnUrl(p.clubLogo)+'" alt="" loading="lazy" onerror="this.remove()">' : '';
     var foot = (flag || club) ? '<div class="fc-foot">'+flag+((flag && club) ? '<i class="fc-sep"></i>' : '')+club+'</div>' : '';
     var elCode = p.battle && p.battle.element;
-    var elBadge = elCode ? '<div class="fc-element" style="'+elementColorVars(elCode)+'" title="'+escHtml(elementName(elCode))+' · CP '+escHtml(String(p.battle.cp))+'">'+elementIcon(elCode)+'</div>' : '';
+    var elBadge = elCode ? '<div class="fc-element" data-dt-el="'+escHtml(elCode)+'" style="'+elementColorVars(elCode)+'" title="'+escHtml(elementName(elCode))+' · CP '+escHtml(String(p.battle.cp))+'">'+elementIcon(elCode)+'</div>' : '';
     var b_rar = p.battle || (typeof PLAYER_DB_BY_ID !== 'undefined' && (PLAYER_DB_BY_ID[p.id] || PLAYER_DB_BY_ID[p.dbId]) && (PLAYER_DB_BY_ID[p.id] || PLAYER_DB_BY_ID[p.dbId]).battle) || {};
     var rCode = String(b_rar.rarity || p.rarity || '').toLowerCase();
     if(!rCode && (b_rar.isLegend || (p.background && /icon/i.test(String(p.background))))) rCode = 'icon';
@@ -20894,7 +21182,7 @@ function roadmapIcon(def, locked){
       +   '<span class="cm-frag-icon">🎁</span>'
       +   '<div class="cm-frag-text">'
       +     '<span class="cm-frag-label">ĐỔI THƯỞNG C' + ch + '</span>'
-      +     '<b class="cm-frag-val">🧩 ' + prog.frags + '</b>'
+      +     '<b class="cm-frag-val"><span class="dt6-icon dt6-fragment" aria-hidden="true"><span>🧩</span></span> ' + prog.frags + '</b>'
       +   '</div>'
       + '</button>'
       + '</div>';
@@ -21046,7 +21334,7 @@ function roadmapIcon(def, locked){
       +   '<button type="button" class="cm-shop-close" data-cm="close" aria-label="Đóng">✕</button>'
       + '</div>'
       + '<div class="cm-shop-status">'
-      +   '<div class="cm-shop-bal-txt">🧩 Số mảnh ghép hiện có: <b>' + prog.frags + '</b></div>'
+      +   '<div class="cm-shop-bal-txt"><span class="dt6-icon dt6-fragment" aria-hidden="true"><span>🧩</span></span> Số mảnh ghép hiện có: <b>' + prog.frags + '</b></div>'
       +   '<div style="display:flex;align-items:center;gap:6px">'
       +     '<label for="cm-shop-ch-sel" style="font-size:12px;font-weight:800;color:#CBD5E1">Xem chương:</label>'
       +     '<select id="cm-shop-ch-sel" style="background:#0F172A;border:1.5px solid rgba(245,158,11,0.5);color:#FDE047;border-radius:8px;padding:4px 8px;font-weight:800;font-size:12px;cursor:pointer">'
@@ -21691,7 +21979,7 @@ function roadmapIcon(def, locked){
     return '<div class="battle-up">'
       + '<span class="battle-up-lv'+(bonus>0?'':' zero')+'">'+(bonus>0?'▲ ':'')+escHtml(battleBonusLabel(bonus))+'</span>'
       + '<div class="battle-up-bar"><i style="width:'+pct+'%"></i></div>'
-      + '<div class="battle-up-txt">⚡ '+fuseFmt(energy)+'/'+cost+' → +'+(bonus+1)+' OVR'+(upgradeIsMilestone(bonus+1) ? ' 🌟' : '')+'</div></div>';
+      + '<div class="battle-up-txt"><span class="dt6-icon dt6-energy" aria-hidden="true"><span>⚡</span></span> '+fuseFmt(energy)+'/'+cost+' → +'+(bonus+1)+' OVR'+(upgradeIsMilestone(bonus+1) ? ' 🌟' : '')+'</div></div>';
   }
 
   function clearBattleTimer(){
@@ -21711,6 +21999,7 @@ function roadmapIcon(def, locked){
   var ARENA_BG_DECK_KEY = 'dbcd_arena_bg_deck';
   var arenaBgCur = 0, arenaBgFront = -1, arenaBgToken = 0, arenaBgNext = 0, arenaBgBad = {};
   function arenaBgUrls(i){
+    var dt = window.DT2.candidates('arena_' + String((i-1)%5+1).padStart(2,'0'));
     var w = (window.innerWidth || 400) * Math.min(2, window.devicePixelRatio || 1);
     var tw = w <= 700 ? 800 : (w <= 1300 ? 1280 : 1920);
     var pad = (i < 10 ? '0' : '') + i;
@@ -21724,7 +22013,7 @@ function roadmapIcon(def, locked){
       ARENA_BG_BASE + 'f_auto,q_auto,w_' + tw + ',c_limit/v1791263351/' + f,
       ARENA_BG_BASE + 'v1791263351/' + f,
       ARENA_BG_BASE + f
-    ];
+    ].concat(dt);
   }
   function arenaBgLoad(i, cb){
     var urls = arenaBgUrls(i), k = 0;
@@ -21991,18 +22280,63 @@ function roadmapIcon(def, locked){
     btAnim(st, f, [{transform:'translate(-50%,0) scale(.5)', opacity:0}, {transform:'translate(-50%,-14px) scale(1.18)', opacity:1, offset:.22},
                    {transform:'translate(-50%,-'+(rise || 46)+'px) scale(1)', opacity:0}], ms || 1150);
   }
-  function btProjectile(st, from, to, el){
-    var c = ELEMENT_COLORS[el] || ['#CBD5E1','#64748B'], dx = to.x - from.x, dy = to.y - from.y;
-    var spin = (el === 'kim' || el === 'moc') ? 540 : 0;
-    for(var k = 0; k < 3; k++){   // quả cầu chính + 2 vệt đuôi mờ
-      var p = btFx(elementIcon(el), 'bt-proj'); p.style.setProperty('--c1', c[0]); p.style.setProperty('--c2', c[1]);
-      p.style.left = from.x+'px'; p.style.top = from.y+'px';
-      btAnim(st, p, [
-        {transform:'translate(0,0) scale(.5) rotate(0deg)', opacity:0},
-        {transform:'translate('+dx*.12+'px,'+dy*.12+'px) scale('+(1.15 - k*.2)+') rotate('+spin*.12+'deg)', opacity:(1 - k*.4), offset:.15},
-        {transform:'translate('+dx+'px,'+dy+'px) scale('+(1.3 - k*.25)+') rotate('+spin+'deg)', opacity:(1 - k*.4)}
-      ], 480, {delay:(k*55) / st.speed, easing:'cubic-bezier(.5,0,.9,.6)'});
+  /* DT2: elemental presentation only. Preserve original attack timing and rules. */
+  function btProjectile(st, from, to, el, visual){
+    if(reducedMotion() || !btEl('bt-fx') || !from || !to) return;
+    visual = visual || {};
+    var key = /^(moc|thuy|hoa|tho|kim)$/.test(el) ? el : 'kim';
+    var palette = ELEMENT_COLORS[key] || ['#a5e9ff','#38516c'];
+    var card = visual.card || {}, rarity = String(visual.rarity || (card.battle && card.battle.rarity) || '').toUpperCase();
+    var code = String(visual.code || '').toUpperCase(), level = Number(visual.level || 0), isUlt = !!visual.ultimate;
+    var special = isUlt || !!visual.special || (rarity === 'SIG' && (visual.crit || level >= 2));
+    var dx = to.x - from.x, dy = to.y - from.y, len = Math.hypot(dx,dy) || 1;
+    var px = -dy/len, py = dx/len;
+    var curve = /FINESSE|TRIVELA|CURVE/.test(code) ? 48 : /LONG_BALL|AERIAL|LOB/.test(code) ? 38 : key === 'moc' ? 20 : key === 'thuy' ? 13 : 0;
+    if(/TRIVELA/.test(code)) curve = -curve;
+    var rush = /RAPID|QUICK_STEP|POWER_SHOT/.test(code), rot = Math.atan2(dy,dx)*180/Math.PI;
+    var size = Math.max(74,Math.min(190,from.w*1.12+38)) * (special?1.12:1);
+    function frames(scale,alpha){
+      var frames=[];
+      [0,.22,.52,.8,1].forEach(function(t,i){
+        var q = Math.sin(t*Math.PI)*curve, angle = rot + (curve ? Math.cos(t*Math.PI)*curve*.5 : 0);
+        frames.push({offset:t, transform:'translate('+(dx*t+px*q)+'px,'+(dy*t+py*q)+'px) rotate('+angle+'deg) scale('+(scale*(i===0?.62:i===4?.88:1))+')',opacity:i===0?0:i===4?.15:alpha});
+      });return frames;
     }
+    try{
+      var projectile=btFx('<i class="dt2-trail"></i><i class="dt2-core"></i>','dt2-shot');
+      projectile.style.left=from.x+'px'; projectile.style.top=from.y+'px';
+      projectile.style.setProperty('--dt-size',size+'px');projectile.style.setProperty('--dt-fx-color',palette[0]);
+      projectile.style.setProperty('--dt-fx-trail','var(--dt-trail-'+key+')');projectile.style.setProperty('--dt-fx-ball','var(--dt-ball-'+key+')');
+      btAnim(st,projectile,frames(1,1),rush?310:390,{easing:'linear'});
+      // Extra afterimage only for activated elevated techniques or high rarity.
+      if(level>=2 || special || rarity==='ICON'){
+        var echo=btFx('<i class="dt2-trail"></i>','dt2-shot');echo.style.cssText=projectile.style.cssText;
+        btAnim(st,echo,frames(.92,.42),350,{delay:35/st.speed,easing:'linear'});
+      }
+      // Portrait cut-in uses the actual card artwork only when it is a separable portrait.
+      // Whole-card assets (fc-full) are never cropped or substituted with another player.
+      if(special || ((rarity==='ICON'||rarity==='SIG') && level>=2)){
+        var row=btEl('battle-vs-row'), portrait=row && row.querySelector('.battle-side[data-side="'+Number(visual.side)+'"] .fc-render:not(.fc-full)');
+        if(portrait && portrait.complete && portrait.naturalWidth){
+          var cut=btFx('','dt2-portrait');cut.style.left=from.x+'px';cut.style.top=from.y+'px';
+          cut.style.setProperty('--dt-portrait-w',Math.max(85,Math.min(160,from.w*1.05))+'px');cut.style.setProperty('--dt-fx-color',palette[0]);
+          cut.style.backgroundImage='url('+JSON.stringify(portrait.currentSrc || portrait.src)+')';
+          btAnim(st,cut,[{opacity:0,transform:'translate(0,0) scale(.85)'},{opacity:.95,transform:'translate('+dx*.19+'px,'+(dy*.19-14)+'px) scale(1.12)',offset:.4},{opacity:0,transform:'translate('+dx*.29+'px,'+dy*.29+'px) scale(.95)'}],360);
+        }
+      }
+      // Signature names are cosmetic only, gated by existing rarity and real triggered event.
+      var n=String(card.name || '').toLowerCase(), label='';
+      if(special){
+        if(/cristiano|c\.? ronaldo/.test(n))label='THIÊN HỎA LONG KÍCH';
+        else if(/messi/.test(n))label='MA THUẬT QUỸ ĐẠO';
+        else if(/mbapp/.test(n))label='LÔI ĐÌNH TỐC ĐỘ';
+        else if(/haaland/.test(n))label='THIÊN THẠCH CÔNG PHÁ';
+        else label=({moc:'THANH LONG CUỒNG VŨ',thuy:'HẢI LONG BÃO TỐ',hoa:'PHƯỢNG HOÀNG HỎA',tho:'ĐỊA CHẤN HỘ THỂ',kim:'THIÊN KIẾM ÁNH KIM'})[key];
+      }
+      if(label){var banner=btFx(escHtml(label),'dt2-signature');banner.style.left=(from.x+dx*.5)+'px';banner.style.top=Math.max(6,Math.min(from.y,to.y)-40)+'px';banner.style.setProperty('--dt-fx-color',palette[0]);btAnim(st,banner,[{transform:'translate(-50%,5px) scale(.88)',opacity:0},{transform:'translate(-50%,0) scale(1)',opacity:1,offset:.24},{transform:'translate(-50%,-6px)',opacity:0}],650);}
+      var impact=btFx('','dt2-impact');impact.style.left=to.x+'px';impact.style.top=to.y+'px';impact.style.setProperty('--dt-fx-color',palette[0]);
+      btAnim(st,impact,[{transform:'scale(.35)',opacity:.8},{transform:'scale(1.55)',opacity:0}],280,{delay:320/st.speed});
+    }catch(err){ console.warn('DT2 visual fallback',err); }
   }
   function btPickSkill(st, side, crit){
     var sk = st.b.sides[side].battle.skills || [];
@@ -22298,7 +22632,7 @@ function roadmapIcon(def, locked){
     if(cardEl) cardEl.animate([{transform:'none'}, {transform:'translateX('+(A === 0 ? 28 : -28)+'px) scale(1.1)', offset:.45}, {transform:'none'}], {duration:620 / st.speed, easing:'ease-in-out'});
     btRing(st, from.x, from.y, rar.c, 0);
     await w(520); if(!btAlive(st)) return;
-    btProjectile(st, from, to, el);
+    btProjectile(st, from, to, el, {side:A,card:A===0?st.cardA:st.cardB,rarity:sa.battle.rarity,crit:evt.crit,code:evt.ps&&evt.ps.attackerEvents&&evt.ps.attackerEvents[0]&&evt.ps.attackerEvents[0].code,level:evt.ps&&evt.ps.attackerEvents&&evt.ps.attackerEvents[0]&&evt.ps.attackerEvents[0].level,ultimate:evt.ps&&evt.ps.ultimate});
     await w(500); if(!btAlive(st)) return;
 
     // 5) trúng đòn: sát thương bay lên + thanh Thể lực tụt dần
@@ -23201,7 +23535,7 @@ function roadmapIcon(def, locked){
       var hdr = document.querySelector('.app-header'), dock = document.querySelector('.tab-bar');
       var sticky = !!hdr && getComputedStyle(hdr).position === 'sticky';
       var topY = sticky ? hdr.offsetHeight : 0;
-      var dockTop = dock ? dock.getBoundingClientRect().top : vh;
+      var dockTop = dock && !window.matchMedia('(orientation: landscape)').matches ? dock.getBoundingClientRect().top : vh;
       if(!(dockTop > topY + 300)) dockTop = vh - 110;
       view.style.setProperty('--bt3-h', Math.max(440, Math.floor(dockTop - topY - 12)) + 'px');
       view.style.scrollMarginTop = (topY + 6) + 'px';
@@ -23626,7 +23960,7 @@ function roadmapIcon(def, locked){
     if(cardEl) cardEl.animate([{transform:'none'}, {transform:'translate('+(lvx/lvl*26)+'px,'+(lvy/lvl*26)+'px) scale(1.1)', offset:.45}, {transform:'none'}], {duration:520 / st.speed, easing:'ease-in-out'});
     btRing(st, from.x, from.y, rar.c, 0);
     await w(420); if(!btAlive(st)) return;
-    btProjectile(st, from, to, el);
+    btProjectile(st, from, to, el, {side:ai,card:A.card,rarity:A.battle.rarity,crit:evt.crit,special:evt.special,code:c.activePsName,level:c.activePsLevel,ultimate:c.isUlt});
     await w(420); if(!btAlive(st)) return;
 
     // trúng đòn
@@ -23957,7 +24291,7 @@ function roadmapIcon(def, locked){
             + '</div>';
         }
         rewardHTML += '<div class="battle-up" style="max-width:260px;margin:10px auto 0"><div class="battle-up-bar"><i style="width:'+pct+'%"></i></div>'
-          + '<div class="battle-up-txt">⚡ '+fuseFmt(reward.energy)+'/'+cost+' → +'+(reward.bonus+1)+' OVR</div></div>'
+          + '<div class="battle-up-txt"><span class="dt6-icon dt6-energy" aria-hidden="true"><span>⚡</span></span> '+fuseFmt(reward.energy)+'/'+cost+' → +'+(reward.bonus+1)+' OVR</div></div>'
           + '<div class="bu-next">'+nextTxt+'</div>';
       }
       resultZone.innerHTML = '<div class="battle-result '+(youWon?'win':'lose')+(reward&&reward.levels?' evolved':'')+'">'
@@ -24091,7 +24425,7 @@ function roadmapIcon(def, locked){
     h += '<span class="skill-pts">+'+st.pts+' điểm</span>'
       + '<div class="sk-actions-row">';
     if(pending){
-      h += '<button type="button" class="btn-open" data-act="claim" data-skill="'+s.key+'">🎁 Nhận thưởng</button>';
+      h += '<button type="button" class="btn-open" data-act="claim" data-skill="'+s.key+'"><span class="dt6-icon dt6-gift" aria-hidden="true"><span>🎁</span></span> Nhận thưởng</button>';
     } else if(isPsTier(st.tier)){
       h += '<button type="button" class="btn-ghost" data-act="cards" data-skill="'+s.key+'">🎴 Xem thẻ đã nhận</button>';
     } else {
@@ -24221,7 +24555,7 @@ function roadmapIcon(def, locked){
   var shootBusy = false;
   (function initShootBallImg(){
     var st = document.getElementById('shoot-stage'); if(!st) return;
-    var urls = [SHOOT_BALL.base + 'f_auto,q_auto,w_1400,c_limit/' + SHOOT_BALL.ver + '/' + SHOOT_BALL.file, SHOOT_BALL.base + SHOOT_BALL.ver + '/' + SHOOT_BALL.file], k = 0;
+    var urls = window.DT2.candidates('penalty_stadium').concat([SHOOT_BALL.base + 'f_auto,q_auto,w_1400,c_limit/' + SHOOT_BALL.ver + '/' + SHOOT_BALL.file, SHOOT_BALL.base + SHOOT_BALL.ver + '/' + SHOOT_BALL.file]), k = 0;
     var im = new Image();
     im.onload = function(){
       if(!im.naturalWidth || !im.naturalHeight) return;
@@ -24757,6 +25091,10 @@ function roadmapIcon(def, locked){
     var psDec = getShootDecisionPlaystyleBonus();
     var canPickShooter = isOpen && examOk && pct > 0 && !shootBusy;
     renderShooterRow(canPickShooter);
+    // DT2: chọn hình bóng, không tham gia tính điểm/xác suất.
+    var dtShooter = shooterChosen(), dtEl = dtShooter && dtShooter.battle && dtShooter.battle.element;
+    ballBtn.dataset.dtBall = pct >= 100 ? 'gold' : (pct >= 50 && /^(moc|thuy|hoa|tho|kim)$/.test(dtEl || '') ? dtEl : (pct >= 25 ? 'charge' : 'classic'));
+
     if(!shootBusy) shooterCardHide();
     var oldBanner = document.getElementById('shoot-ps-banner');
     if(oldBanner && oldBanner.parentNode) oldBanner.parentNode.removeChild(oldBanner);
@@ -24917,9 +25255,11 @@ function roadmapIcon(def, locked){
       ctx.fillStyle = p.color; ctx.fillRect(-p.size/2, -p.size*0.3, p.size, p.size*0.6); ctx.restore();
     } else if(p.t === 'coin'){
       ctx.save(); ctx.translate(p.x, p.y); ctx.scale(Math.max(0.12, Math.abs(Math.cos(p.rot))), 1);
-      ctx.fillStyle = '#FFC933'; ctx.strokeStyle = '#B87800'; ctx.lineWidth = 2;
+      var coinArt = window.DT2.image('coin');
+      if(coinArt && coinArt.naturalWidth){ctx.drawImage(coinArt,-p.size,-p.size,p.size*2,p.size*2);}
+      else {ctx.fillStyle = '#FFC933'; ctx.strokeStyle = '#B87800'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(0, 0, p.size, 0, 6.2832); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#FFE68A'; ctx.beginPath(); ctx.arc(0, 0, p.size*0.6, 0, 6.2832); ctx.fill(); ctx.restore();
+      ctx.fillStyle = '#FFE68A'; ctx.beginPath(); ctx.arc(0, 0, p.size*0.6, 0, 6.2832); ctx.fill();} ctx.restore();
     } else if(p.t === 'emoji'){
       ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
       ctx.font = Math.round(p.size) + 'px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -25853,7 +26193,7 @@ function roadmapIcon(def, locked){
      - Mọi cấu hình nằm ở đây, chia tab theo nhóm chức năng. Chỉ phiên đăng nhập Quản trị viên mới mở được.
      - Quản trị viên đăng nhập xong vào thẳng trang này (cờ phiên 'dbcd_admin_landing'); nút 🛡️ trên đầu trang để quay lại.
      - Thẻ có data-save="1" cần bấm "Lưu cài đặt"; các thẻ "Có tác dụng ngay" (dữ liệu, hồ sơ, mật khẩu) thực hiện tức thì. */
-  var AP_TABS = ['system','tasks','points','rewards','battle','data','coaches','notice','wtour','stats'];
+  var AP_TABS = ['system','tasks','daily','points','rewards','battle','data','coaches','notice','wtour','stats'];
   var apTab = 'system', apDirty = false, apRewardsBackup = null, apOpener = null;
 
   
@@ -25985,6 +26325,10 @@ function roadmapIcon(def, locked){
       if(p) p.hidden = !on;
     });
     var body = document.getElementById('ap-body'); if(body) body.scrollTop = 0;
+    document.getElementById('settings-save').hidden = key === 'daily';
+    document.getElementById('vmg-footer-save').hidden = key !== 'daily';
+    if(key==='daily') { try{ vmgRulePreview(); }catch(e){console.warn('VMG preview',e);} }
+
     if(key === 'stats' && typeof stOpen === 'function') stOpen();
     if(key === 'coaches'){ renderAdminCoaches(); initCoachAdminEvents(); }
   }
@@ -27331,57 +27675,134 @@ function roadmapIcon(def, locked){
     safeSet('kidchart_vocab_progress', prog);
   }
 
-  /* ---- PHÁT ÂM TIẾNG ANH (Hỗ trợ Promise & Fallback Safari) ---- */
+  /* ---- PHÁT ÂM TỪ VỰNG RIÊNG (V7, Web Speech API, không dùng giọng BLV) ---- */
   var vmgActiveUtterance = null;
-  var vmgSpeakToken = 0;
-  try{ if('speechSynthesis' in window) window.speechSynthesis.getVoices(); }catch(e){}
-
-  function vmgSpeakAsync(text){
+  var vmgSpeakToken = 0, vmgFinishSpeech = null, vmgVoicePreviewToken = 0;
+  var VMG_VOICE_DEFAULT = {lang:'en-GB', uri:'', name:'', rate:0.85, pitch:1, volume:1};
+  function vmgVoiceClean(v){
+    v = v && typeof v === 'object' ? v : {};
+    function num(k,min,max){ var n = Number(v[k]); return v[k] == null || v[k] === '' || !isFinite(n) ? VMG_VOICE_DEFAULT[k] : Math.max(min,Math.min(max,n)); }
+    return {lang:['en-GB','en-US','en-AU','en-CA','en'].indexOf(v.lang)>=0?v.lang:VMG_VOICE_DEFAULT.lang,
+      uri:typeof v.uri==='string'?v.uri.slice(0,500):'',name:typeof v.name==='string'?v.name.slice(0,200):'',
+      rate:num('rate',.65,1.10),pitch:num('pitch',.8,1.2),volume:num('volume',.3,1)};
+  }
+  function vmgSpeechEngine(){ return 'speechSynthesis' in window ? window.speechSynthesis : null; }
+  function vmgVoiceList(){
+    try{ var sy=vmgSpeechEngine(); return sy ? (sy.getVoices()||[]).filter(function(v){return /^en(?:[-_]|$)/i.test(v.lang||'');}) : []; }catch(e){return [];}
+  }
+  function vmgVoiceLang(v){return String(v.lang||'').replace(/_/g,'-').toLowerCase();}
+  function vmgVoiceMatch(v,lang){return lang==='en'||vmgVoiceLang(v)===lang.toLowerCase();}
+  function vmgVoiceRank(v){
+    var n=String(v.name||'').toLowerCase(), score=0;
+    if(/natural|neural|premium|enhanced/.test(n)) score+=100;
+    if(/google|siri/.test(n)) score+=45;
+    if(/samantha|ava|allison|serena|kate|daniel|oliver|karen|moira|tessa|fiona|nicky|zoe|susan|jenny|aria|sonia|ryan|guy|michelle/.test(n)) score+=25;
+    if(/compact|espeak|robot/.test(n)) score-=35;
+    if(v.localService) score+=8;
+    if(v.default) score+=2;
+    return score;
+  }
+  function vmgChooseVoice(cfg,voices){
+    voices=voices||vmgVoiceList();
+    var pool=voices.filter(function(v){return vmgVoiceMatch(v,cfg.lang);});
+    var exact=pool.find(function(v){return cfg.uri&&v.voiceURI===cfg.uri;})||pool.find(function(v){return cfg.name&&v.name===cfg.name;});
+    if(exact) return exact;
+    if(!pool.length) pool=voices.slice();
+    return pool.slice().sort(function(a,b){return vmgVoiceRank(b)-vmgVoiceRank(a)||String(a.name).localeCompare(String(b.name));})[0]||null;
+  }
+  function vmgVoiceEl(id){return document.getElementById('vmg-voice-'+id);}
+  function vmgVoiceStatus(t){var e=vmgVoiceEl('status');if(e)e.textContent=t;}
+  function vmgVoiceRead(){
+    var sel=vmgVoiceEl('name'), o=sel&&sel.options[sel.selectedIndex];
+    return vmgVoiceClean({lang:vmgVoiceEl('lang').value,uri:sel.value,name:o&&o.dataset.voiceName||'',rate:vmgVoiceEl('rate').value,pitch:vmgVoiceEl('pitch').value,volume:vmgVoiceEl('volume').value});
+  }
+  function vmgVoiceInfo(){
+    if(!vmgVoiceEl('lang'))return;
+    var c=vmgVoiceRead(), voices=vmgVoiceList(), v=vmgChooseVoice(c,voices), el=vmgVoiceEl('info');
+    vmgVoiceEl('rate-val').textContent=c.rate.toFixed(2)+'×';
+    vmgVoiceEl('pitch-val').textContent=c.pitch.toFixed(2);
+    vmgVoiceEl('volume-val').textContent=Math.round(c.volume*100)+'%';
+    if(!vmgSpeechEngine()) el.textContent='Trình duyệt này không hỗ trợ đọc văn bản.';
+    else if(v){var fallback=(c.uri&&v.voiceURI!==c.uri&&(!c.name||v.name!==c.name))||!vmgVoiceMatch(v,c.lang);el.textContent=(fallback?'Giọng thay thế: ':'Giọng sẽ đọc: ')+v.name+' ('+v.lang+') · '+voices.length+' giọng tiếng Anh trên thiết bị.';}
+    else el.textContent='Chưa nhận được danh sách giọng tiếng Anh. Có thể thử giọng mặc định của hệ thống.';
+  }
+  function vmgVoicePopulate(uri,name){
+    var sel=vmgVoiceEl('name'), lang=vmgVoiceEl('lang'); if(!sel||!lang)return;
+    sel.textContent='';
+    function opt(value,label,n){var o=document.createElement('option');o.value=value;o.textContent=label;if(n)o.dataset.voiceName=n;sel.appendChild(o);return o;}
+    opt('','Tự động – ưu tiên tự nhiên','');
+    var pool=vmgVoiceList().filter(function(v){return vmgVoiceMatch(v,lang.value);}).sort(function(a,b){return vmgVoiceRank(b)-vmgVoiceRank(a)||String(a.name).localeCompare(String(b.name));});
+    var selected='';
+    pool.forEach(function(v){var k=v.voiceURI||v.name;opt(k,v.name+' · '+v.lang+(v.localService?' · Thiết bị':''),v.name);if((uri&&k===uri)||(!selected&&name&&v.name===name)) selected=k;});
+    if(!selected&&(uri||name)){selected=uri||name;opt(selected,(name||uri)+' (không có trên thiết bị này)',name);}
+    sel.value=selected;vmgVoiceInfo();
+  }
+  function vmgVoiceFill(cfg){
+    if(!vmgVoiceEl('lang'))return;
+    var c=vmgVoiceClean(cfg);
+    ['lang','rate','pitch','volume'].forEach(function(k){vmgVoiceEl(k).value=c[k];});
+    vmgVoicePopulate(c.uri,c.name);
+  }
+  function vmgVoiceStop(){
+    ++vmgSpeakToken;
+    if(vmgFinishSpeech) vmgFinishSpeech(false);
+    try{var sy=vmgSpeechEngine();if(sy&&(sy.speaking||sy.pending||sy.paused))sy.cancel();}catch(e){}
+  }
+  function vmgVoiceInit(){
+    if(!vmgVoiceEl('lang'))return;
+    vmgVoiceFill(settings.vmg.voice);
+    vmgVoiceEl('lang').addEventListener('change',function(){vmgVoicePopulate('','');});
+    vmgVoiceEl('name').addEventListener('change',vmgVoiceInfo);
+    ['rate','pitch','volume'].forEach(function(k){vmgVoiceEl(k).addEventListener('input',vmgVoiceInfo);});
+    vmgVoiceEl('preview').addEventListener('click',function(){
+      var t=vmgVoiceEl('sample').value.trim();if(!t){vmgVoiceStatus('Nhập nội dung tiếng Anh để nghe thử.');return;}
+      var token=++vmgVoicePreviewToken;vmgVoiceStatus('Đang phát giọng đọc thử…');
+      vmgSpeakAsync(t,vmgVoiceRead()).then(function(ok){if(token===vmgVoicePreviewToken)vmgVoiceStatus(ok?'Đã phát xong. Bấm Lưu giọng đọc nếu phù hợp.':'Không phát được hoặc đã dừng. Hãy thử giọng khác hoặc kiểm tra âm lượng.');});
+    });
+    vmgVoiceEl('stop').addEventListener('click',function(){++vmgVoicePreviewToken;vmgVoiceStop();vmgVoiceStatus('Đã dừng nghe thử.');});
+    vmgVoiceEl('reset').addEventListener('click',function(){vmgVoiceFill(VMG_VOICE_DEFAULT);vmgVoiceStatus('Đã chọn mặc định. Bấm Lưu giọng đọc để áp dụng.');});
+    vmgVoiceEl('save').addEventListener('click',function(){
+      if(authRole!=='admin'&&!isAdmin){vmgVoiceStatus('Cần quyền quản trị để lưu.');return;}
+      var prev=settings.vmg.voice;settings.vmg.voice=vmgVoiceRead();
+      if(!safeSet('kidchart_settings',settings)){settings.vmg.voice=prev;vmgVoiceStatus('Không thể lưu cài đặt trên thiết bị.');return;}
+      vmgVoiceStatus('✓ Đã lưu giọng đọc cho hồ sơ hiện tại.');
+    });
+    try{var sy=vmgSpeechEngine();if(sy){sy.getVoices();if(sy.addEventListener)sy.addEventListener('voiceschanged',function(){var c=vmgVoiceRead();vmgVoicePopulate(c.uri,c.name);});}}catch(e){}
+  }
+  function vmgSpeakAsync(text,override){
     return new Promise(function(resolve){
-      var sy = ('speechSynthesis' in window) ? window.speechSynthesis : null;
-      if(!sy){ resolve(); return; }
-      try {
-        // Bỏ chú thích loại từ như (n), (v) để không bị đọc thành "n", "v"
-        var clean = String(text == null ? '' : text)
-          .replace(/\([^)]*\)/g, ' ')
-          .replace(/[\/_]+/g, ' ')
-          .replace(/[^A-Za-z0-9\u00C0-\u024F\s'\u2019\-.,!?]/g, ' ')
-          .replace(/\s+/g, ' ').trim();
-        if(!clean){ resolve(); return; }
-
-        var token = ++vmgSpeakToken;
-        var wasBusy = !!(sy.speaking || sy.pending);
-        if(wasBusy) sy.cancel();
-        if(sy.paused){ try{ sy.resume(); }catch(e){} }
-
-        // Safari/iPad hay nuốt câu mới nếu speak() ngay sau cancel(): chờ một nhịp ngắn
-        setTimeout(function(){
-          if(token !== vmgSpeakToken){ resolve(); return; } // đã có lần chạm mới hơn
-          var u = new SpeechSynthesisUtterance(clean);
-          var v = (typeof comGetVoice === 'function') ? comGetVoice() : null;
-          if(v && /^en/i.test(v.lang || '')){ u.voice = v; u.lang = v.lang; }
-          else { u.lang = 'en-GB'; } // không dùng giọng không phải tiếng Anh
-          u.rate = 0.88;
-          u.pitch = 1.0;
-          u.volume = 1;
-
-          vmgActiveUtterance = u;
-          var finished = false, timer = null;
-          function finish(){
-            if(finished) return;
-            finished = true;
-            if(timer) clearTimeout(timer);
-            if(vmgActiveUtterance === u) vmgActiveUtterance = null;
-            resolve();
-          }
-          u.onend = finish;
-          u.onerror = finish;
-          timer = setTimeout(finish, Math.max(1800, Math.min(7000, 1500 + clean.length * 130)));
-          try{ sy.speak(u); }catch(err){ finish(); }
-        }, wasBusy ? 90 : 0);
-      } catch(e){
-        resolve();
-      }
+      var sy=vmgSpeechEngine(); if(!sy||typeof SpeechSynthesisUtterance==='undefined'){resolve(false);return;}
+      try{
+        var clean=String(text==null?'':text).replace(/\([^)]*\)/g,' ').replace(/[\/_]+/g,' ').replace(/[^A-Za-z0-9\u00C0-\u024F\s'\u2019\-.,!?]/g,' ').replace(/\s+/g,' ').trim();
+        if(!clean){resolve(false);return;}
+        var cfg=vmgVoiceClean(override||settings.vmg.voice), wasBusy=!!(sy.speaking||sy.pending);
+        var token=++vmgSpeakToken;
+        if(vmgFinishSpeech)vmgFinishSpeech(false);
+        if(wasBusy)sy.cancel();
+        if(sy.paused){try{sy.resume();}catch(e){}}
+        var finished=false,timer=null;
+        function finish(ok){if(finished)return;finished=true;if(timer)clearTimeout(timer);if(vmgFinishSpeech===finish){vmgFinishSpeech=null;vmgActiveUtterance=null;}resolve(!!ok);}
+        vmgFinishSpeech=finish;
+        function play(v,retry){
+          if(token!==vmgSpeakToken||finished){finish(false);return;}
+          try{
+            var u=new SpeechSynthesisUtterance(clean); if(v){u.voice=v;u.lang=v.lang.replace(/_/g,'-');}else u.lang=cfg.lang==='en'?'en-GB':cfg.lang;
+            u.rate=cfg.rate;u.pitch=cfg.pitch;u.volume=cfg.volume;vmgActiveUtterance=u;
+            function fail(){
+              if(finished||token!==vmgSpeakToken||vmgActiveUtterance!==u)return;
+              if(timer)clearTimeout(timer);
+              var alt=retry&&v?vmgChooseVoice(Object.assign({},cfg,{uri:'',name:''}),vmgVoiceList().filter(function(w){return w!==v&&w.localService&&w.voiceURI!==v.voiceURI;})):null;
+              if(alt){setTimeout(function(){play(alt,false);},90);}else finish(false);
+            }
+            u.onend=function(){if(vmgActiveUtterance===u)finish(true);};u.onerror=fail;
+            timer=setTimeout(function(){if(finished)return;finish(false);try{sy.cancel();}catch(e){}},Math.max(4000,Math.min(45000,3000+clean.length*160/cfg.rate)));
+            try{sy.speak(u);}catch(e){fail();}
+          }catch(e){finish(false);}
+        }
+        var v=vmgChooseVoice(cfg);
+        // Gọi trực tiếp khi rảnh để giữ user gesture trên iOS. Sau cancel chờ ngắn như V6.
+        if(wasBusy)setTimeout(function(){play(v,true);},90);else play(v,true);
+      }catch(e){resolve(false);}
     });
   }
 
@@ -27389,34 +27810,88 @@ function roadmapIcon(def, locked){
     vmgSpeakAsync(text);
   }
 
-  /* ---- QUY TẮC XEN KẼ «NỐI TỪ» / «NGHE & GÕ» (admin cài đặt) ----
-     cycle : lặp "match" ván Nối từ rồi "listen" ván Nghe & gõ, tính theo số ván đã chơi trong ngày (mặc định 1-1)
-     random: mỗi ván bốc ngẫu nhiên theo tỉ lệ match:listen (1-1 = 50/50). Kết quả giữ nguyên cho đến khi chơi xong ván. */
-  function vmgModeRule(){
-    var r = (settings.vmg && settings.vmg.modeRule) || {};
-    function n(v){ v = parseInt(v, 10); return isNaN(v) ? 1 : Math.min(9, Math.max(0, v)); }
-    var a = n(r.match), b = n(r.listen);
-    if(a + b === 0){ a = 1; b = 1; }
-    return { type: r.type === 'random' ? 'random' : 'cycle', match: a, listen: b };
+  /* VMG v8: registry for implemented games. Future games must implement build/begin and shared completion hooks before registration. */
+  function vmgGameRegistry(){
+    return [
+      {id:'match', label:'🔗 Nối từ', build:vmgBuildMatchGame, begin:null, countLabel:'cặp', errorLabel:'Nối sai'},
+      {id:'listen',label:'🎧 Nghe & gõ', build:vmgBuildListenGame, begin:vmgListenBegin, countLabel:'từ', errorLabel:'Gõ sai'}
+    ];
   }
-  var vmgPendingMode = null, vmgPendingKey = '';
-  function vmgNextMode(){
-    var vm = vmgGetDayData(new Date()), plays = vm.plays || 0, r = vmgModeRule();
-    var key = ymd(new Date()) + '|' + plays + '|' + r.type + r.match + r.listen;
-    if(vmgPendingMode && vmgPendingKey === key) return vmgPendingMode;
-    var m;
-    if(r.type === 'cycle'){ m = (plays % (r.match + r.listen)) < r.match ? 'match' : 'listen'; }
-    else { m = Math.random() < r.match / (r.match + r.listen) ? 'match' : 'listen'; }
-    vmgPendingMode = m; vmgPendingKey = key;
-    return m;
+  function vmgGameDef(id){return vmgGameRegistry().find(function(g){return g.id===id;});}
+  function vmgRuleInt(v,def,max){var n=parseInt(v,10);return isNaN(n)?def:Math.max(0,Math.min(max,n));}
+  function vmgCleanRule(raw){
+    var r=raw&&typeof raw==='object'?raw:{}, defs=vmgGameRegistry(), saved=Array.isArray(r.games)?r.games:[], games=defs.map(function(g,i){
+      var old=saved.find(function(x){return x&&x.id===g.id;});
+      var weight=vmgRuleInt(old?old.weight:(i<2?r[g.id]:0),i<2?1:0,9);
+      return {id:g.id,enabled:old?old.enabled!==false&&weight>0:weight>0,weight:weight,order:vmgRuleInt(old?old.order:i+1,i+1,999)};
+    });
+    if(!games.some(function(g){return g.enabled;})){games[0].enabled=true;games[0].weight=1;if(!saved.length&&games[1]){games[1].enabled=true;games[1].weight=1;}}
+    games.sort(function(a,b){return a.order-b.order||defs.findIndex(function(g){return g.id===a.id;})-defs.findIndex(function(g){return g.id===b.id;});});
+    var enabled=games.filter(function(g){return g.enabled;});
+    function allowed(id){return enabled.some(function(g){return g.id===id;});}
+    var week=Array.from({length:7},function(_,i){var id=r.week&&r.week[i];return allowed(id)?id:'cycle';});
+    var type=['cycle','random','fixed','weekly'].indexOf(r.type)>=0?r.type:'cycle';
+    return {version:2,type:type,games:games,fixed:allowed(r.fixed)?r.fixed:enabled[0].id,week:week,
+      match:games.find(function(g){return g.id==='match'&&g.enabled;})?.weight||0,
+      listen:games.find(function(g){return g.id==='listen'&&g.enabled;})?.weight||0};
   }
-  function vmgModeLabel(m){ return m === 'listen' ? '🎧 Nghe & gõ' : '🔗 Nối từ'; }
+  function vmgModeRule(){return vmgCleanRule(settings.vmg&&settings.vmg.modeRule);}
+  function vmgRuleRandom(key){ // stable weighted selection on refresh for same profile/date/round
+    var h=2166136261;for(var i=0;i<key.length;i++){h=Math.imul(h^key.charCodeAt(i),16777619);}
+    h^=h>>>16;h=Math.imul(h,0x7feb352d);h^=h>>>15;h=Math.imul(h,0x846ca68b);h^=h>>>16;
+    return (h>>>0)/4294967296;
+  }
+  function vmgResolveMode(r,d,plays,profile){
+    var games=r.games.filter(function(g){return g.enabled&&g.weight>0;});
+    if(r.type==='fixed')return r.fixed;
+    if(r.type==='weekly'&&r.week[d.getDay()]!=='cycle')return r.week[d.getDay()];
+    var total=games.reduce(function(a,g){return a+g.weight;},0);
+    var pos=r.type==='random'?vmgRuleRandom(String(profile||'')+'|'+ymd(d)+'|'+plays+'|'+JSON.stringify(r))*total:Math.max(0,Math.floor(Number(plays)||0))%total;
+    for(var i=0;i<games.length;i++){if(pos<games[i].weight)return games[i].id;pos-=games[i].weight;}
+    return games[0].id;
+  }
+  function vmgNextMode(){var d=new Date();return vmgResolveMode(vmgModeRule(),d,vmgGetDayData(d).plays,typeof syncId==='undefined'?'':syncId);}
+  function vmgModeLabel(m){var g=vmgGameDef(m);return g?g.label:'Trò chơi';}
   function vmgRuleText(){
-    var r = vmgModeRule();
-    if(r.match === 0) return 'Hôm nay chơi: Nghe & gõ';
-    if(r.listen === 0) return 'Hôm nay chơi: Nối từ';
-    return (r.type === 'random' ? 'Ngẫu nhiên' : 'Xen kẽ') + ' · Nối từ ' + r.match + ' : Nghe & gõ ' + r.listen;
+    var r=vmgModeRule(), active=r.games.filter(function(g){return g.enabled;});
+    if(r.type==='fixed')return 'Cố định · '+vmgModeLabel(r.fixed);
+    if(r.type==='weekly'&&r.week[new Date().getDay()]!=='cycle')return 'Lịch hôm nay · '+vmgModeLabel(r.week[new Date().getDay()]);
+    if(active.length===1)return 'Hôm nay chơi: '+vmgModeLabel(active[0].id);
+    return (r.type==='random'?'Ngẫu nhiên':r.type==='weekly'?'Lịch hôm nay · Luân phiên':'Luân phiên')+' · '+active.map(function(g){return vmgModeLabel(g.id)+' '+g.weight;}).join(' : ');
   }
+  function vmgRuleEl(id){return document.getElementById(id);}
+  function vmgRuleFill(raw){
+    var r=vmgCleanRule(raw), box=vmgRuleEl('vmg-rule-games');if(!box)return;
+    vmgRuleEl('vmg-cfg-mode-type').value=r.type;
+    box.innerHTML=r.games.map(function(g){return '<div class="vmg-rule-game" data-game="'+escHtml(g.id)+'"><label class="vmg-rule-toggle"><input type="checkbox" data-field="enabled" '+(g.enabled?'checked':'')+'>'+escHtml(vmgModeLabel(g.id))+'</label><label class="vmg-rule-field"><span class="vmg-rule-weight-label">Số ván / trọng số</span><input id="vmg-cfg-mode-'+escHtml(g.id)+'" data-field="weight" type="number" min="0" max="9" step="1" value="'+g.weight+'"></label><label class="vmg-rule-field">Thứ tự<input data-field="order" type="number" min="1" max="999" step="1" value="'+Math.max(1,g.order)+'"></label></div>';}).join('');
+    var options=vmgGameRegistry().map(function(g){return '<option value="'+escHtml(g.id)+'">'+escHtml(g.label)+'</option>';}).join('');
+    vmgRuleEl('vmg-rule-fixed').innerHTML=options;vmgRuleEl('vmg-rule-fixed').value=r.fixed;
+    var days=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+    vmgRuleEl('vmg-rule-week').innerHTML=[1,2,3,4,5,6,0].map(function(i){return '<label class="vmg-rule-field">'+days[i]+'<select id="vmg-rule-day-'+i+'"><option value="cycle">Theo chu kỳ chung</option>'+options+'</select></label>';}).join('');
+    r.week.forEach(function(id,i){vmgRuleEl('vmg-rule-day-'+i).value=id;});vmgRulePreview();
+  }
+  function vmgRuleRead(){
+    var type=vmgRuleEl('vmg-cfg-mode-type').value, games=Array.from(vmgRuleEl('vmg-rule-games').querySelectorAll('[data-game]')).map(function(row){return {id:row.dataset.game,enabled:row.querySelector('[data-field=enabled]').checked,weight:Number(row.querySelector('[data-field=weight]').value),order:Number(row.querySelector('[data-field=order]').value)};});
+    if(games.some(function(g){return !Number.isInteger(g.weight)||g.weight<0||g.weight>9||!Number.isInteger(g.order)||g.order<1||g.order>999;}))throw Error('Số ván / trọng số phải là số nguyên 0–9; thứ tự từ 1–999.');
+    var active=games.filter(function(g){return g.enabled&&g.weight>0;});
+    if(!active.length)throw Error('Cần bật ít nhất một game có số ván / trọng số lớn hơn 0.');
+    function allowed(id){return active.some(function(g){return g.id===id;});}
+    var fixed=vmgRuleEl('vmg-rule-fixed').value,week=Array.from({length:7},function(_,i){return vmgRuleEl('vmg-rule-day-'+i).value;});
+    if(type==='fixed'&&!allowed(fixed))throw Error('Game cố định phải được bật và có trọng số lớn hơn 0.');
+    if(type==='weekly'&&week.some(function(id){return id!=='cycle'&&!allowed(id);}))throw Error('Lịch tuần có game đã tắt. Hãy chọn game khác hoặc Theo chu kỳ chung.');
+    return vmgCleanRule({type:type,games:games,fixed:fixed,week:week});
+  }
+  function vmgRulePreview(){
+    var type=vmgRuleEl('vmg-cfg-mode-type').value, error=vmgRuleEl('vmg-rule-error'),out=vmgRuleEl('vmg-rule-preview');
+    vmgRuleEl('vmg-rule-fixed-wrap').hidden=type!=='fixed';vmgRuleEl('vmg-rule-week-wrap').hidden=type!=='weekly';
+    vmgRuleEl('vmg-rule-help').textContent=({cycle:'Lặp theo thứ tự tăng dần; mỗi game xuất hiện đúng số ván đã đặt trong một chu kỳ.',random:'Trọng số 2:1 tương ứng xác suất 2/3 và 1/3. Kết quả ván tiếp theo ổn định khi tải lại.',fixed:'Chỉ game được chọn xuất hiện; các ván vẫn tính thành tích như cũ.',weekly:'Áp dụng lịch theo ngày; nếu chọn Theo chu kỳ chung thì dùng số ván và thứ tự ở trên.'})[type];
+    Array.from(vmgRuleEl('vmg-rule-games').querySelectorAll('.vmg-rule-weight-label')).forEach(function(el){el.textContent=type==='random'?'Trọng số':'Số ván';});
+    try{var r=vmgRuleRead(),d=new Date(),plays=Math.max(0,Math.floor(Number(vmgGetDayData(d).plays)||0));error.textContent='';out.innerHTML=Array.from({length:8},function(_,i){return '<span class="vmg-rule-chip">'+(plays+i+1)+'. '+escHtml(vmgModeLabel(vmgResolveMode(r,d,plays+i,typeof syncId==='undefined'?'':syncId)))+'</span>';}).join('');
+      var sum=r.games.reduce(function(a,g){return a+(g.enabled?g.weight:0);},0);
+      vmgRuleEl('vmg-rule-preview-note').textContent=type==='random'?r.games.filter(function(g){return g.enabled;}).map(function(g){return vmgModeLabel(g.id)+': '+Math.round(100*g.weight/sum)+'%';}).join(' · '):'Dự kiến nếu chơi tiếp trong hôm nay. Bấm Lưu thông số trò chơi để áp dụng.';
+    }catch(e){error.textContent=e.message;out.textContent='Chưa có cấu hình hợp lệ.';vmgRuleEl('vmg-rule-preview-note').textContent='';}
+  }
+  function vmgRuleInit(){var panel=vmgRuleEl('vmg-rules-panel');if(!panel)return;panel.addEventListener('input',vmgRulePreview);panel.addEventListener('change',vmgRulePreview);vmgRuleEl('vmg-rule-reset').addEventListener('click',function(){vmgRuleFill({type:'cycle',match:1,listen:1});});vmgRuleFill(settings.vmg.modeRule);}
 
   /* ---- Render thẻ nhiệm vụ ngoài tab Nhiệm Vụ Ngày ---- */
   function vmgRenderEntryCard(d){
@@ -27668,17 +28143,43 @@ function roadmapIcon(def, locked){
     vmgGame.durationMs = durationSec * 1000;
     vmgGame.deadline = performance.now() + vmgGame.durationMs;
 
-    vmgGame.mode = (mode === 'listen' || mode === 'match') ? mode : vmgNextMode();
-    var wrapEl = document.getElementById('vmg-grid-wrap');
-    if(wrapEl) wrapEl.classList.toggle('is-listen', vmgGame.mode === 'listen');
-    var lsPackSlot = document.getElementById('vmg-ls-packslot');
+    vmgGame.mode = vmgNextMode(); // Admin rule is authoritative for each new round.
+    var gameDef=vmgGameDef(vmgGame.mode);
+    var wrapEl=document.getElementById('vmg-grid-wrap');
+    if(wrapEl)wrapEl.classList.toggle('is-listen',vmgGame.mode==='listen');
+    gameDef.build(words);
 
-    if(vmgGame.mode === 'listen'){
+    // Đặt lại hiển thị header
+    var pairCountEl = document.getElementById('vmg-pair-count');
+    var streakBadgeEl = document.getElementById('vmg-game-streak');
+    var cardBadgeEl = document.getElementById('vmg-game-cards');
+    var resSec = document.getElementById('vmg-result-section');
+
+    if(pairCountEl) pairCountEl.textContent = '0/12 '+gameDef.countLabel;
+    if(streakBadgeEl) streakBadgeEl.textContent = '🔥 Chuỗi ' + (vm.streak || 0) + '/3';
+    if(cardBadgeEl) cardBadgeEl.textContent = '🎴 Thẻ ' + (vm.cards || 0) + '/' + (settings.vmg.maxCards || 3);
+    if(resSec) resSec.style.display = 'none';
+
+    // Bắt đầu đồng hồ đếm ngược
+    vmgStartTimer();
+
+    openModalTop('vmg-game-modal');
+    if(gameDef.begin)gameDef.begin();
+    requestAnimationFrame(function(){
+      vmgFitText();
+      setTimeout(vmgFitText, 350);
+      try{ if(document.fonts && document.fonts.ready) document.fonts.ready.then(vmgFitText); }catch(e){}
+    });
+  }
+
+  function vmgBuildListenGame(words){
       // Nghe & gõ: cùng 12 từ, cùng đồng hồ/phạt/thẻ thưởng; danh sách "cells" chỉ để popup ôn từ biết từ nào chưa xong
       vmgGame.cells = words.map(function(w, idx){ return { id: 'ls-' + idx, wordKey: w.k, lang: 'en', text: w.en, word: w, isMatched: false }; });
       var lsGrid = document.getElementById('vmg-grid'); if(lsGrid) lsGrid.innerHTML = '';   // tránh trùng id #vmg-pack-cell
       vmgListenBuild();
-    } else {
+  }
+  function vmgBuildMatchGame(words){
+    var lsPackSlot=document.getElementById('vmg-ls-packslot');
     if(lsPackSlot) lsPackSlot.innerHTML = '';
     // Chuẩn bị 24 ô: 12 tiếng Anh + 12 tiếng Việt
     var cellsData = [];
@@ -27733,29 +28234,6 @@ function roadmapIcon(def, locked){
         cellPointer++;
       }
     }
-    }
-
-    // Đặt lại hiển thị header
-    var pairCountEl = document.getElementById('vmg-pair-count');
-    var streakBadgeEl = document.getElementById('vmg-game-streak');
-    var cardBadgeEl = document.getElementById('vmg-game-cards');
-    var resSec = document.getElementById('vmg-result-section');
-
-    if(pairCountEl) pairCountEl.textContent = vmgGame.mode === 'listen' ? '0/12 từ' : '0/12 cặp';
-    if(streakBadgeEl) streakBadgeEl.textContent = '🔥 Chuỗi ' + (vm.streak || 0) + '/3';
-    if(cardBadgeEl) cardBadgeEl.textContent = '🎴 Thẻ ' + (vm.cards || 0) + '/' + (settings.vmg.maxCards || 3);
-    if(resSec) resSec.style.display = 'none';
-
-    // Bắt đầu đồng hồ đếm ngược
-    vmgStartTimer();
-
-    openModalTop('vmg-game-modal');
-    if(vmgGame.mode === 'listen') vmgListenBegin();
-    requestAnimationFrame(function(){
-      vmgFitText();
-      setTimeout(vmgFitText, 350);
-      try{ if(document.fonts && document.fonts.ready) document.fonts.ready.then(vmgFitText); }catch(e){}
-    });
   }
 
   /* ---- Tự chọn cỡ chữ lớn nhất vừa khít từng ô (tiếng Anh, tiếng Việt, từ dài) ---- */
@@ -28280,7 +28758,7 @@ function roadmapIcon(def, locked){
 
     titleEl.textContent = '🎉 HOÀN THÀNH XUẤT SẮC!';
     titleEl.className = 'vmg-res-title win';
-    statsEl.innerHTML = 'Thời gian hoàn thành: <b>' + timeStr + '</b> · ' + (vmgGame.mode === 'listen' ? 'Gõ sai' : 'Nối sai') + ': <b>' + vmgGame.wrongCount + ' lần</b>';
+    statsEl.innerHTML = 'Thời gian hoàn thành: <b>' + timeStr + '</b> · ' + (vmgGameDef(vmgGame.mode)||vmgGameDef('match')).errorLabel + ': <b>' + vmgGame.wrongCount + ' lần</b>';
 
     var vm = vmgGetDayData(new Date());
     if(vmgGame.cardAwarded){
@@ -29313,17 +29791,22 @@ function roadmapIcon(def, locked){
     var v = settings.vmg || {}, mix = v.mix || {confused:50, fresh:35, mastered:15};
     var map = {
       'vmg-cfg-dur': v.matchDuration, 'vmg-cfg-pen1': v.penalty1, 'vmg-cfg-pen2': v.penalty2, 'vmg-cfg-pen3': v.penalty3,
-      'vmg-cfg-maxc': v.maxCards, 'vmg-cfg-mode-match': vmgModeRule().match, 'vmg-cfg-mode-listen': vmgModeRule().listen, 'vmg-cfg-mix-confused': mix.confused, 'vmg-cfg-mix-fresh': mix.fresh, 'vmg-cfg-mix-mastered': mix.mastered
+      'vmg-cfg-maxc': v.maxCards, 'vmg-cfg-mix-confused': mix.confused, 'vmg-cfg-mix-fresh': mix.fresh, 'vmg-cfg-mix-mastered': mix.mastered
     };
     Object.keys(map).forEach(function(id){
       var el = document.getElementById(id);
       if(el && typeof map[id] === 'number') el.value = map[id];
     });
-    var mt = document.getElementById('vmg-cfg-mode-type'); if(mt) mt.value = vmgModeRule().type;
+    vmgRuleFill(v.modeRule);
+    vmgVoiceFill(v.voice); vmgVoiceStatus('');
   }
 
   /* ---- LƯU CẤU HÌNH TRÒ CHƠI ---- */
   function vmgSaveGameConfig(){
+    var error=vmgRuleEl('vmg-rule-error'), rule;
+    if(authRole!=='admin'&&!isAdmin){error.textContent='Cần quyền quản trị để lưu.';return;}
+    try{rule=vmgRuleRead();}catch(e){error.textContent=e.message;return;}
+    var oldVmg=JSON.parse(JSON.stringify(settings.vmg));
     var durEl = document.getElementById('vmg-cfg-dur');
     var p1El = document.getElementById('vmg-cfg-pen1');
     var p2El = document.getElementById('vmg-cfg-pen2');
@@ -29344,18 +29827,10 @@ function roadmapIcon(def, locked){
     var m = mixMastEl ? (parseInt(mixMastEl.value, 10) || 0) : 15;
     settings.vmg.mix = { confused: c, fresh: f, mastered: m };
 
-    // Quy tắc xen kẽ Nối từ / Nghe & gõ
-    var mtEl = document.getElementById('vmg-cfg-mode-type');
-    var mmEl = document.getElementById('vmg-cfg-mode-match');
-    var mlEl = document.getElementById('vmg-cfg-mode-listen');
-    var rm = mmEl ? parseInt(mmEl.value, 10) : 1, rl = mlEl ? parseInt(mlEl.value, 10) : 1;
-    rm = isNaN(rm) ? 1 : Math.min(9, Math.max(0, rm)); rl = isNaN(rl) ? 1 : Math.min(9, Math.max(0, rl));
-    if(rm + rl === 0){ rm = 1; rl = 1; }   // cần ít nhất một cách chơi
-    settings.vmg.modeRule = { type: (mtEl && mtEl.value === 'random') ? 'random' : 'cycle', match: rm, listen: rl };
-    if(mmEl) mmEl.value = rm; if(mlEl) mlEl.value = rl;
-    vmgPendingMode = null;
-
-    if(typeof saveSettings === 'function') saveSettings();
+    settings.vmg.modeRule=rule;
+    if(!safeSet('kidchart_settings',settings)){settings.vmg=oldVmg;error.textContent='Không thể lưu cài đặt trên thiết bị.';return;}
+    vmgRuleFill(rule);
+    try{vmgRenderEntryCard(currentDay);vmgUpdateLobbyUI();}catch(e){console.warn('VMG rule refresh',e);}
 
     var msg = document.getElementById('vbank-cfg-saved-msg');
     if(msg){
@@ -29557,6 +30032,8 @@ function roadmapIcon(def, locked){
   vmgMigrateV2();
   vmgFetchCloudBank(false);
   vmgInitEventListeners();
+  vmgVoiceInit();
+  vmgRuleInit();
   vmgRefreshAdminStatus();
   vmgRefreshAdminTable();
 
@@ -29812,6 +30289,14 @@ function roadmapIcon(def, locked){
     if(apDirty && !confirm('Bạn có thay đổi chưa lưu cho hồ sơ hiện tại.\nChuyển hồ sơ sẽ BỎ các thay đổi này. Tiếp tục?')) return;
     if(!confirm('Chuyển sang hồ sơ "' + userLabel(code) + '"?\n\nTrang sẽ tải lại và lấy toàn bộ dữ liệu của hồ sơ này từ đám mây. Cài đặt đã lưu của hồ sơ hiện tại vẫn được giữ.')) return;
     switchToUser(code, userNameOf(code));
+  });
+  document.getElementById('ap-body').addEventListener('click', function(e){var b=e.target.closest('[data-ap-jump]');if(b)apSelectTab(b.getAttribute('data-ap-jump'),true);});
+  document.getElementById('vmg-footer-save').addEventListener('click',function(){
+    if(authRole!=='admin'&&!isAdmin)return;
+    document.getElementById('btn-vbank-save-cfg').click();
+    var err=document.getElementById('vmg-rule-error');
+    if(err&&err.textContent)err.scrollIntoView({block:'center'});
+    else if(document.getElementById('vbank-cfg-saved-msg').style.display==='inline')triggerToast('okay','✓ Đã lưu thông số Thử thách hàng ngày');
   });
   document.getElementById('ap-tabs').addEventListener('click', function(e){ var b = e.target.closest('[data-ap]'); if(b) apSelectTab(b.getAttribute('data-ap'), false); });
   document.getElementById('ap-tabs').addEventListener('keydown', function(e){
@@ -31220,7 +31705,7 @@ function roadmapIcon(def, locked){
         + '<div class="battle-result'+(r.levels?' evolved':'')+'" style="margin-top:12px"><h3>🎉 Đã hiến '+r.count+' thẻ</h3>'
         + '<p class="battle-reward">📈 Tiến độ +'+fuseFmt2(r.v)+' OVR cho '+escHtml(t.name||'')+'</p>'
         + box
-        + '<div class="battle-up" style="max-width:260px;margin:10px 0 0 0;margin-left:auto;margin-right:auto"><div class="battle-up-bar"><i style="width:'+pct+'%"></i></div><div class="battle-up-txt">⚡ '+fuseFmt(r.energy)+'/'+cost+' → +'+(r.bonus+1)+' OVR</div></div></div>';
+        + '<div class="battle-up" style="max-width:260px;margin:10px 0 0 0;margin-left:auto;margin-right:auto"><div class="battle-up-bar"><i style="width:'+pct+'%"></i></div><div class="battle-up-txt"><span class="dt6-icon dt6-energy" aria-hidden="true"><span>⚡</span></span> '+fuseFmt(r.energy)+'/'+cost+' → +'+(r.bonus+1)+' OVR</div></div></div>';
       act.innerHTML = '<div class="modal-actions center"><button type="button" class="btn-gold" id="fuse-done">Xong</button></div>';
       document.getElementById('fuse-done').addEventListener('click', closeFuseModal);
       return;
@@ -32489,7 +32974,7 @@ function roadmapIcon(def, locked){
     if(cardEl && cardEl.animate) cardEl.animate([{ transform: 'none' }, { transform: 'translate(' + (lvx / lvl * 26) + 'px,' + (lvy / lvl * 26) + 'px) scale(1.1)', offset: .45 }, { transform: 'none' }], { duration: 520 / st.speed, easing: 'ease-in-out' });
     btRing(st, from.x, from.y, rar.c, 0);
     await w(420); if(!btAlive(st)) return;
-    btProjectile(st, from, to, el);
+    btProjectile(st, from, to, el, {side:ai,card:A.card,rarity:A.battle.rarity,crit:ev.crit,special:ev.special,code:c.activePsName,level:c.activePsLevel,ultimate:c.isUlt});
     await w(420); if(!btAlive(st)) return;
 
     var ec = (ELEMENT_COLORS[el] || ['#FFFFFF'])[0];
@@ -32599,7 +33084,7 @@ function roadmapIcon(def, locked){
     if(!r || r.none) return '';
     return '<div class="battle-up-wrap" style="margin:8px 0"><p class="hint-text">⚡ <b>+' + fuseFmt(r.gain) + '</b> Năng Lượng cho <b>' + escHtml(r.name || '') + '</b> · ' + (r.win ? 'thắng Boss' : 'chưa hạ Boss (vẫn có kinh nghiệm)') + (r.mvp && r.win ? ' · ⭐ MVP' : '') + ' · ' + wtStarsTxt(r.star) + ' (x' + (Math.round(r.mult * 100) / 100) + ' so với Đấu nhanh)</p>'
       + (r.levels ? '<p class="hint-text"><span class="t3-lvup">▲ +' + r.levels + ' OVR (' + r.oldOvr + ' ➜ ' + r.newOvr + ')</span></p>' : '')
-      + (r.cost ? '<div class="battle-up"><div class="battle-up-bar"><i style="width:' + r.pct + '%"></i></div><div class="battle-up-txt">⚡ ' + fuseFmt(r.en || 0) + '/' + r.cost + ' → +' + ((r.bonus || 0) + 1) + ' OVR</div></div>' : '') + '</div>';
+      + (r.cost ? '<div class="battle-up"><div class="battle-up-bar"><i style="width:' + r.pct + '%"></i></div><div class="battle-up-txt"><span class="dt6-icon dt6-energy" aria-hidden="true"><span>⚡</span></span> ' + fuseFmt(r.en || 0) + '/' + r.cost + ' → +' + ((r.bonus || 0) + 1) + ' OVR</div></div>' : '') + '</div>';
   }
   function wtbaResult(W){
     var st = W.st, b = W.b, win = b.winner === 0, room = W.room, f = W.f, tries = wtbTries(room), left = tries - W.att, got = wtClaimLv(room.ws, wtStarOf(room));
@@ -39743,56 +40228,24 @@ function roadmapIcon(def, locked){
     var none = sEl('team-card-none'); if(none) none.hidden = !teamCardPick;
   }
   /* ---- Biểu tượng "Thêm vào Màn hình chính" (iPhone/iPad) = ảnh thẻ đại diện của hồ sơ đang đăng nhập ----
-     iOS đọc <link rel="apple-touch-icon"> đúng lúc bấm "Thêm vào Màn hình chính", nên trang tự vẽ ảnh vuông 180×180 (nền màu đội + nền thẻ + ảnh cầu thủ)
-     rồi gắn vào thẻ này. Đổi thẻ đại diện sau đó thì phải xóa biểu tượng cũ và thêm lại. Chưa chọn thẻ → biểu tượng mặc định (màu đội + icon đội, hoặc ⚽). */
+     iOS đọc link ảnh đại diện online khi bấm "Thêm vào Màn hình chính". Đổi thẻ đại diện sau đó thì có thể phải thêm lại biểu tượng. */
   var homeIconSig = '';
   function homeIconLink(){
     var l = document.getElementById('dbcd-touch-icon');
     if(!l){ l = document.createElement('link'); l.id = 'dbcd-touch-icon'; l.rel = 'apple-touch-icon'; l.setAttribute('sizes', '180x180'); document.head.appendChild(l); }
     return l;
   }
-  function homeIconImg(file){
-    return new Promise(function(res){
-      var src = file ? cdnUrl(file) : ''; if(!src){ res(null); return; }
-      var im = new Image(); im.crossOrigin = 'anonymous';
-      im.onload = function(){ res(im); }; im.onerror = function(){ res(null); };
-      im.src = src;
-    });
-  }
-  function homeIconDraw(p, team){
-    var S = 180, c = document.createElement('canvas'); c.width = c.height = S;
-    var g = c.getContext('2d'), grad = g.createLinearGradient(0, 0, S, S);
-    grad.addColorStop(0, team.color); grad.addColorStop(1, '#0F172A');
-    g.fillStyle = grad; g.fillRect(0, 0, S, S);
-    return Promise.all([homeIconImg(p && p.background), homeIconImg(p && p.image)]).then(function(im){
-      var bg = im[0], fg = im[1], ok = false;
-      if(bg){ var k = Math.max(S / bg.width, S / bg.height), w = bg.width * k, h = bg.height * k; g.drawImage(bg, (S - w) / 2, (S - h) / 2, w, h); }
-      if(fg){
-        var full = p && /^bg_/.test(p.image || '');
-        var k2 = full ? Math.max(S / fg.width, S / fg.height) : (S * 1.12) / fg.width, w2 = fg.width * k2, h2 = fg.height * k2;
-        g.drawImage(fg, (S - w2) / 2, full ? (S - h2) / 2 : S * 0.02, w2, h2); ok = true;
-      }
-      if(!ok){   // không có ảnh thẻ: vẽ icon đội (hoặc ⚽) ở giữa
-        g.font = '104px "Apple Color Emoji","Segoe UI Emoji",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-        g.fillText(team.icon || '⚽', S / 2, S / 2 + 8);
-      }
-      try{ return {url:c.toDataURL('image/png'), ok:ok || !p}; }catch(e){ return null; }   // canvas bị chặn (ảnh không cho đọc) → bỏ qua
-    });
-  }
+  /* V5: biểu tượng màn hình chính trỏ thẳng đến ảnh đại diện online. */
   function homeIconRefresh(){
-    var cur = teamCurCard(), t = teamGet(), key = 'dbcd_homeicon:' + syncId;
-    var cached = null; try{ cached = JSON.parse(localStorage.getItem(key) || 'null'); }catch(e){}
-    if(!userDirectory[syncId]){ if(cached && cached.url) homeIconLink().href = cached.url; return; }   // chưa biết thẻ đại diện: dùng bản đã lưu lần trước
-    if(cur && !PLAYER_DB_BY_ID[cur.id]) return;   // CSDL cầu thủ chưa tải xong, sẽ thử lại
-    var sig = (cur ? cur.id : '') + '|' + (cur ? t.color : t.color + t.icon);
-    if(sig === homeIconSig) return;
-    homeIconSig = sig;
-    if(cached && cached.sig === sig && cached.url){ homeIconLink().href = cached.url; return; }
-    homeIconDraw(cur ? PLAYER_DB_BY_ID[cur.id] : null, t).then(function(r){
-      if(!r){ homeIconSig = ''; return; }
-      homeIconLink().href = r.url;
-      if(r.ok){ try{ localStorage.setItem(key, JSON.stringify({sig:sig, url:r.url})); }catch(e){} } else homeIconSig = '';
-    }).catch(function(){ homeIconSig = ''; });
+    var cur = teamCurCard(), key = 'dbcd_homeicon:' + syncId;
+    try{localStorage.removeItem(key);}catch(e){}
+    if(cur && !PLAYER_DB_BY_ID[cur.id]) return;
+    var p=cur ? PLAYER_DB_BY_ID[cur.id] : null;
+    var url=p && (cdnUrl(p.image) || cdnUrl(p.background));
+    if(!/^https?:\/\//i.test(url || '')) url=window.DT2.asset('nav_shoot') || window.DT2.candidates('nav_shoot')[0];
+    if(!url || url===homeIconSig) return;
+    homeIconSig=url;
+    homeIconLink().href=url;
   }
   [1500, 5000, 12000].forEach(function(ms){ setTimeout(function(){ try{ homeIconRefresh(); }catch(e){} }, ms); });
 
@@ -39956,9 +40409,9 @@ function roadmapIcon(def, locked){
      • ⚙️ Cài đặt -> Hình nền: đổi mỗi menu / chỉ mỗi lần mở app / tắt. */
   var BG_BASE = 'https://res.cloudinary.com/tgvj8prc/image/upload/';
   var BG_COUNT = 61;
-  var BG_LAST_KEY = 'dbcd_bg_last';
-  var BG_DECK_KEY = 'dbcd_bg_deck';
-  var bgZ = 1, bgBusyUntil = 0, bgDefer = 0, bgCur = 0, bgFront = -1, bgToken = 0, bgBad = {}, bgNextIdx = 0, bgHiddenAt = 0, bgLastTab = null;
+  var BG_LAST_KEY = 'dbcd_bg_last_v4';
+  var BG_DECK_KEY = 'dbcd_bg_deck_v4';
+  var bgBusyUntil = 0, bgDefer = 0, bgCur = 0, bgFront = -1, bgToken = 0, bgBad = {}, bgHiddenAt = 0, bgLastTab = null;
   function bgMode(){ var f = window.appGetSettings, st = f ? f() : null; return (st && st.bgMode) || 'tab'; }
   function bgWidth(){
     var w = (window.innerWidth || 400) * Math.min(2, window.devicePixelRatio || 1);
@@ -39967,12 +40420,13 @@ function roadmapIcon(def, locked){
   function bgUrls(i){
     var f = 'hinhnen' + (i < 10 ? '0' : '') + i + '.jpg';
     var w = bgWidth();
+    // Chỉ dùng bộ 61 ảnh Cloudinary của người dùng; không dùng stadium_* nhúng sẵn.
     return [
-      BG_BASE + 'f_auto,q_auto,w_' + w + ',c_limit/v1793679520/' + f,
       BG_BASE + 'f_auto,q_auto,w_' + w + ',c_limit/v1793677833/' + f,
-      BG_BASE + 'f_auto,q_auto,w_' + w + ',c_limit/v1793068189/' + f,
-      BG_BASE + 'v1793679520/' + f,
       BG_BASE + 'v1793677833/' + f,
+      BG_BASE + 'f_auto,q_auto,w_' + w + ',c_limit/v1793679520/' + f,
+      BG_BASE + 'v1793679520/' + f,
+      BG_BASE + 'f_auto,q_auto,w_' + w + ',c_limit/v1793068189/' + f,
       BG_BASE + 'v1793068189/' + f,
       BG_BASE + f
     ];
@@ -40015,13 +40469,14 @@ function roadmapIcon(def, locked){
       }
       deck = all;
     }
-    var pick = deck.shift();
+    // Chỉ lấy ảnh ra khỏi bộ bài sau khi đã hiển thị thành công. Tải trước không làm mất lượt.
     bgSaveDeck(deck);
-    return pick || 0;
+    return deck[0] || 0;
   }
   function bgApplyMode(){
     var st = document.getElementById('bg-stage');
     if(st) st.style.display = (bgMode() === 'off') ? 'none' : '';
+    if(bgMode() === 'off'){ ++bgToken; clearTimeout(bgDefer); }
   }
   function bgChange(first, tries){
     if(bgMode() === 'off'){ bgApplyMode(); return; }
@@ -40034,12 +40489,12 @@ function roadmapIcon(def, locked){
       var last = 0; try{ last = parseInt(localStorage.getItem(BG_LAST_KEY), 10) || 0; }catch(e){}
       idx = bgPick(last);
     } else {
-      idx = (bgNextIdx && bgNextIdx !== bgCur && !bgBad[bgNextIdx]) ? bgNextIdx : bgPick(bgCur);
+      idx = bgPick(bgCur);
     }
     if(!idx) return;
     var my = ++bgToken;
     bgLoad(idx, function(url){
-      if(my !== bgToken) return;                       // đã có yêu cầu đổi ảnh mới hơn
+      if(my !== bgToken || bgMode() === 'off') return; // đã có yêu cầu đổi ảnh mới hơn hoặc đã tắt nền
       if(!url){ bgBad[idx] = 1; if(tries < 3) bgChange(first, tries + 1); return; }
       var layers = [document.getElementById('bg-a'), document.getElementById('bg-b')];
       if(!layers[0] || !layers[1]) return;
@@ -40049,16 +40504,24 @@ function roadmapIcon(def, locked){
       nextL.style.transition = 'none';
       nextL.classList.remove('on');
       nextL.style.backgroundImage = 'url("' + url + '")';
-      nextL.style.zIndex = String(++bgZ);
+      var oldL = layers[(bgFront + 1) % 2];
+      oldL.style.zIndex = '1';
+      nextL.style.zIndex = '2';
       void nextL.offsetWidth;
       nextL.style.transition = '';
       nextL.classList.add('on');
-      bgBusyUntil = Date.now() + 1150;                 // lớp cũ vẫn nằm dưới ở độ đậm 100% nên không bị hở nền giữa chừng
+      bgBusyUntil = Date.now() + 1250;                 // lớp cũ vẫn nằm dưới ở độ đậm 100% nên không bị hở nền giữa chừng
       bgCur = idx;
+      bgSaveDeck(bgGetDeck().filter(function(n){ return n !== idx; }));
       try{ localStorage.setItem(BG_LAST_KEY, String(idx)); }catch(e){}
-      setTimeout(function(){                           // tải trước ảnh kế tiếp để lần đổi sau hiện ngay
-        bgNextIdx = bgPick(bgCur);
-        if(bgNextIdx) bgLoad(bgNextIdx, function(u){ if(!u) bgBad[bgNextIdx] = 1; });
+      setTimeout(function(){
+        if(layers[bgFront] !== nextL) return;
+        oldL.classList.remove('on'); // Dừng animation của lớp đã bị che.
+      }, 1250);
+      setTimeout(function(){
+        if(my !== bgToken || bgMode() === 'off' || document.hidden) return;
+        var peek = bgPick(bgCur);
+        if(peek) bgLoad(peek, function(u){ if(!u) bgBad[peek] = 1; });
       }, 1500);
     });
   }
@@ -40124,4 +40587,108 @@ function roadmapIcon(def, locked){
 })();
 </script>
 
+<style id="dt6-cloudinary-ui">
+/* V6 | single-layer Cloudinary icons. Only icon slots; no global emoji replacement. */
+.dt6-icon{display:inline-flex;vertical-align:-.19em;align-items:center;justify-content:center;flex:none;width:1.2em;height:1.2em;line-height:1; background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important;}
+.task-card-pts .dt6-icon{width:16px;height:16px;}
+/* Keep all numeric dice values visible. Use the illustration as a separate small emblem. */
+.bt-die-wrap::before{left:-9px;top:-9px;width:27px;height:27px;}
+/* A transparent PNG has its own silhouette; do not crop off elemental glow. */
+.pump-ball-img{border-radius:0!important;background-size:contain!important;}
+.dt2-shot .dt2-trail{background-size:contain!important;inset:-45% -8%;}
+.dt2-shot .dt2-core{background-size:contain!important;}
+
+html.dt-ready-nav_week .tab-bar #tabBtn-week .tab-ico{font-size:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-nav-week)!important;background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important;}
+html.dt-missing-nav_week .tab-bar #tabBtn-week .tab-ico{background-image:none!important;font-size:22px!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;}
+html.dt-ready-nav_week .tab-bar #tabBtn-week .tab-ico > svg,html.dt-ready-nav_week .tab-bar #tabBtn-week .tab-ico > img,html.dt-ready-nav_week .tab-bar #tabBtn-week .tab-ico > .emoji,html.dt-ready-nav_week .tab-bar #tabBtn-week .tab-ico > .legacy-icon{display:none!important;}
+html.dt-ready-nav_skills .tab-bar #tabBtn-skills .tab-ico{font-size:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-nav-skills)!important;background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important;}
+html.dt-missing-nav_skills .tab-bar #tabBtn-skills .tab-ico{background-image:none!important;font-size:22px!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;}
+html.dt-ready-nav_skills .tab-bar #tabBtn-skills .tab-ico > svg,html.dt-ready-nav_skills .tab-bar #tabBtn-skills .tab-ico > img,html.dt-ready-nav_skills .tab-bar #tabBtn-skills .tab-ico > .emoji,html.dt-ready-nav_skills .tab-bar #tabBtn-skills .tab-ico > .legacy-icon{display:none!important;}
+html.dt-ready-nav_shoot .tab-bar #tabBtn-shoot .tab-ico{font-size:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-nav-shoot)!important;background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important;}
+html.dt-missing-nav_shoot .tab-bar #tabBtn-shoot .tab-ico{background-image:none!important;font-size:22px!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;}
+html.dt-ready-nav_shoot .tab-bar #tabBtn-shoot .tab-ico > svg,html.dt-ready-nav_shoot .tab-bar #tabBtn-shoot .tab-ico > img,html.dt-ready-nav_shoot .tab-bar #tabBtn-shoot .tab-ico > .emoji,html.dt-ready-nav_shoot .tab-bar #tabBtn-shoot .tab-ico > .legacy-icon{display:none!important;}
+html.dt-ready-nav_squad .tab-bar #tabBtn-squad .tab-ico{font-size:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-nav-squad)!important;background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important;}
+html.dt-missing-nav_squad .tab-bar #tabBtn-squad .tab-ico{background-image:none!important;font-size:22px!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;}
+html.dt-ready-nav_squad .tab-bar #tabBtn-squad .tab-ico > svg,html.dt-ready-nav_squad .tab-bar #tabBtn-squad .tab-ico > img,html.dt-ready-nav_squad .tab-bar #tabBtn-squad .tab-ico > .emoji,html.dt-ready-nav_squad .tab-bar #tabBtn-squad .tab-ico > .legacy-icon{display:none!important;}
+html.dt-ready-nav_battle .tab-bar #tabBtn-battle .tab-ico{font-size:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-nav-battle)!important;background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important;}
+html.dt-missing-nav_battle .tab-bar #tabBtn-battle .tab-ico{background-image:none!important;font-size:22px!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;}
+html.dt-ready-nav_battle .tab-bar #tabBtn-battle .tab-ico > svg,html.dt-ready-nav_battle .tab-bar #tabBtn-battle .tab-ico > img,html.dt-ready-nav_battle .tab-bar #tabBtn-battle .tab-ico > .emoji,html.dt-ready-nav_battle .tab-bar #tabBtn-battle .tab-ico > .legacy-icon{display:none!important;}
+html.dt-ready-nav_badges .tab-bar #tabBtn-badges .tab-ico{font-size:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-nav-badges)!important;background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important;}
+html.dt-missing-nav_badges .tab-bar #tabBtn-badges .tab-ico{background-image:none!important;font-size:22px!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;}
+html.dt-ready-nav_badges .tab-bar #tabBtn-badges .tab-ico > svg,html.dt-ready-nav_badges .tab-bar #tabBtn-badges .tab-ico > img,html.dt-ready-nav_badges .tab-bar #tabBtn-badges .tab-ico > .emoji,html.dt-ready-nav_badges .tab-bar #tabBtn-badges .tab-ico > .legacy-icon{display:none!important;}
+html.dt-ready-admin #btn-admin-console,html.dt-ready-admin #admin-toggle-btn.is-admin,html.dt-ready-admin #aptab-system .ap-tab-ico{font-size:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-admin)!important;background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important;}
+html.dt-missing-admin #btn-admin-console,html.dt-missing-admin #admin-toggle-btn.is-admin,html.dt-missing-admin #aptab-system .ap-tab-ico{background-image:none!important;font-size:17px!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;}
+html.dt-ready-admin #btn-admin-console > svg,html.dt-ready-admin #btn-admin-console > img,html.dt-ready-admin #btn-admin-console > .emoji,html.dt-ready-admin #btn-admin-console > .legacy-icon,html.dt-ready-admin #admin-toggle-btn.is-admin > svg,html.dt-ready-admin #admin-toggle-btn.is-admin > img,html.dt-ready-admin #admin-toggle-btn.is-admin > .emoji,html.dt-ready-admin #admin-toggle-btn.is-admin > .legacy-icon,html.dt-ready-admin #aptab-system .ap-tab-ico > svg,html.dt-ready-admin #aptab-system .ap-tab-ico > img,html.dt-ready-admin #aptab-system .ap-tab-ico > .emoji,html.dt-ready-admin #aptab-system .ap-tab-ico > .legacy-icon{display:none!important;}
+html.dt-ready-settings #btn-settings,html.dt-ready-settings #ap-account{font-size:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-settings)!important;background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important;}
+html.dt-missing-settings #btn-settings,html.dt-missing-settings #ap-account{background-image:none!important;font-size:17px!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;}
+html.dt-ready-settings #btn-settings > svg,html.dt-ready-settings #btn-settings > img,html.dt-ready-settings #btn-settings > .emoji,html.dt-ready-settings #btn-settings > .legacy-icon,html.dt-ready-settings #ap-account > svg,html.dt-ready-settings #ap-account > img,html.dt-ready-settings #ap-account > .emoji,html.dt-ready-settings #ap-account > .legacy-icon{display:none!important;}
+html.dt-ready-lock #admin-toggle-btn:not(.is-admin),html.dt-ready-lock .cab-lock,html.dt-ready-lock .ds-gift.is-locked-gift .ds-gift-ico,html.dt-ready-lock .task-card.is-locked:not(.is-done) .task-card-check,html.dt-ready-lock .cm-badge.lock{font-size:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-lock)!important;background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important;}
+html.dt-missing-lock #admin-toggle-btn:not(.is-admin),html.dt-missing-lock .cab-lock,html.dt-missing-lock .ds-gift.is-locked-gift .ds-gift-ico,html.dt-missing-lock .task-card.is-locked:not(.is-done) .task-card-check,html.dt-missing-lock .cm-badge.lock{background-image:none!important;font-size:16px!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;}
+html.dt-ready-lock #admin-toggle-btn:not(.is-admin) > svg,html.dt-ready-lock #admin-toggle-btn:not(.is-admin) > img,html.dt-ready-lock #admin-toggle-btn:not(.is-admin) > .emoji,html.dt-ready-lock #admin-toggle-btn:not(.is-admin) > .legacy-icon,html.dt-ready-lock .cab-lock > svg,html.dt-ready-lock .cab-lock > img,html.dt-ready-lock .cab-lock > .emoji,html.dt-ready-lock .cab-lock > .legacy-icon,html.dt-ready-lock .ds-gift.is-locked-gift .ds-gift-ico > svg,html.dt-ready-lock .ds-gift.is-locked-gift .ds-gift-ico > img,html.dt-ready-lock .ds-gift.is-locked-gift .ds-gift-ico > .emoji,html.dt-ready-lock .ds-gift.is-locked-gift .ds-gift-ico > .legacy-icon,html.dt-ready-lock .task-card.is-locked:not(.is-done) .task-card-check > svg,html.dt-ready-lock .task-card.is-locked:not(.is-done) .task-card-check > img,html.dt-ready-lock .task-card.is-locked:not(.is-done) .task-card-check > .emoji,html.dt-ready-lock .task-card.is-locked:not(.is-done) .task-card-check > .legacy-icon,html.dt-ready-lock .cm-badge.lock > svg,html.dt-ready-lock .cm-badge.lock > img,html.dt-ready-lock .cm-badge.lock > .emoji,html.dt-ready-lock .cm-badge.lock > .legacy-icon{display:none!important;}
+html.dt-ready-gift .ds-gift:not(.is-claimed):not(.is-locked-gift) .ds-gift-ico,html.dt-ready-gift .wheel-hub,html.dt-ready-gift .cm-frag-icon,html.dt-ready-gift #aptab-rewards .ap-tab-ico{font-size:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-gift)!important;background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important;}
+html.dt-missing-gift .ds-gift:not(.is-claimed):not(.is-locked-gift) .ds-gift-ico,html.dt-missing-gift .wheel-hub,html.dt-missing-gift .cm-frag-icon,html.dt-missing-gift #aptab-rewards .ap-tab-ico{background-image:none!important;font-size:22px!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;}
+html.dt-ready-gift .ds-gift:not(.is-claimed):not(.is-locked-gift) .ds-gift-ico > svg,html.dt-ready-gift .ds-gift:not(.is-claimed):not(.is-locked-gift) .ds-gift-ico > img,html.dt-ready-gift .ds-gift:not(.is-claimed):not(.is-locked-gift) .ds-gift-ico > .emoji,html.dt-ready-gift .ds-gift:not(.is-claimed):not(.is-locked-gift) .ds-gift-ico > .legacy-icon,html.dt-ready-gift .wheel-hub > svg,html.dt-ready-gift .wheel-hub > img,html.dt-ready-gift .wheel-hub > .emoji,html.dt-ready-gift .wheel-hub > .legacy-icon,html.dt-ready-gift .cm-frag-icon > svg,html.dt-ready-gift .cm-frag-icon > img,html.dt-ready-gift .cm-frag-icon > .emoji,html.dt-ready-gift .cm-frag-icon > .legacy-icon,html.dt-ready-gift #aptab-rewards .ap-tab-ico > svg,html.dt-ready-gift #aptab-rewards .ap-tab-ico > img,html.dt-ready-gift #aptab-rewards .ap-tab-ico > .emoji,html.dt-ready-gift #aptab-rewards .ap-tab-ico > .legacy-icon{display:none!important;}
+html.dt-ready-check .ds-gift.is-claimed .ds-gift-ico,html.dt-ready-check .task-card.is-done .task-card-check,html.dt-ready-check .ds-ms.is-reached .ds-ms-ico,html.dt-ready-check .cm-badge.done{font-size:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-check)!important;background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important;}
+html.dt-missing-check .ds-gift.is-claimed .ds-gift-ico,html.dt-missing-check .task-card.is-done .task-card-check,html.dt-missing-check .ds-ms.is-reached .ds-ms-ico,html.dt-missing-check .cm-badge.done{background-image:none!important;font-size:16px!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;}
+html.dt-ready-check .ds-gift.is-claimed .ds-gift-ico > svg,html.dt-ready-check .ds-gift.is-claimed .ds-gift-ico > img,html.dt-ready-check .ds-gift.is-claimed .ds-gift-ico > .emoji,html.dt-ready-check .ds-gift.is-claimed .ds-gift-ico > .legacy-icon,html.dt-ready-check .task-card.is-done .task-card-check > svg,html.dt-ready-check .task-card.is-done .task-card-check > img,html.dt-ready-check .task-card.is-done .task-card-check > .emoji,html.dt-ready-check .task-card.is-done .task-card-check > .legacy-icon,html.dt-ready-check .ds-ms.is-reached .ds-ms-ico > svg,html.dt-ready-check .ds-ms.is-reached .ds-ms-ico > img,html.dt-ready-check .ds-ms.is-reached .ds-ms-ico > .emoji,html.dt-ready-check .ds-ms.is-reached .ds-ms-ico > .legacy-icon,html.dt-ready-check .cm-badge.done > svg,html.dt-ready-check .cm-badge.done > img,html.dt-ready-check .cm-badge.done > .emoji,html.dt-ready-check .cm-badge.done > .legacy-icon{display:none!important;}
+html.dt-ready-nav_badges #month-power-badge>i,html.dt-ready-nav_badges .vmg-ec-ico,html.dt-ready-nav_badges .ds-badge.tier-perfect{font-size:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-nav-badges)!important;background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important;}
+html.dt-missing-nav_badges #month-power-badge>i,html.dt-missing-nav_badges .vmg-ec-ico,html.dt-missing-nav_badges .ds-badge.tier-perfect{background-image:none!important;font-size:22px!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;}
+html.dt-ready-nav_badges #month-power-badge>i > svg,html.dt-ready-nav_badges #month-power-badge>i > img,html.dt-ready-nav_badges #month-power-badge>i > .emoji,html.dt-ready-nav_badges #month-power-badge>i > .legacy-icon,html.dt-ready-nav_badges .vmg-ec-ico > svg,html.dt-ready-nav_badges .vmg-ec-ico > img,html.dt-ready-nav_badges .vmg-ec-ico > .emoji,html.dt-ready-nav_badges .vmg-ec-ico > .legacy-icon,html.dt-ready-nav_badges .ds-badge.tier-perfect > svg,html.dt-ready-nav_badges .ds-badge.tier-perfect > img,html.dt-ready-nav_badges .ds-badge.tier-perfect > .emoji,html.dt-ready-nav_badges .ds-badge.tier-perfect > .legacy-icon{display:none!important;}
+html.dt-ready-nav_skills .skill-room-ico{font-size:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-nav-skills)!important;background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important;}
+html.dt-missing-nav_skills .skill-room-ico{background-image:none!important;font-size:24px!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;}
+html.dt-ready-nav_skills .skill-room-ico > svg,html.dt-ready-nav_skills .skill-room-ico > img,html.dt-ready-nav_skills .skill-room-ico > .emoji,html.dt-ready-nav_skills .skill-room-ico > .legacy-icon{display:none!important;}
+html.dt-ready-nav_week #aptab-tasks .ap-tab-ico{font-size:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-nav-week)!important;background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important;}
+html.dt-missing-nav_week #aptab-tasks .ap-tab-ico{background-image:none!important;font-size:17px!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;}
+html.dt-ready-nav_week #aptab-tasks .ap-tab-ico > svg,html.dt-ready-nav_week #aptab-tasks .ap-tab-ico > img,html.dt-ready-nav_week #aptab-tasks .ap-tab-ico > .emoji,html.dt-ready-nav_week #aptab-tasks .ap-tab-ico > .legacy-icon{display:none!important;}
+html.dt-ready-nav_battle #aptab-battle .ap-tab-ico{font-size:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-nav-battle)!important;background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important;}
+html.dt-missing-nav_battle #aptab-battle .ap-tab-ico{background-image:none!important;font-size:17px!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;}
+html.dt-ready-nav_battle #aptab-battle .ap-tab-ico > svg,html.dt-ready-nav_battle #aptab-battle .ap-tab-ico > img,html.dt-ready-nav_battle #aptab-battle .ap-tab-ico > .emoji,html.dt-ready-nav_battle #aptab-battle .ap-tab-ico > .legacy-icon{display:none!important;}
+html.dt-ready-nav_shoot .ds-badge.tier-low{font-size:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-nav-shoot)!important;background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important;}
+html.dt-missing-nav_shoot .ds-badge.tier-low{background-image:none!important;font-size:24px!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;}
+html.dt-ready-nav_shoot .ds-badge.tier-low > svg,html.dt-ready-nav_shoot .ds-badge.tier-low > img,html.dt-ready-nav_shoot .ds-badge.tier-low > .emoji,html.dt-ready-nav_shoot .ds-badge.tier-low > .legacy-icon{display:none!important;}
+html.dt-ready-ball_classic .ds-badge.tier-great,html.dt-ready-ball_classic .ball-emoji,html.dt-ready-ball_classic #season-match .mx-br{font-size:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-ball-classic)!important;background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important;}
+html.dt-missing-ball_classic .ds-badge.tier-great,html.dt-missing-ball_classic .ball-emoji,html.dt-missing-ball_classic #season-match .mx-br{background-image:none!important;font-size:20px!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;}
+html.dt-ready-ball_classic .ds-badge.tier-great > svg,html.dt-ready-ball_classic .ds-badge.tier-great > img,html.dt-ready-ball_classic .ds-badge.tier-great > .emoji,html.dt-ready-ball_classic .ds-badge.tier-great > .legacy-icon,html.dt-ready-ball_classic .ball-emoji > svg,html.dt-ready-ball_classic .ball-emoji > img,html.dt-ready-ball_classic .ball-emoji > .emoji,html.dt-ready-ball_classic .ball-emoji > .legacy-icon,html.dt-ready-ball_classic #season-match .mx-br > svg,html.dt-ready-ball_classic #season-match .mx-br > img,html.dt-ready-ball_classic #season-match .mx-br > .emoji,html.dt-ready-ball_classic #season-match .mx-br > .legacy-icon{display:none!important;}
+html.dt-ready-fragment .m-bal-icon{font-size:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-fragment)!important;background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important;}
+html.dt-missing-fragment .m-bal-icon{background-image:none!important;font-size:20px!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;}
+html.dt-ready-fragment .m-bal-icon > svg,html.dt-ready-fragment .m-bal-icon > img,html.dt-ready-fragment .m-bal-icon > .emoji,html.dt-ready-fragment .m-bal-icon > .legacy-icon{display:none!important;}
+html.dt-ready-admin .dt6-admin{font-size:inherit!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-admin)!important;overflow:hidden;}
+html.dt-ready-check .dt6-check{font-size:inherit!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-check)!important;overflow:hidden;}
+html.dt-ready-coin .dt6-coin{font-size:inherit!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-coin)!important;overflow:hidden;}
+html.dt-ready-dice .dt6-dice{font-size:inherit!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-dice)!important;overflow:hidden;}
+html.dt-ready-energy .dt6-energy{font-size:inherit!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-energy)!important;overflow:hidden;}
+html.dt-ready-fragment .dt6-fragment{font-size:inherit!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-fragment)!important;overflow:hidden;}
+html.dt-ready-gift .dt6-gift{font-size:inherit!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-gift)!important;overflow:hidden;}
+html.dt-ready-lock .dt6-lock{font-size:inherit!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-lock)!important;overflow:hidden;}
+html.dt-ready-settings .dt6-settings{font-size:inherit!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-settings)!important;overflow:hidden;}
+html[class*="dt-ready-"] .dt6-icon{flex-shrink:0;}
+html.dt-ready-energy .dt6-energy>span{display:none!important;}
+html.dt-ready-fragment .dt6-fragment>span{display:none!important;}
+html.dt-ready-dice .dt6-dice>span{display:none!important;}
+html.dt-ready-gift .dt6-gift>span{display:none!important;}
+html.dt-ready-admin #btn-admin-console,html.dt-ready-settings #btn-settings,html.dt-ready-settings #ap-account,html.dt-ready-admin #admin-toggle-btn.is-admin,html.dt-ready-lock #admin-toggle-btn:not(.is-admin){background-size:76% 76%!important;min-width:44px;min-height:44px;}
+html.dt-ready-check .task-card.is-done .task-card-check,html.dt-ready-lock .task-card.is-locked:not(.is-done) .task-card-check{background-size:90% 90%!important;}
+html.dt-ready-check .chk input:checked + .chk-box::after{content:''!important;background:var(--dt-check) center/contain no-repeat!important;}
+html.dt-missing-check .chk input:checked + .chk-box::after{content:'✓'!important;}
+html.dt-ready-fragment .m-bal-icon,html.dt-ready-nav-week #aptab-tasks .ap-tab-ico{flex:none;}
+html.dt-ready-nav_week #aptab-tasks .ap-tab-ico,html.dt-ready-admin #aptab-system .ap-tab-ico,html.dt-ready-nav_battle #aptab-battle .ap-tab-ico,html.dt-ready-gift #aptab-rewards .ap-tab-ico,html.dt-ready-check .cm-badge.done,html.dt-ready-lock .cm-badge.lock{display:inline-block;width:24px;height:24px;}
+/* Retain special ball by PlayStyle in match (not overridden by classic icon rule). */
+html.dt-ready-ball_hoa #season-match .mx-ball.bl-fire .mx-br{background-image:var(--dt-ball-hoa)!important;}
+html.dt-ready-ball_thuy #season-match .mx-ball.bl-curve .mx-br,html.dt-ready-ball_thuy #season-match .mx-ball.bl-pass .mx-br{background-image:var(--dt-ball-thuy)!important;}
+html.dt-ready-ball_charge #season-match .mx-ball.bl-speed .mx-br{background-image:var(--dt-ball-charge)!important;}
+html.dt-ready-ball_gold #season-match .mx-ball.bl-goal .mx-br,html.dt-ready-ball_gold #season-match .mx-ball.bl-purple .mx-br{background-image:var(--dt-ball-gold)!important;}
+/* Element icon: one source only, hide fallback letters once loaded. */
+.dt-element-icon{display:inline-flex;min-width:0;min-height:0;}
+
+html.dt-ready-element_moc .dt-el-moc{font-size:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-element-moc)!important;}
+html.dt-ready-element_thuy .dt-el-thuy{font-size:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-element-thuy)!important;}
+html.dt-ready-element_hoa .dt-el-hoa{font-size:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-element-hoa)!important;}
+html.dt-ready-element_tho .dt-el-tho{font-size:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-element-tho)!important;}
+html.dt-ready-element_kim .dt-el-kim{font-size:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:var(--dt-element-kim)!important;}
+#season-match .mx-br{font-size:inherit!important;line-height:1;text-indent:0;overflow:hidden;}
+html.dt-ready-ball_classic #season-match .mx-br{font-size:inherit!important;text-indent:-9999px!important;}
+html.dt-missing-ball_classic #season-match .mx-br{text-indent:0!important;}
+/* Preserve user-defined task symbols; only existing assets are swapped, not arbitrary task icons. */
+
+</style>
 </body></html>
