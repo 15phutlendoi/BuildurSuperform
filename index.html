@@ -9978,23 +9978,23 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:max(16px,
 /* DREAM TEAM 2.0 | Chỉ cấu hình ảnh giao diện. Không đọc/ghi Firebase hay localStorage. */
 (function(){
   'use strict';
-  var files = {"nav_week":"nav_week.png","nav_skills":"nav_skills.png","nav_squad":"nav_squad.png","nav_battle":"nav_battle.png","nav_badges":"nav_badges.png","gift":"gift.png","coin":"coin.png","dice":"dice.png","settings":"settings.png","admin":"admin.png","fragment":"fragment.png","energy":"energy.png","lock":"lock.png","check":"check.png","ball_classic":"ball_classic.png","ball_charge":"ball_charge.png","ball_gold":"ball_gold.png","ball_moc":"ball_moc.png","ball_thuy":"ball_thuy.png","ball_hoa":"ball_hoa.png","ball_tho":"ball_tho.png","ball_kim":"ball_kim.png","nav_shoot":"nav_shoot.png","element_moc":"element_moc.png","trail_moc":"trail_moc.png","element_thuy":"element_thuy.png","trail_thuy":"trail_thuy.png","element_hoa":"element_hoa.png","trail_hoa":"trail_hoa.png","element_tho":"element_tho.png","trail_tho":"trail_tho.png","element_kim":"element_kim.png","trail_kim":"trail_kim.png","stadium_01":"stadium_01.webp","stadium_02":"stadium_02.webp","stadium_03":"stadium_03.webp","stadium_04":"stadium_04.webp","stadium_05":"stadium_05.webp","stadium_06":"stadium_06.webp","arena_01":"arena_01.webp","arena_02":"arena_02.webp","arena_03":"arena_03.webp","arena_04":"arena_04.webp","arena_05":"arena_05.webp","penalty_stadium":"penalty_stadium.webp"};
+  var files = {"nav_week":"nav_week.png","nav_skills":"nav_skills.png","nav_squad":"nav_squad.png","nav_battle":"nav_battle.png","nav_badges":"nav_badges.png","gift":"gift.png","coin":"coin.png","dice":"dice.png","settings":"settings.png","admin":"admin.png","fragment":"fragment.png","energy":"energy.png","lock":"lock.png","check":"check.png","ball_classic":"ball_classic.png","ball_charge":"ball_charge.png","ball_gold":"ball_gold.png","ball_moc":"ball_moc.png","ball_thuy":"ball_thuy.png","ball_hoa":"ball_hoa.png","ball_tho":"ball_tho.png","ball_kim":"ball_kim.png","nav_shoot":"nav_shoot.png","element_moc":"element_moc.png","trail_moc":"trail_moc.png","element_thuy":"element_thuy.png","trail_thuy":"trail_thuy.png","element_hoa":"element_hoa.png","trail_hoa":"trail_hoa.png","element_tho":"element_tho.png","trail_tho":"trail_tho.png","element_kim":"element_kim.png","trail_kim":"trail_kim.png","stadium_01":"stadium_01.webp","stadium_02":"stadium_02.webp","stadium_03":"stadium_03.webp","stadium_04":"stadium_04.webp","stadium_05":"stadium_05.webp","stadium_06":"stadium_06.webp","arena_01":"arena_01.webp","arena_02":"arena_02.webp","arena_03":"arena_03.webp","arena_04":"arena_04.webp","arena_05":"arena_05.webp","penalty_stadium":"penalty_stadium.webp","chest":"chest.png","fail":"fail.png","fx_impact":"fx_impact.png","fx_powerup":"fx_powerup.png","fx_sparkle":"fx_sparkle.png","fx_speed":"fx_speed.png","fx_vortex":"fx_vortex.png","heal":"heal.png","heart":"heart.png","potion":"potion.png","power":"power.png","refresh":"refresh.png","shield":"shield.png","speed":"speed.png","star":"star.png","streak":"streak.png","target":"target.png","ticket":"ticket.png","timer":"timer.png","training":"training.png","unlock":"unlock.png","upgrade":"upgrade.png","warning":"warning.png","vfx_normal_moc":"trail_moc.gif","vfx_advanced_moc":"Forest God Root Binding Animation.gif","vfx_normal_thuy":"trail_thuy.gif","vfx_advanced_thuy":"Water Dragon Attack VFX.gif","vfx_normal_hoa":"trail_hoa.gif","vfx_advanced_hoa":"Three-Headed Dragon Firestorm Animation.gif","vfx_normal_tho":"trail_tho.gif","vfx_advanced_tho":"Meteor Impact Animation.gif","vfx_normal_kim":"trail_kim.gif","vfx_advanced_kim":"Divine Blade Barrage Impact.gif","shoot_classic":"ball_classic.gif","shoot_charge":"ball_charge.gif","shoot_gold":"ball_gold.gif","shoot_energy":"Animated Soccer Energy Shot-3.gif"};
   /* V6: phiên bản mới của người dùng. Không nhúng ảnh. Chỉ đổi lớp hiển thị sau khi ảnh tải thành công. */
   var cloudBase = 'https://res.cloudinary.com/tgvj8prc/image/upload/';
-  var assetVersion = 'v1795749147';
+  var assetVersion = 'v1796019228';
   var root = document.documentElement, loaded = Object.create(null), failed = Object.create(null), decoded = Object.create(null);
-  var priority = ['nav_week','nav_skills','nav_shoot','nav_squad','nav_battle','nav_badges','admin','settings','gift','check','lock','energy','fragment','coin','dice','ball_classic','ball_charge','ball_gold'];
+  var priority = ['nav_week','nav_skills','nav_shoot','nav_squad','nav_battle','nav_badges','admin','settings','gift','check','lock','energy','fragment','coin','dice','shoot_classic','shoot_charge','shoot_gold','ball_classic','ball_charge','ball_gold'];
   function candidates(key){
     if(!Object.prototype.hasOwnProperty.call(files,key)) return [];
-    var file = files[key], isBg = /^(stadium_|arena_|penalty_stadium)/.test(key);
-    var width = isBg ? 1600 : /^trail_/.test(key) ? 640 : /^ball_/.test(key) ? 384 : 192;
-    var transform = 'f_auto,q_auto,w_'+width+',c_limit/';
-    return [cloudBase+transform+assetVersion+'/'+file, cloudBase+assetVersion+'/'+file,
-      cloudBase+transform+'v1795743920/'+file, cloudBase+'v1795743920/'+file, cloudBase+file]
-      .filter(function(u,i,a){return a.indexOf(u)===i;});
+    var file=files[key], isBg=/^(stadium_|arena_|penalty_stadium)/.test(key), isGif=/\.gif$/i.test(file);
+    var encoded=encodeURIComponent(file), underscored=encodeURIComponent(file.replace(/ /g,'_'));
+    var width=isBg?1600:/^trail_/.test(key)?640:/^ball_/.test(key)?384:/^element_/.test(key)?384:192;
+    var tf='f_auto,q_auto,w_'+width+',c_limit/', version=isBg?'v1795749147':assetVersion;
+    var urls=isGif?[cloudBase+version+'/'+underscored,cloudBase+underscored,cloudBase+version+'/'+encoded,cloudBase+encoded]:[cloudBase+tf+version+'/'+encoded,cloudBase+version+'/'+encoded,cloudBase+encoded,cloudBase+tf+'v1795749147/'+encoded,cloudBase+'v1795749147/'+encoded,cloudBase+'v1795743920/'+encoded];
+    return urls.filter(function(u,i,a){return a.indexOf(u)===i;});
   }
   function apply(key,url){root.style.setProperty('--dt-'+key.replace(/_/g,'-'),url ? 'url("'+url+'")' : 'none');}
-  var queue = priority.concat(Object.keys(files).filter(function(k){return priority.indexOf(k)<0 && !/^(stadium_|arena_|penalty_stadium)/.test(k);}));
+  var queue = priority.concat(Object.keys(files).filter(function(k){return priority.indexOf(k)<0 && !/^(stadium_|arena_|penalty_stadium|vfx_|shoot_energy)/.test(k);}));
   var active = 0, maxActive = 4;
   Object.keys(files).forEach(function(k){apply(k,'');root.classList.add('dt-missing-'+k);});
   function pump(){
@@ -10911,7 +10911,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
    Nhóm 2 (tải nền, không bắt chờ): ảnh nền Đấu Trường, toàn bộ thẻ trong kho, 7 file âm thanh.
    Đổi DBCD_ASSET_VER mỗi khi thay link ảnh/âm thanh để các máy tải lại. Tự bỏ qua nếu mất mạng hoặc bật tiết kiệm dữ liệu. */
 (function(){
-  var DBCD_ASSET_VER = '2026-11-27-cloudinary-online-v6', KEY = 'dbcd_asset_ver', MAXMS = 20000;
+  var DBCD_ASSET_VER = '2026-11-30-dreamteam-v10', KEY = 'dbcd_asset_ver', MAXMS = 20000;
   var CL = 'https://res.cloudinary.com/tgvj8prc/';
   var STATIC = [
     CL + 'image/upload/v1792032659/Top-Down_Soccer_Pitch_Diagram.png', CL + 'image/upload/v1792032506/Rain-Soaked_Soccer_Pitch_from_Above.png',
@@ -11587,6 +11587,21 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     <section class="ap-pane" id="appane-battle" role="tabpanel" aria-labelledby="aptab-battle" hidden>
       <div><h3 class="ap-pane-title">⚔️ Đấu Trường</h3><p class="ap-pane-desc">Câu hỏi trả lời khi đến lượt đánh và tỷ lệ các lĩnh vực.</p></div>
       <div class="ap-switch" data-apswitch></div>
+      <div class="ap-card" id="v10-vfx-admin">
+        <h4>🎬 Hiệu ứng chiến đấu V10 (VFX)</h4>
+        <p class="hint-text">Chỉ chỉnh phần trình diễn, không thay đổi uy lực, tỷ lệ chí mạng hoặc kỹ năng. Đòn nâng cao dùng GIF triệu hồi khi chí mạng, chiêu đặc biệt hoặc PlayStyle cấp Vàng/Tím thực sự kích hoạt.</p>
+        <div class="quiz-mix-grid">
+          <label>GIF ngũ hành<select id="v10-enabled"><option value="1">Bật</option><option value="0">Dùng hiệu ứng cũ</option></select></label>
+          <label>GIF đòn nâng cao<select id="v10-advanced"><option value="1">Bật</option><option value="0">Chỉ GIF thường</option></select></label>
+          <label>Tốc độ đòn thường (×)<input id="v10-normalSpeed" type="number" min="0.5" max="2" step="0.1" value="1"></label>
+          <label>Tốc độ đòn nâng cao (×)<input id="v10-advancedSpeed" type="number" min="0.5" max="2" step="0.1" value="0.8"></label>
+          <label>Kích thước đòn thường (×)<input id="v10-normalScale" type="number" min="0.65" max="1.4" step="0.05" value="1"></label>
+          <label>Kích thước đòn nâng cao (×)<input id="v10-advancedScale" type="number" min="0.9" max="1.9" step="0.05" value="1.45"></label>
+          <label>Rung sân khi ra đòn<select id="v10-shake"><option value="1">Bật</option><option value="0">Tắt</option></select></label>
+        </div>
+        <p class="hint-text">Mặc định điện ảnh: 0,8× cho đòn nâng cao, 1× cho đòn thường. Cài đặt theo hồ sơ đang quản lý.</p>
+        <button type="button" class="btn-gold" id="v10-save">Lưu cấu hình VFX</button>
+      </div>
       <div class="ap-card" data-save="1">
         <h4>🃏 Thẻ cầu thủ &amp; Hiệu ứng mở thẻ</h4>
     <label>⭐ Chỉ số Overall tối đa (Max OVR) kích hoạt Spotlight
@@ -13457,6 +13472,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
   if(typeof settings.maxOverall !== 'number' || settings.maxOverall<50 || settings.maxOverall>200) settings.maxOverall = 124;   // Chỉ số OVR tối đa kích hoạt Spotlight   // số trận Đấu Trường tối đa mỗi ngày
   if(['tab','visit','off'].indexOf(settings.bgMode) < 0) settings.bgMode = 'tab';   // hình nền: tab = đổi mỗi lần mở app và mỗi menu
   window.appGetSettings = function(){ return settings; };
+  document.documentElement.classList.toggle('v10-no-shake',!v10Cfg().shake);
   try{ if(window.appBgApplyMode) window.appBgApplyMode(); }catch(e){}   // màn hình đăng nhập đã chạy hình nền trước khi có cài đặt: áp lại chế độ "Tắt" nếu người dùng chọn   // để script điều hướng (hình nền) đọc được chế độ nền — 2 script nằm ở 2 phạm vi khác nhau
   if(typeof settings.quizEnabled !== 'boolean') settings.quizEnabled = true;   // bật câu hỏi lớp 3 trong Đấu Trường
   if(typeof settings.quizSeconds !== 'number' || settings.quizSeconds<5 || settings.quizSeconds>60) settings.quizSeconds = 15;
@@ -22230,7 +22246,7 @@ function roadmapIcon(def, locked){
   var BT_RARITY = { LIVE:{c:'#38BDF8', ic:'🔵', label:'Phổ Thông'}, ICON:{c:'#FBBF24', ic:'👑', label:'Huyền Thoại'}, SIG:{c:'#E2E8F0', ic:'✍️', label:'Chữ ký Siêu hiếm'}, RARE:{c:'#F59E0B', ic:'🌟', label:'Đặc biệt Hiếm'} };
   function btEl(id){ return document.getElementById(id); }
   function btAlive(st){ return battleState === st && !st.dead && !st.skipping; }
-  function btWake(st){ (st.waiters || []).slice().forEach(function(w){ clearTimeout(w.t); w.res(); }); st.waiters = []; if(st.quiz) st.quiz.abort(); if(st.pick) st.pick.abort(); }
+  function btWake(st){ if(st.v10Abort)st.v10Abort(); (st.waiters || []).slice().forEach(function(w){ clearTimeout(w.t); w.res(); }); st.waiters = []; if(st.quiz) st.quiz.abort(); if(st.pick) st.pick.abort(); }
   function bwait(st, ms){
     return new Promise(function(res){
       if(!st || st.dead || st.skipping){ res(); return; }
@@ -22281,7 +22297,7 @@ function roadmapIcon(def, locked){
                    {transform:'translate(-50%,-'+(rise || 46)+'px) scale(1)', opacity:0}], ms || 1150);
   }
   /* DT2: elemental presentation only. Preserve original attack timing and rules. */
-  function btProjectile(st, from, to, el, visual){
+  function btProjectileLegacy(st, from, to, el, visual){
     if(reducedMotion() || !btEl('bt-fx') || !from || !to) return;
     visual = visual || {};
     var key = /^(moc|thuy|hoa|tho|kim)$/.test(el) ? el : 'kim';
@@ -22338,6 +22354,113 @@ function roadmapIcon(def, locked){
       btAnim(st,impact,[{transform:'scale(.35)',opacity:.8},{transform:'scale(1.55)',opacity:0}],280,{delay:320/st.speed});
     }catch(err){ console.warn('DT2 visual fallback',err); }
   }
+  /* V10: deterministic GIF timeline. GIF bytes are fetched from Cloudinary; no embedded images. */
+  function v10DecodeGif(buffer){
+    var a=new Uint8Array(buffer),p=0,frames=[],total=0,gce={delay:100,trans:-1,dis:0};
+    function byte(){if(p>=a.length)throw Error('GIF truncated');return a[p++];}
+    function word(){var l=byte();return l+256*byte();}
+    function take(n){if(p+n>a.length)throw Error('GIF truncated');var v=a.subarray(p,p+n);p+=n;return v;}
+    function blocks(){var chunks=[],n,len=0;while((n=byte())){chunks.push(take(n));len+=n;}var out=new Uint8Array(len),o=0;chunks.forEach(function(c){out.set(c,o);o+=c.length;});return out;}
+    if(String.fromCharCode.apply(null,take(6)).slice(0,3)!=='GIF')throw Error('Not GIF');
+    var w=word(),h=word(),flags=byte();byte();byte();
+    if(!w||!h||w*h>1500000)throw Error('GIF dimensions');
+    var global=(flags&128)?take(3*(1<<((flags&7)+1))):null, canvas=new Uint8ClampedArray(w*h*4);
+    function lzw(data,min,count){
+      if(min<2||min>8)throw Error('GIF LZW size');
+      var clear=1<<min,end=clear+1,size=min+1,next=end+1,bit=0,old=-1,first=0,k=0;
+      var prefix=new Int16Array(4096),suffix=new Uint8Array(4096),stack=new Uint8Array(4097),out=new Uint8Array(count);
+      for(var j=0;j<clear;j++)suffix[j]=j;
+      while(bit+size<=data.length*8 && k<count){
+        var off=bit>>3, code=((data[off]|(data[off+1]<<8)|(data[off+2]<<16))>>(bit&7))&((1<<size)-1);bit+=size;
+        if(code===clear){size=min+1;next=end+1;old=-1;continue;}if(code===end)break;
+        if(code>next||code>=4096)throw Error('GIF LZW code');
+        var input=code,sp=0;if(code===next){if(old<0)throw Error('GIF LZW');stack[sp++]=first;code=old;}
+        while(code>=clear){if(code>=next||sp>=4096)throw Error('GIF LZW chain');stack[sp++]=suffix[code];code=prefix[code];}
+        first=suffix[code];stack[sp++]=first;while(sp&&k<count)out[k++]=stack[--sp];
+        if(old>=0&&next<4096){prefix[next]=old;suffix[next]=first;next++;if(next===(1<<size)&&size<12)size++;}old=input;
+      }
+      if(k!==count)throw Error('GIF incomplete frame');return out;
+    }
+    var previous=null;
+    while(p<a.length){var tag=byte();if(tag===59)break;
+      if(tag===33){var label=byte();if(label===249){if(byte()!==4)throw Error('GIF GCE');var f=byte(),d=word(),tr=byte();byte();gce={delay:d?Math.max(20,d*10):100,trans:(f&1)?tr:-1,dis:(f>>2)&7};}else blocks();continue;}
+      if(tag!==44)throw Error('GIF block '+tag);
+      if(previous){if(previous.dis===2){for(var y=previous.y;y<previous.y+previous.h;y++)canvas.fill(0,(y*w+previous.x)*4,(y*w+previous.x+previous.w)*4);}else if(previous.dis===3&&previous.saved)canvas.set(previous.saved);}
+      var x=word(),y0=word(),fw=word(),fh=word(),f2=byte(),pal=(f2&128)?take(3*(1<<((f2&7)+1))):global;
+      if(!pal||!fw||!fh||x+fw>w||y0+fh>h||frames.length>=100||((frames.length+1)*w*h*4)>100000000)throw Error('GIF frame limits');
+      var min=byte(),idx=lzw(blocks(),min,fw*fh),saved=gce.dis===3?canvas.slice():null,rows=[];
+      if(f2&64){[[0,8],[4,8],[2,4],[1,2]].forEach(function(v){for(var yy=v[0];yy<fh;yy+=v[1])rows.push(yy);});}else for(var yy=0;yy<fh;yy++)rows.push(yy);
+      for(var j=0;j<fh;j++)for(var i=0;i<fw;i++){var c=idx[j*fw+i];if(c===gce.trans)continue;var q=((y0+rows[j])*w+x+i)*4;canvas[q]=pal[c*3];canvas[q+1]=pal[c*3+1];canvas[q+2]=pal[c*3+2];canvas[q+3]=255;}
+      frames.push({rgba:canvas.slice(),start:total,delay:gce.delay});total+=gce.delay;previous={x:x,y:y0,w:fw,h:fh,dis:gce.dis,saved:saved};gce={delay:100,trans:-1,dis:0};
+    }
+    if(!frames.length)throw Error('GIF empty');return {w:w,h:h,frames:frames,total:total};
+  }
+  var V10_PHASES={moc:{normal:[2,7],advanced:[5,9]},thuy:{normal:[4,7],advanced:[6,11]},hoa:{normal:[4,8],advanced:[10,17]},tho:{normal:[4,8],advanced:[4,8]},kim:{normal:[4,8],advanced:[5,10]}};
+  var V10_NAMES={moc:'THẦN RỪNG TRÓI BUỘC',thuy:'HẢI LONG CÔNG PHÁ',hoa:'HỎA LONG TAM ĐẦU',tho:'THIÊN THẠCH CHẤN ĐỘNG',kim:'VẠN KIẾM GIÁNG LÂM'};
+  var v10Cache=new Map(),v10Pending=new Map(),v10Failed=Object.create(null);
+  function v10Cfg(){var v=settings.vfx10||{};function cl(n,d,l,h){n=Number(n);return Number.isFinite(n)&&n>0?Math.min(h,Math.max(l,n)):d;}return {enabled:v.enabled!==false,advanced:v.advanced!==false,shake:v.shake!==false,normalScale:cl(v.normalScale,1,0.65,1.4),advancedScale:cl(v.advancedScale,1.45,0.9,1.9),normalSpeed:cl(v.normalSpeed,1,.5,2),advancedSpeed:cl(v.advancedSpeed,.8,.5,2)};}
+  function v10Advanced(v,cfg){return cfg.advanced&&!v.miss&&!!(v.crit||v.special||v.ultimate||Number(v.level)>=2);}
+  function v10Get(key){
+    if(v10Failed[key]&&Date.now()-v10Failed[key]<60000)return Promise.resolve(null);
+    if(v10Cache.has(key)){var hit=v10Cache.get(key);v10Cache.delete(key);v10Cache.set(key,hit);return Promise.resolve(hit);}
+    if(v10Pending.has(key))return v10Pending.get(key);
+    var promise=(async function(){
+      var urls=window.DT2.candidates(key),deadline=Date.now()+3500;
+      for(var i=0;i<urls.length&&Date.now()<deadline;i++){
+        var ac=new AbortController(),timer=setTimeout(function(){ac.abort();},Math.min(1600,Math.max(1,deadline-Date.now())));
+        try{var r=await fetch(urls[i],{signal:ac.signal,mode:'cors',cache:'default'});if(!r.ok)continue;var bytes=await r.arrayBuffer();if(bytes.byteLength>12000000)continue;var gif=v10DecodeGif(bytes);v10Cache.set(key,gif);while(v10Cache.size>5)v10Cache.delete(v10Cache.keys().next().value);return gif;}catch(e){}finally{clearTimeout(timer);}
+      }v10Failed[key]=Date.now();return null;
+    })();v10Pending.set(key,promise);promise.finally(function(){v10Pending.delete(key);});return promise;
+  }
+  function v10Warm(side){if(reducedMotion()||!v10Cfg().enabled||!side||!side.battle)return;var k=side.battle.element;if(!V10_PHASES[k])return;v10Get('vfx_normal_'+k);if(v10Cfg().advanced)v10Get('vfx_advanced_'+k);}
+  function v10Wait(p,ms){return Promise.race([p,new Promise(function(resolve){setTimeout(function(){resolve(null);},ms);})]);}
+  // Resolve at the first impact frame. The returned done promise resolves at cleanup.
+  async function btProjectile(st,from,to,el,visual){
+    visual=visual||{};var cfg=v10Cfg();document.documentElement.classList.toggle('v10-no-shake',!cfg.shake);var key=V10_PHASES[el]?el:'kim',advanced=v10Advanced(visual,cfg),tier=advanced?'advanced':'normal';
+    var fallback={animated:false,done:Promise.resolve()};
+    if(!btAlive(st))return fallback;
+    if(reducedMotion()||!from||!to||!btEl('bt-fx')){await bwait(st,160);return fallback;}
+    var dest=Object.assign({},to);if(visual.miss){dest.y=Math.max(12,to.y-to.h*.6);dest.x+=(to.x-from.x)*.08;}
+    function legacy(){if(btAlive(st)){btRing(st,from.x,from.y,(ELEMENT_COLORS[key]||['#fff'])[0],0);btProjectileLegacy(st,from,dest,key,visual);}return bwait(st,500).then(function(){return fallback;});}
+    if(!cfg.enabled)return legacy();
+    var gif=await v10Wait(v10Get('vfx_'+tier+'_'+key),2100);if(!btAlive(st))return fallback;
+    if(!gif&&advanced){advanced=false;tier='normal';gif=await v10Wait(v10Get('vfx_normal_'+key),950);if(!btAlive(st))return fallback;}
+    var phase=V10_PHASES[key][tier];if(!gif||gif.frames.length<=phase[1])return legacy();
+    var layer=btEl('bt-fx'),node=btFx('','v10-vfx'),surface=document.createElement('canvas');node.appendChild(surface);node.setAttribute('aria-hidden','true');
+    surface.width=gif.w;surface.height=gif.h;var ctx=surface.getContext('2d');if(!ctx){node.remove();return legacy();}
+    var box=layer.getBoundingClientRect(),size=Math.min(box.width*.65,Math.max(78,Math.min(210,from.w*1.14))*(advanced?cfg.advancedScale:cfg.normalScale));
+    node.style.width=size+'px';node.style.height=size+'px';var dx=dest.x-from.x,dy=dest.y-from.y,flip=dx<0;
+    var angle=Math.atan2(dy,Math.abs(dx)||1)*180/Math.PI;angle=Math.max(-50,Math.min(50,angle));
+    var curve=/FINESSE|TRIVELA|CURVE|LONG_BALL|AERIAL|LOB/i.test(visual.code||'')?Math.min(24,Math.abs(dx)*.12):0;
+    if(/TRIVELA/i.test(visual.code||''))curve=-curve;
+    var launch=gif.frames[phase[0]].start,impact=gif.frames[phase[1]].start,rate=advanced?cfg.advancedSpeed:cfg.normalSpeed;
+    var hitResolve,doneResolve,hit=false,finished=false,raf=0,watch=0,lastFrame=-1,last=performance.now(),elapsed=0;
+    var hitPromise=new Promise(function(r){hitResolve=r;}),done=new Promise(function(r){doneResolve=r;});var result={animated:true,advanced:advanced,done:done};
+    function cleanup(){if(finished)return;finished=true;cancelAnimationFrame(raf);clearTimeout(watch);node.remove();if(st.v10Abort===cleanup)st.v10Abort=null;if(!hit)hitResolve(result);doneResolve();}
+    if(st.v10Abort)st.v10Abort();st.v10Abort=cleanup;
+    if(advanced){var title=btFx(escHtml(V10_NAMES[key]),'dt2-signature');title.style.left=(from.x+dx*.5)+'px';title.style.top=Math.max(4,Math.min(from.top||0,to.top||0)-2)+'px';title.style.setProperty('--dt-fx-color',(ELEMENT_COLORS[key]||['#fff'])[0]);btAnim(st,title,[{opacity:0},{opacity:1,offset:.18},{opacity:1,offset:.7},{opacity:0}],Math.min(1400,impact/rate));}
+    function tick(now){
+      if(!btAlive(st)||!node.isConnected){cleanup();return;}
+      elapsed+=Math.max(0,now-last)*rate*(st.speed||1);last=now;
+      // Do not skip the actual impact frame even if a slow device drops a frame.
+      if(!hit&&elapsed>=impact)elapsed=impact;
+      var f=0;while(f+1<gif.frames.length&&gif.frames[f+1].start<=elapsed)f++;
+      var t=elapsed<launch?0:elapsed>=impact?1:(elapsed-launch)/Math.max(1,impact-launch);
+      if(f!==lastFrame){ctx.putImageData(new ImageData(gif.frames[f].rgba,gif.w,gif.h),0,0);lastFrame=f;}
+      var x=from.x+dx*t,y=from.y+dy*t+Math.sin(t*Math.PI)*curve;
+      // Sprite projectile tip is on the right; align it to the travel line and reset to center at impact.
+      if(elapsed>=launch&&elapsed<impact)x+=(flip?1:-1)*size*.18*Math.sin(t*Math.PI/2);
+      if(advanced&&key==='kim'&&elapsed>=impact)x+=(flip?1:-1)*size*.28;
+      node.style.left=x+'px';node.style.top=y+'px';surface.style.transform='rotate('+(elapsed>=launch&&elapsed<impact?angle:0)+'deg) scaleX('+(flip?-1:1)+')';
+      if(!hit&&elapsed>=impact){hit=true;hitResolve(result);if(cfg.shake&&advanced&&!visual.miss){var ar=btEl('bt-arena');if(ar){ar.classList.remove('bt-shake');void ar.offsetWidth;ar.classList.add('bt-shake');}}}
+      if(elapsed>=gif.total){cleanup();return;}raf=requestAnimationFrame(tick);
+    }
+    // On hidden tabs the animation must not deadlock a match.
+    watch=setTimeout(cleanup,Math.ceil(gif.total/rate)+1800);tick(last);return hitPromise;
+  }
+  function v10Fill(){var c=v10Cfg();Object.keys(c).forEach(function(k){var e=btEl('v10-'+k);if(e)e.value=typeof c[k]==='boolean'?(c[k]?'1':'0'):String(c[k]);});document.documentElement.classList.toggle('v10-no-shake',!c.shake);}
+  function v10Save(){if(authRole!=='admin'&&!isAdmin)return;var c=v10Cfg();Object.keys(c).forEach(function(k){var e=btEl('v10-'+k);if(e)c[k]=typeof c[k]==='boolean'?e.value==='1':Number(e.value);});settings.vfx10=c;settings.vfx10=v10Cfg();saveSettings();v10Fill();triggerToast('okay','Đã lưu hiệu ứng VFX cho '+userNameOf(syncId));}
+
   function btPickSkill(st, side, crit){
     var sk = st.b.sides[side].battle.skills || [];
     if(!sk.length) return null;
@@ -22347,6 +22470,7 @@ function roadmapIcon(def, locked){
     return s;
   }
   function btMarkSides(atk){
+    if(atk>=0&&battleState&&battleState.b&&battleState.b.sides[atk])v10Warm(battleState.b.sides[atk]);
     document.querySelectorAll('#battle-vs-row .battle-side').forEach(function(e){
       var i = parseInt(e.getAttribute('data-side'), 10);
       e.classList.toggle('act', atk === i); e.classList.toggle('def', atk >= 0 && atk !== i);
@@ -22615,10 +22739,10 @@ function roadmapIcon(def, locked){
     btAnim(st, banner, [{transform:'translate(-50%,6px) scale(.6)', opacity:0}, {transform:'translate(-50%,0) scale(1.05)', opacity:1, offset:.2}, {transform:'translate(-50%,0) scale(1)', opacity:1, offset:.8}, {transform:'translate(-50%,-6px) scale(1)', opacity:0}], 1100);
 
     // Rung sân đấu theo cấp độ chiêu
-    if(evt.ps && evt.ps.ultimate){
+    if(!v10Cfg().enabled && evt.ps && evt.ps.ultimate){
       var ar = btEl('bt-arena');
       if(ar){ ar.classList.remove('bt-shake-tier-3'); void ar.offsetWidth; ar.classList.add('bt-shake-tier-3'); }
-    } else if(evt.ps && evt.ps.attackerEvents && evt.ps.attackerEvents.length){
+    } else if(!v10Cfg().enabled && evt.ps && evt.ps.attackerEvents && evt.ps.attackerEvents.length){
       var lvlMax = Math.max.apply(null, evt.ps.attackerEvents.map(function(e){ return e.level || 1; }));
       var ar2 = btEl('bt-arena');
       if(ar2){
@@ -22630,18 +22754,14 @@ function roadmapIcon(def, locked){
     }
     var cardEl = document.querySelector('#battle-vs-row .battle-side[data-side="'+A+'"] .player-card');
     if(cardEl) cardEl.animate([{transform:'none'}, {transform:'translateX('+(A === 0 ? 28 : -28)+'px) scale(1.1)', offset:.45}, {transform:'none'}], {duration:620 / st.speed, easing:'ease-in-out'});
-    btRing(st, from.x, from.y, rar.c, 0);
-    await w(520); if(!btAlive(st)) return;
-    btProjectile(st, from, to, el, {side:A,card:A===0?st.cardA:st.cardB,rarity:sa.battle.rarity,crit:evt.crit,code:evt.ps&&evt.ps.attackerEvents&&evt.ps.attackerEvents[0]&&evt.ps.attackerEvents[0].code,level:evt.ps&&evt.ps.attackerEvents&&evt.ps.attackerEvents[0]&&evt.ps.attackerEvents[0].level,ultimate:evt.ps&&evt.ps.ultimate});
-    await w(500); if(!btAlive(st)) return;
+    var v10fx = await btProjectile(st, from, to, el, {side:A,card:A===0?st.cardA:st.cardB,rarity:sa.battle.rarity,crit:evt.crit,code:evt.ps&&evt.ps.attackerEvents&&evt.ps.attackerEvents[0]&&evt.ps.attackerEvents[0].code,level:evt.ps&&evt.ps.attackerEvents&&Math.max(0,...evt.ps.attackerEvents.map(function(x){return Number(x.level)||0;})),ultimate:evt.ps&&evt.ps.ultimate,miss:!!evt.miss}); if(!btAlive(st)) return;
 
     // 5) trúng đòn: sát thương bay lên + thanh Thể lực tụt dần
     var ec = (ELEMENT_COLORS[el] || ['#FFFFFF'])[0];
-    btRing(st, to.x, to.y, rar.c, 0); btRing(st, to.x, to.y, ec, 130);
-    btBurst(st, to.x, to.y, ec, 14);
+    if(!v10fx.animated&&!evt.miss){btRing(st, to.x, to.y, rar.c, 0); btRing(st, to.x, to.y, ec, 130); btBurst(st, to.x, to.y, ec, 14);}
     var defSide = document.querySelector('#battle-vs-row .battle-side[data-side="'+Dn+'"]');
-    if(defSide){ defSide.classList.remove('hit'); void defSide.offsetWidth; defSide.classList.add('hit'); }
-    if(evt.crit){ var ar = btEl('bt-arena'); ar.classList.remove('bt-shake'); void ar.offsetWidth; ar.classList.add('bt-shake'); }
+    if(defSide&&!evt.miss){ defSide.classList.remove('hit'); void defSide.offsetWidth; defSide.classList.add('hit'); }
+    if(evt.crit&&!v10fx.animated){ var ar = btEl('bt-arena'); ar.classList.remove('bt-shake'); void ar.offsetWidth; ar.classList.add('bt-shake'); }
     btFloat(st, to.x, to.y - 10, evt.miss ? '💨 TRƯỢT' : '−'+evt.dmg, evt.crit ? 'crit' : '', evt.crit ? 70 : 56, 1200);
     btUpdateUltBar(0, b.sides[0].ultCharges || 0);
     btUpdateUltBar(1, b.sides[1].ultCharges || 0);
@@ -22652,6 +22772,7 @@ function roadmapIcon(def, locked){
     btApplyHp(st, Dn, sd.hp);
     var logEl = btEl('battle-log');
     if(logEl){ logEl.insertAdjacentHTML('beforeend', battleLogRowHTML(evt, names)); logEl.scrollTop = logEl.scrollHeight; }
+    await v10fx.done; if(!btAlive(st)) return;
     if(sd.hp <= 0){
       await w(500); if(!btAlive(st)) return;
       if(defSide) defSide.classList.add('ko');
@@ -23689,6 +23810,7 @@ function roadmapIcon(def, locked){
     renderOrder3(st);
   }
   function mark3(atk, tgt){
+    if(atk>=0&&battleState&&battleState.b&&battleState.b.sides[atk])v10Warm(battleState.b.sides[atk]);
     document.querySelectorAll('#battle-vs-row .battle-side').forEach(function(e){
       var i = parseInt(e.getAttribute('data-side'), 10);
       e.classList.toggle('act', i === atk); e.classList.toggle('def', tgt >= 0 && i === tgt);
@@ -23958,26 +24080,23 @@ function roadmapIcon(def, locked){
     var cardEl = document.querySelector('#battle-vs-row .battle-side[data-side="'+ai+'"] .player-card');
     var lvx = to.x - from.x, lvy = to.y - from.y, lvl = Math.sqrt(lvx*lvx + lvy*lvy) || 1;
     if(cardEl) cardEl.animate([{transform:'none'}, {transform:'translate('+(lvx/lvl*26)+'px,'+(lvy/lvl*26)+'px) scale(1.1)', offset:.45}, {transform:'none'}], {duration:520 / st.speed, easing:'ease-in-out'});
-    btRing(st, from.x, from.y, rar.c, 0);
-    await w(420); if(!btAlive(st)) return;
-    btProjectile(st, from, to, el, {side:ai,card:A.card,rarity:A.battle.rarity,crit:evt.crit,special:evt.special,code:c.activePsName,level:c.activePsLevel,ultimate:c.isUlt});
-    await w(420); if(!btAlive(st)) return;
+    var v10fx = await btProjectile(st, from, to, el, {side:ai,card:A.card,rarity:A.battle.rarity,crit:evt.crit,special:evt.special,code:c.activePsName,level:c.activePsLevel,ultimate:c.isUlt,miss:!!evt.miss}); if(!btAlive(st)) return;
 
     // trúng đòn
     var ec = (ELEMENT_COLORS[el] || ['#FFFFFF'])[0];
     function hit(idx, dmg, big){
       var cc = btCenter(idx); if(!cc) return;
-      btRing(st, cc.x, cc.y, ec, 0); btBurst(st, cc.x, cc.y, ec, big ? 14 : 8);
+      if(!big||!v10fx.animated){btRing(st, cc.x, cc.y, ec, 0); btBurst(st, cc.x, cc.y, ec, big ? 14 : 8);}
       btFloat(st, cc.x, cc.y - 10, '−'+dmg, big && evt.crit ? 'crit' : '', big && evt.crit ? 70 : 50, 1100);
       var s = document.querySelector('#battle-vs-row .battle-side[data-side="'+idx+'"]');
       if(s){ s.classList.remove('hit'); void s.offsetWidth; s.classList.add('hit'); }
     }
-    hit(target, evt.dmg, true);
+    if(evt.miss)btFloat(st,to.x,to.y-10,'💨 TRƯỢT','tag',50,1100);else hit(target, evt.dmg, true);
     if(c.elemM > 1) btFloat(st, to.x, to.y + 34, 'KHẮC HỆ!', 'tag', 36, 1100);
     if(c.iconCut) btFloat(st, to.x, to.y + 52, '👑 đỡ −20%', 'tag gold', 30, 1100);
     if(c.rareGuard) btFloat(st, to.x, to.y + 52, '🌟 giảm −15%', 'tag gold', 30, 1100);
     if(c.sigBoost) btFloat(st, from.x, from.y + 52, '✍️ Chữ ký +15%', 'tag gold', 30, 1100);
-    if(evt.crit){ var ar = btEl('bt-arena'); ar.classList.remove('bt-shake'); void ar.offsetWidth; ar.classList.add('bt-shake'); }
+    if(evt.crit&&!v10fx.animated){ var ar = btEl('bt-arena'); ar.classList.remove('bt-shake'); void ar.offsetWidth; ar.classList.add('bt-shake'); }
     btApplyHp(st, target, b.sides[target].hp > 0 || evt.ko.indexOf(target) < 0 ? evt.hpAfter : 0);
     if(evt.guard){ hit(evt.guard.i, evt.guard.dmg, false); btFloat(st, btCenter(evt.guard.i).x, btCenter(evt.guard.i).y + 30, '🛡️ gánh đòn', 'tag', 30, 1100); btApplyHp(st, evt.guard.i, evt.guard.hpAfter); }
     evt.splash.forEach(function(s){ hit(s.i, s.dmg, false); btApplyHp(st, s.i, s.hpAfter); });
@@ -23985,6 +24104,7 @@ function roadmapIcon(def, locked){
     if(evt.heal){ var hc = btCenter(evt.heal.i); if(hc) btFloat(st, hc.x, hc.y, '+'+evt.heal.amt, 'tag', 40, 1100); btApplyHp(st, evt.heal.i, evt.heal.hpAfter); }
     var logEl = btEl('battle-log');
     if(logEl){ logEl.insertAdjacentHTML('beforeend', log3HTML(evt, st)); logEl.scrollTop = logEl.scrollHeight; }
+    await v10fx.done; if(!btAlive(st)) return;
     await w(600); if(!btAlive(st)) return;
     // bỏng giữa lượt
     for(var ti = 0; ti < evt.ticks.length; ti++){
@@ -25093,7 +25213,8 @@ function roadmapIcon(def, locked){
     renderShooterRow(canPickShooter);
     // DT2: chọn hình bóng, không tham gia tính điểm/xác suất.
     var dtShooter = shooterChosen(), dtEl = dtShooter && dtShooter.battle && dtShooter.battle.element;
-    ballBtn.dataset.dtBall = pct >= 100 ? 'gold' : (pct >= 50 && /^(moc|thuy|hoa|tho|kim)$/.test(dtEl || '') ? dtEl : (pct >= 25 ? 'charge' : 'classic'));
+    ballBtn.dataset.dtBall = pct >= 100 ? 'gold' : (pct >= 50 ? 'charge' : 'classic');
+    if(pct>=100&&!reducedMotion()&&document.getElementById('view-shoot').classList.contains('active'))v10Get('shoot_energy');
 
     if(!shootBusy) shooterCardHide();
     var oldBanner = document.getElementById('shoot-ps-banner');
@@ -26278,6 +26399,7 @@ function roadmapIcon(def, locked){
     }
   });
   function fillAdminFields(){
+    v10Fill();
 
     document.getElementById('settings-goal').value = settings.monthlyGoal;
     var elShotLow = document.getElementById('settings-shot-low'); if(elShotLow) elShotLow.value = shotLowChance();
@@ -30175,9 +30297,14 @@ function roadmapIcon(def, locked){
       ];
     }
     btn.classList.add('kicking'); stage.classList.add('kicking');
+    var goldFx = btn.dataset.dtBall==='gold' && v10Cfg().enabled && v10Cache.get('shoot_energy');
+    var shotCanvas=null, shotRaf=0;
+    if(goldFx){shotCanvas=document.createElement('canvas');shotCanvas.width=goldFx.w;shotCanvas.height=goldFx.h;shotCanvas.className='v10-shot-canvas';img.appendChild(shotCanvas);img.classList.add('v10-shot-playing');var shotCtx=shotCanvas.getContext('2d'),shotStart=performance.now();
+      (function draw(t){if(!shotCanvas.isConnected)return;var ms=(t-shotStart)/T*goldFx.total,f=0;while(f+1<goldFx.frames.length&&goldFx.frames[f+1].start<=ms)f++;shotCtx.putImageData(new ImageData(goldFx.frames[f].rgba,goldFx.w,goldFx.h),0,0);if(ms<goldFx.total)shotRaf=requestAnimationFrame(draw);})(shotStart);
+    }
     var anim = img.animate(frames(0), {duration:T, fill:'forwards', easing:'linear'});
     var ghosts = [];
-    [[55, .38], [110, .24], [165, .13]].forEach(function(g){
+    (goldFx?[]:[[55, .38], [110, .24], [165, .13]]).forEach(function(g){
       var c = img.cloneNode(false); c.removeAttribute('id'); c.className += ' kick-ghost'; c.setAttribute('aria-hidden', 'true');
       btn.insertBefore(c, img);
       c.animate(frames(g[1]), {duration:T, delay:g[0], fill:'both', easing:'linear'});
@@ -30192,7 +30319,7 @@ function roadmapIcon(def, locked){
       anim.onfinish = end; setTimeout(end, T + 400);
     });
     kick.cancel = function(){
-      clearTimeout(impTimer);
+      clearTimeout(impTimer); cancelAnimationFrame(shotRaf); if(shotCanvas)shotCanvas.remove(); img.classList.remove('v10-shot-playing');
       try{ anim.cancel(); }catch(e){}
       ghosts.forEach(function(c){ if(c.parentNode) c.parentNode.removeChild(c); });
       btn.classList.remove('kicking'); stage.classList.remove('kicking');
@@ -30463,6 +30590,7 @@ function roadmapIcon(def, locked){
     });
   });
   document.getElementById('settings-period-start').addEventListener('input', updatePeriodPreview);
+  document.getElementById('v10-save').addEventListener('click',v10Save);
   document.getElementById('settings-save').addEventListener('click', function(){
     var goal = parseInt(document.getElementById('settings-goal').value, 10);
     if(!isNaN(goal) && goal>0) settings.monthlyGoal = goal;
@@ -32972,15 +33100,12 @@ function roadmapIcon(def, locked){
     var cardEl = document.querySelector('#battle-vs-row .battle-side[data-side="' + ai + '"] .player-card');
     var lvx = to.x - from.x, lvy = to.y - from.y, lvl = Math.sqrt(lvx * lvx + lvy * lvy) || 1;
     if(cardEl && cardEl.animate) cardEl.animate([{ transform: 'none' }, { transform: 'translate(' + (lvx / lvl * 26) + 'px,' + (lvy / lvl * 26) + 'px) scale(1.1)', offset: .45 }, { transform: 'none' }], { duration: 520 / st.speed, easing: 'ease-in-out' });
-    btRing(st, from.x, from.y, rar.c, 0);
-    await w(420); if(!btAlive(st)) return;
-    btProjectile(st, from, to, el, {side:ai,card:A.card,rarity:A.battle.rarity,crit:ev.crit,special:ev.special,code:c.activePsName,level:c.activePsLevel,ultimate:c.isUlt});
-    await w(420); if(!btAlive(st)) return;
+    var v10fx = await btProjectile(st, from, to, el, {side:ai,card:A.card,rarity:A.battle.rarity,crit:evt.crit,special:evt.special||c.special,code:c.activePsName,level:c.activePsLevel,ultimate:c.isUlt,miss:!!evt.miss}); if(!btAlive(st)) return;
 
     var ec = (ELEMENT_COLORS[el] || ['#FFFFFF'])[0];
     function hit(idx, dmg, big){
       var cc = btCenter(idx); if(!cc) return;
-      btRing(st, cc.x, cc.y, ec, 0); btBurst(st, cc.x, cc.y, ec, big ? 14 : 8);
+      if(!big||!v10fx.animated){btRing(st, cc.x, cc.y, ec, 0); btBurst(st, cc.x, cc.y, ec, big ? 14 : 8);}
       btFloat(st, cc.x, cc.y - 10, '−' + dmg, big && evt.crit ? 'crit' : '', big && evt.crit ? 70 : 50, 1100);
       var sd = document.querySelector('#battle-vs-row .battle-side[data-side="' + idx + '"]');
       if(sd){ sd.classList.remove('hit'); requestAnimationFrame(function(){ sd.classList.add('hit'); }); }
@@ -32990,7 +33115,7 @@ function roadmapIcon(def, locked){
     if(c.iconCut) btFloat(st, to.x, to.y + 52, '👑 đỡ −20%', 'tag gold', 30, 1100);
     if(fx.combo && !evt.miss) btFloat(st, from.x, from.y - 30, '🤝 COMBO!', 'tag gold', 44, 1300);
     if(fx.enrage && !W.enraged){ W.enraged = 1; var ar0 = btEl('bt-arena'); if(ar0) ar0.classList.add('wt-rage'); btFloat(st, from.x, from.y - 30, '😡 BOSS NỔI GIẬN!', 'crit', 60, 1500); }
-    if(evt.crit){ var ar = btEl('bt-arena'); if(ar){ ar.classList.remove('bt-shake'); requestAnimationFrame(function(){ ar.classList.add('bt-shake'); }); } }
+    if(evt.crit&&!v10fx.animated){ var ar = btEl('bt-arena'); if(ar){ ar.classList.remove('bt-shake'); requestAnimationFrame(function(){ ar.classList.add('bt-shake'); }); } }
     btApplyHp(st, target, b.sides[target].hp > 0 || evt.ko.indexOf(target) < 0 ? evt.hpAfter : 0);
     if(evt.guard){ hit(evt.guard.i, evt.guard.dmg, false); var gc = btCenter(evt.guard.i); if(gc) btFloat(st, gc.x, gc.y + 30, '🛡️ gánh đòn', 'tag', 30, 1100); btApplyHp(st, evt.guard.i, evt.guard.hpAfter); }
     (evt.splash || []).forEach(function(sp){ hit(sp.i, sp.dmg, false); btApplyHp(st, sp.i, sp.hpAfter); });
@@ -32998,6 +33123,7 @@ function roadmapIcon(def, locked){
     if(evt.heal){ var hc = btCenter(evt.heal.i); if(hc) btFloat(st, hc.x, hc.y, '+' + evt.heal.amt, 'tag', 40, 1100); btApplyHp(st, evt.heal.i, evt.heal.hpAfter); }
     var logEl = btEl('battle-log');
     if(logEl){ logEl.insertAdjacentHTML('beforeend', log3HTML(Object.assign({}, evt, { roll: S0, team: team }), st)); logEl.scrollTop = logEl.scrollHeight; }
+    await v10fx.done; if(!btAlive(st)) return;
     await w(600); if(!btAlive(st)) return;
     for(var ti = 0; ti < (evt.ticks || []).length; ti++){
       var tk = evt.ticks[ti], tc = btCenter(tk.i);
@@ -40691,4 +40817,78 @@ html.dt-missing-ball_classic #season-match .mx-br{text-indent:0!important;}
 /* Preserve user-defined task symbols; only existing assets are swapped, not arbitrary task icons. */
 
 </style>
+
+<style id="dreamteam-v10-vfx-style">
+.v10-vfx{position:absolute;z-index:36;pointer-events:none;transform:translate(-50%,-50%);display:grid;place-items:center;will-change:left,top;}
+.v10-vfx canvas{width:100%;height:100%;object-fit:contain;display:block;transform-origin:center;}
+.v10-no-shake .bt-arena.bt-shake,.v10-no-shake .bt-arena[class*="bt-shake-tier-"]{animation:none!important;}
+.v10-shot-canvas{position:absolute;inset:-28%;width:156%;height:156%;object-fit:contain;pointer-events:none;}
+body .pump-btn .pump-ball-img.v10-shot-playing{background-image:none!important;}
+body .pump-btn .pump-ball-img{border-radius:0!important;}
+html.dt-ready-shoot_classic body .pump-btn[data-dt-ball="classic"] .pump-ball-img:not(.v10-shot-playing){background-image:var(--dt-shoot-classic)!important;background-size:300% 100%!important;background-position:center!important;}
+html.dt-ready-shoot_classic body .pump-btn[data-dt-ball="classic"] .pump-ball-img::after{content:none!important;}
+html.dt-ready-shoot_classic #shoot-stage:has(.pump-btn[data-dt-ball="classic"]):not(.kicking) .shoot-fx{opacity:0;}
+html.dt-ready-shoot_classic .pump-btn[data-dt-ball="classic"]::before{display:none!important;}
+html.dt-ready-shoot_classic .pump-btn[data-dt-ball="classic"]:not(.kicking) .pump-ball-img{filter:none!important;animation:none!important;}
+html.dt-ready-shoot_charge body .pump-btn[data-dt-ball="charge"] .pump-ball-img:not(.v10-shot-playing){background-image:var(--dt-shoot-charge)!important;background-size:112% 112%!important;background-position:center!important;}
+html.dt-ready-shoot_charge body .pump-btn[data-dt-ball="charge"] .pump-ball-img::after{content:none!important;}
+html.dt-ready-shoot_charge #shoot-stage:has(.pump-btn[data-dt-ball="charge"]):not(.kicking) .shoot-fx{opacity:0;}
+html.dt-ready-shoot_charge .pump-btn[data-dt-ball="charge"]::before{display:none!important;}
+html.dt-ready-shoot_charge .pump-btn[data-dt-ball="charge"]:not(.kicking) .pump-ball-img{filter:none!important;animation:none!important;}
+html.dt-ready-shoot_gold body .pump-btn[data-dt-ball="gold"] .pump-ball-img:not(.v10-shot-playing){background-image:var(--dt-shoot-gold)!important;background-size:112% 112%!important;background-position:center!important;}
+html.dt-ready-shoot_gold body .pump-btn[data-dt-ball="gold"] .pump-ball-img::after{content:none!important;}
+html.dt-ready-shoot_gold #shoot-stage:has(.pump-btn[data-dt-ball="gold"]):not(.kicking) .shoot-fx{opacity:0;}
+html.dt-ready-shoot_gold .pump-btn[data-dt-ball="gold"]::before{display:none!important;}
+html.dt-ready-shoot_gold .pump-btn[data-dt-ball="gold"]:not(.kicking) .pump-ball-img{filter:none!important;animation:none!important;}
+body .fc-card{--el-badge-top:84.5%;--el-badge-w:15.4%;--el-badge-h:12.2%;}
+body .fc-card .fc-element[data-dt-el]{padding:0;overflow:hidden;border-radius:0;clip-path:polygon(50% 0%,100% 26%,100% 74%,50% 100%,0% 74%,0% 26%);}
+html.dt-ready-element_moc body .fc-card .fc-element[data-dt-el="moc"]{background:transparent!important;box-shadow:none!important;border:0!important;clip-path:none!important;}
+html.dt-ready-element_moc body .fc-card .fc-element[data-dt-el="moc"] .dt-element-icon{background-size:174.41% 149.64%!important;background-position:49.91% 49.76%!important;}
+html.dt-ready-element_thuy body .fc-card .fc-element[data-dt-el="thuy"]{background:transparent!important;box-shadow:none!important;border:0!important;clip-path:none!important;}
+html.dt-ready-element_thuy body .fc-card .fc-element[data-dt-el="thuy"] .dt-element-icon{background-size:176.62% 143.81%!important;background-position:50.00% 49.21%!important;}
+html.dt-ready-element_hoa body .fc-card .fc-element[data-dt-el="hoa"]{background:transparent!important;box-shadow:none!important;border:0!important;clip-path:none!important;}
+html.dt-ready-element_hoa body .fc-card .fc-element[data-dt-el="hoa"] .dt-element-icon{background-size:169.00% 129.81%!important;background-position:49.80% 46.18%!important;}
+html.dt-ready-element_tho body .fc-card .fc-element[data-dt-el="tho"]{background:transparent!important;box-shadow:none!important;border:0!important;clip-path:none!important;}
+html.dt-ready-element_tho body .fc-card .fc-element[data-dt-el="tho"] .dt-element-icon{background-size:193.52% 151.08%!important;background-position:49.83% 48.58%!important;}
+html.dt-ready-element_kim body .fc-card .fc-element[data-dt-el="kim"]{background:transparent!important;box-shadow:none!important;border:0!important;clip-path:none!important;}
+html.dt-ready-element_kim body .fc-card .fc-element[data-dt-el="kim"] .dt-element-icon{background-size:188.57% 143.31%!important;background-position:49.75% 50.40%!important;}
+@media(prefers-reduced-motion:reduce){.v10-vfx,.v10-shot-canvas{display:none!important;}}
+@media(prefers-reduced-motion:reduce){
+html.dt-ready-ball_classic body .pump-btn[data-dt-ball="classic"] .pump-ball-img{background-image:var(--dt-ball-classic)!important;background-size:contain!important;}
+html.dt-missing-ball_classic body .pump-btn[data-dt-ball="classic"] .pump-ball-img{background-image:none!important;}
+html.dt-missing-ball_classic body .pump-btn[data-dt-ball="classic"] .pump-ball-img::after{content:"⚽"!important;}
+html.dt-ready-ball_charge body .pump-btn[data-dt-ball="charge"] .pump-ball-img{background-image:var(--dt-ball-charge)!important;background-size:contain!important;}
+html.dt-missing-ball_charge body .pump-btn[data-dt-ball="charge"] .pump-ball-img{background-image:none!important;}
+html.dt-missing-ball_charge body .pump-btn[data-dt-ball="charge"] .pump-ball-img::after{content:"⚽"!important;}
+html.dt-ready-ball_gold body .pump-btn[data-dt-ball="gold"] .pump-ball-img{background-image:var(--dt-ball-gold)!important;background-size:contain!important;}
+html.dt-missing-ball_gold body .pump-btn[data-dt-ball="gold"] .pump-ball-img{background-image:none!important;}
+html.dt-missing-ball_gold body .pump-btn[data-dt-ball="gold"] .pump-ball-img::after{content:"⚽"!important;}
+}
+html.dt-ready-chest .v10-icon-chest{background-image:var(--dt-chest)!important;color:transparent!important;font-size:inherit!important;-webkit-text-fill-color:transparent!important;}
+html.dt-ready-fail .v10-icon-fail{background-image:var(--dt-fail)!important;color:transparent!important;font-size:inherit!important;-webkit-text-fill-color:transparent!important;}
+html.dt-ready-heal .v10-icon-heal{background-image:var(--dt-heal)!important;color:transparent!important;font-size:inherit!important;-webkit-text-fill-color:transparent!important;}
+html.dt-ready-heart .v10-icon-heart{background-image:var(--dt-heart)!important;color:transparent!important;font-size:inherit!important;-webkit-text-fill-color:transparent!important;}
+html.dt-ready-potion .v10-icon-potion{background-image:var(--dt-potion)!important;color:transparent!important;font-size:inherit!important;-webkit-text-fill-color:transparent!important;}
+html.dt-ready-power .v10-icon-power{background-image:var(--dt-power)!important;color:transparent!important;font-size:inherit!important;-webkit-text-fill-color:transparent!important;}
+html.dt-ready-refresh .v10-icon-refresh{background-image:var(--dt-refresh)!important;color:transparent!important;font-size:inherit!important;-webkit-text-fill-color:transparent!important;}
+html.dt-ready-shield .v10-icon-shield{background-image:var(--dt-shield)!important;color:transparent!important;font-size:inherit!important;-webkit-text-fill-color:transparent!important;}
+html.dt-ready-speed .v10-icon-speed{background-image:var(--dt-speed)!important;color:transparent!important;font-size:inherit!important;-webkit-text-fill-color:transparent!important;}
+html.dt-ready-star .v10-icon-star{background-image:var(--dt-star)!important;color:transparent!important;font-size:inherit!important;-webkit-text-fill-color:transparent!important;}
+html.dt-ready-streak .v10-icon-streak{background-image:var(--dt-streak)!important;color:transparent!important;font-size:inherit!important;-webkit-text-fill-color:transparent!important;}
+html.dt-ready-target .v10-icon-target{background-image:var(--dt-target)!important;color:transparent!important;font-size:inherit!important;-webkit-text-fill-color:transparent!important;}
+html.dt-ready-ticket .v10-icon-ticket{background-image:var(--dt-ticket)!important;color:transparent!important;font-size:inherit!important;-webkit-text-fill-color:transparent!important;}
+html.dt-ready-timer .v10-icon-timer{background-image:var(--dt-timer)!important;color:transparent!important;font-size:inherit!important;-webkit-text-fill-color:transparent!important;}
+html.dt-ready-training .v10-icon-training{background-image:var(--dt-training)!important;color:transparent!important;font-size:inherit!important;-webkit-text-fill-color:transparent!important;}
+html.dt-ready-unlock .v10-icon-unlock{background-image:var(--dt-unlock)!important;color:transparent!important;font-size:inherit!important;-webkit-text-fill-color:transparent!important;}
+html.dt-ready-upgrade .v10-icon-upgrade{background-image:var(--dt-upgrade)!important;color:transparent!important;font-size:inherit!important;-webkit-text-fill-color:transparent!important;}
+html.dt-ready-warning .v10-icon-warning{background-image:var(--dt-warning)!important;color:transparent!important;font-size:inherit!important;-webkit-text-fill-color:transparent!important;}
+</style>
+<script id="v10-context-icons">(function(){
+var m={"chest": "🧰", "fail": "❌", "heal": "💚", "heart": "❤️", "potion": "🧪", "power": "💪", "refresh": "🔄", "shield": "🛡️", "speed": "💨", "star": "⭐", "streak": "🔥", "target": "🎯", "ticket": "🎟️", "timer": "⏱️", "training": "🏋️", "unlock": "🔓", "upgrade": "⬆️", "warning": "⚠️"};var selector='button:not(.tab-btn):not(.daily-box-cell):not(.bt-opt):not(.v10-icon),.bt-row>span,.bt-quiz-streak,.battle-quota,.sb-label,.mr-kicker,.ap-card h4,.panel-title';
+function patch(e){if(!e||e.querySelector(':scope > .v10-icon')||e.closest('.task-card,.task-row-inner,.fc-card,.player-card,.vmg-word,.dt6-icon,.v10-icon,.btn-emoji'))return;var t=Array.from(e.childNodes).find(function(n){return n.nodeType===3&&n.nodeValue.trim();});if(!t)return;var raw=t.nodeValue,trim=raw.trimStart(),entry=Object.keys(m).find(function(k){return trim.startsWith(m[k]);});if(!entry)return;
+if((entry==='streak'&&!/chuỗi|streak/i.test(trim))||(entry==='speed'&&!/tốc|trượt|nhanh/i.test(trim)))return;
+var ico=document.createElement('span');ico.className='dt6-icon v10-icon v10-icon-'+entry;ico.setAttribute('aria-hidden','true');ico.textContent=m[entry];t.nodeValue=raw.slice(0,raw.length-trim.length)+trim.slice(m[entry].length);e.insertBefore(ico,t);}
+function scan(n){if(!n||n.nodeType!==1)return;if(n.matches(selector))patch(n);n.querySelectorAll(selector).forEach(patch);}
+var pending=false,queue=new Set();function run(){pending=false;var nodes=Array.from(queue);queue.clear();nodes.forEach(scan);}new MutationObserver(function(records){records.forEach(function(r){Array.from(r.addedNodes).forEach(function(n){if(n.nodeType===1&&!n.classList.contains('v10-icon')&&!n.closest('#bt-fx'))queue.add(n);});});if(queue.size&&!pending){pending=true;requestAnimationFrame(run);}}).observe(document.body,{childList:true,subtree:true});scan(document.body);
+})();</script>
 </body></html>
