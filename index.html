@@ -5049,7 +5049,7 @@
     position: relative;
     min-width: 0; min-height: 0;
     display: flex; align-items: center; justify-content: center;
-    padding: 12px;
+    padding: clamp(8px, 1.25vmin, 12px);
     text-align: center;
     cursor: pointer;
     overflow: hidden;
@@ -5154,17 +5154,18 @@
   .vmg-word-text {
     display: block;
     width: 100%;
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 1.25;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.18;
     letter-spacing: 0.01em;
     color: #F8FAFC;
     overflow-wrap: normal;
     word-break: normal;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+    text-shadow: 0 2px 6px rgba(0,0,0,0.72);
   }
-  .vmg-cell.is-en .vmg-word-text { color: #F0F9FF; font-weight: 800; }
-  .vmg-cell.is-vi .vmg-word-text { color: #FFF4D1; font-weight: 600; }
+  .vmg-word-text.is-long-text{ line-height:1.14; }
+  .vmg-cell.is-en .vmg-word-text { color: #F0F9FF; font-weight: 900; }
+  .vmg-cell.is-vi .vmg-word-text { color: #FFF4D1; font-weight: 700; }
 
   /* Ô PACK Ở GIỮA (hàng 3, cột 3) – ô lớn nhất lưới */
   .vmg-pack-cell {
@@ -28509,13 +28510,18 @@ function roadmapIcon(def, locked){
       var cell = cells[i];
       var t = cell.querySelector('.vmg-word-text');
       if(!t) continue;
-      var pad=vmgGame.themed?12:26;var w = cell.clientWidth - pad, h = cell.clientHeight - pad;
+      var pad = vmgGame.themed ? 10 : 22;
+      var w = cell.clientWidth - pad, h = cell.clientHeight - pad;
       if(w <= 0 || h <= 0) continue;
       var isEn = cell.classList.contains('is-en');
-      var fs = Math.min(isEn ? 26 : 22, Math.floor(h * 0.30), Math.floor(w * (vmgGame.themed ? .28 : .20)));
+      var isLong = t.classList.contains('is-long-text');
+      var maxFs = isEn ? 34 : 30;
+      if(isLong) maxFs -= 2;
+      var fs = Math.min(maxFs, Math.floor(h * 0.40), Math.floor(w * (vmgGame.themed ? 0.34 : 0.24)));
+      fs = Math.max(fs, isLong ? 15 : 17);
       t.style.overflowWrap = 'normal';
       t.style.fontSize = fs + 'px';
-      while(fs > 12 && (t.scrollHeight > h + 1 || t.scrollWidth > w + 1)){
+      while(fs > (isLong ? 14 : 16) && (t.scrollHeight > h + 1 || t.scrollWidth > w + 1)){
         fs -= 1;
         t.style.fontSize = fs + 'px';
       }
