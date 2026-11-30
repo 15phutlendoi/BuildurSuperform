@@ -6974,6 +6974,23 @@
 .vmg24-energy{position:fixed;z-index:2147483000;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle,#fff8c7 10%,#ffdb5e 45%,#f08c11 75%,transparent 80%);box-shadow:0 0 12px 4px #ffc33d;pointer-events:none;transition:transform .48s cubic-bezier(.2,.75,.4,1),opacity .48s}.vmg24-intro{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4vmin,24px);background:linear-gradient(0deg,#170710b0,#17071044),var(--pk-stadium) center/cover no-repeat,#26101a;color:#fff;text-align:center;padding:16px}.vmg24-intro small{letter-spacing:.15em;font-weight:900;color:#ffdf91}.vmg24-intro h2{font-size:clamp(26px,6vmin,58px);color:#fff4c9;text-shadow:0 3px 15px #000;margin:0}.vmg24-intro img{width:clamp(64px,18vmin,160px);height:clamp(64px,18vmin,160px);object-fit:contain;filter:drop-shadow(0 3px 12px #000)}.vmg24-intro button{padding:12px 28px;border-radius:30px;border:1px solid #f8cf69;background:#ab1631;color:white;font-weight:900;font-size:clamp(14px,2.5vmin,22px)}.vmg24-intro .vmg24-cancel{background:#202b3b;font-size:13px;padding:8px 16px}.vmg24-intro p{margin:0;text-shadow:0 2px 6px #000;font-weight:700}#vmg-game-modal.vmg24-waiting .vmg-grid-wrap{visibility:hidden}
 @media(max-width:520px){#vmg-game-modal.vmg24-match .vmg-game-header{gap:4px}#vmg-game-modal.vmg24-match .vmg24-theme-chip{max-width:16%}#vmg-game-modal.vmg24-match .vmg24-theme-chip img{width:18px;height:18px}#vmg-game-modal.vmg24-match .vmg24-quality{font-size:9px;gap:2px;flex-wrap:wrap}#vmg-game-modal.vmg24-match .vmg-timer-text{font-size:14px}#vmg-game-modal.vmg24-match .vmg-pair-count{font-size:10px;padding:3px}#vmg-game-modal.vmg24-match .vmg-cell.is-en:before{left:3px;top:2px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){.vmg24-energy{display:none!important}#vmg-game-modal.vmg24-match .vmg-pack-cell{animation:none!important}}
+/* V25 · Listen & type: compact collection grid, shared themed HUD and charge. */
+#vmg-game-modal.vmg25-listen .vmg-listen{max-width:780px;gap:clamp(8px,1.8vmin,16px);flex:0 0 auto;margin:auto;min-width:0;padding:8px 0}
+#vmg-game-modal.vmg25-listen .vmg-ls-top{gap:clamp(8px,2.4vmin,24px);align-items:center}
+#vmg-game-modal.vmg25-listen .vmg-ls-packslot{flex:0 0 auto}
+#vmg-game-modal.vmg25-listen .vmg-ls-packslot .vmg-pack-cell{width:clamp(88px,18vmin,150px);height:clamp(116px,26vmin,200px)}
+#vmg-game-modal.vmg25-listen .vmg-ls-side{min-width:0;flex:1;max-width:480px;justify-items:stretch;gap:5px}
+#vmg-game-modal.vmg25-listen .vmg-ls-count{text-align:center;font-size:clamp(15px,2.6vmin,22px)}
+#vmg-game-modal.vmg25-listen .vmg-ls-dots{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(3px,1vmin,8px)}
+.vmg25-ls-card{position:relative;aspect-ratio:.74;display:grid;place-items:center;min-width:0;overflow:hidden;border:1px solid #ffffff35;border-radius:7px;background:#0c1729c9;color:#b6c1d3;font-weight:700;font-size:clamp(10px,2vmin,17px)}
+.vmg25-ls-card.cur{border-color:#ffe079;box-shadow:0 0 8px #ffd36588;color:#ffe079}
+.vmg25-ls-card.done{background:#143c30b0;border-color:#60c99a}
+.vmg25-ls-card .vmg24-card-art{inset:0;pointer-events:none}
+#vmg-game-modal.vmg25-listen .vmg-ls-slots{max-width:100%}
+#vmg-game-modal.vmg25-listen .vmg-ls-msg{font-size:clamp(16px,2.8vmin,22px)}
+#vmg-game-modal.vmg25-listen .vmg-ls-form input{font-size:clamp(18px,3vmin,24px)}
+@media(max-width:520px){#vmg-game-modal.vmg25-listen .vmg-ls-dots{grid-template-columns:repeat(6,minmax(0,1fr))}#vmg-game-modal.vmg25-listen .vmg-ls-top{padding:0 4px}#vmg-game-modal.vmg25-listen .vmg-ls-side{max-width:100%}}
+
 
 </style>
 <style id="welcome-notice-css">
@@ -11899,9 +11916,9 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
           <label style="font-size:11.5px;color:#94A3B8;display:flex;flex-direction:column;gap:2px">Thẻ tối đa / ngày<input type="number" id="vmg-cfg-maxc" min="1" max="10" step="1" value="3" style="background:#0F172A;border:1px solid #334155;color:#F8FAFC;padding:4px 6px;border-radius:6px;font-size:12px"></label>
         </div>
         <p class="hint-text" style="margin:6px 0 0">🎴 <b>Thẻ tối đa / ngày</b>: số thẻ cầu thủ con nhận được tối đa mỗi ngày khi chơi Thử thách hàng ngày (1–10). Thẻ 1 = thắng ván đầu trong ngày; mỗi thẻ tiếp theo = thêm một chuỗi 3 ván thắng. Đạt mức này, con vẫn chơi được nhưng không nhận thêm thẻ.</p>
-        <section class="vmg24-admin" aria-label="Nối từ theo chủ đề V24">
-          <h5>⚽ Nối từ – Themed Pack V24</h5>
-          <p class="hint-text">Chủ đề ngẫu nhiên, tính thưởng theo OVR gốc cao nhất trong kho. Chỉ áp dụng Nối từ.</p>
+        <section class="vmg24-admin" aria-label="Thử thách theo chủ đề V25">
+          <h5>⚽ Thử thách – Themed Pack V25</h5>
+          <p class="hint-text">Chủ đề ngẫu nhiên, tính thưởng theo OVR gốc cao nhất trong kho. Áp dụng Nối từ, Nghe &amp; Gõ và các trò chơi đăng ký dùng chung cơ chế thưởng. Nghe &amp; Gõ tự loại công thức, chuỗi biến đổi và từ có nhiều đáp án.</p>
           <div class="vmg24-admin-fields">
             <label>Trọng số quốc gia<input id="vmg24-nation" type="number" min="0" max="100" value="40"></label>
             <label>Trọng số CLB<input id="vmg24-club" type="number" min="0" max="100" value="40"></label>
@@ -12405,7 +12422,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
           <div class="vmg-ls-packslot" id="vmg-ls-packslot"></div>
           <div class="vmg-ls-side">
             <div class="vmg-ls-count" id="vmg-ls-count">Từ 1/12</div>
-            <div class="vmg-ls-dots" id="vmg-ls-dots" aria-hidden="true"></div>
+            <div class="vmg-ls-dots" id="vmg-ls-dots" role="group" aria-label="12 cầu thủ của thử thách"></div>
           </div>
         </div>
         <button type="button" class="vmg-ls-speaker" id="vmg-ls-speaker" aria-label="Nghe lại từ tiếng Anh"><span class="vmg-ls-ico">🔊</span><span>Chạm để nghe lại</span></button>
@@ -28161,14 +28178,24 @@ function roadmapIcon(def, locked){
   }
 
   /* ---- Thuật toán bốc 12 cặp từ (50% Còn nhầm : 35% Mới : 15% Đã thuộc) ---- */
-  function vmgPick12Words(){
+  // V25: dictation must have a single natural spoken answer, not a grammar template or inflection list.
+  function vmg25ListenEligible(w){
+    if(!w||!w.en||!w.vi)return false;
+    var raw=String(w.en).trim(), meta=[w.pos,w.topic,w.type,w.category].filter(Boolean).join(' ');
+    if(/\b(?:grammar|formula|structure|pattern|syntax|conjugation|comparative|superlative)\b|ngữ pháp|công thức|cấu trúc|chia động từ/i.test(meta))return false;
+    if(/[→←↔⇒⇔➜⟶⟹+＝=<>_…/\\|;:,\[\]{}()]/.test(raw)||/\.{2,}|\s[-–—]\s|[-–—]\s|\s[-–—]/.test(raw))return false;
+    if(/\b(?:V[123]|V-ing|V-ed|SVO|SVOO|O1|O2|someone\s*\/|something\s*\/)\b/i.test(raw))return false;
+    if(/(?:^|\s)(?:S|V|O|N|Adj|Adv|NP|VP|Vinf|sb|sth)(?:$|\s)/.test(raw))return false;
+    // Keep normal compounds, contractions, and short phrases; match the existing 40-character input.
+    return raw.length<=40 && /^[A-Za-z\u00C0-\u024F]+(?:['’\-][A-Za-z\u00C0-\u024F]+)*(?:\s+[A-Za-z\u00C0-\u024F]+(?:['’\-][A-Za-z\u00C0-\u024F]+)*)*[.!?]?$/.test(raw);
+  }
+  function vmg25ValidWords(bank,mode){return (bank||[]).filter(function(w){return w&&w.en&&w.vi&&String(w.en).trim()&&String(w.vi).trim()&&(mode!=='listen'||vmg25ListenEligible(w));});}
+  function vmgPick12Words(mode){
     var bank = vmgGetEffectiveBank();
     if(!bank || bank.length < 12) return null;
 
     // Lọc các từ có nghĩa và tiếng Anh hợp lệ
-    var validWords = bank.filter(function(w){
-      return w && w.en && w.vi && w.en.trim() && w.vi.trim();
-    });
+    var validWords = vmg25ValidWords(bank,mode);
     if(validWords.length < 12) return null;
 
     var prog = vmgGetWordProgress();
@@ -28251,7 +28278,7 @@ function roadmapIcon(def, locked){
     return picked;
   }
 
-  /* V24: fixed round theme + reward snapshot. No changes to listening reward rules. */
+  /* V25: shared round theme and performance reward for every registered daily game. */
   var VMG24_TIERS=['STANDARD','PRO','ELITE','LEGENDARY'], VMG24_COLORS=['#b8c6d8','#38bdf8','#ff758c','#ffda65'];
   function vmg24Config(raw){var r=raw||{}, n=function(v,d){return Number.isFinite(Number(v))&&v!==null&&v!==''?Math.max(0,Math.min(100,Math.round(Number(v)))):d;};var c={nation:n(r.nation,40),club:n(r.club,40),pos:n(r.pos,20),priority:n(r.priority,80),unowned:r.unowned!==false,effects:r.effects!==false};if(!c.nation&&!c.club&&!c.pos){c.nation=40;c.club=40;c.pos=20;}return c;}
   function vmg24Ovr(p){return Number(p.baseOvr||p.realOvr||p.ovr||p.overall||0);}
@@ -28276,7 +28303,7 @@ function roadmapIcon(def, locked){
   function vmg24Pick(ctx,tier,owned,random){random=random||Math.random;var candidates=vmg24PoolTier(ctx.pool,ctx.max,tier), actual=tier;while(!candidates.length&&actual<3)candidates=vmg24PoolTier(ctx.pool,ctx.max,++actual);if(!candidates.length)return null;var themed=candidates.filter(function(p){return vmg24Matches(p,ctx.theme);});var group=themed.length&&random()*100<ctx.cfg.priority?themed:candidates;if(ctx.cfg.unowned){var fresh=group.filter(function(p){return !owned.has(p.dbId);});if(fresh.length)group=fresh;}return {base:group[Math.min(group.length-1,Math.floor(random()*group.length))],tier:actual};}
   function vmg24SetHud(remaining){var x=vmgGame.themed;if(!x)return;var tier=vmgGame.finalTier!=null?vmgGame.finalTier:vmg24Tier(vmgGame.durationMs-Math.min(vmgGame.durationMs,remaining),vmgGame.durationMs,vmgGame.wrongCount), modal=document.getElementById('vmg-game-modal');modal.style.setProperty('--v24-tier',VMG24_COLORS[tier]);document.getElementById('vmg24-tier').textContent=VMG24_TIERS[tier];document.getElementById('vmg24-range').textContent='OVR '+vmg24Range(x.max,tier);document.getElementById('vmg24-wrong').textContent='Sai '+vmgGame.wrongCount;}
   function vmg24Icon(parent,theme){if(!theme.icon||!cdnReady())return;var im=document.createElement('img');im.alt='';im.src=cdnUrl(theme.icon);im.onerror=function(){im.remove();};parent.appendChild(im);}
-  function vmg24Intro(begin){var modal=document.getElementById('vmg-game-modal'), x=vmgGame.themed, chip=document.getElementById('vmg24-theme-chip');chip.replaceChildren();vmg24Icon(chip,x.theme);var name=document.createElement('span');name.textContent=x.theme.label;chip.appendChild(name);chip.title=x.theme.label;modal.classList.add('vmg24-waiting');var el=document.createElement('div');el.className='vmg24-intro';el.innerHTML='<small>CHỦ ĐỀ THỬ THÁCH NGẪU NHIÊN · '+({nation:'QUỐC GIA',club:'CÂU LẠC BỘ',pos:'VỊ TRÍ'}[x.theme.type])+'</small><h2></h2><p>12 cặp từ · 12 cầu thủ · 1 Pack bí ẩn</p><p>Hoàn thành nhanh, chính xác để nâng chất lượng Pack!</p><button type="button">Sẵn sàng thi đấu</button><button type="button" class="vmg24-cancel">Về sảnh</button>';el.querySelector('h2').textContent=x.theme.label;vmg24Icon(el,x.theme);var im=el.querySelector('img');if(im)el.insertBefore(im,el.querySelector('h2'));modal.querySelector('.vmg-game-box').appendChild(el);var go=el.querySelector('button');go.onclick=function(){el.remove();modal.classList.remove('vmg24-waiting');begin();};el.querySelector('.vmg24-cancel').onclick=function(){el.remove();modal.classList.remove('vmg24-waiting');closeModal('vmg-game-modal');vmgOpenLobby();};go.focus();}
+  function vmg24Intro(begin){var modal=document.getElementById('vmg-game-modal'), x=vmgGame.themed, chip=document.getElementById('vmg24-theme-chip');chip.replaceChildren();vmg24Icon(chip,x.theme);var name=document.createElement('span');name.textContent=x.theme.label;chip.appendChild(name);chip.title=x.theme.label;modal.classList.add('vmg24-waiting');var el=document.createElement('div');el.className='vmg24-intro';el.innerHTML='<small>CHỦ ĐỀ THỬ THÁCH NGẪU NHIÊN · '+({nation:'QUỐC GIA',club:'CÂU LẠC BỘ',pos:'VỊ TRÍ'}[x.theme.type])+'</small><h2></h2><p>'+ (vmgGame.mode==='listen'?'12 từ nghe &amp; gõ':'12 cặp từ') +' · 12 cầu thủ · 1 Pack bí ẩn</p><p>Hoàn thành nhanh, chính xác để nâng chất lượng Pack!</p><button type="button">Sẵn sàng thi đấu</button><button type="button" class="vmg24-cancel">Về sảnh</button>';el.querySelector('h2').textContent=x.theme.label;vmg24Icon(el,x.theme);var im=el.querySelector('img');if(im)el.insertBefore(im,el.querySelector('h2'));modal.querySelector('.vmg-game-box').appendChild(el);var go=el.querySelector('button');go.onclick=function(){el.remove();modal.classList.remove('vmg24-waiting');begin();};el.querySelector('.vmg24-cancel').onclick=function(){el.remove();modal.classList.remove('vmg24-waiting');closeModal('vmg-game-modal');vmgOpenLobby();};go.focus();}
   function vmg24Reveal(cell,el){var p=vmgGame.themed&&vmgGame.themed.byWord[cell.wordKey];if(!p||!el)return;var art=document.createElement('div');art.className='vmg24-card-art';art.innerHTML=dbxCardHTML(Object.assign({},p,{ovr:vmg24Ovr(p),background:p.background||p.backgroup}));art.querySelectorAll('img').forEach(function(im){im.loading='eager';});el.appendChild(art);el.title=cell.text+' · '+p.name;el.setAttribute('aria-label',el.title);}
   function vmg24Energy(el){var x=vmgGame.themed;if(!x||!x.cfg.effects||reducedMotion())return;var pack=document.getElementById('vmg-pack-cell');if(!pack)return;var a=el.getBoundingClientRect(),b=pack.getBoundingClientRect(),d=document.createElement('i');d.className='vmg24-energy';d.style.left=(a.left+a.width/2-7)+'px';d.style.top=(a.top+a.height/2-7)+'px';document.body.appendChild(d);d.getBoundingClientRect();d.style.transform='translate('+(b.left+b.width/2-a.left-a.width/2)+'px,'+(b.top+b.height/2-a.top-a.height/2)+'px) scale(.25)';d.style.opacity='0';setTimeout(function(){d.remove();},520);}
   function vmg24FillAdmin(){var c=vmg24Config(settings.vmg.themed);['nation','club','pos','priority'].forEach(function(k){document.getElementById('vmg24-'+k).value=c[k];});['unowned','effects'].forEach(function(k){document.getElementById('vmg24-'+k).checked=c[k];});var max=vmg24Pool().reduce(function(m,p){return Math.max(m,vmg24Ovr(p));},0);document.getElementById('vmg24-admin-ovr').textContent=max?'Max OVR '+max+' · '+VMG24_TIERS.map(function(t,i){return t+' '+vmg24Range(max,i);}).join(' · '):'Max OVR sẽ được tính khi tải kho cầu thủ.';}
@@ -28348,19 +28375,20 @@ function roadmapIcon(def, locked){
     var bank = vmgGetEffectiveBank();
     var btnStart = document.getElementById('vmg-btn-start');
     if(statsEl){
-      if(bank.length < 12){
-        statsEl.innerHTML = '<span style="color:#EF4444">⚠️ Kho từ hiện có ' + bank.length + '/12 từ. Nhờ Quản trị viên nhập thêm từ vựng để bắt đầu!</span>';
+      var next=vmgNextMode(), eligible=vmg25ValidWords(bank,next);
+      if(eligible.length < 12){
+        statsEl.innerHTML = '<span style="color:#EF4444">⚠️ '+(next==='listen'?'Nghe &amp; Gõ: ':'')+'Kho từ hợp lệ hiện có ' + eligible.length + '/12 từ. Nhờ Quản trị viên nhập thêm từ vựng để bắt đầu!</span>';
         if(btnStart) btnStart.disabled = true;
       } else {
         var prog = vmgGetWordProgress();
         var masteredCount = 0;
         var learningCount = 0;
-        bank.forEach(function(w){
+        eligible.forEach(function(w){
           var p = prog[w.k];
           if(p && p.streak >= 3) masteredCount++;
           else if(p && p.seen > 0) learningCount++;
         });
-        statsEl.innerHTML = 'Kho từ: <b>' + bank.length + ' từ</b> · Đã nhớ vững: <b>' + masteredCount + '</b> · Đang học: <b>' + learningCount + '</b>';
+        statsEl.innerHTML = (next==='listen'?'Từ phù hợp Nghe &amp; Gõ: ':'Kho từ: ')+'<b>' + eligible.length + ' từ</b> · Đã nhớ vững: <b>' + masteredCount + '</b> · Đang học: <b>' + learningCount + '</b>';
         if(btnStart) btnStart.disabled = false;
       }
     }
@@ -28388,17 +28416,18 @@ function roadmapIcon(def, locked){
 
   /* ---- BẮT ĐẦU VÁN CHƠI 5x5 ---- */
   function vmgStartGame(mode){
-    var words = vmgPick12Words();
+    var nextMode=vmgNextMode();
+    var words = vmgPick12Words(nextMode);
     if(!words || words.length < 12){
-      alert('Kho từ chưa đủ 12 từ vựng hợp lệ để bắt đầu ván đấu. Vui lòng thêm từ vào kho!');
+      alert(nextMode==='listen'?'Nghe & Gõ cần 12 từ/cụm từ hợp lệ, khác nhau. Công thức ngữ pháp và chuỗi biến đổi từ được dành cho Nối từ. Vui lòng bổ sung từ vựng.':'Kho từ chưa đủ 12 từ vựng hợp lệ để bắt đầu ván đấu. Vui lòng thêm từ vào kho!');
       return;
     }
 
-    var vm = vmgGetDayData(new Date()), nextMode=vmgNextMode(), themed=nextMode==='match'?vmg24Prepare(vm,words):null;
-    if(nextMode==='match'&&!themed){alert('Chưa có chủ đề đủ 12 cầu thủ. Vui lòng chờ tải kho cầu thủ hoặc kiểm tra trọng số chủ đề trong Admin.');return;}
+    var vm = vmgGetDayData(new Date()), themed=vmg24Prepare(vm,words);
+    if(!themed){alert('Chưa có chủ đề đủ 12 cầu thủ. Vui lòng chờ tải kho cầu thủ hoặc kiểm tra trọng số chủ đề trong Admin.');return;}
     closeModal('vmg-lobby-modal');
     vmgGame.themed=themed;vmgGame.finalTier=null;vmgGame.actualTier=null;vmgGame.finalUsed=null;vmgGame.completedAt=null;vmgGame.rewardDate=null;vmgGame.rewardClaimed=false;
-    var modal24=document.getElementById('vmg-game-modal');modal24.classList.toggle('vmg24-match',!!themed);modal24.classList.remove('vmg24-waiting');modal24.querySelectorAll('.vmg24-intro').forEach(function(e){e.remove();});
+    var modal24=document.getElementById('vmg-game-modal');modal24.classList.toggle('vmg24-match',!!themed);modal24.classList.toggle('vmg25-listen',nextMode==='listen');modal24.classList.remove('vmg24-waiting');modal24.querySelectorAll('.vmg24-intro').forEach(function(e){e.remove();});
     vmgGame.active = !themed;
     vmgGame.startDate = new Date();
     vmgGame.words = words;
@@ -28434,7 +28463,7 @@ function roadmapIcon(def, locked){
 
     openModalTop('vmg-game-modal');
     function begin(){vmgGame.active=true;vmgGame.deadline=performance.now()+vmgGame.durationMs;vmgStartTimer();if(gameDef.begin)gameDef.begin();requestAnimationFrame(function(){vmgFitText();setTimeout(vmgFitText,350);try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(vmgFitText);}catch(e){}});}
-    if(themed){vmg24SetHud(vmgGame.durationMs);vmg24Intro(begin);}else begin();
+    if(themed){vmgUpdateTimerDisplay();vmg24SetHud(vmgGame.durationMs);vmg24Intro(begin);}else begin();
   }
 
   function vmgBuildListenGame(words){
@@ -28442,6 +28471,7 @@ function roadmapIcon(def, locked){
       vmgGame.cells = words.map(function(w, idx){ return { id: 'ls-' + idx, wordKey: w.k, lang: 'en', text: w.en, word: w, isMatched: false }; });
       var lsGrid = document.getElementById('vmg-grid'); if(lsGrid) lsGrid.innerHTML = '';   // tránh trùng id #vmg-pack-cell
       vmgListenBuild();
+      vmgLs.idx=0;vmgLs.busy=false;vmgLsRenderDots();
   }
   function vmgBuildMatchGame(words){
     var lsPackSlot=document.getElementById('vmg-ls-packslot');
@@ -28653,9 +28683,14 @@ function roadmapIcon(def, locked){
   }
   function vmgLsRenderDots(){
     var el = document.getElementById('vmg-ls-dots'); if(!el) return;
-    var h = '';
-    for(var i = 0; i < 12; i++) h += '<span class="vmg-ls-dot' + (i < vmgGame.matchedPairs ? ' done' : (i === vmgLs.idx ? ' cur' : '')) + '"></span>';
-    el.innerHTML = h;
+    if(!vmgGame.themed){var h='';for(var i=0;i<12;i++)h+='<span class="vmg-ls-dot'+(i<vmgGame.matchedPairs?' done':i===vmgLs.idx?' cur':'')+'"></span>';el.innerHTML=h;return;}
+    if(el._v25Words!==vmgGame.words){el.replaceChildren();el._v25Words=vmgGame.words;}
+    for(var i=0;i<12;i++){
+      var tile=el.children[i];if(!tile){tile=document.createElement('div');tile.className='vmg25-ls-card';tile.textContent=String(i+1);tile.setAttribute('aria-label','Cầu thủ '+(i+1)+' chưa mở khóa');el.appendChild(tile);}
+      var cell=vmgGame.cells[i], done=!!(cell&&cell.isMatched);
+      tile.classList.toggle('done',done);tile.classList.toggle('cur',!done&&i===vmgLs.idx);
+      if(done&&!tile.querySelector('.vmg24-card-art')){tile.textContent='';vmg24Reveal(cell,tile);}
+    }
   }
   function vmgLsRenderSlots(state){
     var el = document.getElementById('vmg-ls-slots'); if(!el) return;
@@ -28681,6 +28716,7 @@ function roadmapIcon(def, locked){
   }
   function vmgLsSubmit(){
     if(!vmgGame.active || vmgGame.mode !== 'listen' || vmgLs.busy) return;
+    if(performance.now()>=vmgGame.deadline){vmgOnTimeOut();return;}
     var inp = document.getElementById('vmg-ls-input');
     var msg = document.getElementById('vmg-ls-msg');
     var slotsEl = document.getElementById('vmg-ls-slots');
@@ -28699,16 +28735,16 @@ function roadmapIcon(def, locked){
       var cell = vmgGame.cells[vmgLs.idx]; if(cell) cell.isMatched = true;
       vmgGame.matchedPairs++;
       vmgGame.wrongStreak = 0;
-      try{ seSfx('pass_clean'); }catch(e){}
+      if(!vmgGame.themed||vmgGame.themed.cfg.effects)try{ seSfx('pass_clean'); }catch(e){}
       vmgLsRenderSlots('ok');
       if(msg){ msg.className = 'vmg-ls-msg is-ok'; msg.innerHTML = '✅ <b>' + escHtml(vmgLs.display) + '</b> = ' + escHtml(w.vi || ''); }
-      if(slotsEl) vmgSpawnDroplet(slotsEl);
+      if(slotsEl){if(vmgGame.themed)vmg24Energy(slotsEl);else vmgSpawnDroplet(slotsEl);}
       vmgUpdatePackWater();
       var pc = document.getElementById('vmg-pair-count'); if(pc) pc.textContent = vmgGame.matchedPairs + '/12 từ';
       vmgLsRenderDots();
-      if(vmgGame.matchedPairs >= 12){ vmgOnWin(); return; }
+      if(vmgGame.matchedPairs >= 12){ vmgGame.completedAt=performance.now();vmgOnWin(); return; }
       vmgGame.deadline += 900;   // thời gian xem đáp án không bị tính vào đồng hồ ván
-      setTimeout(function(){ if(vmgGame.active && vmgGame.mode === 'listen') vmgLsLoadWord(vmgLs.idx + 1); }, 900);
+      var roundWords=vmgGame.words,nextIndex=vmgLs.idx+1;setTimeout(function(){ if(vmgGame.active && vmgGame.mode === 'listen' && vmgGame.words===roundWords) vmgLsLoadWord(nextIndex); }, 900);
     } else {
       vmgGame.wordsWithMistake[w.k] = true;
       vmgLs.wrongs++;
