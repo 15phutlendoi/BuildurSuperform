@@ -7707,7 +7707,7 @@
     filter:drop-shadow(0 0 8px #60A5FA);
   }
 
-  #season-match .mx-ball{ position:absolute; left:0; top:0; z-index:90; font-size:calc(var(--dw,26px) * .9); line-height:1; pointer-events:none; transform:translate(-50%,-50%); transition:transform var(--d,.9s) var(--e,cubic-bezier(.3,.1,.3,1)); }
+  #season-match .mx-ball{ position:absolute; left:0; top:0; z-index:90; font-size:calc(var(--dw,26px) * .9); line-height:1; pointer-events:none; transform:translate(-50%,-50%); transition:transform var(--d,.9s) var(--e,cubic-bezier(.3,.1,.3,1)) var(--mx33-delay,0ms); }
   #season-match .mx-bi{ display:block; filter:drop-shadow(0 3px 3px rgba(0,0,0,.65)); } #season-match .mx-br{ display:block; transition:transform .9s linear; }
   #season-match .mx-fx{ position:absolute; inset:0; width:100%; height:100%; z-index:3; pointer-events:none; overflow:visible; }
   #season-match .mx-fx .tr{ fill:none; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; } #season-match .mx-fx .trd{ stroke:none; }
@@ -36266,7 +36266,7 @@ function roadmapIcon(def, locked){
     return m.i >= m.N ? 'Bù giờ' : (m.i >= m.N / 2 ? 'Hiệp 2' : 'Hiệp 1');
   }
   function sMHead(m){
-    var t0 = mT(m), t1 = oT(m), g = mG(m), mins = m.i ? seMinute(m, m.i - 1) : 0;
+    var t0 = mT(m), t1 = oT(m), g = mG(m), pending=sMC&&sMC.outPending&&m.log&&m.log[m.log.length-1];if(pending&&pending.res==='goal'&&!(sMC.dir&&sMC.dir.cele33))g[pending.att===mMe(m)?0:1]=Math.max(0,g[pending.att===mMe(m)?0:1]-1); var mins = m.i ? seMinute(m, m.i - 1) : 0;
     return '<div class="mt-hd"><button type="button" class="mt-exit" data-mt="exit" aria-label="Tạm thoát">⏸</button>'
       + '<div class="mt-sc"><b>' + sMyLogo() + escHtml(t0.name) + '</b><em>' + g[0] + ' – ' + g[1] + '</em><b>' + (sLogoFor(t1.name) || '🛡️ ') + escHtml(t1.name) + '</b></div>'
       + '<div class="mt-meta"><span>⏱ ' + sStageLbl(m) + ' · ' + mins + '’ · tình huống ' + Math.min(m.i + 1, seTotal(m)) + '/' + seTotal(m) + '</span></div>'
@@ -36483,7 +36483,7 @@ function roadmapIcon(def, locked){
     } else if(kind === 'longshot'){
       if(!link()) add(2, 'play', '{A} are near the box. {tk} has the ball.');
       add(1, 'play', '{tk} sees some space. {d1} is too far away!');
-      add(0, 'play', '{tk} pulls back his foot... a long shot!', 'longshot');
+      add(0, 'play', '{tk} prepares for a long shot...', 'longshot');
     } else if(kind === 'cross'){
       add(2, 'play', link() ? '{A} move the ball out to the wing. {tk} has it.' : '{tk} runs down the wing for {A}.');
       add(1, 'play', '{tk} looks up. Players are waiting in the box.');
@@ -36529,10 +36529,10 @@ function roadmapIcon(def, locked){
     else if(rec.q) add('ans', ok ? 'Great answer! Your power is ' + recScore(m, rec) + '.' : (rec.q.timeout ? 'Time is up! ' : 'Oh no, not right. ') + 'No extra power this time.');
     var wl = null, csd = comSideLR(m, rec.i);   // wl: dòng chuẩn bị sút (hiệu ứng sân dựa vào dòng 'play' không có w); sf = có cú sút → phát tiếng sút bóng
     if(kind === 'penalty') wl = add('play', '{sh} runs up and shoots...');
-    else if(kind === 'corner') wl = add('play', shot ? comPick(['{tk} swings it in from the ' + csd + '... {sh} jumps for the ball!', '{tk} swings in the corner from the ' + csd + '... {sh} goes up for the ball!'], r) : '{tk} swings in the ball from a corner on the ' + csd + '...');
+    else if(kind === 'corner') wl = add('play', shot ? comPick(['The corner from the ' + csd + ' reaches {sh}, who jumps for the ball!', 'The corner from the ' + csd + ' reaches {sh}, who goes up for the ball!'], r) : '{tk} swings in the ball from a corner on the ' + csd + '...');
     else if(kind === 'freekick') wl = add('play', shot ? '{sh} curls the ball towards goal...' : '{tk} sends the ball into the box...');
     else if(kind === 'longshot') wl = add('play', '{sh} shoots from far away!');
-    else if(kind === 'cross') wl = add('play', shot ? comPick(['{tk} crosses... {sh} rises for a header!', 'The cross by {tk} from {A} finds a teammate in the box... {sh} rises for a header!'], r) : '{tk} crosses the ball into the box...', shot ? 'header' : null);
+    else if(kind === 'cross') wl = add('play', shot ? comPick(['The cross reaches {sh}, who rises for a header!', 'The cross by {tk} from {A} finds a teammate in the box... {sh} rises for a header!'], r) : '{tk} crosses the ball into the box...', shot ? 'header' : null);
     else if(shot && rec.oo) wl = add('play', comPick(['{sh} is clean through on goal! It is one-on-one with {gk}...', '{sh} breaks free behind the defence and runs at {gk}...', '{sh} is through! Only {gk} stands in his way...'], r));
     else if(shot) wl = add('play', comPick(['{sh} takes the shot...', '{sh} sees a chance and shoots...', '{sh} gets some space on the edge of the area and shoots...'], r));
     else if(rec.res === 'cleared') add('play', '{p2} tries a pass into the box...');
@@ -36543,7 +36543,8 @@ function roadmapIcon(def, locked){
     if(vc){
       add('var', 'The ball is in the net! The referee waits... VAR is checking.', 'var');
       if(voff) add('var', vc.why === 'offside' ? 'VAR says: OFFSIDE! No goal for {A}.' : (vc.why === 'foul' ? 'VAR sees a foul before the goal. No goal for {A}!' : 'VAR sees a handball. No goal for {A}!'), vc.why === 'offside' ? 'offside' : (vc.why === 'foul' ? 'foul' : 'handball'));
-      else add('var', 'VAR says: the goal stands!');
+      else add('var', 'VAR says: the goal stands!').varDecision='allow';
+      if(voff)out[out.length-1].varDecision='deny';
     }
     if(voff){ add('warn', mine ? 'So close! A great chance, but no goal this time.' : 'Phew! We are lucky. The goal does not count.'); }
     else if(rec.res === 'goal'){   // đúng 1 dòng goal/goalx (hiệu ứng lưới rung); các dòng sau là kiến tạo · ý nghĩa bàn thắng · tỉ số
@@ -36724,6 +36725,7 @@ function roadmapIcon(def, locked){
     var mo = (m.mom && m.mom[mMe(m)]) || 0, mo1 = (m.mom && m.mom[1 - mMe(m)]) || 0;
     var dots = [0, 1, 2].map(function(i){ return '<i class="' + (i < mo ? 'on' : '') + '"></i>'; }).join('');
     return '<div class="mt-live"><span class="lv">● LIVE</span><span class="mm" title="Trả lời đúng liên tiếp thì đội của bạn có đà tấn công">🔥 Đà ' + dots + (mo1 >= 2 ? ' · ⚠️ đối thủ đang lấn lướt' : '') + '</span>'
+      + '<button type="button" class="mt-voice" data-mt="stadiumaudio" title="Âm thanh sân vận động" aria-label="Âm thanh sân vận động" aria-pressed="'+seSfxOn()+'">'+(seSfxOn()?'🔊 SFX':'🔇 SFX')+'</button>'
       + (('speechSynthesis' in window) ? '<button type="button" class="mt-voice" data-mt="voice" aria-label="Đọc to lời bình">' + (comVoice ? '🔊' : '🔇') + '</button>' : '') + '</div>';
   }
   function comWordsHTML(m){
@@ -36777,82 +36779,46 @@ function roadmapIcon(def, locked){
     window.speechSynthesis.onvoiceschanged = function(){ comVoiceObj = null; comGetVoice(); };
   }
 
-  /* Nâng cấp giọng bình luận bóng đá truyền cảm, sôi nổi chuẩn phong cách Ngoại Hạng Anh (Premier League) */
-  var comActiveUtterance = null;
-  function comSpeak(t, force){
-    if((!comVoice && !force) || !('speechSynthesis' in window)) return Promise.resolve();
+  /* V33.1: speak the visible commentary only. Never infer or prepend a goal.
+     A single owned utterance, with cancellation on timeout, skip and match exit. */
+  var comActiveUtterance = null, comActiveFinish = null;
+  var COM_VOICE_RATE = 1.0;
+  function comStopSpeech(){
+    if(!comActiveUtterance) return;
+    var finish = comActiveFinish;
+    try{ window.speechSynthesis.cancel(); }catch(e){}
+    if(finish) finish();
+  }
+  function comSpeak(t, force, kind, tok){
+    if((!comVoice && !force) || !('speechSynthesis' in window) || (tok!=null && !sAlive(tok))) return Promise.resolve();
+    var raw = String(t==null?'':t).replace(/\s+/g,' ').trim();
+    if(!raw) return Promise.resolve();
+    comStopSpeech();
     return new Promise(function(resolve){
-      try{
-        var raw = String(t).replace(/\*\*/g, '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, ' ').trim();
-        if(!raw){ resolve(); return; }
-
-        var isGoal = /\b(goal|scores|scored|net|what a moment|strike|winner|celebrates)\b/i.test(raw);
-        var isExciting = /\b(chance|save|shot|kicks|box|danger|momentum|fire|key moment|breaks through|shoots)\b/i.test(raw);
-        var isMissOrFoul = /\b(missed|misses|wide|foul|yellow|red|denied|blocked|crossbar|post|offside)\b/i.test(raw);
-
-        // Định hình nhịp điệu & ngắt nghỉ truyền cảm (Pacing & Dramatic Pauses kiểu BLV Peter Drury / Martin Tyler)
-        var speakTxt = raw;
-        if(isGoal){
-          if(!/^(goal|what a goal|it's in)/i.test(speakTxt)){
-            speakTxt = 'Goal! ' + speakTxt;
-          }
-          speakTxt = speakTxt.replace(/!+/g, '! ').replace(/\.\.\./g, '... ');
-        } else if(isExciting){
-          speakTxt = speakTxt.replace(/shoots\b/i, 'shoots!')
-                             .replace(/\.\.\./g, '... ');
-        }
-
-        var u = new SpeechSynthesisUtterance(speakTxt);
-        u.lang = 'en-GB';
-        var v = comGetVoice();
-        if(v) u.voice = v;
-
-        // Tối ưu hóa Tempo & Cao độ chuẩn phong cách Ngoại Hạng Anh:
-        // Đưa tempo về mức 0.82 - 0.90 giúp giọng ấm, đĩnh đạc, tròn vành rõ chữ, không bị líu lưỡi hay nuốt chữ
-        if(isGoal){
-          // Bàn thắng: Hào sảng, bùng nổ, vang dội nhưng giữ nhịp đĩnh đạc 0.88, cao độ 1.18
-          u.rate = 0.88;
-          u.pitch = 1.18;
-          u.volume = 1.0;
-        } else if(isExciting){
-          // Tình huống nguy hiểm / dứt điểm: Nhịp điệu sôi nổi 0.90, cao độ 1.12
-          u.rate = 0.90;
-          u.pitch = 1.12;
-          u.volume = 1.0;
-        } else if(isMissOrFoul){
-          // Bỏ lỡ / phạm lỗi: Nhịp trầm xuống tiếc nuối 0.82, cao độ 0.96
-          u.rate = 0.82;
-          u.pitch = 0.96;
-          u.volume = 0.95;
-        } else {
-          // Tường thuật bóng lăn bình thường: Nhịp đĩnh đạc 0.85, cao độ 1.00 chuẩn BLV đài Sky Sports / BBC
-          u.rate = 0.85;
-          u.pitch = 1.00;
-          u.volume = 0.98;
-        }
-
-        comActiveUtterance = u;
-        var finished = false;
-        var fallbackTimer = null;
-        function finish(){
-          if(finished) return;
-          finished = true;
-          if(fallbackTimer) clearTimeout(fallbackTimer);
-          if(comActiveUtterance === u) comActiveUtterance = null;
-          resolve();
-        }
-        u.onend = finish;
-        u.onerror = finish;
-
-        // Ước lượng thời lượng an toàn dự phòng (fallback timer) để không bao giờ bị treo tiến trình nếu onend không kích hoạt
-        var estDuration = Math.max(1800, Math.min(8500, Math.round((speakTxt.length * 80) / u.rate) + 800));
-        fallbackTimer = setTimeout(finish, estDuration);
-
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.speak(u);
-      }catch(e){
+      var u=null, finished=false, fallbackTimer=null;
+      function finish(){
+        if(finished) return;
+        finished=true;
+        if(fallbackTimer!=null) clearTimeout(fallbackTimer);
+        if(comActiveUtterance===u){comActiveUtterance=null;comActiveFinish=null;}
         resolve();
       }
+      try{
+        // Only the displayed row supplies the utterance. Do not add words or change punctuation.
+        u=new SpeechSynthesisUtterance(raw);
+        u.lang='en-GB';
+        var v=comGetVoice();if(v){u.voice=v;u.lang=v.lang||'en-GB';}
+        u.rate=COM_VOICE_RATE;
+        u.pitch=(kind==='goal'||kind==='goalx')?1.10:1.0;
+        u.volume=1.0;
+        comActiveUtterance=u;comActiveFinish=finish;
+        u.onend=finish;u.onerror=finish;
+        // A timeout must stop the old audio, not just release the next visual step.
+        var words=raw.split(/\s+/).length;
+        var est=Math.max(3500,Math.min(30000,Math.max(words*550,raw.length*85)+2200));
+        fallbackTimer=setTimeout(function(){if(comActiveUtterance===u)comStopSpeech();else finish();},est);
+        window.speechSynthesis.speak(u);
+      }catch(e){finish();}
     });
   }
   function comWait(ms, tok){
@@ -36861,91 +36827,103 @@ function roadmapIcon(def, locked){
       (function tick(){ if(!sAlive(tok) || (sMC && sMC.skip) || performance.now() - t0 >= ms) return res(); setTimeout(tick, 40); })();
     });
   };
-  var seSfxEl = {}, seSfxWhistleAt = 0;
+  function mxVisualWait(ms,tok){return new Promise(function(resolve){var t=performance.now();(function tick(){if(!sAlive(tok)||performance.now()-t>=ms)return resolve();setTimeout(tick,25);})();});}
+  /* V33.2: independent stadium ambience and event sounds. Never use the net sound for a kick. */
+  var SE_SFX_BASE='https://res.cloudinary.com/tgvj8prc/video/upload/';
+  var SE_SFX={
+    stadium:{u:SE_SFX_BASE+'v1793613652/freesound_community-football-crowd-3-69245.mp3',vol:.22,loop:true},
+    net:{u:SE_SFX_BASE+'v1793613660/forza1903-a-football-hits-the-net-goal-313216.mp3',vol:.85,max:2400},
+    crowd_goal:{u:SE_SFX_BASE+'v1793613653/u_xg7ssi08yr-crowd-cheering-379666.mp3',vol:.68,max:6500},
+    fulltime:{u:SE_SFX_BASE+'v1793613650/charlesheffley009-referee-whistle-568615.mp3',vol:.82,max:4500},
+    protest:{u:SE_SFX_BASE+'v1793163785/Am_thanh_tieng_O_o_cua_khan_gia-www_tiengdong_com.mp3',vol:.62,max:5500},
+    whistle:{u:SE_SFX_BASE+'v1793163785/tieng_thoi_coi_nhac_nho-www_tiengdong_com.mp3',vol:.78,max:2500}
+  };
+  var seSfxEl={},seSfxBuffers={},seSfxJobs={},seSfxActive={},seSfxCtx=null,seSfxBedTok=null,seSfxWarmDone=false,seSfxWarned={};
+  function seSfxOn(){try{return localStorage.getItem('se_sfx')!=='0';}catch(e){return true;}}
+  function seSfxWarn(k,e){if(!seSfxWarned[k]){seSfxWarned[k]=true;console.warn('[Stadium audio] '+k,e);}}
+  function seSfxContext(){if(!seSfxCtx){try{var AC=window.AudioContext||window.webkitAudioContext;if(AC)seSfxCtx=new AC();}catch(e){}}return seSfxCtx;}
   function seSfxWarm(){
-    Object.keys(SE_SFX).forEach(function(k){ if(!seSfxEl[k]){ try{ var a = new Audio(SE_SFX[k].u); a.preload = 'auto'; seSfxEl[k] = a; }catch(e){} } });
+    Object.keys(SE_SFX).forEach(function(k){
+      if(!seSfxEl[k]){try{var a=new Audio(SE_SFX[k].u);a.preload='auto';a.loop=!!SE_SFX[k].loop;seSfxEl[k]=a;}catch(e){seSfxWarn(k,e);}}
+      var ctx=seSfxContext();if(!ctx||seSfxJobs[k]||!window.fetch)return;
+      seSfxJobs[k]=fetch(SE_SFX[k].u,{mode:'cors'}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.arrayBuffer();}).then(function(b){return new Promise(function(ok,bad){try{var p=ctx.decodeAudioData(b,ok,bad);if(p&&p.then)p.then(ok,bad);}catch(e){bad(e);}});}).then(function(b){seSfxBuffers[k]=b;}).catch(function(e){seSfxWarn(k+' decode (HTML audio fallback)',e);});
+    });
   }
-  function seSfxOn(){ try{ return localStorage.getItem('se_sfx') !== '0'; }catch(e){ return true; } }
-  function seSfx(name, vol){
-    try{
-      var cfg = SE_SFX[name]; if(!cfg || !seSfxOn()) return;
-      seSfxWarm();
-      var base = seSfxEl[name]; if(!base) return;
-      var a = (base.paused || base.ended) ? base : base.cloneNode();   // đang phát dở thì phát thêm 1 bản (tiếng chồng nhau)
-      a.currentTime = 0; a.volume = vol == null ? 0.85 : vol;
-      var pr = a.play(); if(pr && pr.catch) pr.catch(function(){});
-      if(cfg.max) setTimeout(function(){ try{ a.pause(); }catch(e){} }, cfg.max);
-    }catch(e){}
+  function seSfxUnlock(){
+    var ctx=seSfxContext();if(ctx&&ctx.state!=='running'){try{var r=ctx.resume();if(r&&r.catch)r.catch(function(){});}catch(e){}}
+    if(!seSfxWarmDone){seSfxWarmDone=true;seSfxWarm();}
   }
-  /* iOS/Safari chỉ cho phát âm thanh sau lần chạm đầu tiên: mở khóa các file ngay khi bé chạm màn hình */
-  (function seSfxUnlock(){
-    function go(){
-      document.removeEventListener('pointerdown', go, true); document.removeEventListener('keydown', go, true);
-      seSfxWarm();
-      Object.keys(seSfxEl).forEach(function(k){ var a = seSfxEl[k]; try{ a.muted = true; var pr = a.play(); var back = function(){ try{ a.pause(); a.currentTime = 0; }catch(e){} a.muted = false; }; if(pr && pr.then) pr.then(back, function(){ a.muted = false; }); else back(); }catch(e){} });
-    }
-    document.addEventListener('pointerdown', go, true); document.addEventListener('keydown', go, true);
-  })();
-  var SE_SHOT_RE = /runs up and shoots|takes the shot|shoots from far away|curls the ball towards goal|rises for a header|jumps for the ball/;
-  function comSfx(l){   // một dòng tường thuật vừa hiện → âm thanh tương ứng
-    if(!l) return;
-    var k = l.k, w = l.w || '', t = String(l.t || '');
-    var c = sMC, m = c && c.m;
-    var g0 = (m && m.goals && m.goals[0]) || 0;
-    var g1 = (m && m.goals && m.goals[1]) || 0;
-    var isTied = (g0 === g1);
-
-    // 1. Âm thanh trọng tài thổi còi kết thúc trận đấu (Yêu cầu 1)
-    if(k === 'ft'){
-      seSfx('fulltime');
-      return;
-    }
-
-    // 2 & 6. Âm thanh khán giả khi trận đấu cân bằng vs có đội dẫn trước (Yêu cầu 2 & 6)
-    if(k === 'key'){
-      seSfx(isTied ? 'crowd_balanced' : 'crowd_leading');
-      return;
-    }
-
-    // 3 & 5. Bàn thắng: sút vào gôn bóng chạm lưới (Yêu cầu 5) + khán giả reo hò cuồng nhiệt (Yêu cầu 3)
-    if(k === 'goal' || k === 'goalx'){
-      seSfx('kick');       // Bóng sút trúng lưới ghi bàn (URL mới)
-      seSfx('crowd_goal'); // Khán giả reo hò bàn thắng
-      return;
-    }
-
-    if(k === 'save' || k === 'miss'){ seSfx('miss'); return; }
-
-    // 4. Âm thanh khi có đường chuyền bóng (Yêu cầu 4)
-    if(w === 'pass' || (k === 'play' && /chuyền|tạt|ném bóng|passes|crosses|throws/i.test(t))){
-      seSfx('pass');
-      return;
-    }
-
-    // Cú sút
-    if(k === 'play' && (l.sf || SE_SHOT_RE.test(t))){ seSfx('kick'); return; }
-
-    // Tiếng còi trọng tài khi phạm lỗi, việt vị, phạt đền hoặc rút thẻ
-    if(w === 'foul' || w === 'offside' || w === 'handball' || w === 'penalty' || k === 'card' || k === 'red' || (k === 'play' && /^(\*\*)?(Foul|Handball)!/i.test(t)) || (k === 'warn' && /^Offside!/i.test(t)) || /thẻ vàng|thẻ đỏ|phạm lỗi|phạt đền|yellow card|red card/i.test(t)){
-      var now = Date.now(); if(now - seSfxWhistleAt < 2200) return;
-      seSfxWhistleAt = now; seSfx('whistle');
-    }
+  // Unlock on a real tap/click, including later attempts after iOS suspends audio.
+  ['pointerdown','touchend','click','keydown'].forEach(function(e){document.addEventListener(e,function(){if(sMC){seSfxUnlock();if(sMC.m.introDone&&!seDone(sMC.m)&&!(sMC.m.half&&!sMC.m.halfDone))seSfxBedStart(sMC);}},true);});
+  function seSfxStop(k){var a=seSfxActive[k];if(!a)return;delete seSfxActive[k];clearTimeout(a.timer);try{if(a.source)a.source.stop();if(a.el){a.el.pause();a.el.currentTime=0;}}catch(e){}}
+  function seSfxStopAll(){seSfxBedTok=null;Object.keys(seSfxActive).forEach(seSfxStop);}
+  function seSfxBedStop(){seSfxBedTok=null;seSfxStop('stadium');}
+  function seSfxBedStart(c){if(!c||!seSfxOn()||document.hidden)return; if(seSfxBedTok===c.tok&&seSfxActive.stadium)return;seSfxBedTok=c.tok;seSfx('stadium');}
+  function seSfxLocal(k){ // Small neutral cues for old calls; no crowd/net/whistle reuse.
+    try{if(k==='kick'||k==='pass'||k==='pass_clean')beep(k==='kick'?145:225,.07,'triangle',0,.045);
+    else if(k==='right'||k==='win')beep(660,.12,'sine',0,.06);
+    else if(k==='wrong'||k==='error'||k==='miss')beep(190,.10,'sine',0,.045);
+    else if(k==='click')beep(440,.045,'sine',0,.03);}catch(e){}
   }
-  function psoSfx(scored){ seSfx('kick'); setTimeout(function(){ seSfx(scored ? 'goal' : 'miss'); }, 650); }   // luân lưu: tiếng sút, rồi tiếng vào / không vào
+  function seSfx(k,vol){
+    if(!seSfxOn()||document.hidden)return;
+    var cfg=SE_SFX[k];if(!cfg){seSfxLocal(k);return;}
+    if(!seSfxWarmDone){seSfxWarmDone=true;seSfxWarm();}
+    seSfxStop(k);var owner=sMC?sMC.tok:null,entry={owner:owner},ctx=seSfxCtx,b=seSfxBuffers[k],v=vol==null?cfg.vol:vol;
+    seSfxActive[k]=entry;
+    function valid(){return seSfxActive[k]===entry&&(owner==null||sAlive(owner))&&seSfxOn()&&!document.hidden;}
+    function finish(){if(seSfxActive[k]===entry){clearTimeout(entry.timer);delete seSfxActive[k];}}
+    function html(){if(!valid())return;var a=seSfxEl[k];if(!a){finish();return;}entry.el=a;try{a.loop=!!cfg.loop;a.volume=v;a.currentTime=0;var p=a.play();if(p&&p.catch)p.catch(function(e){if(valid()){seSfxWarn(k+' playback',e);finish();}});a.onended=finish;}catch(e){seSfxWarn(k,e);finish();}}
+    try{if(ctx&&ctx.state==='running'&&b){var src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=b;src.loop=!!cfg.loop;g.gain.value=v;src.connect(g);g.connect(ctx.destination);entry.source=src;src.onended=finish;src.start();}else html();}catch(e){html();}
+    if(cfg.max)entry.timer=setTimeout(function(){if(seSfxActive[k]===entry)seSfxStop(k);},cfg.max);
+  }
+  // Semantic one-shot per situation. Net and applause are separate events, including VAR.
+  function seMatchEvent(k,c,rec){
+    c=c||sMC;if(!c||c!==sMC)return false;
+    var i=rec&&rec.i!=null?rec.i:c.curNow&&c.curNow.i!=null?c.curNow.i:c.m.i;
+    var id=i+':'+k,seen=c.seAudioSeen||(c.seAudioSeen={});if(seen[id])return false;seen[id]=true;
+    if(k==='net')seSfx('net');else if(k==='cheer')seSfx('crowd_goal');else if(k==='varRejected'||k==='red')seSfx('protest');
+    else if(k==='kickoff'||k==='foul'||k==='halftime')seSfx('whistle');else if(k==='fulltime'){seSfxBedStop();seSfx('fulltime');}
+    return true;
+  }
+  document.addEventListener('visibilitychange',function(){if(document.hidden)seSfxStopAll();else if(sMC&&sMC.m.introDone&&!seDone(sMC.m)&&!(sMC.m.half&&!sMC.m.halfDone))seSfxBedStart(sMC);});
+  window.addEventListener('pagehide',seSfxStopAll);
+  function comSfx(l){
+    if(!l||!sMC)return;
+    var k=l.k,w=l.w||'',t=String(l.t||'');
+    if(k==='ft'){if(w==='fulltime')seMatchEvent('fulltime');return;}
+    if(k==='ht'){seSfxBedStop();seMatchEvent('halftime');return;}
+    if(k==='goal'||k==='goalx'){seMatchEvent('net');seMatchEvent('cheer');return;}
+    if(k==='var'){
+      if(w==='var')seMatchEvent('net');
+      else if(l.varDecision==='allow')seMatchEvent('cheer');
+      else if(l.varDecision==='deny'){seMatchEvent('varRejected');seMatchEvent('foul');}
+      return;
+    }
+    if(k==='red'){seMatchEvent('red');seMatchEvent('foul');return;}
+    if(w==='kickoff'&&k==='play'){seSfxBedStart(sMC);seMatchEvent('kickoff');return;}
+    if(k==='next'||k==='info'||k==='key'||k==='ans'||k==='fire')return;
+    if(w==='foul'||w==='offside'||w==='handball'||w==='penalty'||k==='card')seMatchEvent('foul');
+  }
+  function psoSfx(scored){var c=sMC;if(!c)return;seSfxBedStart(c);seSfx('kick');setTimeout(function(){if(sMC!==c)return;if(scored){seSfx('net');seSfx('crowd_goal');}else seSfx('miss');if(c.m.pso&&c.m.pso.done){seSfxBedStop();seSfx('fulltime');}},650);}
 
   /* Ghi dòng vào nhật ký + lưu TRƯỚC, rồi mới hiện từng dòng (thoát giữa chừng không mất diễn biến). */
   async function comPlay(m, lines, tok, fast, hook){
+    comStopSpeech();
     var c = sMC, base = (m.feed || []).length; comPush(m, lines); if(c){ sSave(c.st); c.shownN = base; }
     var box = sEl('mt-feed'); if(!box) return;
     for(var i = 0; i < lines.length; i++){
       if(!sAlive(tok)) return;
+      var visualMs=0; if(hook){try{var visual=hook(lines[i],i,lines);if(visual&&typeof visual.then==='function'){await visual;visualMs=1;}else visualMs=Number(visual)||0;}catch(e){console.warn('match visual',e);}}
+      if(visualMs>0) await mxVisualWait(visualMs,tok);
+      if(!sAlive(tok)) return;
       var row = document.createElement('div'); row.className = 'fe fe-' + lines[i].k + ' fe-in typing'; row.innerHTML = comRowInner(lines[i]);
       box.appendChild(row); box.scrollTop = box.scrollHeight;
-      if(hook){ try{ hook(lines[i], i, lines); }catch(e){} }
-      if(!(sMC && sMC.skip)) comSfx(lines[i]);
+      comSfx(lines[i]); // semantic event deduplication also covers the visual callback
       var isCardLine = (lines[i].k === 'card' || lines[i].k === 'red' || lines[i].w === 'foul');
-      if(isCardLine && !(sMC && sMC.skip)){ seSfx('whistle'); await comWait(400, tok); }
+      if(isCardLine && !(sMC && sMC.skip))await comWait(250, tok);
       await comWait(reducedMotion() || (sMC && sMC.skip) ? 0 : (lines[i].fx ? 250 : 450), tok);
+      if(!sAlive(tok)) return;
       row.classList.remove('typing');
       if(c){ c.shownN = base + i + 1; if(c.busy && c.tab === 'log') sTabBusy('log'); }
       if(lines[i].k === 'goal'){ try{ if(!reducedMotion()) spawnConfetti(40, 'perfect'); }catch(e){} }
@@ -36953,14 +36931,16 @@ function roadmapIcon(def, locked){
       var isFriendlyLive = !!(sMC && sMC.lv);
       var spkPromise = null;
       if(!(sMC && sMC.skip)){
-        spkPromise = comSpeak(lines[i].t);
+        var tx = row.querySelector('.fe-t');
+        if(tx) spkPromise = comSpeak(tx.textContent, false, lines[i].k, tok);
       }
 
-      if(!(sMC && sMC.skip) && comVoice && spkPromise && !fast){
+      if(!(sMC && sMC.skip) && comVoice && spkPromise){
         // Chờ bình luận viên đọc xong câu trọn vẹn, không bị ngắt ngang hay nuốt chữ
         await spkPromise;
+        if(!sAlive(tok)) return;
         // Khoảng lặng thở truyền cảm tự nhiên chuẩn BLV Premier League (dài hơn khi có bàn thắng)
-        var breathPause = (lines[i].k === 'goal' || lines[i].k === 'goalx') ? 650 : (lines[i].fx ? 350 : 450);
+        var breathPause = (lines[i].k === 'goal' || lines[i].k === 'goalx') ? 350 : (lines[i].fx ? 120 : 180);
         await comWait(breathPause, tok);
       } else {
         // Chế độ đọc chữ (khi tắt giọng) hoặc các tình huống fast: Đảm bảo thời gian hiển thị đủ dài để người chơi đọc thoải mái
@@ -37208,6 +37188,7 @@ function roadmapIcon(def, locked){
   }
   function sIntroRender(){
     var c = sMC; if(!c) return; c.introSkip = false; c.kicking = false;
+    if(!seSfxWarmDone){seSfxWarmDone=true;seSfxWarm();}
     sMatchShow(sIntroHTML(c.m)); inSize(); sIntroRun(c.tok);
   }
   /* tiếng còi trọng tài: một tiếng ngắn + một tiếng dài, cộng tiếng khán giả (tổng hợp bằng WebAudio, không cần file) */
@@ -37236,7 +37217,7 @@ function roadmapIcon(def, locked){
     seAnthemStop();
     var c = sMC; if(!c || c.kicking) return; c.kicking = true; var tok = c.tok, m = c.m;
     var kb = sEl('in-kick'); if(kb){ kb.disabled = true; kb.classList.remove('ready'); kb.classList.add('go'); kb.textContent = '📣 Pííí!'; }
-    sWhistle();
+    seSfxUnlock();seSfxBedStart(c);seMatchEvent('kickoff',c);
     await new Promise(function(r){ setTimeout(r, 1000); }); if(!sAlive(tok)) return;
     m.introDone = true; sSave(c.st);
     sMatchNext();
@@ -37299,15 +37280,15 @@ function roadmapIcon(def, locked){
     var el = D.el; D.W = el.clientWidth || 0; D.H = el.clientHeight || 0; if(!D.W || !D.H) return;
     el.style.setProperty('--cw', Math.round(D.W * D.cw / 100) + 'px'); el.style.setProperty('--dw', Math.round(D.W * 0.085) + 'px'); el.style.setProperty('--mx32-card', Math.max(16,D.W * D.cw / 100) + 'px');
     [0, 1].forEach(function(s){ D.pl[s].forEach(function(e, i){ if(!e) return; e.style.setProperty('--d', '0s'); e.style.setProperty('--dl', '0s'); e.style.transform = mxPx(D, D.pos[s][i].x, D.pos[s][i].y); e.style.zIndex = 10 + Math.round(D.pos[s][i].y / 5); }); });
-    D.ball.style.setProperty('--d', '0s'); D.ball.style.transform = mxPx(D, D.bx, D.by);
+    D.ball.style.setProperty('--d', '0s'); D.ball.style.setProperty('--mx33-delay','0ms'); D.ball.style.transform = mxPx(D, D.bx, D.by);
   }
   function mxRefresh(D, m){   // thể lực / chỉ số hiệu dụng thay đổi sau mỗi tình huống
     [0, 1].forEach(function(s){ m.teams[s].pitch.forEach(function(pl, i){ var e = D.pl[s][i]; if(!e) return; e.style.setProperty('--sc', sStamCls(pl.stam)); var o = e.querySelector('.mx-o'); if(o) o.textContent = sEffOvr(pl); }); });
   }
-  function mxLater(D, ms, fn){ if(reducedMotion()){ fn(); return; } D.timers.push(setTimeout(function(){ try{ fn(); }catch(e){} }, ms)); }
+  function mxLater(D, ms, fn){ if(reducedMotion()){ fn(); return; } D.timers.push(setTimeout(function(){ if(!mx32Live(D))return;try{fn();}catch(e){if(window.console)console.warn('match animation',e);} }, ms)); }
   function mxClearT(D){ D.timers.forEach(clearTimeout); D.timers = []; mx32Cancel(D); }
   function mxClearFx(D){
-    [0, 1].forEach(function(s){ D.pl[s].forEach(function(e){ if(!e) return; e.classList.remove('cele', 'sad', 'fall', 'shk', 'hero', 'jump'); var c = e.firstChild; if(c && c.getAnimations) c.getAnimations().forEach(function(a){ a.cancel(); }); }); });
+    [0, 1].forEach(function(s){ D.pl[s].forEach(function(e){ if(!e) return; e.classList.remove('cele', 'sad', 'fall', 'shk', 'hero', 'jump','mx33-wall'); var c = e.firstChild; if(c && c.getAnimations) c.getAnimations().forEach(function(a){ a.cancel(); }); }); });
     Array.prototype.forEach.call(D.el.querySelectorAll('.mx-lab, .mx-banner, .mx-ring, .mx-pop, .mx-flash, .mx-conf'), function(n){ n.parentNode.removeChild(n); });
     D.nets.forEach(function(n){ if(n) n.classList.remove('hit'); });
   }
@@ -37321,6 +37302,9 @@ function roadmapIcon(def, locked){
     var o = D.pos[s][i], d = Math.sqrt(Math.pow((x - o.x) * 0.68, 2) + Math.pow((y - o.y) * 1.05, 2)), rm = reducedMotion();
     var du = rm ? 0 : (dur != null ? dur : Math.max(0.55, Math.min(1.7, d / 26 + 0.4)));
     o.x = x; o.y = y;
+    if(D.v33Moves)D.v33Moves.push({s:s,i:i,e:e,d:du,dl:rm?0:(dl||0)});
+    D.v33End=Math.max(D.v33End||0,(du+(rm?0:(dl||0)))*1000+35);
+    e.style.removeProperty('--e');
     e.style.setProperty('--d', du + 's'); e.style.setProperty('--dl', (rm ? 0 : (dl || 0)) + 's'); e.style.transform = mxPx(D, x, y); var isPart = e.classList.contains('on'), baseZ = (s === 0 ? 16 : 10) + (isPart ? 44 : 0) + Math.round(y / 25); if(s === 0 && isPart) baseZ += 6; e.style.zIndex = baseZ;
     if(d > 1 && !rm && !soft){ e.classList.add('mv'); clearTimeout(e._mt); e._mt = setTimeout(function(){ e.classList.remove('mv'); }, (du + (dl || 0)) * 1000 + 80); }
   }
@@ -37416,6 +37400,7 @@ function roadmapIcon(def, locked){
   /* V32.2: one shared GIF frame size + auto-normalize the visible ball core inside each GIF.
      The canvas size of each GIF may differ, but the BALL itself should look equally large on the pitch.
      We measure the first frame's non-transparent footprint and derive a fit scale per GIF automatically. */
+  var MX33_ANCHOR={stand:[418,627,208.5,320],dribble:[313,627,186,338],short:[313,627,157,308],strong:[313,627,177,349],lob:[313,627,152,394],receive:[313,627,156,348],shot:[443,443,222,231],curve:[317,627,125,415],power:[724,241,376,136],fire:[463,444,299,254],sig:[724,241,402,126],catch:[313,627,154,325],block:[313,627,151,371],parry:[443,443,211,242]};
   var MX32_BALL_RATIO=1.10, MX32_TARGET_CORE_RATIO=.40, MX32_MIN_FIT=.66, MX32_MAX_FIT=1.50;
   var MX32_SHOOT_POWER=110, MX32_CACHE={}, MX32_WARM=false;
   function mx32Clamp(v,a,b){return Math.max(a,Math.min(b,v));}
@@ -37461,7 +37446,7 @@ function roadmapIcon(def, locked){
   function mx32Live(D){return D && D.c && D.c.dir===D && D.el && D.el.isConnected;}
   function mx32Show(D,key,angle){
     if(!D.gif32)return; if(!MX32_FILES[key])key='stand';
-    D.b32Key=key;D.ball.dataset.ballState=key;
+    D.b32Key=key;D.ball.dataset.ballState=key;var a=MX33_ANCHOR[key];if(a){var den=Math.max(a[0],a[1]);D.ball.style.setProperty('--mx33-ax',((a[0]/2-a[2])/den*100)+'%');D.ball.style.setProperty('--mx33-ay',((a[1]/2-a[3])/den*100)+'%');}
     D.ball.style.setProperty('--mx32-angle',(key==='stand'?0:(Number.isFinite(angle)?angle:(D.b32Angle||0)))+'deg');
     if(reducedMotion()){D.ball.classList.remove('mx32-ready');return;}
     var ent=mx32Load(key), token=++D.b32Paint;
@@ -37498,7 +37483,7 @@ function roadmapIcon(def, locked){
     if(du>0)D.b32Timer=setTimeout(end,Math.max(0,du*1000));else end();
   }
   function mxBall(D, x, y, dur, arc, fx, kickerIdx, arrival){
-    x = Math.max(1.5, Math.min(98.5, x)); y = Math.max(1.5, Math.min(98.5, y));
+    x = Math.max(1.5, Math.min(98.5, x)); y = Math.max(fx==='goal'||fx==='shot'?.65:1.5, Math.min(fx==='goal'||fx==='shot'?99.35:98.5, y));
     var dx = x - D.bx, dy = y - D.by;
     var d = Math.sqrt(Math.pow(dx * 0.68, 2) + Math.pow(dy * 1.05, 2)), rm = reducedMotion();
     var du = rm ? 0 : (dur != null ? dur : Math.max(0.35, Math.min(1.4, d / 55 + 0.25)));
@@ -37506,14 +37491,25 @@ function roadmapIcon(def, locked){
     var key=mx32Choose(D,fx,kickerIdx,d);
     var movingFx=fx==='dribble'?'roll':(fx==='strong'||fx==='short'?'pass':fx==='parry'||fx==='block'?'lob':fx);
     D.ball.classList.remove('bl-active','bl-purple','bl-fire','bl-curve','bl-goal','bl-speed','bl-pass');
-    D.ball.style.setProperty('--d',du+'s');D.ball.style.setProperty('--e',MX_EASE[movingFx]||MX_EASE.roll);D.ball.style.transform=mxPx(D,x,y);
-    D.br.style.transform='none';
-    if(!rm && D.bi.animate && arc){
-      D.bi.animate([{transform:'translateY(0) scale(1)'},{transform:'translateY(-'+Math.round(arc*75)+'%) scale(1)',offset:.5},{transform:'translateY(0) scale(1)'}],{duration:du*1000,easing:'ease-in-out'});
-      D.sh.animate([{transform:'translate(-50%,0) scale(1)',opacity:.55},{transform:'translate(-50%,0) scale('+(1-arc*.5)+')',opacity:.25,offset:.5},{transform:'translate(-50%,0) scale(1)',opacity:.55}],{duration:du*1000,easing:'ease-in-out'});
+    var kick=D.v33Kick;D.v33Kick=null;
+    var delay=(!rm&&kick)?150:0, ease=MX_EASE[movingFx]||MX_EASE.roll;
+    var moves=D.v33Moves||[], X=D.X;
+    if(X&&kickerIdx!=null&&(fx==='dribble'||fx==='receive')){
+      moves.filter(function(q){return q.s===X.att&&q.i===kickerIdx;}).forEach(function(q){q.e.style.setProperty('--d',du+'s');q.e.style.setProperty('--dl','0s');q.e.style.setProperty('--e',ease);});
     }
-    mx32Move(D,key,dx,dy,du,arrival);
+    if(kick&&!rm){moves.filter(function(q){return q.s===kick.s&&q.i===kick.i;}).forEach(function(q){q.e.style.setProperty('--dl','150ms');});}
+    if(arrival&&X){var near=null,nd=Infinity;moves.forEach(function(q){if(q.s!==X.att||q.i===kickerIdx)return;var p=D.pos[q.s][q.i],f=mxFeetAt(D,q.s,p.x,p.y),d=Math.hypot(f.x-x,f.y-y);if(d<nd){near=q;nd=d;}});if(near&&nd<12){near.e.style.setProperty('--d',du+'s');near.e.style.setProperty('--dl',delay+'ms');}}
+    D.v33End=Math.max(D.v33End||0,delay+du*1000+(arrival?430:0)+40);
+    D.ball.style.setProperty('--d',du+'s');D.ball.style.setProperty('--e',ease);D.ball.style.setProperty('--mx33-delay',delay+'ms');D.ball.style.transform=mxPx(D,x,y);
+    D.br.style.transform='none';
+    if(D.bi.getAnimations)D.bi.getAnimations().forEach(function(a){a.cancel();});if(D.sh.getAnimations)D.sh.getAnimations().forEach(function(a){a.cancel();});
+    if(!rm && D.bi.animate && arc){
+      D.bi.animate([{transform:'translateY(0) scale(1)'},{transform:'translateY(-'+Math.round(arc*75)+'%) scale(1)',offset:.5},{transform:'translateY(0) scale(1)'}],{duration:du*1000,delay:delay,easing:'ease-in-out'});
+      D.sh.animate([{transform:'translate(-50%,0) scale(1)',opacity:.55},{transform:'translate(-50%,0) scale('+(1-arc*.5)+')',opacity:.25,offset:.5},{transform:'translate(-50%,0) scale(1)',opacity:.55}],{duration:du*1000,delay:delay,easing:'ease-in-out'});
+    }
+    if(delay){mx32Cancel(D);mxLater(D,delay,function(){if(mx32Live(D))mx32Move(D,key,dx,dy,du,arrival);});}else mx32Move(D,key,dx,dy,du,arrival);
     D.bx = x; D.by = y;
+    return delay+du*1000;
   }
   function mxGhosts(D, ms, fx, x0, y0, x1, y1){   // vệt bóng mượt mà, nội suy toán học không ép Reflow/getBoundingClientRect trên iOS
     var t0 = performance.now(), last = 0;
@@ -37568,11 +37564,9 @@ function roadmapIcon(def, locked){
   function mxFlash(D, att, cls){ var n = document.createElement('div'); n.className = 'mx-flash ' + cls; n.style.setProperty('--fy', att === MX_ME ? '4%' : '96%'); n.addEventListener('animationend', function(){ if(n.parentNode) n.parentNode.removeChild(n); }); D.el.appendChild(n); }
   function mxNet(D, att){ var n = D.nets[att]; if(!n) return; n.classList.remove('hit'); requestAnimationFrame(function(){ n.classList.add('hit'); }); }
   function mxLunge(D, s, i){ var c = D.pl[s][i] && D.pl[s][i].firstChild; if(c && c.animate && !reducedMotion()) c.animate([{transform:'translateY(0)'}, {transform:'translateY(' + (s === MX_ME ? -10 : 10) + '%) scale(1.14)', offset:0.4}, {transform:'translateY(0)'}], {duration:380, easing:'ease-out'}); }
-  function mxKick(D, s, i, x, y, strong){
-    mxLunge(D, s, i);
-    mxRing(D, x, y, strong ? 'o' : 'w');
-    mxPart(D, x, y, strong ? 10 : 6, strong ? ['#FDBA74', '#FB923C', '#fff'] : ['#fff', '#E2E8F0'], strong ? 5 : 3.5, 450);
-    try{ seSfx(strong ? 'kick' : 'pass'); }catch(e){}
+  function mxKick(D,s,i,x,y,strong){
+    D.v33Kick={s:s,i:i}; mxLunge(D,s,i);
+    mxLater(D,150,function(){if(!mx32Live(D))return;mxRing(D,x,y,strong?'o':'w');mxPart(D,x,y,strong?10:6,strong?['#FDBA74','#FB923C','#fff']:['#fff','#E2E8F0'],strong?5:3.5,450);try{seSfx(strong?'kick':'pass');}catch(e){}});
   }
   function mxConfetti(D, att){   // mưa giấy màu rơi từ phía khung thành vừa bị thủng lưới
     if(reducedMotion()) return; var cols = ['#FDE047', '#F97316', '#38BDF8', '#F472B6', '#4ADE80', '#fff'], y0 = att === MX_ME ? 3 : 97, dir = att === MX_ME ? 1 : -1;
@@ -37847,7 +37841,7 @@ function roadmapIcon(def, locked){
   function mxIdle(D){   // chờ trả lời câu hỏi: vài thẻ rảnh nhích rất nhẹ quanh vị trí đã chọn (±1%)
     if(!D.idle || !D.X || reducedMotion()) return;
     var X = D.X, pool = [];
-    [0, 1].forEach(function(s){ D.pl[s].forEach(function(e, i){ if(!e || D.grp[s][i] === 'GK') return; if((s === X.att && X.ia.indexOf(i) >= 0) || (s === X.def && X.id.indexOf(i) >= 0)) return; pool.push([s, i]); }); });
+    [0, 1].forEach(function(s){ D.pl[s].forEach(function(e, i){ if(!e || D.grp[s][i] === 'GK'||(s===X.def&&(D.wall33||[]).indexOf(i)>=0)) return; if((s === X.att && X.ia.indexOf(i) >= 0) || (s === X.def && X.id.indexOf(i) >= 0)) return; pool.push([s, i]); }); });
     for(var k = 0; k < 4 && pool.length; k++){
       var pk = pool.splice(Math.floor(fxR() * pool.length), 1)[0], a = (D.anc && D.anc[pk[0]][pk[1]]) || D.pos[pk[0]][pk[1]];
       mxPut(D, pk[0], pk[1], a.x + (fxR() - 0.5) * 2.2, a.y + (fxR() - 0.5) * 1.6, 1.6 + fxR() * 0.8, fxR() * 0.4, true);
@@ -37861,7 +37855,7 @@ function roadmapIcon(def, locked){
     if(o.excl) pts.forEach(function(q){ if(q.fx || q.g === 'GK') return; var dg = o.excl.att === MX_ME ? q.y : 100 - q.y; if(dg < o.excl.d) q.y += (o.excl.att === MX_ME ? 1 : -1) * (o.excl.d - dg); });
     mxKeep(pts, 0); mxSeparate(D, pts); mxKeep(pts, 1); mxUnstick(D, pts); mxKeep(pts, 1);
     if(!D.anc) D.anc = [[], []];
-    pts.forEach(function(q){ mxPut(D, q.s, q.i, q.x, q.y, q.du != null ? q.du : o.dur, q.dl != null ? q.dl : (q.fx ? 0 : fxR() * 0.18), q.soft); D.anc[q.s][q.i] = {x:D.pos[q.s][q.i].x, y:D.pos[q.s][q.i].y}; });
+    pts.forEach(function(q){ mxPut(D, q.s, q.i, q.x, q.y, q.du != null ? q.du : o.dur, q.dl != null ? q.dl : (q.fx ? 0 : fxR() * 0.18), q.soft); D.anc[q.s][q.i] = {x:D.pos[q.s][q.i].x, y:D.pos[q.s][q.i].y}; var el=D.pl[q.s][q.i];if(el)el.classList.toggle('mx33-wall',!!(D.X&&q.s===D.X.def&&(D.wall33||[]).indexOf(q.i)>=0)); });
   }
   function mxIdx(t, id){ for(var i = 0; i < t.pitch.length; i++) if(t.pitch[i].id === id) return i; return 0; }
   function mxCtx(D, cur){
@@ -37869,21 +37863,26 @@ function roadmapIcon(def, locked){
     tD.slots.forEach(function(p, i){ if(p === 'GK') gk = i; });
     var X = {cur:cur, att:att, def:1 - att, fwd:fwd, ia:cur.ia.slice(), id:cur.id.slice(), gk:gk, side:r() < 0.5 ? -1 : 1, dirX:r() < 0.5 ? -1 : 1, kind:((cur.from && cur.from.type === 'throw') || cur.kind === 'throwin' || cur.kind === 'throw') ? 'throwin' : (cur.kind || (cur.counter ? 'counter' : 'open')), tk:cur.taker, sh:null,
       restart:(m.i === 0 || (m.last && m.last.res === 'goal') || !!(cur.from && cur.from.type === 'kickoff'))};
-    X.Y = function(dy){ return (att === MX_ME ? 0 : 100) - fwd * dy; };   // toạ độ y cách vạch cầu môn đang bị tấn công dy%
+    if(!(X.tk>=0))X.tk=X.ia[0]; X.Y = function(dy){ return (att === MX_ME ? 0 : 100) - fwd * dy; };   // toạ độ y cách vạch cầu môn đang bị tấn công dy%
     X.a = function(k){ var v = X.ia[k]; return v != null ? v : X.ia[X.ia.length - 1]; };
     return X;
   }
-  function mxWall(D, X, spot, pins){   // hàng rào + vị trí chờ của hai đội trong đá phạt / phạt góc
-    var n = Math.min(3, X.id.length), wc = {x:spot.x + (50 - spot.x) * (8.7 / 25), y:spot.y + X.fwd * 8.7};
-    for(var k = 0; k < n; k++) mxPin(pins, X.def, X.id[k], wc.x + (k - (n - 1) / 2) * D.cw * 0.92, wc.y);
-    return wc;
+  function mx33Spot(X){var z=X.cur.fz||(X.cur.from&&X.cur.from.fz);return {x:50+X.side*(z==='wide'?32:16),y:X.Y(z==='wide'?20:25)};}
+  function mxWall(D,X,spot,pins){
+    var team=D.c.m.teams[X.def], wide=(X.cur.fz||(X.cur.from&&X.cur.from.fz))==='wide';
+    var candidates=X.id.concat(team.pitch.map(function(p,i){return i;})).filter(function(i,k,a){return a.indexOf(i)===k&&i!==X.gk&&team.pitch[i]&&!team.pitch[i].gone;});
+    var n=Math.min(wide?2:(D.cw>10?3:4),candidates.length), dx=(50-spot.x)*.68,dy=(X.Y(1.5)-spot.y)*1.05,len=Math.hypot(dx,dy)||1;
+    var wc={x:spot.x+dx/len*9.15/.68,y:spot.y+dy/len*9.15/1.05};
+    var spacing=Math.min(11.5,Math.max(D.cw*.68/Math.max(.35,Math.abs(dy/len)),D.cw*.68)*1.13);
+    D.wall33=candidates.slice(0,n);
+    D.wall33.forEach(function(i,k){var t=(k-(n-1)/2)*spacing;mxPin(pins,X.def,i,wc.x+(-dy/len)*t/.68,wc.y+(dx/len)*t/1.05);});return wc;
   }
   function mxBoxSpots(D, X, taker, pins, skipDef){   // người tấn công còn lại chạy vào vòng cấm, hậu vệ kèm bên cạnh
     var xs = [-4, 12, -20, 26], ys = [8, 12, 13, 17], k = 0, others = X.ia.filter(function(q){ return q !== taker; });
     others.forEach(function(i){ mxPin(pins, X.att, i, 50 + X.side * xs[k % 4], X.Y(ys[k % 4])); k++; });
     if(!others.length) return;
     X.id.forEach(function(i, j){
-      if(j < (skipDef || 0)) return; var pa = pins[X.att + ':' + others[(j - (skipDef || 0)) % others.length]];
+      if((D.wall33||[]).indexOf(i)>=0||i===X.gk) return; var pa = pins[X.att + ':' + others[(j - (skipDef || 0)) % others.length]];
       if(pa) mxPin(pins, X.def, i, pa[0] + (pa[0] < 50 ? 1 : -1) * D.cw * 0.95, pa[1] + X.fwd * D.ch * 0.25);
     });
   }
@@ -37900,9 +37899,9 @@ function roadmapIcon(def, locked){
       else mxPin(pins, X.def, i, 50 + (k % 2 ? 1 : -1) * 30, X.Y(18));
     });
     mxGKPin(D, X, pins, pb.x);
-    mxTrail(D, pcur.x, pcur.y, pc.x, pc.y, 'run'); mxTrail(D, from.x, from.y, pb.x, pb.y, 'pass');
+    mxTrail(D,pcur.x,pcur.y,pc.x,pc.y,'run');if(X.kind==='open')mxTrail(D,D.bx,D.by,pb.x,pb.y,'run');else mxTrail(D,D.bx,D.by,pb.x,pb.y,'pass');
     mxScene(D, {bx:pb.x, by:pb.y, att:X.att, pins:pins, cnt:X.kind === 'counter'});
-    var f = mxFeetAt(D, X.att, pb.x, pb.y); mxBall(D, f.x, f.y, 0.9, X.kind==='cross'?.55:0, X.kind==='cross'?'lob':(X.kind==='counter'?'strong':'pass'), X.kind==='cross'?X.tk:a,'receive');
+    var f=mxFeetAt(D,X.att,pb.x,pb.y);if(X.kind==='open'){mxBall(D,f.x,f.y,.9,0,'dribble',b);}else{mxKick(D,X.att,a,D.bx,D.by,false);mxBall(D,f.x,f.y,.9,0,'strong',a,'receive');}
   }
   var MX_ST = {
     throwin:[
@@ -37928,7 +37927,7 @@ function roadmapIcon(def, locked){
         mxTrail(D, touchX, touchY, rx, ry, 'pass');
         mxKick(D, X.att, thrower, touchX, touchY, false);
         mxScene(D, {bx:rx, by:ry, att:X.att, pins:pins, dur:0.85});
-        mxBall(D, rx, ry, 0.85, 0, 'short',thrower,'receive');
+        var rf=mxFeetAt(D,X.att,D.pos[X.att][receiver].x,D.pos[X.att][receiver].y);mxBall(D,rf.x,rf.y,.85,.22,'short',thrower,'receive');
       },
       function(D, X){   // 2 · nhận bóng, xoay người phát triển tấn công
         var S = X.side < 0 ? -1 : 1, receiver = X.a(1), targetX = 50 + S * 10, targetY = X.Y(26), pins = {};
@@ -37937,15 +37936,15 @@ function roadmapIcon(def, locked){
         if(X.id[0] != null) mxPin(pins, X.def, X.id[0], targetX + S * 5, targetY + X.fwd * 4);
         if(X.id[1] != null) mxPin(pins, X.def, X.id[1], 50, X.Y(14));
         mxScene(D, {bx:targetX, by:targetY, att:X.att, pins:pins, dur:1.0});
-        mxBall(D, targetX, targetY, 0.8,0,'dribble',receiver);
+        var rf=mxFeetAt(D,X.att,D.pos[X.att][receiver].x,D.pos[X.att][receiver].y);mxBall(D,rf.x,rf.y,.8,0,'dribble',receiver);
       },
       mxFinal
     ],
     open:[
       function(D, X){   // 0 · bóng ở giữa sân, người cầm bóng nhận bóng
         var i = X.a(0), b = D.base[X.att][i], P = X.restart ? {x:50, y:50} : {x:b.x, y:Math.max(25, Math.min(75, b.y + X.fwd * 6))}, pins = {};
-        mxPin(pins, X.att, i, P.x, P.y); mxScene(D, {bx:P.x, by:P.y, att:X.restart ? -1 : X.att, pins:pins});
-        var f = mxFeetAt(D, X.att, P.x, P.y); mxBall(D, f.x, f.y, 0.9,0,X.restart?'stand':'receive',i);
+        mxPin(pins, X.att, i, X.restart?50-D.cw*.3:P.x, X.restart?50-X.fwd*D.ch*.55:P.y); mxScene(D, {bx:P.x, by:P.y, att:X.restart ? -1 : X.att, pins:pins});
+        var f = mxFeetAt(D, X.att, P.x, P.y); if(X.restart)mxBall(D,50,50,0.7,0,'stand');else mxBall(D,f.x,f.y,0.9,0,'receive',i);
       },
       function(D, X){   // 1 · chuyền cho đồng đội, đồng đội chạy dâng cao sang phần sân đối phương
         var a = X.a(0), b = X.a(1), pa = D.pos[X.att][a], pb = D.pos[X.att][b];
@@ -37955,7 +37954,7 @@ function roadmapIcon(def, locked){
         if(X.id[0] != null) mxPin(pins, X.def, X.id[0], T.x + X.side * 4, T.y + X.fwd * 6);
         // Đẩy toàn bộ cầu thủ tham gia tấn công dâng cao sang sân đối thủ
         X.ia.forEach(function(attI, rk){ if(rk >= 2) mxPin(pins, X.att, attI, 50 + (rk%2===0?1:-1)*(12 + rk*6), X.Y(26 + rk*5)); });
-        var f0 = mxFeetAt(D, X.att, pa.x, pa.y), f = mxFeetAt(D, X.att, T.x, T.y);
+        var f0={x:D.bx,y:D.by}, f=mxFeetAt(D,X.att,T.x,T.y);
         mxTrail(D, f0.x, f0.y, f.x, f.y, 'pass'); mxScene(D, {bx:T.x, by:T.y, att:X.att, pins:pins}); mxKick(D, X.att, a, f0.x, f0.y, false); mxBall(D, f.x, f.y, 0.85, 0, 'pass',a,'receive');
       },
       function(D, X){   // 2 · tiếp cận vòng cấm, hậu vệ áp sát cự ly gần
@@ -38018,15 +38017,15 @@ function roadmapIcon(def, locked){
         mxScene(D, {bx:pa.x, by:pa.y, att:X.att, pins:pins}); mxBall(D, pa.x, pa.y, 0.9); mxLabel(D, pa.x, pa.y - X.fwd * 9, 'foul');
       },
       function(D, X){   // 1 · đặt bóng, đội bạn dựng hàng rào
-        var sp = {x:50 + X.side * 16, y:X.Y(25)}, pins = {}; if(X.tk >= 0) mxPin(pins, X.att, X.tk, sp.x - X.side * 5, sp.y - X.fwd * 3);
+        var sp = mx33Spot(X), pins = {}; if(X.tk >= 0) mxPin(pins, X.att, X.tk, sp.x - X.side * 5, sp.y - X.fwd * 3);
         mxWall(D, X, sp, pins); mxBoxSpots(D, X, X.tk, pins, 3); mxGKPin(D, X, pins, sp.x - X.side * 14);
-        mxScene(D, {bx:sp.x, by:sp.y, att:X.att, pins:pins, dur:1.1}); mxBall(D, sp.x, sp.y, 0.4); mxLabel(D, 50, X.Y(14.5), 'wall');
+        mxScene(D, {bx:sp.x, by:sp.y, att:X.att, pins:pins, dur:1.1,ph:'freekick'}); mxBall(D, sp.x, sp.y, 0.4,0,'stand'); mxLabel(D,50,X.Y(14.5),(X.cur.fz||(X.cur.from&&X.cur.from.fz))==='wide'?'freekick':'wall');
       },
       function(D, X){   // 2 · người đá lùi lại lấy đà
-        var sp = {x:50 + X.side * 16, y:X.Y(25)}, pins = {}, bk = {x:sp.x - X.side * 7, y:sp.y - X.fwd * 8};
+        var sp = mx33Spot(X), pins = {}, bk = {x:sp.x - X.side * 7, y:sp.y - X.fwd * 8};
         if(X.tk >= 0){ mxPin(pins, X.att, X.tk, bk.x, bk.y); mxTrail(D, bk.x, bk.y, sp.x, sp.y, 'run'); }
         mxWall(D, X, sp, pins); mxBoxSpots(D, X, X.tk, pins, 3); mxGKPin(D, X, pins, sp.x - X.side * 14);
-        mxScene(D, {bx:sp.x, by:sp.y, att:X.att, pins:pins, dur:1});
+        mxScene(D, {bx:sp.x, by:sp.y, att:X.att, pins:pins, dur:1,ph:'freekick'});
       }
     ],
     penalty:[
@@ -38047,56 +38046,76 @@ function roadmapIcon(def, locked){
     ]
   };
 
+  /* V33 dedicated build-ups: no open-play pass choreography for a long shot/cross. */
+  MX_ST.longshot=[MX_ST.open[0],function(D,X){var a=X.tk>=0?X.tk:X.a(0),P={x:50+X.side*12,y:X.Y(31)},pins={};mxPin(pins,X.att,a,P.x,P.y);mxScene(D,{bx:P.x,by:P.y,att:X.att,pins:pins,dur:.85});var f=mxFeetAt(D,X.att,P.x,P.y);mxBall(D,f.x,f.y,.85,0,'dribble',a);},function(D,X){mx32Show(D,'stand',0);}];
+  MX_ST.cross=[function(D,X){var a=X.tk>=0?X.tk:X.a(0),P={x:50+X.side*37,y:X.Y(31)},pins={};mxPin(pins,X.att,a,P.x,P.y);mxScene(D,{bx:P.x,by:P.y,att:X.att,pins:pins,dur:.9});var f=mxFeetAt(D,X.att,P.x,P.y);mxBall(D,f.x,f.y,.9,0,'dribble',a);},function(D,X){var pins={},a=X.tk>=0?X.tk:X.a(0),p=D.pos[X.att][a];mxPin(pins,X.att,a,p.x,p.y);mxBoxSpots(D,X,a,pins);mxGKPin(D,X,pins,50);mxScene(D,{bx:p.x,by:p.y,att:X.att,pins:pins,dur:.9});},function(D,X){var a=X.tk>=0?X.tk:X.a(0),b=X.ia.filter(function(i){return i!==a;})[0];var p=D.pos[X.att][b!=null?b:a],f=mxFeetAt(D,X.att,p.x,p.y);mxKick(D,X.att,a,D.bx,D.by,false);mxTrail(D,D.bx,D.by,f.x,f.y,'pass');mxBall(D,f.x,f.y,1.05,.55,'lob',a,'receive');}];
+  MX_ST.blunder=[function(D,X){var a=X.tk>=0?X.tk:X.a(0),p={x:50+X.side*9,y:X.Y(24)},pins={};mxPin(pins,X.att,a,p.x,p.y);mxScene(D,{bx:p.x,by:p.y,att:X.att,pins:pins,dur:.8});var f=mxFeetAt(D,X.att,p.x,p.y);mxBall(D,f.x,f.y,.75,0,'receive',a);},function(D,X){var a=X.tk>=0?X.tk:X.a(0),p=D.pos[X.att][a],t={x:p.x,y:X.Y(16)},pins={};mxPin(pins,X.att,a,t.x,t.y);mxScene(D,{bx:t.x,by:t.y,att:X.att,pins:pins,dur:.75});var f=mxFeetAt(D,X.att,t.x,t.y);mxBall(D,f.x,f.y,.75,0,'dribble',a);}];
+
   /* ---- hook: dòng bình luận → chuyển động ---- */
+  async function mx33Stages(D,arr,last){
+    for(var i=D.stIdx+1;i<=Math.min(last,arr.length-1);i++){
+      if(!mx32Live(D))return;D.v33End=0;D.v33Moves=[];D.v33Kick=null;
+      arr[i](D,D.X);D.stIdx=i;
+      if(!reducedMotion()&&D.v33End>0)await mxVisualWait(D.v33End,D.c.tok);
+    }
+  }
   var MXD = {
     begin:function(D, cur){
-      mxClearT(D); mx32Show(D,'stand',0); mxClearFx(D); D.idle = false; D.step = 0; D.rl = {}; var X = D.X = mxCtx(D, cur); D.stIdx = -1; D.el.classList.add('act'); D.el.classList.remove('key'); mxHi(D, X);
+      mxClearT(D); mx32Show(D,'stand',0); mxClearFx(D); D.idle = false; D.step = 0; D.rl = {}; D.wall33=[]; D.shot33=false; D.goal33=false; D.cele33=false; D.kickoff33=false; var X = D.X = mxCtx(D, cur); D.stIdx = -1; D.el.classList.add('act'); D.el.classList.remove('key'); mxHi(D, X);
       if(!D.W) mxRelayout(D);
     },
-    build:function(D, cur, rank, total){
-      var X = D.X; if(!X) return; var arr = MX_ST[X.kind] || MX_ST.open, idx = total <= 1 ? 0 : Math.round(rank * (arr.length - 1) / (total - 1));
-      arr[Math.max(0, Math.min(arr.length - 1, idx))](D, X); D.stIdx = idx;
+    build:function(D,cur,rank,total,line){
+      var X=D.X;if(!X)return;var arr=MX_ST[X.kind]||MX_ST.open;
+      if(line&&line.w==='kickoff'){
+        var pins={},a=X.a(0);mxPin(pins,X.att,a,50-D.cw*.3,50-X.fwd*D.ch*.55);
+        mxScene(D,{bx:50,by:50,att:-1,pins:pins,dur:.85});mxBall(D,50,50,.65,0,'stand');D.stIdx=X.kind==='open'?0:-1;D.kickoff33=true;return;
+      }
+      if(D.kickoff33&&X.kind!=='open'){rank=Math.max(0,rank-1);total=Math.max(1,total-1);}
+      var idx=total<=1?0:Math.floor(rank*(arr.length-1)/(total-1));
+      // Specific dead-ball commentary must match the exact visual stage.
+      if(X.kind==='freekick'&&line&&line.w==='wall')idx=1;
+      return mx33Stages(D,arr,idx);
     },
     key:function(D){
-      var X = D.X; if(!X) return; var arr = MX_ST[X.kind] || MX_ST.open;
-      if(D.stIdx < arr.length - 1){ arr[arr.length - 1](D, X); D.stIdx = arr.length - 1; }
-      D.el.classList.add('key');
-      if(!D.idle){ D.idle = true; mxLater(D, 1400, function(){ mxIdle(D); }); }   // chờ trả lời: thẻ rảnh nhích nhẹ cho sân không đứng hình
+      var X=D.X;if(!X)return;var arr=MX_ST[X.kind]||MX_ST.open;
+      return mx33Stages(D,arr,arr.length-1).then(function(){if(!mx32Live(D))return;D.el.classList.add('key');if(!D.idle){D.idle=true;mxLater(D,1400,function(){mxIdle(D);});}});
     },
     out:function(D, rec, l){
       D.idle = false; var X = D.X; if(!X) return;
-      if(l.k === 'goal' || l.k === 'goalx') mxGoal(D, rec);
+      if(l.k==='var'&&rec.varChk&&/ball is in the net/i.test(l.t)){mxGoal(D,rec,true);}
+      else if(l.k==='var'&&rec.varChk&&!rec.varChk.off&&/goal stands/i.test(l.t)){mx33Celebrate(D,rec);}
+      else if(l.k === 'goal' || l.k === 'goalx'){if(!D.goal33)mxGoal(D,rec,false);else if(!D.cele33)mx33Celebrate(D,rec);}
       else if(l.k === 'save') mxSave(D, rec);
       else if(l.k === 'play' && l.w === 'clear') mxClear(D, rec);
-      else if(l.k === 'play' && (l.w === 'tackle' || l.w === 'foul' || l.w === 'handball')) mxTackle(D, rec);
+      else if(l.k==='play'&&(l.w==='foul'||l.w==='handball')){mx32Cancel(D);mx32Show(D,'stand',0);D.el.classList.remove('key');var a=X.a(0),p=D.pos[X.att][a];mxPut(D,X.def,X.stI,p.x+X.side*D.cw*.7,p.y+X.fwd*D.ch*.5,.45);mxLabel(D,p.x,p.y-X.fwd*8,'foul');}
+      else if(l.k === 'play' && l.w === 'tackle') mxTackle(D, rec);
       else if(l.k === 'miss') mxMiss(D, rec);
-      else if(l.k === 'play' && !l.w) mxWind(D, rec);
+      else if(l.k === 'play' && (!l.w||l.w==='header')) mxWind(D, rec);
       else if(l.k === 'next') mxNext(D, rec);
       else if(l.k === 'ft' || l.k === 'ht') mxReset(D);
     }
   };
   function mxDo(fn){
     var c = sMC; if(!c || !c.dir || !MXD[fn]) return;
-    try{ MXD[fn].apply(null, [c.dir].concat(Array.prototype.slice.call(arguments, 1))); }catch(e){ if(window.console) console.warn('mx', fn, e); }
+    try{ var D=c.dir; D.v33End=0; D.v33Moves=[]; D.v33Kick=null; var ret=MXD[fn].apply(null, [D].concat(Array.prototype.slice.call(arguments, 1))); if(ret&&typeof ret.then==='function')return ret; return reducedMotion()?0:Math.max(0,D.v33End||0); }catch(e){ if(window.console) console.warn('mx', fn, e); }
   }
 
   /* ---- kết quả tình huống ---- */
   function mxPrep(D, rec){ var X = D.X, m = D.c.m; if(X.sh == null){ X.sh = mxIdx(m.teams[X.att], rec.shooter); X.stI = mxIdx(m.teams[X.def], rec.stopper); } return X; }
   function mxWind(D, rec){   // "sút...", "chuyền vào vòng cấm...", "cố giữ bóng..."
-    var X = mxPrep(D, rec), shot = rec.res === 'goal' || rec.res === 'saved', pins = {}, S = X.side, k = X.kind, sp = D.pos[X.att][X.sh];
+    var X = mxPrep(D, rec), shot = rec.res === 'goal' || rec.res === 'saved' || !!rec.varChk, pins = {}, S = X.side, k = X.kind, sp = D.pos[X.att][X.sh];
     if(k === 'penalty'){
-      mxPin(pins, X.att, X.sh, 50 - S * 2, X.Y(13.2)); mxPin(pins, X.def, X.gk, 50 - X.dirX * 2, X.Y(2)); mxScene(D, {bx:50, by:X.Y(10.5), att:X.att, pins:pins, dur:0.8, excl:{att:X.att, d:20}});
-    } else if(k === 'corner'){
-      if(shot){ var jp = {x:50 - S * 2, y:X.Y(9)}; mxPin(pins, X.att, X.sh, jp.x, jp.y); X.ia.forEach(function(i, q){ if(i !== X.sh && i !== X.tk) mxPin(pins, X.att, i, 50 + S * (10 + q * 7), X.Y(12 + q * 2)); }); X.id.forEach(function(i, q){ mxPin(pins, X.def, i, 50 - S * (12 - q * 9), X.Y(11 + q)); });
+      mxPin(pins, X.att, X.sh,50-D.cw*.3, X.Y(10.5)-X.fwd*D.ch*.55); mxPin(pins, X.def, X.gk, 50 - X.dirX * 2, X.Y(2)); mxScene(D, {bx:50, by:X.Y(10.5), att:X.att, pins:pins, dur:0.8, excl:{att:X.att, d:20}});
+    } else if(k === 'corner'||k==='cross'){
+      if(shot){ var jp = {x:D.bx-D.cw*.3, y:D.by-X.fwd*D.ch*.55}; mxPin(pins, X.att, X.sh, jp.x, jp.y); X.ia.forEach(function(i, q){ if(i !== X.sh && i !== X.tk) mxPin(pins, X.att, i, 50 + S * (10 + q * 7), X.Y(12 + q * 2)); }); X.id.forEach(function(i, q){ mxPin(pins, X.def, i, 50 - S * (12 - q * 9), X.Y(11 + q)); });
         mxScene(D, {bx:jp.x, by:jp.y, att:X.att, pins:pins, dur:0.8}); mxAnim(D, X.att, X.sh, [{transform:'translateY(0) scale(1)'}, {transform:'translateY(-28%) scale(1.16)'}], 450); }
       else { mxPin(pins, X.def, X.stI, 50 - S * 2, X.Y(11)); mxScene(D, {bx:50, by:X.Y(10), att:X.att, pins:pins, dur:0.8}); mxBall(D, 50 - S * 2, X.Y(9), 0.5); }
     } else if(k === 'freekick'){
-      var spt = {x:50 + S * 16, y:X.Y(25)};
-      if(shot){ var wc = {x:spt.x + (50 - spt.x) * 0.42, y:spt.y + X.fwd * 11}; mxPin(pins, X.att, X.sh, spt.x - S * 2, spt.y - X.fwd * 2); mxWall(D, X, spt, pins); mxGKPin(D, X, pins, spt.x - S * 14);
-        mxScene(D, {bx:wc.x, by:wc.y, att:X.att, pins:pins, dur:0.7}); mxTrail(D, spt.x, spt.y, wc.x, wc.y, 'shot'); mxKick(D, X.att, X.sh, spt.x, spt.y, true); mxBall(D, wc.x, wc.y, 0.6, 0.55, 'shot',X.sh); }
-      else { mxPin(pins, X.def, X.stI, 50 + S * 2, X.Y(11)); mxPin(pins, X.att, X.tk, spt.x - S * 2, spt.y - X.fwd * 2); mxScene(D, {bx:50, by:X.Y(10), att:X.att, pins:pins, dur:0.8}); mxTrail(D, spt.x, spt.y, 50, X.Y(10), 'pass'); mxKick(D, X.att, X.tk, spt.x, spt.y, false); mxBall(D, 50, X.Y(10), 0.9, 0.6, 'lob'); }
+      var spt=mx33Spot(X); mxWall(D,X,spt,pins);mxBoxSpots(D,X,X.tk,pins,4);mxGKPin(D,X,pins,spt.x);
+      if(shot){mxPin(pins,X.att,X.sh,spt.x-D.cw*.3,spt.y-X.fwd*D.ch*.55);mxScene(D,{bx:spt.x,by:spt.y,att:X.att,pins:pins,dur:.65,ph:'freekick'});mxBall(D,spt.x,spt.y,.35,0,'stand');}
+      else {mxPin(pins,X.att,X.tk,spt.x-D.cw*.3,spt.y-X.fwd*D.ch*.55);mxScene(D,{bx:spt.x,by:spt.y,att:X.att,pins:pins,dur:.65,ph:'freekick'});mxKick(D,X.att,X.tk,D.bx,D.by,false);mxBall(D,50,X.Y(10),.9,.6,'lob',X.tk,'receive');}
     } else if(shot){   // open / counter: người dứt điểm vào vị trí sút, đồng đội ập vào vòng cấm
-      var P = {x:Math.max(34, Math.min(66, sp.x)), y:X.Y(rec.oo ? 12 : 17)}; mxPin(pins, X.att, X.sh, P.x, P.y);
+      var P = {x:Math.max(34, Math.min(66, sp.x)), y:X.Y(k==='longshot'?28:(rec.oo ? 12 : 17))}; mxPin(pins, X.att, X.sh, P.x, P.y);
       X.ia.forEach(function(i, q){ if(i !== X.sh) mxPin(pins, X.att, i, 50 + (q % 2 ? 1 : -1) * (12 + q * 6), X.Y(10 + q * 2)); });
       X.id.forEach(function(i, q){ mxPin(pins, X.def, i, 50 + (q % 2 ? -1 : 1) * (6 + q * 10), X.Y(11 + q)); }); mxPin(pins, X.def, X.gk, 50 + (P.x - 50) * (rec.oo ? 0.55 : 0.3), X.Y(rec.oo ? 7.5 : 2));   // đối mặt: thủ môn băng ra khép góc
       mxTrail(D, sp.x, sp.y, P.x, P.y, 'run'); mxScene(D, {bx:P.x, by:P.y, att:X.att, pins:pins, dur:0.8}); var f = mxFeetAt(D, X.att, P.x, P.y); mxBall(D, f.x, f.y, 0.7,0,'dribble',X.sh);
@@ -38109,35 +38128,31 @@ function roadmapIcon(def, locked){
       mxScene(D, {bx:np.x, by:np.y, att:X.att, pins:pins, dur:0.8}); var f2 = mxFeetAt(D, X.att, np.x, np.y); mxBall(D, f2.x, f2.y, 0.7,0,'dribble',a);
     }
   }
-  function mxGoal(D, rec){   // SÚT VÀO LƯỚI: đá mạnh → vệt lửa → lưới rung + tia sáng + rung sân → bóng rơi trong lưới → ăn mừng
-    var X = mxPrep(D, rec), m = D.c.m, mine = rec.att === MX_ME, tx = 50 + X.dirX * 6.5, gy = X.Y(0.8), gkp = D.pos[X.def][X.gk], sp = D.pos[X.att][X.sh], from = {x:D.bx, y:D.by};
-    var dist = Math.sqrt(Math.pow((tx - from.x) * 0.68, 2) + Math.pow((gy - from.y) * 1.05, 2)), dur = Math.max(0.6, Math.min(1, dist / 55 + 0.3));
-    D.el.classList.remove('key');
-    mxKick(D, X.att, X.sh, from.x, from.y, true); mxTrail(D, from.x, from.y, tx, gy, 'shot'); mxBall(D, tx, gy, dur, 0, 'goal',X.sh);
-    mxPut(D, X.def, X.gk, 50 - X.dirX * 11, gkp.y, dur * 0.95); mxAnim(D, X.def, X.gk, [{transform:'rotate(0deg)'}, {transform:'rotate(' + (-X.dirX * 26) + 'deg) scale(1.08)'}], 380);
-    mxLater(D, dur * 1000 - 40, function(){   // chạm lưới
-      mxNet(D, X.att);
-      try{ seSfx('kick'); seSfx('crowd_goal'); }catch(e){} mxRing(D, tx, X.Y(2.5), 'g'); mxPart(D, tx, X.Y(3), 24, ['#FDE047', '#FACC15', '#fff', '#FB923C'], 17, 950); mxFlash(D, X.att, mine ? 'g' : 'x'); mxShake(D, 1.4);
-      mxBall(D, tx + X.dirX * 1.5, X.Y(5.8), 0.55, 0, 'receive'); mxHops(D, 760, 3, 150);   // bóng rơi xuống trong lưới, nảy nhỏ dần
-    });
-    mxLater(D, dur * 1000 + 450, function(){
-      var edge = sp.x < 50 ? 14 : 86, tg = {x:edge, y:X.Y(15)}, cand = [];
-      mxPut(D, X.att, X.sh, tg.x, tg.y, 1.3); D.pl[X.att][X.sh].classList.add('cele');
-      D.pl[X.att].forEach(function(e, i){ if(i !== X.sh && D.grp[X.att][i] !== 'GK') cand.push({i:i, d:Math.abs(D.pos[X.att][i].x - tg.x) + Math.abs(D.pos[X.att][i].y - tg.y)}); });
-      cand.sort(function(a, b){ return a.d - b.d; }); cand.slice(0, 3).forEach(function(q, k){ mxPut(D, X.att, q.i, tg.x + (edge < 50 ? 1 : -1) * (0.9 + k * 0.85) * D.cw, tg.y + (k % 2 ? 1 : -1) * D.ch * 0.5 * (k ? 1 : 0), 1.2); D.pl[X.att][q.i].classList.add('cele'); });
-      D.pl[X.def].forEach(function(e){ if(e) e.classList.add('sad'); });
-      mxBanner(D, mine ? 'BÀN THẮNG!' : 'ĐỐI THỦ GHI BÀN', comShort(m.teams[X.att].pitch[X.sh]) + ' · ' + rec.min + '’', mine ? 'g' : 'x'); if(mine) mxConfetti(D, X.att);
-    });
+  function mx33Celebrate(D,rec){
+    if(D.cele33)return;D.cele33=true;var X=D.X,m=D.c.m,mine=rec.att===MX_ME,sp=D.pos[X.att][X.sh],tx=50+X.dirX*5;
+    var score=D.c&&D.c.el;var em=document.querySelector('#season-match .mt-sc em');if(em&&rec.g)em.textContent=rec.g[mMe(m)]+' – '+rec.g[1-mMe(m)];D.c.outPending=false;
+    seMatchEvent('cheer',D.c,rec); mxFlash(D,X.att,mine?'g':'x');mxShake(D,1.0);
+    var edge=sp.x<50?14:86,tg={x:edge,y:X.Y(15)},cand=[];mxPut(D,X.att,X.sh,tg.x,tg.y,1.05);D.pl[X.att][X.sh].classList.add('cele');
+    D.pl[X.att].forEach(function(e,i){if(e&&i!==X.sh&&D.grp[X.att][i]!=='GK'&&!m.teams[X.att].pitch[i].gone)cand.push({i:i,d:Math.abs(D.pos[X.att][i].x-tg.x)+Math.abs(D.pos[X.att][i].y-tg.y)});});
+    cand.sort(function(a,b){return a.d-b.d;});cand.slice(0,3).forEach(function(q,k){mxPut(D,X.att,q.i,tg.x+(edge<50?1:-1)*(.9+k*.95)*D.cw,tg.y+(k%2?1:-1)*D.ch*.55,1.05);D.pl[X.att][q.i].classList.add('cele');});
+    D.pl[X.def].forEach(function(e){if(e)e.classList.add('sad');});mxBanner(D,mine?'BÀN THẮNG!':'ĐỐI THỦ GHI BÀN',comShort(m.teams[X.att].pitch[X.sh])+' · '+rec.min+'’',mine?'g':'x');if(mine)mxConfetti(D,X.att);
+  }
+  function mxGoal(D,rec,review){
+    if(D.goal33)return;D.goal33=true;var X=mxPrep(D,rec),tx=50+X.dirX*5,gy=X.Y(.65),from={x:D.bx,y:D.by},gp=D.pos[X.def][X.gk];
+    var dur=Math.max(.55,Math.min(1.05,mxDist(from.x,from.y,tx,gy)/55+.3));D.el.classList.remove('key');
+    mxKick(D,X.att,X.sh,from.x,from.y,true);var arrival=mxBall(D,tx,gy,dur,0,'goal',X.sh);mxLater(D,150,function(){mxTrail(D,from.x,from.y,tx,gy,'shot');mxPut(D,X.def,X.gk,50-X.dirX*11,gp.y,dur*.9);mxAnim(D,X.def,X.gk,[{transform:'rotate(0deg)'},{transform:'rotate('+(-X.dirX*26)+'deg) scale(1.08)'}],380);});
+    mxLater(D,arrival+20,function(){seMatchEvent('net',D.c,rec);mxNet(D,X.att);mxRing(D,tx,X.Y(2.5),'g');mxPart(D,tx,X.Y(2),18,['#FDE047','#fff','#FB923C'],12,800);if(!review)mx33Celebrate(D,rec);});
+    D.v33End=Math.max(D.v33End||0,arrival+100);
   }
   function mxSave(D, rec){   // CỨU THUA: bóng sút mạnh → thủ môn bay người → găng tay + tia → bắt dính (bóng nằm trong tay) hoặc đẩy ra biên
-    var X = mxPrep(D, rec), px = 50 + X.dirX * 8, py = X.Y(3.5), gkp = D.pos[X.def][X.gk], from = {x:D.bx, y:D.by}, parry = rec.next === 'corner';
+    var X = mxPrep(D, rec), px = rec.wood==='post'?50+X.dirX*5.4:rec.wood==='bar'?50:50+X.dirX*8, py = X.Y(rec.wood?1.5:3.5), gkp = D.pos[X.def][X.gk], from = {x:D.bx, y:D.by}, parry = rec.next === 'corner';
     var dist = Math.sqrt(Math.pow((px - from.x) * 0.68, 2) + Math.pow((py - from.y) * 1.05, 2)), dur = Math.max(0.55, Math.min(0.95, dist / 60 + 0.28));
     D.el.classList.remove('key');
-    mxKick(D, X.att, X.sh, from.x, from.y, true); mxTrail(D, from.x, from.y, px, py, 'shot'); mxBall(D, px, py, dur, 0, 'shot',X.sh);
-    mxPut(D, X.def, X.gk, px, gkp.y, dur * 0.95); mxAnim(D, X.def, X.gk, [{transform:'rotate(0deg)'}, {transform:'rotate(' + (X.dirX * 26) + 'deg) scale(1.1)'}], 330);
-    mxLater(D, dur * 1000 - 30, function(){   // thủ môn chạm bóng
-      D.pl[X.att][X.sh].classList.add('shk'); D.pl[X.def][X.gk].classList.add('hero');
-      mxPop(D, px, X.Y(7.5), '🧤'); mxRing(D, px, py, 'c'); mxPart(D, px, py, 12, ['#67E8F9', '#fff', '#A5F3FC'], 9, 650); mxShake(D, 0.7);
+    mxKick(D,X.att,X.sh,from.x,from.y,true);mxLater(D,150,function(){mxTrail(D,from.x,from.y,px,py,'shot');});var arrive=mxBall(D, px, py, dur, 0, 'shot',X.sh);
+    if(!rec.wood)mxLater(D,150,function(){mxPut(D,X.def,X.gk,px,gkp.y,dur*.95);mxAnim(D,X.def,X.gk,[{transform:'rotate(0deg)'},{transform:'rotate('+(X.dirX*26)+'deg) scale(1.1)'}],330);});
+    D.v33End=Math.max(D.v33End||0,arrive+1050); mxLater(D, arrive+20, function(){   // thủ môn chạm bóng
+      D.pl[X.att][X.sh].classList.add('shk'); if(!rec.wood)D.pl[X.def][X.gk].classList.add('hero');
+      mxPop(D, px, X.Y(7.5), rec.wood?'💥':'🧤'); mxRing(D, px, py, 'c'); mxPart(D, px, py, 12, ['#67E8F9', '#fff', '#A5F3FC'], 9, 650); mxShake(D, 0.7);
       mxLabel(D, px, X.Y(20), rec.wood ? (rec.wood === 'bar' ? ['Crossbar!', 'Trúng xà ngang!'] : ['Post!', 'Trúng cột dọc!']) : (parry ? ['Save · Parried', 'Đẩy ra'] : ['Save · Caught', 'Bắt dính']));
       if(rec.wood && !parry){ var rb={x:50-X.dirX*6,y:X.Y(10)}; mxBall(D,rb.x,rb.y,.48,.15,'block'); }
       else if(parry){   // đẩy ra: bóng bật ra ngoài biên ngang, quay mạnh và nảy
@@ -38149,13 +38164,13 @@ function roadmapIcon(def, locked){
   }
   function mxMiss(D, rec){   // SÚT RA NGOÀI: bóng bay sượt cột dọc ra biên ngang, thủ môn chỉ đứng nhìn
     var X = mxPrep(D, rec), from = {x:D.bx, y:D.by}, tx = 50 + X.dirX * 16, ty = X.Y(-1.5);
-    D.el.classList.remove('key'); mxKick(D, X.att, X.sh, from.x, from.y, true); mxTrail(D, from.x, from.y, tx, ty, 'shot'); mxBall(D, tx, ty, 0.85, 0, 'shot',X.sh);
-    mxLater(D, 820, function(){ D.pl[X.att][X.sh].classList.add('shk'); mxPop(D, tx, X.Y(6), '😮'); mxLabel(D, 50 + X.dirX * 10, X.Y(14), 'wide'); });
+    D.el.classList.remove('key'); mxKick(D,X.att,X.sh,from.x,from.y,true);mxLater(D,150,function(){mxTrail(D,from.x,from.y,tx,ty,'shot');});var arrive=mxBall(D, tx, ty, 0.85, 0, 'shot',X.sh);
+    D.v33End=Math.max(D.v33End||0,arrive+80);mxLater(D, arrive+20, function(){ D.pl[X.att][X.sh].classList.add('shk'); mxPop(D, tx, X.Y(6), '😮'); mxLabel(D, 50 + X.dirX * 10, X.Y(14), 'wide'); });
   }
   function mxClear(D, rec){   // CẢN PHÁ: bóng đập vào hậu vệ → khiên + tia → bóng bật ra, bay bổng ra xa / ra biên
     var X = mxPrep(D, rec), bp = {x:D.bx, y:D.by}, out = rec.next === 'corner' ? {x:(bp.x < 50 ? 5 : 95), y:X.Y(2)} : (rec.next === 'throw' ? {x:(bp.x < 50 ? 1.5 : 98.5), y:bp.y - X.fwd * 6} : {x:50 + X.dirX * 30, y:X.Y(34)});
     D.el.classList.remove('key'); mxPut(D, X.def, X.stI, bp.x, bp.y + X.fwd * D.ch * 0.3, 0.45); D.pl[X.def][X.stI].classList.add('hero');
-    mxLater(D, 420, function(){
+    D.v33End=Math.max(D.v33End||0,1600);mxLater(D, 450, function(){
       mxPop(D, bp.x, bp.y - X.fwd * 8, '🛡️'); mxRing(D, bp.x, bp.y, 'c'); mxPart(D, bp.x, bp.y, 10, ['#67E8F9', '#fff', '#BAE6FD'], 7, 600); mxSquash(D); mxShake(D, 0.5); mxLabel(D, bp.x, bp.y - X.fwd * 15, 'clear'); mxLunge(D, X.def, X.stI);
       mxLater(D, 130, function(){ mxTrail(D, bp.x, bp.y, out.x, out.y, 'pass'); mxBall(D, out.x, out.y, 1, 0.55, 'block'); mxLater(D, 1020, function(){ mxHops(D, 600, 2, 120); }); });
     });
@@ -38164,13 +38179,13 @@ function roadmapIcon(def, locked){
     var X = mxPrep(D, rec), a = X.a(0), pa = D.pos[X.att][a];
     D.el.classList.remove('key'); mxPut(D, X.def, X.stI, pa.x + X.side * D.cw * 0.35, pa.y + X.fwd * D.ch * 0.55, 0.22);
     D.pl[X.def][X.stI].classList.add('hero'); mxLabel(D, pa.x, pa.y - X.fwd * 13, 'tackle');
-    mxLater(D, 420, function(){
+    D.v33End=Math.max(D.v33End||0,1600);mxLater(D, 420, function(){
       D.pl[X.att][a].classList.add('shk'); mxPop(D, pa.x, pa.y + X.fwd * 4, '💥'); mxRing(D, D.bx, D.by, 'w'); mxPart(D, D.bx, D.by, 12, ['#D6B88A', '#A8895C', '#E7D3A7'], 7, 650); mxLunge(D, X.def, X.stI); mxSquash(D);
       mxLater(D, 120, function(){ var sp = D.pos[X.def][X.stI], f = mxFeetAt(D, X.def, sp.x, sp.y); mxTrail(D, D.bx, D.by, f.x, f.y, 'pass'); mxBall(D, f.x, f.y, 0.6, 0.25, 'block',null,'receive'); mxHops(D, 600, 2, 90); });
     });
   }
   function mxNext(D, rec){   // "Next: ..." — đưa hai đội về thế trận của tình huống kế tiếp
-    var X = D.X, nx = rec.next, def = X.def, pins = {}; mxClearT(D); mxClearFx(D); mxUnhi(D); D.el.classList.remove('act', 'key');
+    var X = D.X, nx = rec.next, def = X.def, pins = {}; D.wall33=[]; mxClearT(D); mxClearFx(D); mxUnhi(D); D.el.classList.remove('act', 'key');
     if(rec.res === 'goal' && !nx){ mxReset(D); return; }
     if(nx === 'corner'){ var fl = {x:D.bx < 50 ? 4 : 96, y:X.Y(1.5)}; mxScene(D, {bx:fl.x, by:fl.y, att:X.att, dur:1.2, ph:'corner'}); mxBall(D, fl.x, fl.y, 1.1); return; }
     var NN = rec.nx || {}, na = NN.att != null ? NN.att : X.att;
@@ -38185,9 +38200,9 @@ function roadmapIcon(def, locked){
     var s = D.pos[def][X.stI != null ? X.stI : 0]; mxScene(D, {bx:s.x, by:s.y, att:def, dur:1.2, ph:'trans'}); var f2 = mxFeetAt(D, def, s.x, s.y); mxBall(D, f2.x, f2.y, 0.8);
   }
   function mxReset(D){   // giao bóng / nghỉ giữa hiệp / hết giờ: cả hai đội về vị trí xuất phát
-    mxClearT(D); mxClearFx(D); mxUnhi(D); D.el.classList.remove('act', 'key'); D.idle = false; D.anc = [[], []]; D.rl = {};
+    mxClearT(D); mxClearFx(D); mxUnhi(D); D.el.classList.remove('act', 'key'); D.idle = false; D.anc = [[], []]; D.rl = {}; D.wall33=[];
     [0, 1].forEach(function(s){ D.pl[s].forEach(function(e, i){ mxPut(D, s, i, D.base[s][i].x, D.base[s][i].y, 1.6, fxR() * 0.25); }); });
-    mxBall(D, 50, 50, 1.4);
+    mxBall(D,50,50,.65,0,'stand');
   }
   function mxSize(){
     var mx = sEl('mx'); if(!mx) return;
@@ -38486,6 +38501,7 @@ function roadmapIcon(def, locked){
     var c = sMC; if(!c) return; c.busy = false;
     if(c.m.stage === 'pso'){ sBrkStop(c); return c.lv ? frlPsoRender() : sPsoRender(); }
     var m = c.m, done = seDone(m), tab = c.tab || 'sit', body = '', foot = '';
+    if(m.introDone&&!done&&!(m.half&&!m.halfDone))seSfxBedStart(c);
     sBrkEnsure(c);
     var h = sMHead(m) + sTabsHTML(tab);
     if(tab === 'log') body += comLogHTML(m);
@@ -38531,7 +38547,7 @@ function roadmapIcon(def, locked){
     if(sMC) sBrkStop(sMC);
     if(sMC && sMC.m.phase === 'q' && !confirm('Thoát lúc đang trả lời câu hỏi sẽ tính 1 điểm cho tình huống này. Thoát?')) return;
     if(sMC && sMC.m.phase === 'q' && sMC.m.cur){ var rec = seResolve(sMC.m, 1, false); rec.skipped = true; comEnsure(sMC.m); comPush(sMC.m, comOutcome(sMC.m, rec)); sMC.m.phase = 'break'; sSave(sMC.st); }
-    sTok++; sMC = null; document.body.classList.remove('se-match'); sModalClose(); seasonRender();
+    seSfxStopAll(); comStopSpeech(); sTok++; sMC = null; document.body.classList.remove('se-match'); sModalClose(); seasonRender();
   }
 
   /* ---------- một tình huống: giới thiệu → câu hỏi → vòng quay → kết quả ---------- */
@@ -38684,6 +38700,7 @@ function roadmapIcon(def, locked){
     if(!auto && seNeedSub(m, mMe(m)).length && !confirm('Cầu thủ bị chấn thương chưa được thay. Đội sẽ phải đá thiếu người. Vẫn tiếp tục?')) return;
     c.pend = []; c.pendForm = null; c.busy = true; c.outPending = false; c.shownN = null; try{ sSubPitchMark(c, true); }catch(e){}
     comEnsure(m);
+    seSfxBedStart(c);
     if(m.half && !m.halfDone) m.halfDone = true;
     m.redPick = false;
     m.note = ''; c.sel = null; c.tab = 'sit'; c.skip = false;
@@ -38691,10 +38708,10 @@ function roadmapIcon(def, locked){
     seSynAll(m);
     c.curNow = cur; sMatchShow(sMHead(m) + sTabsHTML('sit') + '<div class="mx-body sit" id="mx-live">' + sSitHTML(m, cur) + '</div><div class="mx-body" id="mx-alt" hidden></div>'); mxDo('begin', cur);
     await comPlay(m, comBuild(m, cur), tok, false, function(l, i, all){   // thẻ cầu thủ di chuyển theo từng dòng dẫn dắt
-      if(l.k !== 'play' && l.k !== 'set') return; var rank = 0, total = 0; all.forEach(function(x, j){ if(x.k === 'play' || x.k === 'set'){ total++; if(j < i) rank++; } }); mxDo('build', cur, rank, total); }); if(!sAlive(tok)) return;          // 1) dẫn dắt như livescore
+      if(l.k !== 'play' && l.k !== 'set') return; var rank = 0, total = 0; all.forEach(function(x, j){ if(x.k === 'play' || x.k === 'set'){ total++; if(j < i) rank++; } }); return mxDo('build', cur, rank, total,l); }); if(!sAlive(tok)) return;          // 1) dẫn dắt như livescore
     c.skip = false;
     var fd = sEl('mt-feed'); if(fd) fd.classList.add('compact');
-    await comPlay(m, [comKey(m, cur)], tok, true, function(){ mxDo('key'); }); if(!sAlive(tok)) return;      // 2) KEY MOMENT
+    await comPlay(m, [comKey(m, cur)], tok, true, function(){ return mxDo('key'); }); if(!sAlive(tok)) return;      // 2) KEY MOMENT
     var sk = document.querySelector('#season-match .mt-skiprow'); if(sk) sk.style.display = 'none';
     mxQuizEnter();
     var qp = sQuiz(m, tok);
@@ -38703,7 +38720,7 @@ function roadmapIcon(def, locked){
     await sSpin(res.score, tok); var rl = sEl('mt-reel'); if(rl) rl.style.display = 'none'; if(!sAlive(tok)) return; mxScroll();
     var rec = seResolve(m, res.score, !!res.ok); rec.q = {ok:!!res.ok, sec:res.secLeft || 0, timeout:!!res.timeout}; m.phase = 'break'; c.outPending = true;
     c.skip = false;
-    var ivs = setInterval(mxScroll, 700); await comPlay(m, comOutcome(m, rec), tok, false, function(l){ mxDo('out', rec, l); }); clearInterval(ivs); if(!sAlive(tok)) return;          // 4) kết quả + "Next:"
+    var ivs = setInterval(mxScroll, 700); await comPlay(m, comOutcome(m, rec), tok, false, function(l){ return mxDo('out', rec, l); }); clearInterval(ivs); if(!sAlive(tok)) return;          // 4) kết quả + "Next:"
     if(m.mode === 'ghost' && seDone(m)){   // hết pha mà còn hòa: hiệp phụ rồi luân lưu (L7–L8)
       var adv = seAdvance(m);
       if(adv){ if(adv.stage === 'et') m.secs = friendlyQuizSecs(); m.note = adv.stage === 'et' ? '⏱ Hiệp phụ! Mỗi đội được thay thêm ' + m.etSub + ' người.' : '🥅 Sút luân lưu!'; }
@@ -38734,7 +38751,7 @@ function roadmapIcon(def, locked){
     var promoted = false;
     if(done){ se.status = 'done'; var me = sTable(se).filter(function(x){ return x.me; })[0]; promoted = me.pts >= se.passLine; se.promoted = promoted; if(promoted && st.tier < 10) st.tier = Math.max(st.tier, se.tier + 1); }
     sSave(st); var name0 = m.teams[0].name, name1 = m.teams[1].name, wordsHtml = comWordsHTML(m);
-    sTok++; sMC = null; document.body.classList.remove('se-match');
+    seSfxStopAll(); comStopSpeech(); sTok++; sMC = null; document.body.classList.remove('se-match');
     sModalOpen('<h3>Kết quả vòng ' + (r + 1) + '</h3><div class="se-score"><b>' + sMyLogo() + escHtml(name0) + '</b><em>' + mine + ' – ' + theirs + '</em><b>' + escHtml(name1) + '</b></div>'
       + (SE_SCN[m.scn] ? '<p class="sl-intro"><small>🎬 Kiểu trận hôm nay: <b>' + SE_SCN[m.scn].vi + '</b></small></p>' : '') + '<p class="sl-intro">' + (mine > theirs ? '🎉 Thắng rồi! +3 điểm.' : mine < theirs ? '💪 Thua một trận, tuần sau gỡ lại nhé!' : '🤝 Hòa nhau, mỗi đội 1 điểm.') + '</p>' + (goalsHtml ? '<div class="mt-log">' + goalsHtml + '</div>' : '') + wordsHtml
       + (done ? '<p class="sl-intro"><b>' + (promoted ? '🏆 Lên hạng!' : 'Ở lại hạng này, mùa sau cố gắng thêm nhé!') + '</b></p>' : '') + '<div class="se-btns"><button type="button" class="se-btn" data-se="close">Đóng</button></div>');
@@ -38771,7 +38788,7 @@ function roadmapIcon(def, locked){
   }
   document.addEventListener('click', function(e){   // chạm một dòng bình luận để nghe đọc
     var fe = e.target && e.target.closest ? e.target.closest('#season-match .fe') : null;
-    if(fe){ var tx = fe.querySelector('.fe-t'); if(tx && !fe.classList.contains('typing')) comSpeak(tx.textContent, true); }
+    if(fe && sMC && !sMC.busy){ var tx = fe.querySelector('.fe-t'); if(tx && !fe.classList.contains('typing')) comSpeak(tx.textContent, true, '', sMC.tok); }
   });
   document.addEventListener('click', function(e){
     var t = e.target && e.target.closest ? e.target : null; if(!t) return;
@@ -38791,8 +38808,9 @@ function roadmapIcon(def, locked){
       else if(a === 'exit') sMExit();
       else if(a === 'kickoff') sKickOff();
       else if(a === 'introskip'){ if(sMC) sMC.introSkip = true; }
-      else if(a === 'skip'){ if(sMC) sMC.skip = true; try{ window.speechSynthesis.cancel(); }catch(e){} }
-      else if(a === 'voice'){ comVoice = !comVoice; try{ localStorage.setItem('se_com_voice', comVoice ? '1' : '0'); }catch(e){} b.textContent = comVoice ? '🔊' : '🔇'; try{ window.speechSynthesis.cancel(); }catch(e){} if(comVoice) comSpeak('Voice is on.'); }
+      else if(a === 'skip'){ if(sMC) sMC.skip = true; comStopSpeech(); }
+      else if(a === 'stadiumaudio'){var on=!seSfxOn();try{localStorage.setItem('se_sfx',on?'1':'0');}catch(e){}b.setAttribute('aria-pressed',String(on));b.textContent=on?'🔊 SFX':'🔇 SFX';if(on){seSfxUnlock();if(sMC&&(sMC.m.introDone||sMC.kicking)&&!seDone(sMC.m))seSfxBedStart(sMC);}else seSfxStopAll();}
+      else if(a === 'voice'){ comVoice = !comVoice; try{ localStorage.setItem('se_com_voice', comVoice ? '1' : '0'); }catch(e){} b.textContent = comVoice ? '🔊' : '🔇'; if(!comVoice) comStopSpeech(); }
       return;
     }
     var sb = t.closest('#season-modal [data-sty], #season-view [data-sty]'); if(sb) sPickStyle(sb.getAttribute('data-sty'));
@@ -38987,7 +39005,7 @@ function roadmapIcon(def, locked){
     delete f.live; sSave(st);
     var goalsHtml = m.log.filter(function(x){ return x.res === 'goal'; }).map(function(x){ return '<div class="mt-line">⚽ ' + x.min + '’ · ' + sNm(m.teams[x.att], x.shooter) + ' (' + escHtml(m.teams[x.att].name) + ')</div>'; }).join('');
     var n0 = mT(m).name, n1 = oT(m).name, wordsHtml = comWordsHTML(m);
-    sTok++; sMC = null; document.body.classList.remove('se-match');
+    seSfxStopAll(); comStopSpeech(); sTok++; sMC = null; document.body.classList.remove('se-match');
     var ffNote = '';
     if(forced && forced.forfeit != null){
       if(w === me){
@@ -40326,7 +40344,7 @@ function roadmapIcon(def, locked){
     if(frlGet(d, 'go', m.i, frlKey(me))) frlGo(true);   // đã bấm vào tình huống này trước khi mất kết nối: chờ đối thủ
   }
   function frlAbort(R, why){
-    var c = sMC; if(c && c.lv){ sTok++; sMC = null; document.body.classList.remove('se-match'); }
+    var c = sMC; if(c && c.lv){ seSfxStopAll(); comStopSpeech(); sTok++; sMC = null; document.body.classList.remove('se-match'); }
     frnCancel('left', '');
   }
 
@@ -40462,6 +40480,7 @@ function roadmapIcon(def, locked){
   /* ---- một tình huống (giống sMatchNext nhưng câu hỏi và điểm của hai bên đồng bộ) ---- */
   async function frlRun(R, c, i, resume){
     var m = c.m, tok = c.tok, lv = c.lv, me = frlSide(R), opp = 1 - me, on = frnWho(R.d, frlKey(opp)), cur;
+    seSfxBedStart(c);
     lv.stage = 'run'; c.busy = true; c.outPending = false; c.shownN = null; c.tab = 'sit'; c.skip = false; c.sel = null;
     if(!resume){
       var okT = await frlWait(function(dd){ return frlTacComplete(dd, lv.ap, i); }, tok, 12000); if(!sAlive(tok)) return;
@@ -40471,10 +40490,10 @@ function roadmapIcon(def, locked){
     c.curNow = cur;
     sMatchShow(sMHead(m) + sTabsHTML('sit') + '<div class="mx-body sit" id="mx-live">' + sSitHTML(m, cur) + '</div><div class="mx-body" id="mx-alt" hidden></div>'); mxDo('begin', cur);
     if(!resume){
-      await comPlay(m, comBuild(m, cur), tok, false, function(l, i2, all){ if(l.k !== 'play' && l.k !== 'set') return; var rank = 0, total = 0; all.forEach(function(x, j){ if(x.k === 'play' || x.k === 'set'){ total++; if(j < i2) rank++; } }); mxDo('build', cur, rank, total); }); if(!sAlive(tok)) return;
+      await comPlay(m, comBuild(m, cur), tok, false, function(l, i2, all){ if(l.k !== 'play' && l.k !== 'set') return; var rank = 0, total = 0; all.forEach(function(x, j){ if(x.k === 'play' || x.k === 'set'){ total++; if(j < i2) rank++; } }); return mxDo('build', cur, rank, total,l); }); if(!sAlive(tok)) return;
       c.skip = false;
       var fd0 = sEl('mt-feed'); if(fd0) fd0.classList.add('compact');
-      await comPlay(m, [comKey(m, cur)], tok, true, function(){ mxDo('key'); }); if(!sAlive(tok)) return;
+      await comPlay(m, [comKey(m, cur)], tok, true, function(){ return mxDo('key'); }); if(!sAlive(tok)) return;
       var sk = document.querySelector('#season-match .mt-skiprow'); if(sk) sk.style.display = 'none';
     } else { var fdr = sEl('mt-feed'); if(fdr) fdr.classList.add('compact'); }
     mxQuizEnter();
@@ -40502,7 +40521,7 @@ function roadmapIcon(def, locked){
     mxQuizLeave();
     await frlSpin2(ma.s | 0, oa.s | 0, on, tok); if(!sAlive(tok)) return; mxScroll();
     var rec = frlResolveSit(m, R.d, i, me); c.outPending = true; c.skip = false;
-    var ivs = setInterval(mxScroll, 700); await comPlay(m, comOutcome(m, rec), tok, false, function(l){ mxDo('out', rec, l); }); clearInterval(ivs); if(!sAlive(tok)) return;
+    var ivs = setInterval(mxScroll, 700); await comPlay(m, comOutcome(m, rec), tok, false, function(l){ return mxDo('out', rec, l); }); clearInterval(ivs); if(!sAlive(tok)) return;
     lv.hashes[i] = frlHash(m);
     frlAfterSit(c);
     c.outPending = false; lv.stage = 'break'; lv.shMine = Date.now();
@@ -40738,7 +40757,7 @@ function roadmapIcon(def, locked){
     var goalsHtml = m.log.filter(function(x){ return x.res === 'goal'; }).map(function(x){ return '<div class="mt-line">⚽ ' + x.min + '’ · ' + sNm(m.teams[x.att], x.shooter) + ' (' + escHtml(m.teams[x.att].name) + ')</div>'; }).join('');
     var n0 = mT(m).name, n1 = oT(m).name, wordsHtml = comWordsHTML(m), ff = forced && forced.forfeit != null;
     frlBrkStop(c); if(c.psoIv){ clearInterval(c.psoIv); c.psoIv = 0; }
-    sTok++; sMC = null; document.body.classList.remove('se-match');
+    seSfxStopAll(); comStopSpeech(); sTok++; sMC = null; document.body.classList.remove('se-match');
     frlStoreClear(); if(R){ frnRoomStop(R); if(frnRoom === R) frnRoom = null; } var bn = sEl('frl-banner'); if(bn) bn.hidden = true;
     var ffNote = '';
     if(forced && forced.forfeit != null){
@@ -40772,7 +40791,7 @@ function roadmapIcon(def, locked){
     else if(a === 'stay') sModalClose();
     else if(a === 'leave'){
       if(!c || !c.lv) return; frlBrkStop(c); if(c.psoIv){ clearInterval(c.psoIv); c.psoIv = 0; }
-      if(frnRoom) frnRoom.lv = null; sTok++; sMC = null; document.body.classList.remove('se-match'); sModalClose(); seasonRender();
+      if(frnRoom) frnRoom.lv = null; seSfxStopAll(); comStopSpeech(); sTok++; sMC = null; document.body.classList.remove('se-match'); sModalClose(); seasonRender();
       if(frnRoom){ frnRoom.lvOn = false; frnRoom.quiet = true; frlBanner(frnRoom); }
     }
     else if(a === 'quit'){
@@ -41416,11 +41435,13 @@ var pending=false,queue=new Set();function run(){pending=false;var nodes=Array.f
 #season-match .mx32-ball .mx-bi{width:100%;height:100%;filter:none;overflow:visible;}
 #season-match .mx32-ball .mx-br{position:absolute;inset:0;width:100%!important;height:100%!important;transform:none!important;line-height:1;}
 html.dt-missing-ball_classic #season-match .mx32-ball .mx-br{font-size:var(--mx32-size)!important;}
-#season-match .mx32-gif{position:absolute;left:50%;top:50%;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center;transform:translate(-50%,-50%) scale(var(--mx32-fit,1)) rotate(var(--mx32-angle,0deg));transform-origin:50% 50%;pointer-events:none;visibility:hidden;display:block;}
+#season-match .mx32-gif{position:absolute;left:50%;top:50%;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center;transform:translate(-50%,-50%) rotate(var(--mx32-angle,0deg)) scale(var(--mx32-fit,1)) translate(var(--mx33-ax,0%),var(--mx33-ay,0%));transform-origin:50% 50%;pointer-events:none;visibility:hidden;display:block;}
 #season-match .mx32-ball.mx32-ready .mx32-gif{visibility:visible;}
 #season-match .mx32-ball.mx32-ready .mx-br{visibility:hidden!important;}
 #season-match .mx32-ball .mx-bl-aura{display:none!important;}
 #season-match .mx32-ball .mx-sh{opacity:.35;}
+#season-match .mx-d.mx33-wall .mx-c{outline:1.5px solid #f5e1a3;outline-offset:1px;border-radius:7px;}
+
 @media(prefers-reduced-motion:reduce){#season-match .mx32-gif{visibility:hidden!important}#season-match .mx32-ball.mx32-ready .mx-br{visibility:visible!important}}
 </style>
 <style id="dt324-outline-icons">
