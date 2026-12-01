@@ -6992,6 +6992,12 @@
 @media(max-width:520px){#vmg-game-modal.vmg25-listen .vmg-ls-dots{grid-template-columns:repeat(6,minmax(0,1fr))}#vmg-game-modal.vmg25-listen .vmg-ls-top{padding:0 4px}#vmg-game-modal.vmg25-listen .vmg-ls-side{max-width:100%}}
 
 
+
+/* V28 – independent large-type gap game */
+.vmg28-gap{display:none}.vmg-grid-wrap.is-gap{overflow:auto;overscroll-behavior:contain}.vmg-grid-wrap.is-gap .vmg-grid,.vmg-grid-wrap.is-gap .vmg-listen{display:none}.vmg-grid-wrap.is-gap .vmg28-gap{display:grid;grid-template-columns:minmax(150px,28%) minmax(0,1fr);gap:clamp(10px,2vmin,24px);width:100%;max-width:1160px;margin:auto;align-items:center;padding:clamp(4px,1.2vmin,14px);box-sizing:border-box}.vmg28-puzzle{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;text-align:center}.vmg28-kicker{color:#ffe091;font-size:clamp(12px,2vmin,20px);font-weight:900;letter-spacing:.07em}.vmg28-piece-count{font-size:clamp(15px,2.6vmin,24px);font-weight:900;color:#ffdf79}.vmg28-player{min-height:1.4em;font-size:clamp(12px,1.9vmin,18px);font-weight:800;color:#ddf9e7}.vmg28-puzzle #vmg-pack-cell{width:min(100%,clamp(125px,30vmin,240px));width:clamp(125px,30vmin,240px);aspect-ratio:2/3;display:block;border-radius:14px;overflow:hidden;cursor:pointer;margin:auto}.vmg28-puzzle #vmg28-packslot{width:100%;display:flex;justify-content:center}.vmg28-pieces{position:absolute;inset:5px 5px 26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));border-radius:8px;overflow:hidden;pointer-events:none}.vmg28-piece{position:relative;background:rgba(255,255,255,.035);border:1px solid #ad874350;color:#9a8c75;display:grid;place-items:center;font-size:clamp(12px,2vmin,20px);font-weight:900;overflow:hidden}.vmg28-piece:after{content:'';position:absolute;inset:0;background-image:var(--gap-pack);background-size:300% 400%;background-position:var(--piece-x) var(--piece-y);background-repeat:no-repeat;opacity:0;transform:scale(.6);transition:opacity .25s,transform .32s}.vmg28-piece.on:after{opacity:1;transform:none}.vmg28-piece.on{border-color:transparent;background:transparent;color:transparent}.vmg28-full-image{position:absolute;inset:5px 5px 26px;width:calc(100% - 10px);height:calc(100% - 31px);object-fit:fill;opacity:0;transition:opacity .25s;pointer-events:none}.vmg24-full .vmg28-full-image{opacity:1}.vmg28-question{min-width:0;display:flex;flex-direction:column;gap:clamp(8px,2vmin,20px);background:rgba(9,19,34,.91);padding:clamp(12px,3vmin,28px);border:1px solid #ab874b;border-radius:20px;box-shadow:0 8px 24px #0007}.vmg28-qmeta{display:flex;justify-content:space-between;font-weight:900;color:#ffdf8b;font-size:clamp(13px,2.3vmin,20px)}.vmg28-instruction{color:#c9d5e6;font-size:clamp(14px,2.3vmin,20px);font-weight:700}.vmg28-sentence{font-size:clamp(24px,4.8vmin,43px);font-family:Arial,sans-serif;line-height:1.42;color:#fff;font-weight:750;overflow-wrap:anywhere;min-height:2.6em}.vmg28-blank{display:inline-block;color:#ffe28a;border-bottom:3px solid #ffdb70;min-width:2.5em;text-align:center;padding:0 .12em}.vmg28-blank.ok{color:#8fffc0;border-color:#8fffc0}.vmg28-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.8vmin,16px)}.vmg28-choices button,.vmg28-typeform button{min-height:52px;padding:clamp(9px,1.8vmin,17px);border:2px solid #7595b7;border-radius:13px;background:#243c59;color:white;font:700 clamp(21px,3.6vmin,32px)/1.2 Arial,sans-serif;cursor:pointer;overflow-wrap:anywhere;touch-action:manipulation}.vmg28-choices button:active,.vmg28-typeform button:active{transform:scale(.97)}.vmg28-choices button.bad{background:#792b36;border-color:#ff8b8b}.vmg28-choices button.good{background:#176642;border-color:#94f2b3}.vmg28-choices button:disabled{cursor:default}.vmg28-typeform{display:flex;gap:8px}.vmg28-typeform[hidden],.vmg28-choices[hidden]{display:none!important}.vmg28-typeform input{min-width:0;flex:1;min-height:52px;background:#122036;color:#fff;border:2px solid #89a4c3;border-radius:12px;padding:10px;font:700 clamp(22px,3.6vmin,32px)/1.2 Arial,sans-serif}.vmg28-typeform button{background:#b81531;border-color:#ffcf70;font-size:clamp(16px,2.7vmin,24px)}.vmg28-feedback{min-height:2.6em;font-size:clamp(15px,2.5vmin,22px);font-weight:700;line-height:1.3;color:#dfebff}.vmg28-feedback.bad{color:#ffaeae}.vmg28-feedback.good{color:#9ef5bd}.vmg28-admin{display:grid;gap:9px;padding:12px;background:#1c2a3e;border-radius:12px;margin:12px 0}.vmg28-piece-fly{position:fixed;z-index:2147483000;width:30px;height:40px;border:2px solid #ffe28b;border-radius:4px;box-shadow:0 0 16px #ffcd62;pointer-events:none;background-image:var(--gap-pack);background-size:300% 400%;background-position:var(--piece-x) var(--piece-y);transition:transform .38s ease-out,opacity .38s}.vmg28-puzzle .is-ready{outline:3px solid #ffdf75}.vmg28-puzzle .is-locked{cursor:default}
+@media (max-width:650px) and (orientation:portrait){.vmg-grid-wrap.is-gap .vmg28-gap{grid-template-columns:1fr;gap:6px;margin:0 auto}.vmg28-puzzle{display:grid;grid-template-columns:84px 1fr;gap:4px 10px;text-align:left;align-items:center}.vmg28-puzzle #vmg28-packslot{grid-column:1;grid-row:1/4}.vmg28-puzzle #vmg-pack-cell{width:76px;aspect-ratio:2/3}.vmg28-puzzle .vmg28-piece-count{grid-column:2}.vmg28-puzzle .vmg28-player{grid-column:2}.vmg28-question{gap:10px;padding:12px}.vmg28-sentence{font-size:clamp(24px,6.1vw,32px);min-height:0}.vmg28-choices button{font-size:clamp(19px,5vw,25px);min-height:54px}.vmg28-feedback{min-height:2em}.vmg28-pieces,.vmg28-full-image{bottom:19px}.vmg28-puzzle .vmg-pack-pct-badge{font-size:9px!important}}
+@media(max-height:450px) and (orientation:landscape){.vmg-grid-wrap.is-gap .vmg28-gap{grid-template-columns:135px 1fr;gap:8px}.vmg28-puzzle #vmg-pack-cell{width:112px}.vmg28-question{gap:5px;padding:9px}.vmg28-sentence{font-size:23px;min-height:0}.vmg28-choices button{min-height:40px;padding:5px;font-size:20px}.vmg28-feedback{min-height:1.5em;font-size:14px}.vmg28-instruction{font-size:13px}.vmg28-puzzle{gap:4px}}
+@media(prefers-reduced-motion:reduce){.vmg28-piece:after,.vmg28-full-image{transition:none}.vmg28-piece-fly{display:none}}
 </style>
 <style id="welcome-notice-css">
   /* ===== Thông báo chào mừng: popup cho User + tab soạn thảo trong Trang quản trị ===== */
@@ -11889,8 +11895,8 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
           <div id="vmg-rule-fixed-wrap" hidden><label class="vmg-rule-field">Game cố định<select id="vmg-rule-fixed"></select></label></div>
           <div id="vmg-rule-week-wrap" hidden><p class="hint-text">Chọn một game cho cả ngày, hoặc chọn theo chu kỳ chung. Thứ trong tuần tính theo ngày trên thiết bị.</p><div id="vmg-rule-week"></div></div>
           <div class="vmg-rule-preview"><b>8 ván tiếp theo (tính từ tiến độ hôm nay)</b><div id="vmg-rule-preview" aria-live="polite"></div><p class="hint-text" id="vmg-rule-preview-note"></p></div>
-          <p id="vmg-rule-error" role="status" aria-live="polite"></p>
-          <button type="button" class="btn-secondary" id="vmg-rule-reset">Khôi phục luân phiên 1–1</button>
+          <div class="vmg28-admin"><h5>🧩 Điền từ – Puzzle Pack V28</h5><p class="hint-text">Ngân hàng câu hỏi riêng do Admin cung cấp. Không nhúng sẵn dữ liệu ARLTS hay câu hỏi mẫu.</p><label class="vmg-rule-field">Cấp độ<select id="vmg28-level"><option value="A2">A2 · Cơ bản</option><option value="B1">B1 · Trung cấp</option><option value="B2">B2 · Nâng cao</option><option value="mix">Trộn A2/B1/B2 (4 câu mỗi mức)</option></select></label><label class="vmg-rule-field">Dạng trả lời<select id="vmg28-mode"><option value="choice">Chọn 1 trong 4 đáp án</option><option value="type">Tự gõ từ còn thiếu</option><option value="mix">Trộn chọn và gõ (6 + 6)</option></select></label><p class="hint-text">Mỗi ván 12 câu; dùng chung đồng hồ, phạt sai, chủ đề và quy tắc nhận Pack.</p><p id="vmg28-bank-status" class="hint-text" role="status"></p><label class="vmg-rule-field">Nhập JSON (lưu trên thiết bị)<input id="vmg28-bank-file" type="file" accept=".json,application/json"></label><button type="button" class="btn-secondary" id="vmg28-bank-load">Tải kho từ Firebase</button><p class="hint-text">Node dùng chung: /kidchart_fill_gap. Cần 12 câu cùng cấp hoặc 4 câu mỗi cấp khi trộn. Khi chưa đủ câu, trò Điền từ tạm nhường lượt cho trò khác.</p></div><p id="vmg-rule-error" role="status" aria-live="polite"></p>
+          <button type="button" class="btn-secondary" id="vmg-rule-reset">Khôi phục luân phiên 1–1–1</button>
         </section>
         <style>
         #vmg-rules-panel{margin-top:12px;padding:14px;background:rgba(15,23,42,.65);border:1px solid rgba(56,189,248,.3);border-radius:12px;color:#E2E8F0}
@@ -11938,14 +11944,25 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
       </div>
       <div class="ap-card" id="apcard-daily-voice">
         <section id="vmg-voice-panel" style="margin-top:14px;padding:14px;border-radius:12px;background:rgba(15,23,42,.65);border:1px solid rgba(56,189,248,.28);color:#F8FAFC" aria-labelledby="vmg-voice-heading">
-          <h5 id="vmg-voice-heading" style="margin:0 0 6px;font-size:15px;color:#7DD3FC">🔊 Giọng đọc tiếng Anh</h5>
-          <p class="hint-text" style="margin:0 0 12px">Cài đặt riêng cho Nối từ, Nghe &amp; gõ, nghe ví dụ và ôn từ. Ưu tiên giọng tự nhiên có sẵn trên thiết bị.</p>
+          <h5 id="vmg-voice-heading" style="margin:0 0 6px;font-size:15px;color:#7DD3FC">🔊 Pronunciation Studio V27 – Google Neural2 US</h5>
+          <p class="hint-text" style="margin:0 0 12px">Google Neural2 + IPA đã xác nhận · MP3 tạo sẵn; Kokoro và giọng Mỹ của thiết bị làm dự phòng. Không gọi API Google trong game.</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px">
-            <label class="vmg-voice-label">Giọng vùng miền<select id="vmg-voice-lang"><option value="en-GB">Anh – Anh (UK)</option><option value="en-US">Anh – Mỹ (US)</option><option value="en-AU">Anh – Úc (AU)</option><option value="en-CA">Anh – Canada (CA)</option><option value="en">Tiếng Anh bất kỳ</option></select></label>
+            <label class="vmg-voice-label">Giọng vùng miền<select id="vmg-voice-lang"><option value="en-US">Anh – Mỹ (US)</option></select></label>
             <label class="vmg-voice-label">Giọng đọc cụ thể<select id="vmg-voice-name"><option value="">Tự động – ưu tiên tự nhiên</option></select></label>
             <label class="vmg-voice-label">Tốc độ đọc <output id="vmg-voice-rate-val">0.85×</output><input type="range" id="vmg-voice-rate" min="0.65" max="1.10" step="0.05" value="0.85"></label>
             <label class="vmg-voice-label">Cao độ giọng <output id="vmg-voice-pitch-val">1.00</output><input type="range" id="vmg-voice-pitch" min="0.80" max="1.20" step="0.05" value="1"></label>
             <label class="vmg-voice-label">Âm lượng <output id="vmg-voice-volume-val">100%</output><input type="range" id="vmg-voice-volume" min="0.30" max="1" step="0.05" value="1"></label>
+          </div>
+          <div style="margin-top:12px;display:grid;gap:8px;border-top:1px solid #475569;padding-top:12px">
+            <label class="vmg-voice-label">Nguồn âm thanh<select id="v26-source"><option value="google">Google Neural2 + Kokoro dự phòng</option><option value="kokoro">Kokoro / MP3 + giọng Mỹ dự phòng</option><option value="device">Chỉ giọng Mỹ của thiết bị</option></select></label>
+            <label class="vmg-voice-label">Giọng MP3<select id="v26-voice"><option value="en-US-Neural2-F">Neural2-F – Nữ Mỹ</option><option value="en-US-Neural2-J">Neural2-J – Nam Mỹ</option><option value="af_heart">Heart – Nữ Mỹ (Kokoro)</option><option value="af_bella">Bella – Nữ Mỹ</option><option value="am_michael">Michael – Nam Mỹ</option></select></label>
+            <label><input type="checkbox" id="v26-strict" checked> Nghe &amp; Gõ chỉ dùng MP3 đã kiểm duyệt (cần ít nhất 12 từ)</label>
+            <label><input type="checkbox" id="v26-ipa"> Hiện IPA khi ôn tập (không hiện trong câu hỏi)</label>
+            <label class="vmg-voice-label">URL manifest dùng chung (HTTPS, tùy chọn)<input type="text" id="v26-url" placeholder="https://.../audio_manifest.json"></label>
+            <label class="vmg-voice-label">Import audio_manifest.json trên thiết bị<input type="file" id="v26-file" accept=".json,application/json"></label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn-secondary" id="v26-reload">Tải lại manifest từ URL</button><button type="button" class="btn-secondary" id="v26-clear">Bỏ manifest cục bộ</button></div>
+            <p id="v26-status" role="status" class="hint-text" style="margin:0;color:#FDE68A"></p>
+            <p class="hint-text">Nhập audio_manifest_publish.json sau khi tạo, kiểm duyệt và upload MP3. Chọn Google Neural2 rồi bấm Lưu giọng đọc. Nếu thiếu Google, dùng MP3 Kokoro Heart đã duyệt. Nếu chưa có thư viện, có thể tạm chọn Chỉ giọng Mỹ của thiết bị để tiếp tục Nghe &amp; Gõ.</p>
           </div>
           <p id="vmg-voice-info" class="hint-text" role="status" style="margin:10px 0;color:#A5D8EF;overflow-wrap:anywhere"></p>
           <label class="vmg-voice-label">Nội dung nghe thử<input id="vmg-voice-sample" type="text" maxlength="180" value="Apple. Beautiful. I play football with my friends." autocomplete="off"></label>
@@ -11956,7 +11973,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
             <button type="button" class="btn-primary" id="vmg-voice-save">💾 Lưu giọng đọc</button>
           </div>
           <p id="vmg-voice-status" role="status" aria-live="polite" class="hint-text" style="margin:8px 0 0;min-height:1.3em"></p>
-          <p class="hint-text" style="margin:5px 0 0">Gợi ý: 0.80–0.90× cho bé mới học. Danh sách giọng tùy iPhone/iPad/máy tính; nếu giọng đã chọn không có trên thiết bị khác, ứng dụng tự chọn giọng tiếng Anh phù hợp. Bấm Lưu giọng đọc để áp dụng.</p>
+          <p class="hint-text" style="margin:5px 0 0">Gợi ý: 0.80–0.90× cho bé mới học. Chỉ dùng giọng en-US khi dự phòng; không tự chuyển sang giọng Anh–Anh. Cao độ chỉ áp dụng cho giọng thiết bị. Bấm Lưu giọng đọc để áp dụng.</p>
         </section>
         <style>
           #vmg-voice-panel .vmg-voice-label{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:13px;color:#CBD5E1;font-weight:700}
@@ -12425,7 +12442,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
             <div class="vmg-ls-dots" id="vmg-ls-dots" role="group" aria-label="12 cầu thủ của thử thách"></div>
           </div>
         </div>
-        <button type="button" class="vmg-ls-speaker" id="vmg-ls-speaker" aria-label="Nghe lại từ tiếng Anh"><span class="vmg-ls-ico">🔊</span><span>Chạm để nghe lại</span></button>
+        <div style="display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap"><button type="button" class="vmg-ls-speaker" id="vmg-ls-speaker" aria-label="Nghe lại từ tiếng Anh"><span class="vmg-ls-ico">🔊</span><span>Chạm để nghe lại</span></button><button type="button" class="vmg-ls-speaker" id="v26-slow" aria-label="Nghe chậm">🐢 Nghe chậm</button></div>
         <div class="vmg-ls-slots" id="vmg-ls-slots" aria-live="polite"></div>
         <div class="vmg-ls-msg" id="vmg-ls-msg"></div>
         <div class="vmg-ls-form">
@@ -12433,6 +12450,10 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
           <button type="button" id="vmg-ls-submit" class="btn-primary">Kiểm tra</button>
         </div>
       </div>
+      <section id="vmg28-gap" class="vmg28-gap" aria-label="Điền từ ghép Pack">
+        <aside class="vmg28-puzzle"><div class="vmg28-kicker">PUZZLE PACK</div><div id="vmg28-packslot"></div><div id="vmg28-piece-count" class="vmg28-piece-count">0/12 mảnh ghép</div><div id="vmg28-player" class="vmg28-player" aria-live="polite"></div></aside>
+        <main class="vmg28-question"><div class="vmg28-qmeta"><span id="vmg28-qcount">Câu 1/12</span><span id="vmg28-qlevel">A2</span></div><div class="vmg28-instruction" id="vmg28-instruction">Chọn từ đúng để hoàn thành câu.</div><div class="vmg28-sentence" id="vmg28-sentence"></div><div class="vmg28-choices" id="vmg28-choices"></div><form id="vmg28-typeform" class="vmg28-typeform" hidden><input id="vmg28-input" type="text" maxlength="40" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Gõ từ còn thiếu…" aria-label="Từ còn thiếu"><button type="submit">Kiểm tra</button></form><div id="vmg28-feedback" class="vmg28-feedback" aria-live="polite"></div></main>
+      </section>
     </div>
 
     <!-- MÀN HÌNH KẾT QUẢ KHI THẮNG -->
@@ -16233,7 +16254,11 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
       + (isOwned ? '✅ Đã có trong đội hình' : '✨ Cầu thủ mới chưa sở hữu')
       + '</div>';
 
-    var price = (typeof fragBuyPrice === 'function') ? fragBuyPrice(base) : 0;
+    var val3 = shardValue(base);
+    metaHtml += '<div class="mc-sec-title" style="margin-top:12px">🧩 Giá trị đổi mảnh · V3</div>'
+      + '<div class="mc-info-grid">'
+      + [['Hạng danh tiếng','R'+val3.reputationTier+' · '+SHARD_P_NAME[val3.reputationTier]],['Giá đổi thẻ',val3.shardBuy+' mảnh'],['Chuyển thẻ thành mảnh','+'+val3.shardRefund+' mảnh'],['Tỷ lệ thu hồi','÷ '+String(val3.refundDivisor).replace('.',',')],['Chất lượng chỉ số',Math.round(val3.statPercentile)+'/100'],['Hệ số phiên bản','×'+val3.editionFactor.toFixed(2)+' · Sự kiện ×'+val3.eventFactor.toFixed(2)]].map(function(r){return '<div class="mc-info-item"><span>'+escHtml(r[0])+'</span><b>'+escHtml(r[1])+'</b></div>';}).join('')+'</div>';
+    var price = val3.shardBuy;
 
     return {
       name: name,
@@ -20867,37 +20892,83 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     return Math.max(2, Math.round(nodeBase * chMult));
   }
 
-  /* ===== GIÁ MẢNH CẦU THỦ (v2) — thay cho fragRefund / fragBuyPrice / fragPrice cũ ===== */
-  var SHARD_P_BAND = {1:[40,60], 2:[70,100], 3:[120,170], 4:[200,280], 5:[340,520], 6:[650,950]};
-  var SHARD_P_Q    = {1:[5,30], 2:[10,50], 3:[30,60], 4:[45,90], 5:[20,90], 6:[35,95]};
-  var SHARD_P_NAME = {1:'Thường', 2:'Trẻ tiềm năng', 3:'Đã khẳng định', 4:'Nổi tiếng', 5:'Huyền thoại', 6:'Chữ ký'};
-  var SHARD_P_OVERRIDE = {};   // ví dụ: {'p0123': 4} để ép 1 cầu thủ lên hạng "Nổi tiếng"
-
-  function shardQ(p){
-    var ovr = Math.min(1, Math.max(0, ((p.realOvr || p.ovr || 118) - 118) / 6));
-    var tot = Math.min(1, Math.max(0, ((p.total || 3000) - 3000) / 1500));
-    var sk = 0, arr = (p.battle && p.battle.skills) || [];
-    for(var i = 0; i < arr.length; i++){ sk += (arr[i].grade === 'S' ? 2 : arr[i].grade === 'G' ? 1 : 0.5); }
-    return 100 * (0.55 * ovr + 0.35 * tot + 0.10 * Math.min(1, sk / 4));
+  /* ===== PLAYER VALUE V3 — phương án B, benchmark cố định 01/12/2026 =====
+     R5: huyền thoại đã nghỉ + ngoại lệ Messi/CR7 theo yêu cầu. R4: siêu sao đương đại.
+     Danh tiếng độc lập với độ hiếm thẻ; bảng phân hạng đề xuất, cập nhật có kiểm soát.
+     Không lấy giá coin FC Mobile, OVR nâng cấp hay số dư mảnh để định giá. */
+  var SHARD_P_NAME = {1:'Đang phát triển',2:'Cầu thủ chuyên nghiệp',3:'Ngôi sao / tài năng đặc biệt',4:'Siêu sao hàng đầu',5:'Biểu tượng & huyền thoại thế giới'};
+  var SHARD_P_FACTOR = {1:0.90,2:1.00,3:1.15,4:1.35,5:1.55};
+  var SHARD_P_DIVISOR = {1:6,2:5.5,3:5,4:4.5,5:4};
+  var SHARD_P_OVR = {118:50,119:75,120:110,121:160,122:230,123:320,124:450};
+  var SHARD_P_EDITION = {LIVE:1,RARE:1.08,ICON:1.18,SIG:1.35};
+  var SHARD_P_OVERRIDE = {}; // dbId -> R1..R5; ngoại lệ theo từng thẻ nếu admin chủ động chỉnh mã
+  var SHARD_P_EVENT_OVERRIDE = {}; // dbId -> 1, 1.05, 1.10; 1.10 chỉ dùng khi xác thực giới hạn
+  var SHARD_P_BY_PERSON = {"239421":5,"248450":5,"201535":3,"239068":5,"255477":5,"266690":3,"242859":5,"71557":5,"251483":3,"256154":5,"138956":5,"247695":5,"212198":4,"231443":4,"238794":4,"203376":4,"232293":4,"239542":5,"4000":5,"183277":5,"162895":3,"247301":5,"192190":5,"239420":5,"184943":3,"20775":3,"242931":5,"247701":5,"242939":5,"182521":5,"256339":5,"137186":3,"247614":5,"239526":5,"256432":5,"274750":5,"239057":5,"246669":4,"247635":4,"207865":3,"239085":4,"230621":4,"212622":4,"176944":3,"5679":3,"247514":3,"247706":3,"1551":3,"25420":3,"242930":5,"254571":5,"25924":3,"258779":5,"238440":5,"269601":5,"261278":5,"1238":5,"239061":5,"255910":5,"242520":5,"239522":5,"238434":5,"237066":5,"238395":5,"239602":5,"191190":5,"238386":5,"242950":5,"191189":5,"230025":5,"168473":5,"41236":5,"237069":5,"190042":5,"261591":5,"239055":5,"246863":2,"207410":3,"240243":3,"256790":4,"253163":3,"247819":3,"270964":1,"245367":2,"202811":4,"247827":4,"277643":4,"202126":4,"272834":3,"239053":4,"192119":4,"251517":4,"237692":4,"241084":3,"247246":2,"277954":3,"76687":3,"257534":4,"252802":2,"263205":2,"209331":4,"231866":4,"200145":4,"177003":4,"231747":4,"252145":4,"242518":5,"237068":5,"247324":5,"238438":5,"20289":3,"212242":2,"244675":3,"237238":3,"236772":3,"208418":2,"236015":3,"239837":3,"236532":3,"235243":3,"240638":3,"228251":2,"210406":3,"241461":3,"194765":4,"193080":3,"250955":3,"197781":3,"254088":2,"203263":3,"246420":3,"241159":3,"239818":4,"271421":3,"240225":2,"268889":2,"243812":3,"240130":3,"231410":3,"222077":2,"239580":3,"259307":2,"252042":3,"256079":2,"186942":3,"222492":3,"220793":2,"223959":2,"235073":3,"259480":2,"232488":3,"229558":3,"158023":5,"222501":2,"234378":4,"230142":3,"278046":3,"230869":3,"243576":3,"257279":2,"244260":3,"212218":3,"239231":3,"226271":3,"256516":4,"231478":4,"246191":2,"251854":4,"256197":2,"256630":4,"192505":3,"204838":2,"217141":2,"237646":2,"70289":1,"244176":2,"247090":2,"222357":2,"216393":3,"20801":5,"256903":3,"231633":2,"247851":3,"242964":3,"210008":3,"241721":4,"241602":2,"238074":3,"275298":1,"243630":2,"84685":1,"222665":4,"251810":2,"235790":3,"264652":3,"264453":2,"190871":4,"239301":3,"78012":2,"167495":4,"231281":4,"278901":1,"232656":2,"210822":2,"277427":1,"241236":3,"239701":2,"261188":2,"215914":4,"192123":2,"256675":3,"232639":2,"218191":2,"208128":3,"235456":2,"180930":3,"199503":3,"241173":2,"233731":4,"234579":2,"204935":3,"242187":2,"243715":4,"264309":3,"233419":4,"234396":3,"238900":2,"234236":3,"237086":3,"241651":4,"198710":2,"192985":4,"210602":3,"227796":3,"232580":3,"220901":3,"255253":4,"251570":3,"200104":4,"277846":3,"226268":3,"263370":2,"227678":3,"79402":2,"255475":2,"198261":2,"193348":2,"241096":3,"80304":2,"208448":2,"223885":2,"231138":2,"222123":2,"226568":2,"225953":2,"192448":3,"203574":3,"176580":3,"79399":1,"1419":5,"153079":5,"191972":3,"250891":3,"238444":3,"47390":3,"120274":3,"120533":5,"243028":3,"488":5,"247307":5,"12445":3,"261593":3,"239062":5,"1179":5,"239531":5,"82094":3,"255358":5,"191208":3,"239517":5,"188567":3,"190053":5,"16254":3,"39386":3,"194":3,"50752":3,"167425":3,"215732":3,"51257":3,"5467":3,"142754":5,"170890":3,"256014":5,"176676":5,"242511":5,"150418":3,"181783":3,"27":3,"266801":3,"1075":5,"239598":5,"6975":3,"26709":3,"5454":3,"7826":5,"171877":3,"1040":5,"10959":3,"28765":3,"246688":2,"263824":2,"241197":2,"238545":2,"211110":3,"209316":2,"236571":2,"74579":5,"259114":2,"262396":2,"247555":5,"237064":5,"239537":5,"229188":3,"199434":3,"239528":5,"239532":5,"268514":5,"166676":3,"254262":1,"228941":2,"251804":2,"189362":3,"135455":3,"238414":3,"167905":3,"164859":3,"186627":3,"276998":1,"244369":2,"244728":2,"256196":3,"239069":3,"238384":5,"203551":3,"171833":3,"178322":3,"162328":2,"260521":2,"273998":2,"180175":3,"275049":5,"179944":3,"252008":2,"257784":1,"237043":2,"252162":2,"241736":2,"266872":2,"250723":2,"251852":3,"210035":3,"257470":2,"259197":3,"242835":2,"247866":2,"225696":2,"269153":1,"253109":2,"264388":1,"156321":2,"155897":3,"255434":2,"251566":3,"192984":2,"238160":2,"202884":2,"205988":3,"264240":3,"235805":3,"262271":3,"273843":2,"241064":2,"265610":2,"264365":2,"215054":2,"267602":2,"220739":2,"259904":1,"207715":2,"215330":2,"215334":2,"261015":2,"182494":2,"224836":2,"270857":1,"254243":2,"70967":1,"188350":2,"237678":3,"231447":2,"181458":3,"275192":1,"210881":2,"199915":2,"269701":2,"258908":2,"260247":2,"226161":2,"254803":2,"5661":3,"570":3,"251377":2,"190939":3,"196885":2,"214997":2,"181019":2,"243544":2,"279836":1,"262473":2,"226766":2,"231039":2,"270913":2,"244669":2,"246430":3,"233084":3,"256948":2,"4202":3,"219683":2,"224293":2,"272449":1,"164994":3,"170369":3,"167134":5,"239064":5,"243078":5,"277568":2,"271294":2,"277031":1,"239964":2,"268776":2,"268771":2,"180561":3,"268772":3,"234051":3,"226380":2,"228010":2,"243780":2,"235212":4,"230872":2,"191694":3,"262285":3,"169051":3,"155885":3,"239082":5,"243075":5,"242522":5,"221199":5,"205431":2,"251769":2,"210257":3,"266039":1,"272978":1,"266866":3,"235152":2,"235794":3,"264432":2,"243014":3,"208722":4,"204970":2,"166691":5,"82092":5,"138123":5,"251170":2,"212616":3,"211256":3,"192366":3,"79629":1,"272505":3,"263781":2,"273106":2,"7518":5,"21146":3,"81644":3,"255355":3,"267897":5,"172049":3,"258483":1,"276806":1,"74207":1,"239259":2,"243203":2,"257489":2,"246289":2,"233493":2,"233260":2,"253149":3,"220697":3,"221479":3,"254022":3,"213331":3,"257289":3,"278016":2};
+  var SHARD_P_BY_NAME = {"rijkaard|netherlands":5,"zidane|france":5,"varane|france":3,"fernando hierro|spain":5,"cantona|france":5,"lucio|brazil":3,"makelele|france":5,"bale|wales":5,"kompany|belgium":3,"lahm|germany":5,"chiellini|italy":5,"drogba|ivory coast":5,"bruno fernandes|portugal":4,"dembele|france":4,"vini jr|brazil":4,"van dijk|netherlands":4,"osimhen|nigeria":4,"stoichkov|bulgaria":5,"bergkamp|netherlands":5,"hazard|belgium":5,"cesc fabregas|spain":3,"koeman|netherlands":5,"dunga|brazil":5,"shevchenko|ukraine":5,"ramires|brazil":3,"quaresma|portugal":3,"gerrard|england":5,"dalglish|scotland":5,"raul|spain":5,"kroos|germany":5,"schweinsteiger|germany":5,"barzagli|italy":3,"pirlo|italy":5,"desailly|france":5,"cech|czech republic":5,"sneijder|netherlands":5,"gheorghe hagi|romania":5,"saka|england":4,"kvaratskhelia|georgia":4,"marquinhos|brazil":3,"haaland|norway":4,"donnarumma|italy":4,"kimmich|germany":4,"fellaini|belgium":3,"kanu|nigeria":3,"barnes|england":3,"rush|wales":3,"giuly|france":3,"pizarro|peru":3,"lampard|england":5,"riquelme|argentina":5,"capdevila|spain":3,"beckham|england":5,"maldini|italy":5,"xabi alonso|spain":5,"cafu|brazil":5,"totti|italy":5,"van der sar|netherlands":5,"xavi|spain":5,"eusebio|portugal":5,"lineker|england":5,"gullit|netherlands":5,"ferdinand|england":5,"ronaldinho|brazil":5,"nedved|czech republic":5,"rivellino|brazil":5,"carles puyol|spain":5,"rivaldo|brazil":5,"matthaus|germany":5,"charlton|england":5,"beckenbauer|germany":5,"ibrahimovic|sweden":5,"henry|france":5,"maradona|argentina":5,"rooney|england":5,"van basten|netherlands":5,"nmecha|germany":2,"kovacic|croatia":3,"matheus cunha|brazil":3,"musiala|germany":4,"araujo|uruguay":3,"schlotterbeck|germany":3,"jobe bellingham|england":1,"simons|netherlands":2,"emiliano martinez|argentina":4,"olise|france":4,"lamine yamal|spain":4,"kane|england":4,"joao neves|portugal":3,"valverde|uruguay":4,"courtois|belgium":4,"gvardiol|croatia":4,"foden|england":4,"diaz|colombia":3,"thuram|france":2,"y ld z|turkey":3,"estevao|brazil":3,"palmer|england":4,"singo|ivory coast":2,"y lmaz|turkey":2,"salah|egypt":4,"rodri|spain":4,"casemiro|brazil":4,"modric|croatia":4,"jude bellingham|england":4,"mbappe|france":4,"nuno mendes|portugal":4,"socrates|brazil":5,"pele|brazil":5,"carlos alberto|brazil":5,"best|northern ireland":5,"kaka|brazil":5,"ribery|france":5,"kuyt|netherlands":3,"toure|ivory coast":3,"andrich|germany":2,"sancet|spain":3,"mctominay|scotland":3,"szoboszlai|hungary":3,"carrasco|belgium":2,"gibbs white|england":3,"mac allister|argentina":3,"koch|germany":3,"de ligt|netherlands":3,"reijnders|netherlands":3,"pellegrini|italy":2,"zielinski|poland":3,"ferran torres|spain":3,"griezmann|france":4,"de gea|spain":3,"stanisic|croatia":3,"isco|spain":3,"amad|ivory coast":2,"maguire|england":3,"doku|belgium":3,"guehi|england":3,"ruben dias|portugal":4,"doue|france":3,"safonov|russia":2,"alvaro carreras|spain":2,"rodrygo|brazil":3,"eder militao|brazil":3,"brahim|morocco":3,"locatelli|italy":2,"bremer|brazil":3,"gusto|france":2,"joao pedro|brazil":3,"caicedo|ecuador":2,"gundogan|germany":3,"sane|germany":3,"davinson sanchez|colombia":2,"torreira|uruguay":2,"kobel|switzerland":3,"saibari|morocco":2,"romero|argentina":3,"upamecano|france":3,"messi|argentina":5,"castagne|belgium":2,"rice|england":4,"oyarzabal|spain":3,"pau cubarsi|spain":3,"unai simon|spain":3,"pedro porro|spain":3,"alex baena|spain":2,"dani olmo|spain":3,"laporte|spain":3,"marc cucurella|spain":3,"fabian ruiz|spain":3,"nico williams|spain":4,"lautaro martinez|argentina":4,"alvarez|argentina":2,"pedri|spain":4,"hincapie|ecuador":2,"wirtz|germany":4,"lukaku|belgium":3,"jimenez|mexico":2,"vozinha|cape verde":2,"munoz|colombia":2,"sidny cabral|cape verde":1,"undav|germany":2,"fernandez|argentina":2,"embolo|switzerland":2,"tielemans|belgium":3,"c ronaldo|portugal":5,"goncalo ramos|portugal":3,"diop|morocco":2,"bruno guimaraes|brazil":3,"gordon|england":3,"rabiot|france":3,"rafael leao|portugal":4,"arias|colombia":2,"james|england":3,"pavlovic|germany":1,"david|canada":2,"maseko|south africa":1,"degaard|norway":4,"brobbey|netherlands":2,"havertz|germany":3,"barcola|france":3,"van de ven|netherlands":2,"neymar jr|brazil":4,"lisandro martinez|argentina":3,"diomande|ivory coast":2,"neuer|germany":4,"alexander arnold|england":4,"bouaddi|morocco":1,"hernandez|france":2,"douglas santos|brazil":2,"o reilly|england":1,"semenyo|ghana":3,"schmid|austria":2,"ndiaye|senegal":2,"kante|france":4,"wood|new zealand":2,"marmoush|egypt":3,"doan|japan":2,"gomez|paraguay":2,"calhanoglu|turkey":3,"bellegarde|haiti":2,"dzeko|bosnia and herzegovina":3,"xhaka|switzerland":3,"foster|south africa":2,"isak|sweden":4,"quinones|mexico":2,"pickford|england":3,"baumgartner|austria":2,"saliba|france":4,"guler|turkey":3,"raphinha|brazil":4,"davies|canada":3,"demirovic|bosnia and herzegovina":2,"schick|czech republic":3,"kim min jae|south korea":3,"gyokeres|sweden":4,"rodriguez|colombia":2,"de bruyne|belgium":4,"al dawsari|saudi arabia":3,"pulisic|united states":3,"gabriel|brazil":3,"david raya|spain":3,"vitinha|portugal":4,"cherki|france":3,"son|south korea":4,"nico paz|argentina":3,"dimarco|italy":3,"barco|argentina":2,"konsa|england":3,"igor jesus|brazil":2,"antony|brazil":2,"ream|united states":2,"shaqiri|switzerland":2,"tonali|italy":3,"fayzullaev|uzbekistan":2,"forsberg|sweden":2,"nubel|germany":2,"cucurella|spain":3,"bassogog|cameroon":2,"long|united states":2,"ianis hagi|romania":2,"bergwijn|netherlands":2,"ter stegen|germany":3,"stones|england":3,"suarez|uruguay":3,"mora|mexico":1,"vieira|france":5,"aguero|argentina":5,"ginola|france":3,"zambrotta|italy":3,"blanc|france":3,"ricardo carvalho|portugal":3,"kempes|argentina":5,"forlan|uruguay":5,"hugo sanchez|mexico":5,"luis figo|portugal":5,"ashley cole|england":5,"stam|netherlands":3,"nakata|japan":3,"donovan|united states":3,"iniesta|spain":5,"gilberto silva|brazil":3,"di natale|italy":3,"pepe|portugal":5,"son heung min|south korea":4,"campbell|england":3,"kahn|germany":5,"essien|ghana":5,"riise|norway":3,"kohler|germany":3,"nesta|italy":5,"buffon|italy":5,"batistuta|argentina":5,"casillas|spain":5,"moore|england":5,"hurst|england":3,"park ji sung|south korea":3,"eto o|cameroon":5,"cha bum kun|south korea":3,"zanetti|argentina":5,"aubameyang|gabon":3,"schmeichel|denmark":5,"howard|united states":3,"beasley|united states":3,"mcmanaman|england":3,"king|england":3,"abedi pele|ghana":3,"bierhoff|germany":3,"crouch|england":3,"carragher|england":3,"mascherano|argentina":5,"matuidi|france":3,"puskas|hungary":5,"marcelo|brazil":5,"klose|germany":5,"gomez|germany":3,"mandzukic|croatia":3,"joe cole|england":3,"kewell|australia":3,"del piero|italy":5,"shearer|england":5,"ljungberg|sweden":3,"marquez|mexico":3,"lizarazu|france":3,"van persie|netherlands":5,"hamsik|slovakia":3,"roberto carlos|brazil":5,"aimar|argentina":3,"ze roberto|brazil":3,"abdulhamid|saudi arabia":2,"al juwair|saudi arabia":2,"al amri|saudi arabia":2,"al birekan|saudi arabia":2,"dybala|argentina":3,"haye|indonesia":2,"paes|indonesia":2,"ferdinan|indonesia":5,"romeny|indonesia":2,"idzes|indonesia":2,"garrincha|brazil":5,"ronaldo|brazil":5,"scholes|england":5,"pavlidis|greece":3,"tadic|serbia":3,"baresi|italy":5,"van nistelrooy|netherlands":5,"jairzinho|brazil":5,"voller|germany":3,"debast|belgium":1,"andre silva|portugal":2,"dest|united states":2,"hulk|brazil":3,"maicon|brazil":3,"petit|france":3,"valencia|ecuador":3,"walcott|england":3,"balotelli|italy":3,"diogo nascimento|portugal":1,"tsygankov|ukraine":2,"steijn|netherlands":2,"pacho|ecuador":3,"pires|france":3,"florenzi|italy":3,"sturridge|england":3,"layun|mexico":3,"pasveer|netherlands":2,"bos|australia":2,"andre gomes|portugal":2,"alexandre pato|brazil":3,"francescoli|uruguay":5,"david luiz|brazil":3,"reyes|mexico":2,"lira|mexico":1,"alvarado|mexico":2,"ueda|japan":2,"bisseck|germany":2,"gatti|italy":2,"kone|france":2,"adeyemi|germany":3,"grimaldo|spain":3,"elanga|sweden":2,"jackson|senegal":3,"balerdi|argentina":2,"miszta|poland":2,"murilo|brazil":2,"gaaei|denmark":1,"veerman|netherlands":2,"moleiro|spain":1,"akinfenwa|england":2,"dempsey|united states":3,"enciso|paraguay":2,"gabriel martinelli|brazil":3,"casteels|belgium":2,"demiral|turkey":2,"spinazzola|italy":2,"leroy sane|germany":3,"shaw|england":3,"gavi|spain":3,"chiesa|italy":3,"milito|argentina":3,"arce|paraguay":2,"carabajal|argentina":2,"ade|haiti":2,"vazquez|argentina":2,"cuesta|argentina":2,"benedetti|argentina":2,"sornoza|ecuador":2,"valle|ecuador":1,"lopez|uruguay":2,"correa|argentina":2,"carrillo|argentina":2,"palacios|uruguay":2,"muslera|uruguay":2,"milinkovic savic|serbia":2,"mateus fernandes|portugal":1,"anderson|england":2,"carlos espi|spain":1,"reus|germany":2,"konate|france":3,"malen|netherlands":2,"perisic|croatia":3,"vuskovic|croatia":1,"mcginn|scotland":2,"dunk|england":2,"brown|germany":2,"van hecke|netherlands":2,"rogers|england":2,"marcos llorente|spain":2,"lammens|belgium":2,"morientes|spain":3,"okocha|nigeria":3,"zalazar|uruguay":2,"chhetri|india":3,"lampe|bolivia":2,"everton ribeiro|brazil":2,"carrasquilla|panama":2,"montoro|argentina":1,"el karouani|morocco":2,"daniel podence|portugal":2,"dorn|germany":2,"bislimi|switzerland":2,"hjulmand|denmark":2,"vlahovic|serbia":3,"molina|argentina":3,"tzolis|greece":2,"gattuso|italy":3,"tolisso|france":2,"ruben neves|portugal":2,"pablo barrios|spain":1,"jakub b aszczykowski|poland":3,"giovani dos santos|mexico":3,"samuel eto o|cameroon":5,"jean pierre papin|france":5,"fabio cannavaro|italy":5,"roberto baggio|italy":5,"ruud gullit|netherlands":5,"lothar matthaus|germany":5,"harry kane|england":4,"husniddin alikulov|uzbekistan":2,"otabek shukurov|uzbekistan":2,"abdukodir khusanov|uzbekistan":1,"abbosbek fayzullaev|uzbekistan":2,"eldor shomurodov|uzbekistan":2,"homam ahmed al amin|qatar":2,"boualem khoukhi|qatar":2,"hassan al haydos|qatar":3,"almoez ali|qatar":3,"akram afif|qatar":3,"hwang hee chan|south korea":2,"hwang in beom|south korea":2,"lee kang in|south korea":2,"achraf hakimi|morocco":4,"mile svilar|serbia":2,"bukayo saka|england":4,"lionel messi|argentina":5,"khvicha kvaratskhelia|georgia":4,"scott mctominay|scotland":3,"ismael saibari|morocco":2,"jorge campos|mexico":3,"guti|spain":3,"fredy guarin|colombia":3,"aiden mcgeady|republic of ireland":3,"michael owen|england":5,"karl heinz rummenigge|germany":5,"johan cruyff|netherlands":5,"paolo rossi|italy":5,"nicolas jackson|senegal":3,"niclas fullkrug|germany":2,"giacomo calo|italy":2,"ederson|brazil":3,"marc pubill|spain":1,"jorrel hato|netherlands":1,"ferdi kad oglu|turkey":2,"eberechi eze|england":3,"dayot upamecano|france":3,"abde ezzalzouli|morocco":2,"bryan mbeumo|cameroon":3,"kylian mbappe|france":4,"sadio mane|senegal":4,"gabriel magalhaes|brazil":3,"luis diaz|colombia":3,"kenan y ld z|turkey":3,"virgil van dijk|netherlands":4,"victor osimhen|nigeria":4,"florian thauvin|france":2,"nico schlotterbeck|germany":3,"michael olise|france":4,"zico|brazil":5,"cambiasso|argentina":5,"sinayoko|mali":2,"de paul|argentina":3,"tagliafico|argentina":3,"otamendi|argentina":3,"jair cunha|brazil":1,"endrick|brazil":3,"vanderson|brazil":2,"danilo santos|brazil":2,"veron|argentina":5,"carrick|england":3,"hoene|germany":3,"cole|england":3,"muller|germany":5,"elia|netherlands":3,"neil|england":1,"goodman|canada":1,"nedeljkovic|serbia":1,"bushiri|dr congo":2,"h gh|denmark":2,"carrillo|mexico":2,"huerta|mexico":2,"sanchez|mexico":2,"vega|mexico":2,"frimpong|netherlands":3,"maddison|england":3,"calvert lewin|england":3,"woltemade|germany":3,"tah|germany":3,"ekitike|france":3,"murillo|brazil":2};
+  var SHARD_P_POSITION = {"CF":"ST","LW":"WING","RW":"WING","LM":"WING","RM":"WING","LB":"FB","RB":"FB","LWB":"FB","RWB":"FB"};
+  var SHARD_P_WEIGHTS = {"ST":{"shooting":45,"pace":25,"dribbling":20,"physical":10},"WING":{"pace":35,"dribbling":30,"passing":20,"shooting":15},"CAM":{"passing":35,"dribbling":35,"shooting":20,"pace":10},"CM":{"passing":40,"dribbling":20,"defending":20,"physical":20},"CDM":{"defending":40,"physical":30,"passing":25,"pace":5},"CB":{"defending":50,"physical":30,"pace":20},"FB":{"defending":35,"pace":30,"passing":20,"physical":15}};
+  var SHARD_P_REFERENCE = {"CDM:122":[[3742,3950,4025,4081,4125],[147.15,147.5,148.1,149.35,152.65]],"CM:122":[[3822,3874,3971,4008,4031,4047,4048,4062,4073,4138],[138.6,139.8,144.8,145.6,146.6,146.6,147.2,147.6,147.8,148.4]],"CB:122":[[3616,3622,3637,3655,3699,3702,3704,3707,3767,3804,3826,3831,3838,3870,3888,3889,3893,3900],[146.1,148.3,149.7,151.3,152.3,153.0,153.2,153.6,153.9,154.1,154.2,154.2,154.6,155.0,155.1,155.9,156.3,156.7]],"ST:122":[[3610,3639,3659,3702,3721,3751,3767,3786,3815,3833,3848,3852,3870,3871,3874,3901,3906,3913,3936,3995,4047],[145.9,146.65,149.1,149.7,150.15,151.15,151.4,151.55,151.95,152.1,153.5,153.6,154.25,154.35,154.4,154.55,154.7,154.85,155.05,155.6,156.0]],"WING:122":[[3591,3635,3774,3775,3793,3815,3829,3857,3857,3891,3920,3924,3945,4195,4255],[146.8,149.5,151.3,151.45,151.7,153.35,153.55,153.75,154.1,154.8,155.35,155.4,155.5,155.7,156.45]],"FB:122":[[3735,3821,3848,3874,3881,3888,3999,4015,4041],[143.2,145.65,147.1,147.9,149.25,149.3,149.55,151.9,152.55]],"CAM:122":[[3889,3906,3934,4010,4019,4047,4068],[152.45,152.6,152.85,153.05,153.25,154.65,156.1]],"ST:121":[[3392,3628,3630,3677,3684,3690,3699,3709,3740,3741,3751,3753,3762,3766,3799,3800,3833,3866,3920,3990],[141.55,141.65,142.2,145.3,146.5,146.55,146.75,147.1,147.45,148.55,148.8,148.85,149.3,149.65,149.7,149.75,150.05,151.05,151.7,152.0]],"WING:121":[[3550,3601,3637,3649,3660,3685,3688,3699,3700,3705,3726,3735,3777,3805,3815,3820,3840,3843,3889,3890,3904,3906,3945],[136.3,137.15,144.05,144.55,145.95,146.15,146.85,147.7,147.9,148.25,148.3,148.9,149.75,149.75,150.05,150.3,150.5,150.6,150.95,151.55,152.85,153.2,153.6]],"CM:121":[[3507,3752,3790,3812,3830,3840,3866,3866,3876,3890,3912,3958,3978,3995,4039],[130.0,130.6,131.2,138.8,139.8,140.4,140.8,141.4,141.8,142.6,144.2,144.4,144.4,144.8,145.4]],"CB:121":[[3482,3502,3511,3521,3545,3559,3593,3602,3602,3622,3658,3665,3709,3716,3724,3750,3800,3924,4010],[135.9,137.0,143.1,144.7,146.2,146.3,147.1,147.6,147.8,148.0,148.3,149.6,149.9,150.2,150.4,150.5,151.1,151.8,153.8]],"CDM:121":[[3792,3800,3800,3870,3877,3951,4068],[142.35,143.6,143.8,144.65,145.3,145.75,145.85]],"GK:121":[[3226,3301,3304,3322,3340],[]],"CAM:121":[[3610,3691,3751,3757,3768,3861,3908,3985,4018],[141.45,145.15,146.8,148.25,149.05,149.4,149.85,151.3,151.8]],"CM:120":[[3592,3698,3718,3725,3770,3780,3795,3804,3806,3815,3850,3851,3856,3860,3861,3881,3894,3900,3909,3939,3943,3944,3971,4028,4041,4041,4056,4090],[134.2,135.2,135.6,136.0,137.2,137.2,137.8,137.8,138.4,138.6,138.8,139.4,139.8,140.4,140.6,140.8,141.0,141.0,141.8,141.8,142.0,142.8,142.8,145.0,145.0,145.4,146.0,146.2]],"ST:120":[[3457,3474,3493,3517,3519,3538,3551,3561,3591,3606,3606,3607,3611,3613,3620,3636,3641,3647,3648,3695,3696,3712,3726,3734,3736,3797,3806,3809,3811,3818,3832,3856,3857,3870,3876,3970,3990],[137.55,140.0,141.15,142.5,142.6,143.05,143.15,143.55,143.75,143.85,144.45,145.55,145.75,146.45,146.6,146.7,147.35,147.6,147.75,147.8,147.85,147.9,148.9,149.2,149.45,149.75,150.65,150.7,150.95,150.95,151.05,151.15,151.2,152.0,152.55,152.6,153.25]],"WING:120":[[3435,3473,3484,3504,3519,3533,3540,3552,3556,3560,3565,3565,3588,3597,3631,3643,3647,3650,3659,3670,3693,3700,3720,3724,3729,3744,3759,3766,3770,3773,3774,3777,3792,3809,3810,3825,3834,3926,3951],[132.3,138.9,140.05,140.55,143.8,143.95,144.1,144.2,144.2,144.85,145.25,145.7,145.85,145.95,146.05,146.3,147.1,148.0,148.4,148.95,149.5,149.5,149.5,149.6,149.85,150.45,150.45,150.7,150.85,150.95,151.3,151.9,152.15,152.6,152.95,153.0,153.15,153.15,153.75]],"CAM:120":[[3493,3551,3597,3627,3646,3664,3672,3709,3723,3727,3729,3755,3765,3765,3775,3783,3844,3853,3862,3918,3940,3973,3995],[141.65,142.1,142.7,143.3,143.95,144.55,144.75,144.85,144.9,145.95,146.2,147.0,147.0,147.35,147.5,147.75,149.0,149.25,149.6,150.05,151.1,151.3,153.1]],"FB:120":[[3437,3474,3518,3521,3595,3619,3635,3728,3743,3748,3762,3795,3797,3815,3839,3865,3961,3978],[134.7,136.4,136.45,136.7,137.45,140.55,140.75,141.6,142.45,143.25,143.3,143.65,144.35,145.15,145.65,146.55,147.15,148.9]],"CB:120":[[3237,3277,3398,3428,3492,3494,3502,3519,3527,3528,3554,3557,3569,3591,3621,3622,3626,3626,3631,3649,3658,3672,3680,3687,3718,3816,3855,3927,3945],[139.1,140.3,142.5,143.3,143.7,144.4,145.1,145.3,145.3,145.8,146.3,146.4,146.5,147.0,148.0,148.0,148.1,148.4,149.1,149.3,149.5,149.5,149.7,149.8,150.6,152.9,153.1,153.1,153.7]],"CDM:120":[[3648,3659,3722,3763,3787,3790,3811,3935,3956,3962,4032],[135.5,135.75,136.05,137.05,139.3,140.35,142.9,143.5,145.85,147.15,147.3]],"GK:120":[[3088,3104,3109,3111,3120,3134,3158,3189,3238,3241,3244,3257,3350,3468],[]],"CDM:119":[[3429,3536,3569,3599,3608,3610,3637,3639,3653,3664,3689,3796,3815,3833,3850,3862,3882,3888,3903,3906,4009],[135.3,135.4,135.8,136.7,137.45,137.55,137.8,138.45,138.6,139.35,140.05,140.95,141.35,141.4,142.0,142.5,143.15,143.2,144.75,145.0,145.2]],"CAM:119":[[3411,3424,3425,3470,3486,3532,3564,3572,3583,3583,3585,3588,3590,3591,3594,3602,3607,3619,3627,3627,3683,3684,3691,3711,3715,3726,3732,3765,3771,3772,3779,3781,3946],[136.7,137.7,137.75,137.8,138.45,138.95,139.6,139.95,140.05,140.45,140.55,141.1,141.25,141.3,141.35,142.15,142.15,143.1,143.2,143.25,143.5,143.65,144.15,144.5,144.8,145.05,145.3,145.35,145.7,146.65,146.7,147.75,149.45]],"CM:119":[[3448,3474,3500,3551,3603,3610,3624,3628,3631,3632,3637,3639,3644,3650,3652,3661,3674,3680,3685,3696,3705,3708,3725,3730,3735,3737,3744,3753,3753,3769,3781,3817,3830,3831,3860,3885,3891,3896,3899,3924],[124.0,125.2,128.8,129.4,129.4,129.8,131.6,132.0,132.2,132.8,133.2,133.2,133.4,134.4,134.4,134.6,135.0,135.0,135.4,135.6,135.8,135.8,136.0,136.2,136.2,136.8,137.2,137.4,138.8,139.0,139.8,140.0,140.4,140.6,141.0,141.2,141.8,142.0,142.4,143.2]],"WING:119":[[3251,3314,3342,3355,3406,3437,3442,3446,3450,3451,3454,3464,3467,3487,3490,3494,3500,3501,3505,3505,3509,3509,3513,3517,3520,3521,3523,3525,3529,3541,3552,3555,3558,3559,3573,3575,3576,3598,3614,3614,3615,3617,3618,3621,3626,3638,3652,3653,3657,3662,3677,3679,3681,3688,3697,3699,3699,3718,3763,3770,3883,3930],[131.15,137.1,139.5,139.95,140.75,140.85,140.95,141.25,141.35,141.5,141.6,141.6,142.25,142.35,142.4,142.55,142.7,142.7,142.7,143.0,143.15,143.25,143.35,143.6,143.85,143.85,144.25,144.45,144.55,144.55,144.65,144.8,144.95,145.0,145.25,145.25,145.4,145.8,145.8,145.95,146.0,146.0,146.2,146.2,146.5,146.5,146.5,146.85,147.45,147.5,147.75,147.75,147.8,147.9,148.2,148.25,148.25,149.2,149.55,149.55,150.6,150.9]],"CB:119":[[3101,3273,3286,3323,3327,3343,3350,3355,3359,3368,3368,3369,3393,3396,3409,3415,3417,3422,3426,3429,3447,3450,3453,3461,3466,3485,3493,3501,3527,3549,3551,3551,3554,3562,3570,3570,3573,3680,3767],[131.0,133.3,134.9,138.7,139.4,141.0,141.2,141.7,141.9,142.1,142.2,142.5,142.7,143.0,143.7,143.7,143.8,143.9,144.0,144.0,144.0,144.1,144.4,144.6,144.8,145.0,145.2,145.2,145.5,145.6,145.8,146.6,146.7,146.7,147.5,149.0,150.0,150.5,151.7]],"GK:119":[[2675,2968,2987,3013,3024,3040,3090,3094,3104,3135,3148,3161,3204,3290,3290,3335,3359],[]],"FB:119":[[3280,3317,3340,3355,3469,3475,3507,3510,3516,3567,3575,3590,3600,3614,3617,3644,3663,3678,3683,3697,3698,3728,3754,3773,3776,3783,3787,3821,3944],[129.8,130.1,132.15,133.75,134.35,135.0,135.1,136.0,136.3,137.4,137.6,137.6,137.95,138.8,138.9,139.35,139.9,140.45,140.55,140.6,141.15,141.55,141.55,142.15,142.8,143.35,143.5,143.7,143.85]],"ST:119":[[3285,3293,3301,3332,3333,3337,3366,3392,3415,3420,3420,3431,3433,3444,3461,3465,3470,3478,3481,3485,3497,3502,3504,3514,3519,3540,3540,3541,3544,3544,3546,3558,3560,3569,3570,3573,3576,3580,3584,3607,3609,3614,3620,3621,3627,3631,3631,3658,3659,3661,3667,3667,3668,3678,3685,3707,3722,3732,3733,3735,3760,3768,3801],[133.95,134.45,136.2,137.25,137.8,138.5,139.05,139.4,139.65,139.85,139.85,139.95,140.05,140.2,140.5,140.6,141.2,141.2,141.4,141.8,142.05,142.1,142.35,142.55,142.65,142.8,142.95,142.95,143.4,143.55,143.65,144.0,144.05,144.25,144.25,144.25,144.3,144.45,144.5,144.75,145.25,145.35,145.5,145.6,145.65,145.65,145.8,146.05,146.2,146.4,146.45,146.5,146.55,146.95,147.15,147.15,147.35,147.7,147.8,147.85,147.95,149.45,149.8]],"FB:121":[[3463,3770,3780,3821,3841],[136.55,137.9,144.25,145.45,147.95]],"CM:124":[[4097,4123,4233,4505],[149.0,149.2,150.2,153.0]],"CDM:124":[[3912,4166,4545],[147.85,152.65,153.55]],"CAM:124":[[3933,3983,4003,4058,4069,4080],[154.15,155.8,156.05,156.25,156.8,157.7]],"WING:124":[[3807,3857,3869,3905,3960,3987,4086,4325],[155.65,156.0,157.0,157.5,157.7,158.55,159.2,159.3]],"CB:124":[[3604,3824,3983,4060,4170],[154.9,155.6,155.7,158.3,159.2]],"ST:124":[[3892,3908,3930,3931,3990,4008,4215],[154.6,154.8,155.2,156.25,156.35,157.6,158.9]],"CM:123":[[3968,3976,3990,3991,4037,4061],[143.4,143.8,144.4,145.4,145.6,145.6]],"ST:123":[[3687,3763,3766,3791,3800,3838,3877,4200],[151.25,152.75,152.95,153.3,153.4,153.7,154.55,154.95]],"CAM:123":[[3911],[152.4]],"GK:122":[[3235,3960],[]],"CB:123":[[3645,3924],[153.5,154.7]],"ST:118":[[3212,3236,3265,3298,3355,3363,3388,3404,3435,3446,3481,3491,3568],[131.9,133.2,135.3,135.75,136.6,138.4,138.5,138.75,138.95,139.85,140.2,140.35,140.6]],"FB:118":[[3281,3336,3373,3416,3426,3437,3438,3480,3503,3611,3618],[129.25,130.35,132.15,132.85,133.0,133.0,133.85,133.9,137.05,137.75,138.2]],"CDM:118":[[3247,3363,3452,3456,3497,3557,3576],[126.4,130.35,131.85,132.15,132.3,132.6,132.95]],"WING:118":[[3211,3343,3345,3364,3366,3366,3406,3411,3418,3514,3587,3633],[130.95,134.0,134.35,138.0,138.0,138.1,138.85,139.05,139.55,139.75,141.0,141.0]],"CAM:118":[[3334,3382,3406,3408,3413,3414,3447,3510,3564],[134.3,135.35,135.45,136.35,136.35,137.05,137.2,139.05,139.4]],"CB:118":[[3191,3197,3220,3221,3236,3271,3280,3282,3291,3448],[135.5,136.9,137.0,138.5,139.6,140.9,141.1,141.5,141.9,142.3]],"CDM:123":[[4118],[151.65]],"CM:118":[[3270,3365,3374,3410,3521,3529,3569,3577,3764],[122.6,124.2,125.8,126.8,127.0,128.6,131.6,133.8,134.2]],"GK:118":[[2815,2897,3012,3025],[]],"WING:123":[[3648,3654,3698,3853,3906,4170],[148.15,150.75,151.8,153.25,153.25,154.15]],"FB:123":[[3759,4300],[142.25,149.05]],"FB:124":[[4111],[151.65]],"GK:124":[[3401],[]]};
+  function shardNorm(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim(); }
+  function shardBase(p){
+    if(!p) return {};
+    var id=p.dbId || p.id;
+    return (id && typeof PLAYER_DB_BY_ID !== 'undefined' && PLAYER_DB_BY_ID[id]) || p;
+  }
+  function shardOvr(p){
+    var o=Number(p.baseOvr || p.ovrBase || p.realOvr || (Number(p.ovr)-Number(p.ovrBonus || 0)) || 118);
+    return Number.isFinite(o) && o>0 ? Math.round(o) : 118;
   }
   function shardTierP(p){
-    if(!p) return 1;
-    var id = p.dbId || p.id;
-    if(SHARD_P_OVERRIDE[id]) return SHARD_P_OVERRIDE[id];
-    var rar = (p.battle && p.battle.rarity) || p.rarity || 'LIVE';
-    if(rar === 'SIG') return 6;
-    if(rar === 'ICON') return 5;
-    var q = shardQ(p), young = (p.age || 27) <= 23;
-    if(rar === 'RARE') return young ? (q >= 50 ? 4 : 2) : (q >= 45 ? 4 : 3);
-    return young ? (q >= 45 ? 3 : 2) : (q >= 30 ? 3 : 1);
+    p=shardBase(p); var id=p.dbId || p.id, t=Number(SHARD_P_OVERRIDE[id]);
+    if(t>=1 && t<=5 && t===Math.floor(t)) return t;
+    var m=String(p.image || '').match(/(?:^|\/)player_\d+_(\d+)(?:_|\.)/i);
+    var nation=shardNorm(p.nation); if(nation==='korea republic') nation='south korea'; if(nation==='united states of america') nation='united states';
+    var k=shardNorm(p.name)+'|'+nation;
+    if(m && Object.prototype.hasOwnProperty.call(SHARD_P_BY_PERSON,m[1])) return SHARD_P_BY_PERSON[m[1]];
+    if(Object.prototype.hasOwnProperty.call(SHARD_P_BY_NAME,k)) return SHARD_P_BY_NAME[k];
+    // Chưa phân hạng: không tự phong R5/R4 do tuổi/OVR/rarity. ICON/SIG không tự biến thành huyền thoại thế giới.
+    return (p.deathDate || (p.battle && p.battle.isLegend)) ? 3 : 2;
   }
-  function fragBuyPrice(p){
-    var t = shardTierP(p), b = SHARD_P_BAND[t], r = SHARD_P_Q[t];
-    var pos = Math.min(1, Math.max(0, (shardQ(p) - r[0]) / (r[1] - r[0])));
-    return Math.round((b[0] + (b[1] - b[0]) * pos) / 5) * 5;
+  function shardPercentile(a,v){
+    if(!a || !a.length || !(v>0)) return 0.5;
+    var lo=0,hi=a.length; while(lo<hi){var mid=(lo+hi)>>1;if(a[mid]<v)lo=mid+1;else hi=mid;} var left=lo;
+    hi=a.length; while(lo<hi){var mid=(lo+hi)>>1;if(a[mid]<=v)lo=mid+1;else hi=mid;}
+    return (left+lo)/(2*a.length);
   }
-  function fragRefund(p){ return Math.round(fragBuyPrice(p) / 4); }   // chuyển thẻ thành mảnh = 25% giá mua
-  function fragPrice(p){ return fragRefund(p); }                       // tương thích ngược
+  function shardBenchmark(g,o){
+    var direct=SHARD_P_REFERENCE[g+':'+o]; if(direct && direct[0].length>=5) return direct;
+    // Nhóm nhỏ: giữ cùng vai trò, bổ sung OVR gần nhất. Không trộn GK với cầu thủ sân.
+    var a=[[],[]], levels=[118,119,120,121,122,123,124].sort(function(x,y){return Math.abs(x-o)-Math.abs(y-o)||x-y;});
+    for(var i=0;i<levels.length;i++){var b=SHARD_P_REFERENCE[g+':'+levels[i]];if(b){a[0]=a[0].concat(b[0]);a[1]=a[1].concat(b[1]);}if(a[0].length>=5)break;}
+    a[0].sort(function(x,y){return x-y;});a[1].sort(function(x,y){return x-y;});return a;
+  }
+  function shardQuality(p){
+    var g=SHARD_P_POSITION[p.pos] || p.pos, a=shardBenchmark(g,shardOvr(p)), q=shardPercentile(a[0],Number(p.total));
+    if(g==='GK') return q; // chưa có bộ chỉ số GK chuyên biệt, dùng tổng trong nhóm GK
+    var w=SHARD_P_WEIGHTS[g], st=p.realStats || p.statsBase || p.stats || {}, sum=0, valid=!!w;
+    if(w) Object.keys(w).forEach(function(k){var v=Number(st[k]);if(!(v>0))valid=false;else sum+=v*w[k];});
+    return valid ? .45*q+.55*shardPercentile(a[1],sum/100) : q;
+  }
+  function shardQ(p){ return 100*shardQuality(shardBase(p)); }
+  function shardSkill(p){
+    var arr=(p.battle && p.battle.skills) || [], score=0, seen={};
+    if(!Array.isArray(arr))arr=Object.values(arr);
+    arr.forEach(function(x){if(!x)return;var k=x.id || x.name;if(!k||seen[k])return;seen[k]=1;score+=x.grade==='S'?2:x.grade==='G'?1:.5;});
+    return Math.min(1,score/4);
+  }
+  function shardValue(p){
+    p=shardBase(p); var t=shardTierP(p), o=shardOvr(p), base=SHARD_P_OVR[o];
+    if(!base)base=o>124?450*Math.pow(1.4,Math.min(20,o-124)):Math.max(5,50/Math.pow(1.45,118-o));
+    var q=shardQuality(p), sk=shardSkill(p), sf=.85+.30*q+.10*sk;
+    var rarity=String((p.battle && p.battle.rarity)||p.rarity||'LIVE').toUpperCase(), ef=SHARD_P_EDITION[rarity]||1;
+    var bg=String(p.background||p.backgroup||''); var event=/ANNIVERSARY|BALLONDOR/i.test(bg)?1.05:1;
+    var override=Number(SHARD_P_EVENT_OVERRIDE[p.dbId||p.id]); if([1,1.05,1.10].indexOf(override)>=0)event=override;
+    var buy=Math.max(5,Math.round(base*SHARD_P_FACTOR[t]*sf*ef*event/5)*5), div=SHARD_P_DIVISOR[t];
+    return {version:3,reputationTier:t,reputationFactor:SHARD_P_FACTOR[t],statPercentile:q*100,playstyleScore:sk,statFactor:sf,editionFactor:ef,eventFactor:event,refundDivisor:div,shardBuy:buy,shardRefund:Math.round(buy/div)};
+  }
+  function fragBuyPrice(p){ return shardValue(p).shardBuy; }
+  function fragRefund(p){ return shardValue(p).shardRefund; }
+  function fragPrice(p){ return fragRefund(p); } // tương thích toàn bộ luồng đổi mảnh cũ
 
   /* ===== GIÁ MẢNH HLV (v2) — tính tự động từ tier / label / series / news.hn ===== */
   var SHARD_C_BAND = {1:[350,500], 2:[650,900], 3:[1100,1500], 4:[1800,2200], 5:[2600,3200]};
@@ -21207,16 +21278,8 @@ function roadmapIcon(def, locked){
 
   /* ---- Giá đổi theo chất lượng thẻ ---- */
   function fragTier(base){
-    var R = roadmapRef();
-    if(!_rmOvr) _rmOvr = R.pool.map(function(p){ return p.realOvr || 0; }).sort(function(a,b){ return a-b; });
-    var a = _rmOvr, v = (base && base.realOvr) || 0, lo = 0, hi = a.length;
-    while(lo < hi){ var mid = (lo + hi) >> 1; if(a[mid] <= v) lo = mid + 1; else hi = mid; }
-    var top = a.length ? (a.length - lo) / a.length : 1;
-    var res = FRAG_TIERS[FRAG_TIERS.length-1];
-    for(var i = 0; i < FRAG_TIERS.length; i++){
-      if(top < FRAG_TIERS[i].top){ res = FRAG_TIERS[i]; break; }
-    }
-    return Object.assign({}, res, { price: fragPrice(base) });
+    var t=shardTierP(base);
+    return {label:'R'+t+' · '+SHARD_P_NAME[t],icon:({1:'⚪',2:'🥉',3:'🥈',4:'🥇',5:'💎'})[t],price:fragBuyPrice(base)};
   }
 
   /* Kệ thưởng của chương: Tuyển chọn 6-8 thẻ tiêu biểu trải dài các cấp bậc để mọi người chơi đều có thẻ phù hợp để đổi */
@@ -21545,7 +21608,7 @@ function roadmapIcon(def, locked){
         html += '<div class="cm-shop-card-item">'
           + '<div class="cm-shop-card-wrap">' + playerCardHTML(p, false) + '</div>'
           + '<div class="cm-shop-item-name" title="' + escHtml(p.name || '') + '">' + escHtml(p.name || '') + '</div>'
-          + '<div class="cm-shop-item-meta">' + rarBadge + ' · OVR ' + (p.realOvr || p.ovr || '?') + '</div>'
+          + '<div class="cm-shop-item-meta">' + rarBadge + ' · R' + shardTierP(p) + ' · OVR ' + (p.realOvr || p.ovr || '?') + '</div>'
           + btn
           + '</div>';
       });
@@ -27688,6 +27751,7 @@ function roadmapIcon(def, locked){
   if(typeof settings.vmg.penalty3 !== 'number') settings.vmg.penalty3 = 12;
   if(typeof settings.vmg.maxCards !== 'number') settings.vmg.maxCards = 3;
 
+  if(!settings.vmg.pronunciation){settings.vmg.voice=Object.assign({},settings.vmg.voice||{},{lang:'en-US',uri:'',name:'',rate:.9,pitch:1});}
   var VMG_LAST_GAME_KEYS = [];
   var VMG_PACK_IMG_URL = (typeof PACK_FX !== 'undefined' && PACK_FX.assets && PACK_FX.assets.pack)
     ? PACK_FX.assets.pack
@@ -27728,7 +27792,7 @@ function roadmapIcon(def, locked){
     var cache = vmgGetCachedBank();
     var now = Date.now();
     var TTL = 15 * 60 * 1000; // 15 phút
-    if(!force && cache.at && (now - cache.at < TTL) && cache.words.length >= 12){
+    if(!force && cache.at && cache.audioSchema===1 && (now - cache.at < TTL) && cache.words.length >= 12){
       return cache.words;
     }
     if(vmgIsFetchingBank) return cache.words;
@@ -27762,15 +27826,15 @@ function roadmapIcon(def, locked){
                   src: item.src || 'admin',
                   by: item.by || '',
                   byName: item.byName || '',
-                  at: item.at || 0
+                  at: item.at || 0, ipa: item.ipa || '', speakText: item.speakText || '', audioUS: item.audioUS || '', audioVerified: item.audioVerified === true, audioVoice: item.audioVoice || '', exampleAudioUS: item.exampleAudioUS || '', exampleAudioVerified: item.exampleAudioVerified === true
                 });
               }
             });
           }
           if(wordList.length >= 12){
-            var newCache = { at: now, words: wordList };
+            var newCache = { at: now, audioSchema:1, words: wordList };
             vmgSaveCachedBank(newCache);
-            if(typeof vmgRefreshAdminStatus === 'function') vmgRefreshAdminStatus();
+            if(typeof vmgRefreshAdminStatus === 'function') vmgRefreshAdminStatus();try{v26Refresh();}catch(e){}
             if(typeof vmgRefreshAdminTable === 'function') vmgRefreshAdminTable();
             return wordList;
           }
@@ -27931,11 +27995,11 @@ function roadmapIcon(def, locked){
   /* ---- PHÁT ÂM TỪ VỰNG RIÊNG (V7, Web Speech API, không dùng giọng BLV) ---- */
   var vmgActiveUtterance = null;
   var vmgSpeakToken = 0, vmgFinishSpeech = null, vmgVoicePreviewToken = 0;
-  var VMG_VOICE_DEFAULT = {lang:'en-GB', uri:'', name:'', rate:0.85, pitch:1, volume:1};
+  var VMG_VOICE_DEFAULT = {lang:'en-US', uri:'', name:'', rate:0.9, pitch:1, volume:1};
   function vmgVoiceClean(v){
     v = v && typeof v === 'object' ? v : {};
     function num(k,min,max){ var n = Number(v[k]); return v[k] == null || v[k] === '' || !isFinite(n) ? VMG_VOICE_DEFAULT[k] : Math.max(min,Math.min(max,n)); }
-    return {lang:['en-GB','en-US','en-AU','en-CA','en'].indexOf(v.lang)>=0?v.lang:VMG_VOICE_DEFAULT.lang,
+    return {lang:'en-US',
       uri:typeof v.uri==='string'?v.uri.slice(0,500):'',name:typeof v.name==='string'?v.name.slice(0,200):'',
       rate:num('rate',.65,1.10),pitch:num('pitch',.8,1.2),volume:num('volume',.3,1)};
   }
@@ -27957,10 +28021,11 @@ function roadmapIcon(def, locked){
   }
   function vmgChooseVoice(cfg,voices){
     voices=voices||vmgVoiceList();
-    var pool=voices.filter(function(v){return vmgVoiceMatch(v,cfg.lang);});
+    var pool=voices.filter(function(v){return vmgVoiceLang(v)==='en-us';});
     var exact=pool.find(function(v){return cfg.uri&&v.voiceURI===cfg.uri;})||pool.find(function(v){return cfg.name&&v.name===cfg.name;});
     if(exact) return exact;
-    if(!pool.length) pool=voices.slice();
+    // V26: never substitute a non-US voice.
+    if(!pool.length) return null;
     return pool.slice().sort(function(a,b){return vmgVoiceRank(b)-vmgVoiceRank(a)||String(a.name).localeCompare(String(b.name));})[0]||null;
   }
   function vmgVoiceEl(id){return document.getElementById('vmg-voice-'+id);}
@@ -27977,7 +28042,7 @@ function roadmapIcon(def, locked){
     vmgVoiceEl('volume-val').textContent=Math.round(c.volume*100)+'%';
     if(!vmgSpeechEngine()) el.textContent='Trình duyệt này không hỗ trợ đọc văn bản.';
     else if(v){var fallback=(c.uri&&v.voiceURI!==c.uri&&(!c.name||v.name!==c.name))||!vmgVoiceMatch(v,c.lang);el.textContent=(fallback?'Giọng thay thế: ':'Giọng sẽ đọc: ')+v.name+' ('+v.lang+') · '+voices.length+' giọng tiếng Anh trên thiết bị.';}
-    else el.textContent='Chưa nhận được danh sách giọng tiếng Anh. Có thể thử giọng mặc định của hệ thống.';
+    else el.textContent='Chưa có giọng en-US khả dụng. Cài giọng Mỹ Enhanced/Premium trên thiết bị hoặc dùng MP3.';
   }
   function vmgVoicePopulate(uri,name){
     var sel=vmgVoiceEl('name'), lang=vmgVoiceEl('lang'); if(!sel||!lang)return;
@@ -27997,6 +28062,7 @@ function roadmapIcon(def, locked){
     vmgVoicePopulate(c.uri,c.name);
   }
   function vmgVoiceStop(){
+    v26StopAudio();
     ++vmgSpeakToken;
     if(vmgFinishSpeech) vmgFinishSpeech(false);
     try{var sy=vmgSpeechEngine();if(sy&&(sy.speaking||sy.pending||sy.paused))sy.cancel();}catch(e){}
@@ -28004,25 +28070,26 @@ function roadmapIcon(def, locked){
   function vmgVoiceInit(){
     if(!vmgVoiceEl('lang'))return;
     vmgVoiceFill(settings.vmg.voice);
+    v26Init();
     vmgVoiceEl('lang').addEventListener('change',function(){vmgVoicePopulate('','');});
     vmgVoiceEl('name').addEventListener('change',vmgVoiceInfo);
     ['rate','pitch','volume'].forEach(function(k){vmgVoiceEl(k).addEventListener('input',vmgVoiceInfo);});
     vmgVoiceEl('preview').addEventListener('click',function(){
       var t=vmgVoiceEl('sample').value.trim();if(!t){vmgVoiceStatus('Nhập nội dung tiếng Anh để nghe thử.');return;}
       var token=++vmgVoicePreviewToken;vmgVoiceStatus('Đang phát giọng đọc thử…');
-      vmgSpeakAsync(t,vmgVoiceRead()).then(function(ok){if(token===vmgVoicePreviewToken)vmgVoiceStatus(ok?'Đã phát xong. Bấm Lưu giọng đọc nếu phù hợp.':'Không phát được hoặc đã dừng. Hãy thử giọng khác hoặc kiểm tra âm lượng.');});
+      vmgSpeakAsync(t,vmgVoiceRead(),null,'word',{preview:true,config:v26Read()}).then(function(ok){if(token===vmgVoicePreviewToken)vmgVoiceStatus(ok?'Đã phát xong: '+v26LastSource+'. Bấm Lưu giọng đọc nếu phù hợp.':'Không phát được hoặc đã dừng. Hãy thử giọng khác hoặc kiểm tra âm lượng.');});
     });
     vmgVoiceEl('stop').addEventListener('click',function(){++vmgVoicePreviewToken;vmgVoiceStop();vmgVoiceStatus('Đã dừng nghe thử.');});
-    vmgVoiceEl('reset').addEventListener('click',function(){vmgVoiceFill(VMG_VOICE_DEFAULT);vmgVoiceStatus('Đã chọn mặc định. Bấm Lưu giọng đọc để áp dụng.');});
+    vmgVoiceEl('reset').addEventListener('click',function(){vmgVoiceFill(VMG_VOICE_DEFAULT);v26Fill(v26Config({}));vmgVoiceStatus('Đã chọn mặc định. Bấm Lưu giọng đọc để áp dụng.');});
     vmgVoiceEl('save').addEventListener('click',function(){
       if(authRole!=='admin'&&!isAdmin){vmgVoiceStatus('Cần quyền quản trị để lưu.');return;}
-      var prev=settings.vmg.voice;settings.vmg.voice=vmgVoiceRead();
-      if(!safeSet('kidchart_settings',settings)){settings.vmg.voice=prev;vmgVoiceStatus('Không thể lưu cài đặt trên thiết bị.');return;}
-      vmgVoiceStatus('✓ Đã lưu giọng đọc cho hồ sơ hiện tại.');
+      var prev=settings.vmg.voice, prev26=settings.vmg.pronunciation;settings.vmg.voice=vmgVoiceRead();settings.vmg.pronunciation=v26Read();
+      if(!safeSet('kidchart_settings',settings)){settings.vmg.voice=prev;settings.vmg.pronunciation=prev26;vmgVoiceStatus('Không thể lưu cài đặt trên thiết bị.');return;}
+      vmgVoiceStatus('✓ Đã lưu giọng đọc cho hồ sơ hiện tại.');v26Refresh();v26LoadRemote();
     });
     try{var sy=vmgSpeechEngine();if(sy){sy.getVoices();if(sy.addEventListener)sy.addEventListener('voiceschanged',function(){var c=vmgVoiceRead();vmgVoicePopulate(c.uri,c.name);});}}catch(e){}
   }
-  function vmgSpeakAsync(text,override){
+  function vmgDeviceSpeakAsync(text,override){
     return new Promise(function(resolve){
       var sy=vmgSpeechEngine(); if(!sy||typeof SpeechSynthesisUtterance==='undefined'){resolve(false);return;}
       try{
@@ -28053,21 +28120,121 @@ function roadmapIcon(def, locked){
           }catch(e){finish(false);}
         }
         var v=vmgChooseVoice(cfg);
+        if(!v){finish(false);return;}
         // Gọi trực tiếp khi rảnh để giữ user gesture trên iOS. Sau cancel chờ ngắn như V6.
         if(wasBusy)setTimeout(function(){play(v,true);},90);else play(v,true);
       }catch(e){resolve(false);}
     });
   }
 
-  function vmgSpeak(text){
-    vmgSpeakAsync(text);
+  // V26 – reviewed, sense-specific audio manifest; no credentials or paid API in the browser.
+  var v26Manifest={entries:{}}, v26Blobs=new Map(), v26Loads=0, v26Playing=null, v26Seq=0, v26RemoteSeq=0;
+  var V26_KEY='dreamteam_v26_audio_manifest',v26LastSource='';
+  var V27_GOOGLE=['en-US-Neural2-F','en-US-Neural2-J'],V27_KOKORO=['af_heart','af_bella','am_michael'];
+  function v26Config(r){r=r||settings.vmg.pronunciation||{};var source=['google','kokoro','device'].includes(r.source)?r.source:'device',pool=source==='kokoro'?V27_KOKORO:V27_GOOGLE;return {source:source,voice:pool.includes(r.voice)?r.voice:pool[0],strict:r.strict!==false,ipa:r.ipa===true,url:typeof r.url==='string'?r.url.trim():''};}
+  function v26Strict(){var c=v26Config();return c.source!=='device'&&c.strict;}
+  function v26URL(s){try{var u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password?u.href:'';}catch(e){return '';}}
+  function v26Norm(t){return String(t||'').normalize('NFC').trim().replace(/\s+/g,' ');}
+  function v26Signature(w){return JSON.stringify([v26Norm(w.en),v26Norm(w.vi),v26Norm(w.pos)]);}
+  function v26Record(w){var e=w&&Object.prototype.hasOwnProperty.call(v26Manifest.entries,w.k)?v26Manifest.entries[w.k]:null;return e&&e.signature===v26Signature(w)?e:null;}
+  function v26Entry(w,kind,verified,cfg){cfg=cfg||v26Config();if(cfg.source==='device'||!w)return null;var e=v26Record(w),voices=cfg.source==='google'?[cfg.voice,'af_heart']: [cfg.voice];
+    for(var i=0;i<voices.length;i++){var voice=voices[i],a=e&&e.voices&&e.voices[voice]&&e.voices[voice][kind];
+      if(kind==='example'&&e&&v26Norm(e.example)!==v26Norm(w.ex))a=null;
+      if(!a&&w.audioVoice===voice){a=kind==='example'?{url:w.exampleAudioUS,verified:w.exampleAudioVerified}:{url:w.audioUS,verified:w.audioVerified};}
+      if(a&&v26URL(a.url)&&(!verified||a.verified===true))return Object.assign({},a,{actualVoice:voice});
+    }return null;
+  }
+  function v26IpaHTML(w){var e=v26Record(w),ipa=(e&&e.ipa)||w.ipa||'',approved=e&&e.ipa===ipa&&e.ipaVerified===true;return v26Config().ipa&&ipa?' <small style="color:#FDE68A;font-weight:500">'+escHtml(ipa)+(approved?'':' (đề xuất)')+'</small>':'';}
+  function v26El(k){return document.getElementById('v26-'+k);}
+  function v26Read(){return v26Config({source:v26El('source').value,voice:v26El('voice').value,strict:v26El('strict').checked,ipa:v26El('ipa').checked,url:v26El('url').value});}
+  function v26Fill(c){if(!v26El('source'))return;v26El('source').value=c.source;v27VoiceOptions(c.source);v26El('voice').value=c.voice;v26El('strict').checked=c.strict;v26El('ipa').checked=c.ipa;v26El('url').value=c.url;}
+  function v27VoiceOptions(source){var pool=source==='kokoro'?V27_KOKORO:V27_GOOGLE,el=v26El('voice');Array.from(el.options).forEach(function(o){o.disabled=!pool.includes(o.value);o.hidden=o.disabled;});if(!pool.includes(el.value))el.value=pool[0];el.disabled=source==='device';}
+  function v26Refresh(extra){if(!v26El('status'))return;var c=v26El('source')?v26Read():v26Config(),eligible=vmgGetEffectiveBank().filter(vmg25ListenEligible),primary=0,backup=0;eligible.forEach(function(w){var a=v26Entry(w,'word',true,c);if(a){if(a.actualVoice===c.voice)primary++;else backup++;}});v26El('status').textContent=(c.source==='device'?'Đang dùng giọng en-US thiết bị. ':'Giọng '+c.voice+' · '+primary+'/'+eligible.length+' từ có MP3 chính đã kiểm duyệt'+(c.source==='google'?' · '+backup+' từ dùng Kokoro dự phòng':'')+'. ')+(extra||'');}
+  function v26Accept(m){if(!m||m.schema!==1||m.locale!=='en-US'||!m.entries||Array.isArray(m.entries)||typeof m.entries!=='object')throw Error('Manifest không đúng schema V26/V27 en-US');if(Object.keys(m.entries).length>50000)throw Error('Manifest quá lớn');v26Manifest=m;try{localStorage.setItem(V26_KEY,JSON.stringify(m));}catch(e){v26Refresh('Không đủ bộ nhớ lưu cục bộ; dùng URL manifest chung.');}v26Refresh();try{vmgUpdateLobbyUI();}catch(e){}}
+  async function v26LoadRemote(url){url=url===undefined?v26Config().url:url;var seq=++v26RemoteSeq;if(!url)return;url=v26URL(url);if(!url){v26Refresh('URL phải dùng HTTPS.');return;}var ctl=new AbortController(),timer=setTimeout(function(){ctl.abort();},8000);try{var r=await fetch(url,{signal:ctl.signal,cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);var m=await r.json();if(seq===v26RemoteSeq)v26Accept(m);}catch(e){if(seq===v26RemoteSeq)v26Refresh('Không tải được manifest: '+e.message);}finally{clearTimeout(timer);}}
+  function v26Init(){v26Fill(v26Config());try{var m=JSON.parse(localStorage.getItem(V26_KEY)||'null');if(m)v26Accept(m);}catch(e){}v26Refresh();v26LoadRemote();
+    v26El('file').onchange=async function(){var f=this.files[0];if(!f)return;try{if(authRole!=='admin'&&!isAdmin)throw Error('Cần quyền quản trị');if(f.size>20000000)throw Error('File quá lớn');++v26RemoteSeq;v26Accept(JSON.parse(await f.text()));}catch(e){v26Refresh(e.message);}this.value='';};
+    v26El('reload').onclick=function(){if(authRole==='admin'||isAdmin)v26LoadRemote(v26El('url').value);};v26El('clear').onclick=function(){if(authRole!=='admin'&&!isAdmin)return;++v26RemoteSeq;v26Manifest={entries:{}};try{localStorage.removeItem(V26_KEY);}catch(e){}v26Refresh();};
+    ['source','voice','strict'].forEach(function(k){v26El(k).addEventListener('change',function(){if(k==='source')v27VoiceOptions(v26El('source').value);v26Refresh();});});v26El('slow').onclick=function(){vmgLsSpeak(true);};
+  }
+  function v26StopAudio(){++v26Seq;if(v26Playing)v26Playing.finish(false);}
+  function v26Release(){++v26Loads;v26StopAudio();v26Blobs.forEach(function(u){URL.revokeObjectURL(u);});v26Blobs.clear();}
+  async function v26Preload(words,mode){v26Release();var c=v26Config(),strict=mode==='listen'&&v26Strict();if(c.source==='device')return mode!=='listen'||!!vmgChooseVoice(vmgVoiceClean(settings.vmg.voice));var seq=v26Loads, urls=Array.from(new Set(words.map(function(w){var a=v26Entry(w,'word',true,c);return a&&a.url;}).filter(Boolean)));if(strict&&words.some(function(w){return !v26Entry(w,'word',true,c);}))return false;if(!urls.length)return !strict;
+    var index=0,failed=false;async function worker(){while(index<urls.length&&seq===v26Loads){var u=urls[index++],ctl=new AbortController(),tm=setTimeout(function(){ctl.abort();},4500);try{var r=await fetch(u,{signal:ctl.signal});if(!r.ok)throw Error('HTTP');var b=await r.blob();if(!b.size||b.size>3000000||/text\/|json/i.test(b.type))throw Error('audio');if(seq===v26Loads)v26Blobs.set(u,URL.createObjectURL(b));}catch(e){failed=true;}finally{clearTimeout(tm);}}}await Promise.all([worker(),worker(),worker(),worker()]);return seq===v26Loads&&(!strict||!failed);
+  }
+  function v26Play(a,cfg){return new Promise(function(resolve){var el=new Audio(),done=false,timer;function finish(ok){if(done)return;done=true;clearTimeout(timer);el.onended=el.onerror=null;try{el.pause();el.removeAttribute('src');el.load();}catch(e){}if(v26Playing&&v26Playing.el===el)v26Playing=null;resolve(ok);};v26Playing={el:el,finish:finish};el.preload='auto';el.src=v26Blobs.get(a.url)||a.url;el.playbackRate=cfg.rate;el.volume=cfg.volume;el.preservesPitch=true;el.webkitPreservesPitch=true;el.onloadedmetadata=function(){el.playbackRate=cfg.rate;};el.onended=function(){finish(true);};el.onerror=function(){finish(false);};timer=setTimeout(function(){finish(false);},25000);try{var p=el.play();if(p&&p.catch)p.catch(function(){finish(false);});}catch(e){finish(false);}});}
+  async function vmgSpeakAsync(text,override,w,kind,opts){opts=opts||{};kind=kind||'word';var c=opts.config||v26Config(),cfg=vmgVoiceClean(override||settings.vmg.voice);if(opts.slow)cfg.rate=.75;var raw=String(text||'').trim();if(!raw)return false;
+    // Text-only calls (old review/preview) must resolve to a unique record, not guess a homograph.
+    if(!w){var hits=vmgGetEffectiveBank().filter(function(x){return v26Norm(x.en)===v26Norm(raw)||v26Norm(x.ex)===v26Norm(raw);});if(hits.length===1){w=hits[0];kind=v26Norm(w.en)===v26Norm(raw)?'word':'example';}}
+    vmgVoiceStop();var seq=v26Seq,strict=opts.listen&&c.source!=='device'&&c.strict,a=v26Entry(w,kind,!opts.preview,c);
+    if(a){var ok=await v26Play(a,cfg);if(ok){v26LastSource='MP3 '+a.actualVoice+(a.verified?' · đã kiểm duyệt':' · chưa kiểm duyệt');return true;}if(seq!==v26Seq)return false;}
+    if(strict||seq!==v26Seq)return false;
+    v26LastSource='Giọng en-US của thiết bị';return vmgDeviceSpeakAsync(kind==='word'&&w&&w.speakText?w.speakText:raw,cfg);
+  }
+  function vmgSpeak(text,w,kind){vmgSpeakAsync(text,null,w,kind);}
+
+
+
+  /* V28: external question bank, independent of the vocabulary bank. */
+  var VMG28_BANK = [], vmg28Loaded=false, vmg28Fetch=null, vmg28Message='';
+  var VMG28_CACHE='kidchart_fill_gap_cache_v1';
+  function vmg28Parse(raw){
+    var data=raw&&raw.questions!==undefined?raw.questions:raw;
+    var rows=Array.isArray(data)?data.map(function(w,i){return [String(i+1),w];}):data&&typeof data==='object'?Object.entries(data):[];
+    var valid=[],bad=[],keys=new Set(),sentences=new Set();
+    rows.forEach(function(pair){var id=pair[0],w=pair[1];try{
+      if(!w||typeof w!=='object')throw Error('Không phải bản ghi');
+      var str=function(v){return typeof v==='string'?v.trim():'';}, en=str(w.en),vi=str(w.vi),gap=str(w.gap),level=str(w.level).toUpperCase(), k=str(w.k)||id;
+      if(!/^[A-Za-z0-9_-]{1,100}$/.test(k))throw Error('ID chỉ dùng chữ, số, _ hoặc -');
+      if(!k.startsWith('gap28_'))k='gap28_'+k;
+      if(!['A2','B1','B2'].includes(level)||!en||en.length>40||!vi||vi.length>300||!gap||gap.length>300||gap.split('___').length!==2)throw Error('Thiếu cấp độ/từ/nghĩa hoặc câu không có đúng một ___');
+      if(!/^[A-Za-z]+(?:['’-][A-Za-z]+)*(?: [A-Za-z]+(?:['’-][A-Za-z]+)*)*$/.test(en))throw Error('Đáp án phải là từ/cụm tiếng Anh');
+      var opts=Array.isArray(w.options)?w.options.map(str):[];
+      if(opts.length!==3||opts.some(function(o){return !o||o.length>40;})||new Set([en].concat(opts).map(vmg28Fold)).size!==4)throw Error('Cần 3 phương án sai khác nhau và khác đáp án');
+      var sent=vmg28Fold(gap);if(keys.has(k)||sentences.has(sent))throw Error('Trùng ID hoặc câu hỏi');keys.add(k);sentences.add(sent);
+      valid.push({k:k,en:en,vi:vi,level:level,gap:gap,options:opts,ex:gap.replace('___',en),exVi:str(w.exVi),explain:str(w.explain)});
+    }catch(e){bad.push(id+': '+e.message);}});
+    return {rows:valid,bad:bad,total:rows.length};
+  }
+  function vmg28LoadCache(){if(vmg28Loaded)return;vmg28Loaded=true;try{var cached=JSON.parse(localStorage.getItem(VMG28_CACHE)||'null');if(cached)VMG28_BANK=vmg28Parse(cached).rows;}catch(e){}}
+  function vmg28Install(raw,source){var v=vmg28Parse(raw);if(!v.total||v.bad.length)throw Error(!v.total?'Kho câu hỏi trống.':v.bad.length+' dòng lỗi: '+v.bad.slice(0,5).join(' | '));try{localStorage.setItem(VMG28_CACHE,JSON.stringify({questions:v.rows}));}catch(e){throw Error('Không lưu được bộ nhớ thiết bị. Giảm dung lượng kho hoặc kiểm tra dung lượng.');}vmg28Loaded=true;VMG28_BANK=v.rows;vmg28Message='Đã nạp '+v.rows.length+' câu từ '+source+'.';vmg28Status();try{vmgUpdateLobbyUI();vmgRulePreview();}catch(e){}return v.rows.length;}
+  function vmg28Status(){vmg28LoadCache();var e=document.getElementById('vmg28-bank-status');if(e)e.textContent=(vmg28Message?vmg28Message+' · ':'')+['A2','B1','B2'].map(function(l){return l+': '+VMG28_BANK.filter(function(w){return w.level===l;}).length;}).join(' · ');}
+  function vmg28FetchBank(force){vmg28LoadCache();if(vmg28Fetch)return vmg28Fetch;vmg28Fetch=(async function(){var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort();},6000);try{var res=await fetch(FIREBASE_BASE+'/kidchart_fill_gap.json',{signal:ctl.signal,cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);var raw=await res.json();if(raw==null){if(force)throw Error('Node kidchart_fill_gap chưa có dữ liệu');return;}vmg28Install(raw,'Firebase');}catch(e){if(force){vmg28Message='Không tải được: '+e.message+' (giữ kho hiện có)';vmg28Status();}}finally{clearTimeout(tm);}})().finally(function(){vmg28Fetch=null;});return vmg28Fetch;}
+  function vmg28Ready(c){vmg28LoadCache();c=c||vmg28Config();return c.level==='mix'?['A2','B1','B2'].every(function(l){return VMG28_BANK.filter(function(w){return w.level===l;}).length>=4;}):VMG28_BANK.filter(function(w){return w.level===c.level;}).length>=12;}
+  function vmg28InitAdmin(){var file=document.getElementById('vmg28-bank-file'),load=document.getElementById('vmg28-bank-load');if(!file||file.dataset.bound)return;file.dataset.bound='1';file.onchange=async function(){if(authRole!=='admin'&&!isAdmin)return;try{var f=file.files[0];if(!f)return;if(f.size>4000000)throw Error('Tệp quá lớn (tối đa 4 MB)');vmg28Install(JSON.parse(await f.text()),'tệp JSON trên thiết bị');}catch(e){vmg28Message='Lỗi import: '+e.message;vmg28Status();}finally{file.value='';}};load.onclick=function(){if(authRole==='admin'||isAdmin)vmg28FetchBank(true);};vmg28Status();}
+  var vmg28State={idx:0,busy:false,order:[],modes:[],answers:[]};
+  function vmg28Config(r){r=r||settings.vmg.gap28||{};return {level:['A2','B1','B2','mix'].includes(r.level)?r.level:'A2',mode:['choice','type','mix'].includes(r.mode)?r.mode:'choice'};}
+  function vmg28FillAdmin(){var c=vmg28Config();document.getElementById('vmg28-level').value=c.level;document.getElementById('vmg28-mode').value=c.mode;vmg28InitAdmin();vmg28Status();}
+  function vmg28Bank(){vmg28LoadCache();var c=vmg28Config();return VMG28_BANK.filter(function(w){return c.level==='mix'||w.level===c.level;});}
+  function vmg28Shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function vmg28Pick(){if(!vmg28Ready())return null;var c=vmg28Config(),p=vmgGetWordProgress();function pick(a,n){var shuffled=vmg28Shuffle(a),wrong=shuffled.filter(function(w){var t=p[w.k];return t&&t.wrong>0&&t.streak===0;}),rest=shuffled.filter(function(w){return !wrong.includes(w);});return wrong.slice(0,Math.ceil(n/2)).concat(rest,wrong.slice(Math.ceil(n/2))).slice(0,n);}var out=c.level==='mix'?['A2','B1','B2'].flatMap(function(l){return pick(VMG28_BANK.filter(function(w){return w.level===l;}),4);}):pick(vmg28Bank(),12);out=vmg28Shuffle(out);VMG_LAST_GAME_KEYS=out.map(function(w){return w.k;});return out.length===12?out:null;}
+  function vmg28El(id){return document.getElementById('vmg28-'+id);}
+  function vmg28Build(words){
+    document.getElementById('vmg-grid').replaceChildren();document.getElementById('vmg-ls-packslot').replaceChildren();
+    vmgGame.cells=words.map(function(w,i){return {id:'gap-'+i,wordKey:w.k,lang:'en',text:w.en,word:w,isMatched:false};});
+    var c=vmg28Config();vmg28State={idx:0,busy:false,order:vmg28Shuffle(Array.from({length:12},function(_,i){return i;})),modes:c.mode==='mix'?vmg28Shuffle(Array(6).fill('choice').concat(Array(6).fill('type'))):Array(12).fill(c.mode),answers:words.map(function(w){return vmg28Shuffle([w.en].concat(w.options));})};
+    var pack=document.createElement('div');pack.id='vmg-pack-cell';pack.className='vmg-pack-cell';pack.tabIndex=0;pack.setAttribute('role','button');pack.setAttribute('aria-label','Pack bí ẩn: 0/12 mảnh');pack.style.setProperty('--gap-pack','url("'+VMG_PACK_IMG_URL+'")');
+    var grid=document.createElement('div');grid.className='vmg28-pieces';for(var j=0;j<12;j++){var el=document.createElement('div');el.className='vmg28-piece';el.style.setProperty('--piece-x',(j%3)*50+'%');el.style.setProperty('--piece-y',Math.floor(j/3)*100/3+'%');el.textContent='?';grid.appendChild(el);}pack.appendChild(grid);
+    var im=document.createElement('img');im.className='vmg28-full-image';im.src=VMG_PACK_IMG_URL;im.alt='';im.draggable=false;pack.appendChild(im);var badge=document.createElement('div');badge.className='vmg-pack-pct-badge';badge.id='vmg-pack-pct-badge';badge.textContent='0%';pack.appendChild(badge);vmg28El('packslot').appendChild(pack);pack.onclick=function(){vmgHandlePackClick();};pack.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();vmgHandlePackClick();}};
+    vmg28El('piece-count').textContent='0/12 mảnh ghép';vmg28El('player').textContent='';vmg28El('typeform').onsubmit=function(e){e.preventDefault();vmg28Answer(vmg28El('input').value,vmg28El('input'));};vmg28Load(0);
+  }
+  function vmg28Begin(){vmg28Load(0);}
+  function vmg28Sentence(w,done){var node=vmg28El('sentence'),parts=w.gap.split('___');node.replaceChildren(document.createTextNode(parts[0]));var span=document.createElement('span');span.className='vmg28-blank'+(done?' ok':'');span.textContent=done?(parts[0]?w.en:w.en.charAt(0).toUpperCase()+w.en.slice(1)):'?';node.appendChild(span);node.appendChild(document.createTextNode(parts[1]));}
+  function vmg28Load(i){var w=vmgGame.words[i];if(!w)return;vmg28State.idx=i;vmg28State.busy=false;vmg28El('qcount').textContent='Câu '+(i+1)+'/12';vmg28El('qlevel').textContent=w.level;vmg28Sentence(w,false);var mode=vmg28State.modes[i],choice=vmg28El('choices'),form=vmg28El('typeform'),inp=vmg28El('input'),feedback=vmg28El('feedback');choice.hidden=mode!=='choice';form.hidden=mode!=='type';inp.value='';inp.disabled=false;form.querySelector('button').disabled=false;choice.replaceChildren();vmg28El('instruction').textContent=mode==='choice'?'Chọn từ đúng để hoàn thành câu.':'Gõ từ còn thiếu để hoàn thành câu.';feedback.className='vmg28-feedback';feedback.textContent='';if(mode==='choice')vmg28State.answers[i].forEach(function(a){var b=document.createElement('button');b.type='button';b.textContent=w.gap.startsWith('___')?a.charAt(0).toUpperCase()+a.slice(1):a;b.onclick=function(){vmg28Answer(a,b);};choice.appendChild(b);});}
+  function vmg28Fold(s){return String(s||'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');}
+  function vmg28RevealPiece(from){var pack=document.getElementById('vmg-pack-cell'),idx=vmg28State.order[vmgGame.matchedPairs-1],tile=pack.querySelectorAll('.vmg28-piece')[idx];if(!tile)return;tile.classList.add('on');var count=vmgGame.matchedPairs;vmg28El('piece-count').textContent=count+'/12 mảnh ghép';pack.setAttribute('aria-label','Pack bí ẩn: '+count+'/12 mảnh');var p=vmgGame.themed.byWord[vmgGame.words[vmg28State.idx].k];vmg28El('player').textContent=p?'✓ '+p.name+' · '+vmgGame.themed.theme.label:'';if(!from||!vmgGame.themed.cfg.effects||reducedMotion())return;var a=from.getBoundingClientRect(),b=tile.getBoundingClientRect(),el=document.createElement('i');el.className='vmg28-piece-fly';el.style.setProperty('--gap-pack','url("'+VMG_PACK_IMG_URL+'")');el.style.setProperty('--piece-x',(idx%3)*50+'%');el.style.setProperty('--piece-y',Math.floor(idx/3)*100/3+'%');el.style.left=(a.left+a.width/2-15)+'px';el.style.top=(a.top+a.height/2-20)+'px';document.body.appendChild(el);el.getBoundingClientRect();el.style.transform='translate('+(b.left+b.width/2-a.left-a.width/2)+'px,'+(b.top+b.height/2-a.top-a.height/2)+'px) scale(.8)';el.style.opacity='0';setTimeout(function(){el.remove();},420);}
+  function vmg28Answer(raw,from){if(!vmgGame.active||vmgGame.mode!=='gap'||vmg28State.busy)return;if(performance.now()>=vmgGame.deadline){vmgOnTimeOut();return;}var w=vmgGame.words[vmg28State.idx],f=vmg28Fold(raw),msg=vmg28El('feedback');if(!f){msg.textContent='Con hãy nhập một từ nhé!';return;}
+    if(f!==vmg28Fold(w.en)){vmgGame.wordsWithMistake[w.k]=true;vmgApplyPenalty();msg.className='vmg28-feedback bad';msg.textContent='Chưa đúng. Đọc kỹ câu và thử lại nhé!';if(from&&from.tagName==='BUTTON'){from.classList.add('bad');from.disabled=true;}else{vmg28El('input').value='';}if(performance.now()>=vmgGame.deadline)vmgOnTimeOut();return;}
+    vmg28State.busy=true;var completed=performance.now();vmgGame.cells[vmg28State.idx].isMatched=true;vmgGame.matchedPairs++;vmgGame.wrongStreak=0;vmg28Sentence(w,true);vmg28El('choices').querySelectorAll('button').forEach(function(b){b.disabled=true;});if(from&&from.tagName==='BUTTON')from.classList.add('good');var input=vmg28El('input');input.disabled=true;input.blur();vmg28El('typeform').querySelector('button').disabled=true;msg.className='vmg28-feedback good';msg.textContent='✓ '+w.en+' = '+w.vi;vmg28RevealPiece(from);vmgUpdatePackWater();document.getElementById('vmg-pair-count').textContent=vmgGame.matchedPairs+'/12 mảnh';if(vmgGame.themed.cfg.effects)try{seSfx('pass_clean');}catch(e){}
+    if(vmgGame.matchedPairs===12){vmgGame.completedAt=completed;vmgOnWin();return;}var round=vmgGame.words,next=vmg28State.idx+1;vmgGame.deadline+=650;setTimeout(function(){if(vmgGame.active&&vmgGame.mode==='gap'&&vmgGame.words===round)vmg28Load(next);},650);
   }
 
   /* VMG v8: registry for implemented games. Future games must implement build/begin and shared completion hooks before registration. */
   function vmgGameRegistry(){
     return [
       {id:'match', label:'🔗 Nối từ', build:vmgBuildMatchGame, begin:null, countLabel:'cặp', errorLabel:'Nối sai'},
-      {id:'listen',label:'🎧 Nghe & gõ', build:vmgBuildListenGame, begin:vmgListenBegin, countLabel:'từ', errorLabel:'Gõ sai'}
+      {id:'listen',label:'🎧 Nghe & gõ', build:vmgBuildListenGame, begin:vmgListenBegin, countLabel:'từ', errorLabel:'Gõ sai'},
+      {id:'gap',label:'🧩 Điền từ – Ghép Pack',build:vmg28Build,begin:vmg28Begin,countLabel:'mảnh',errorLabel:'Điền sai'}
     ];
   }
   function vmgGameDef(id){return vmgGameRegistry().find(function(g){return g.id===id;});}
@@ -28075,7 +28242,7 @@ function roadmapIcon(def, locked){
   function vmgCleanRule(raw){
     var r=raw&&typeof raw==='object'?raw:{}, defs=vmgGameRegistry(), saved=Array.isArray(r.games)?r.games:[], games=defs.map(function(g,i){
       var old=saved.find(function(x){return x&&x.id===g.id;});
-      var weight=vmgRuleInt(old?old.weight:(i<2?r[g.id]:0),i<2?1:0,9);
+      var weight=vmgRuleInt(old?old.weight:r[g.id],1,9);
       return {id:g.id,enabled:old?old.enabled!==false&&weight>0:weight>0,weight:weight,order:vmgRuleInt(old?old.order:i+1,i+1,999)};
     });
     if(!games.some(function(g){return g.enabled;})){games[0].enabled=true;games[0].weight=1;if(!saved.length&&games[1]){games[1].enabled=true;games[1].weight=1;}}
@@ -28095,9 +28262,10 @@ function roadmapIcon(def, locked){
     return (h>>>0)/4294967296;
   }
   function vmgResolveMode(r,d,plays,profile){
-    var games=r.games.filter(function(g){return g.enabled&&g.weight>0;});
-    if(r.type==='fixed')return r.fixed;
-    if(r.type==='weekly'&&r.week[d.getDay()]!=='cycle')return r.week[d.getDay()];
+    var games=r.games.filter(function(g){return g.enabled&&g.weight>0&&(g.id!=='gap'||vmg28Ready());});
+    if(!games.length)return 'match';
+    if(r.type==='fixed'&&games.some(function(g){return g.id===r.fixed;}))return r.fixed;
+    if(r.type==='weekly'&&games.some(function(g){return g.id===r.week[d.getDay()];}))return r.week[d.getDay()];
     var total=games.reduce(function(a,g){return a+g.weight;},0);
     var pos=r.type==='random'?vmgRuleRandom(String(profile||'')+'|'+ymd(d)+'|'+plays+'|'+JSON.stringify(r))*total:Math.max(0,Math.floor(Number(plays)||0))%total;
     for(var i=0;i<games.length;i++){if(pos<games[i].weight)return games[i].id;pos-=games[i].weight;}
@@ -28142,6 +28310,7 @@ function roadmapIcon(def, locked){
     try{var r=vmgRuleRead(),d=new Date(),plays=Math.max(0,Math.floor(Number(vmgGetDayData(d).plays)||0));error.textContent='';out.innerHTML=Array.from({length:8},function(_,i){return '<span class="vmg-rule-chip">'+(plays+i+1)+'. '+escHtml(vmgModeLabel(vmgResolveMode(r,d,plays+i,typeof syncId==='undefined'?'':syncId)))+'</span>';}).join('');
       var sum=r.games.reduce(function(a,g){return a+(g.enabled?g.weight:0);},0);
       vmgRuleEl('vmg-rule-preview-note').textContent=type==='random'?r.games.filter(function(g){return g.enabled;}).map(function(g){return vmgModeLabel(g.id)+': '+Math.round(100*g.weight/sum)+'%';}).join(' · '):'Dự kiến nếu chơi tiếp trong hôm nay. Bấm Lưu thông số trò chơi để áp dụng.';
+    if(!vmg28Ready())vmgRuleEl('vmg-rule-preview-note').textContent+=' · Điền từ tạm bỏ qua: chưa đủ câu ở cấp đã lưu.';
     }catch(e){error.textContent=e.message;out.textContent='Chưa có cấu hình hợp lệ.';vmgRuleEl('vmg-rule-preview-note').textContent='';}
   }
   function vmgRuleInit(){var panel=vmgRuleEl('vmg-rules-panel');if(!panel)return;panel.addEventListener('input',vmgRulePreview);panel.addEventListener('change',vmgRulePreview);vmgRuleEl('vmg-rule-reset').addEventListener('click',function(){vmgRuleFill({type:'cycle',match:1,listen:1});});vmgRuleFill(settings.vmg.modeRule);}
@@ -28189,8 +28358,9 @@ function roadmapIcon(def, locked){
     // Keep normal compounds, contractions, and short phrases; match the existing 40-character input.
     return raw.length<=40 && /^[A-Za-z\u00C0-\u024F]+(?:['’\-][A-Za-z\u00C0-\u024F]+)*(?:\s+[A-Za-z\u00C0-\u024F]+(?:['’\-][A-Za-z\u00C0-\u024F]+)*)*[.!?]?$/.test(raw);
   }
-  function vmg25ValidWords(bank,mode){return (bank||[]).filter(function(w){return w&&w.en&&w.vi&&String(w.en).trim()&&String(w.vi).trim()&&(mode!=='listen'||vmg25ListenEligible(w));});}
+  function vmg25ValidWords(bank,mode){if(mode==='gap')return vmg28Bank();return (bank||[]).filter(function(w){return w&&w.en&&w.vi&&String(w.en).trim()&&String(w.vi).trim()&&(mode!=='listen'||(vmg25ListenEligible(w)&&(!v26Strict()||!!v26Entry(w,'word',true))));});}
   function vmgPick12Words(mode){
+    if(mode==='gap')return vmg28Pick();
     var bank = vmgGetEffectiveBank();
     if(!bank || bank.length < 12) return null;
 
@@ -28303,7 +28473,7 @@ function roadmapIcon(def, locked){
   function vmg24Pick(ctx,tier,owned,random){random=random||Math.random;var candidates=vmg24PoolTier(ctx.pool,ctx.max,tier), actual=tier;while(!candidates.length&&actual<3)candidates=vmg24PoolTier(ctx.pool,ctx.max,++actual);if(!candidates.length)return null;var themed=candidates.filter(function(p){return vmg24Matches(p,ctx.theme);});var group=themed.length&&random()*100<ctx.cfg.priority?themed:candidates;if(ctx.cfg.unowned){var fresh=group.filter(function(p){return !owned.has(p.dbId);});if(fresh.length)group=fresh;}return {base:group[Math.min(group.length-1,Math.floor(random()*group.length))],tier:actual};}
   function vmg24SetHud(remaining){var x=vmgGame.themed;if(!x)return;var tier=vmgGame.finalTier!=null?vmgGame.finalTier:vmg24Tier(vmgGame.durationMs-Math.min(vmgGame.durationMs,remaining),vmgGame.durationMs,vmgGame.wrongCount), modal=document.getElementById('vmg-game-modal');modal.style.setProperty('--v24-tier',VMG24_COLORS[tier]);document.getElementById('vmg24-tier').textContent=VMG24_TIERS[tier];document.getElementById('vmg24-range').textContent='OVR '+vmg24Range(x.max,tier);document.getElementById('vmg24-wrong').textContent='Sai '+vmgGame.wrongCount;}
   function vmg24Icon(parent,theme){if(!theme.icon||!cdnReady())return;var im=document.createElement('img');im.alt='';im.src=cdnUrl(theme.icon);im.onerror=function(){im.remove();};parent.appendChild(im);}
-  function vmg24Intro(begin){var modal=document.getElementById('vmg-game-modal'), x=vmgGame.themed, chip=document.getElementById('vmg24-theme-chip');chip.replaceChildren();vmg24Icon(chip,x.theme);var name=document.createElement('span');name.textContent=x.theme.label;chip.appendChild(name);chip.title=x.theme.label;modal.classList.add('vmg24-waiting');var el=document.createElement('div');el.className='vmg24-intro';el.innerHTML='<small>CHỦ ĐỀ THỬ THÁCH NGẪU NHIÊN · '+({nation:'QUỐC GIA',club:'CÂU LẠC BỘ',pos:'VỊ TRÍ'}[x.theme.type])+'</small><h2></h2><p>'+ (vmgGame.mode==='listen'?'12 từ nghe &amp; gõ':'12 cặp từ') +' · 12 cầu thủ · 1 Pack bí ẩn</p><p>Hoàn thành nhanh, chính xác để nâng chất lượng Pack!</p><button type="button">Sẵn sàng thi đấu</button><button type="button" class="vmg24-cancel">Về sảnh</button>';el.querySelector('h2').textContent=x.theme.label;vmg24Icon(el,x.theme);var im=el.querySelector('img');if(im)el.insertBefore(im,el.querySelector('h2'));modal.querySelector('.vmg-game-box').appendChild(el);var go=el.querySelector('button');go.onclick=function(){el.remove();modal.classList.remove('vmg24-waiting');begin();};el.querySelector('.vmg24-cancel').onclick=function(){el.remove();modal.classList.remove('vmg24-waiting');closeModal('vmg-game-modal');vmgOpenLobby();};go.focus();}
+  function vmg24Intro(begin){var modal=document.getElementById('vmg-game-modal'), x=vmgGame.themed, chip=document.getElementById('vmg24-theme-chip');chip.replaceChildren();vmg24Icon(chip,x.theme);var name=document.createElement('span');name.textContent=x.theme.label;chip.appendChild(name);chip.title=x.theme.label;modal.classList.add('vmg24-waiting');var el=document.createElement('div');el.className='vmg24-intro';el.innerHTML='<small>CHỦ ĐỀ THỬ THÁCH NGẪU NHIÊN · '+({nation:'QUỐC GIA',club:'CÂU LẠC BỘ',pos:'VỊ TRÍ'}[x.theme.type])+'</small><h2></h2><p>'+ (vmgGame.mode==='gap'?'12 câu điền từ · '+vmg28Config().level:vmgGame.mode==='listen'?'12 từ nghe &amp; gõ':'12 cặp từ') +' · 12 cầu thủ · 1 Pack bí ẩn</p><p>Hoàn thành nhanh, chính xác để nâng chất lượng Pack!</p><button type="button">Sẵn sàng thi đấu</button><button type="button" class="vmg24-cancel">Về sảnh</button>';el.querySelector('h2').textContent=x.theme.label;vmg24Icon(el,x.theme);var im=el.querySelector('img');if(im)el.insertBefore(im,el.querySelector('h2'));modal.querySelector('.vmg-game-box').appendChild(el);var go=el.querySelector('button');go.onclick=async function(){if(go.disabled)return;go.disabled=true;go.textContent=vmgGame.mode==='gap'?'Đang chuẩn bị câu hỏi…':'Đang chuẩn bị âm thanh…';var ok=vmgGame.mode==='gap'?true:await v26Preload(vmgGame.words,vmgGame.mode);if(!el.isConnected)return;if(!ok){go.disabled=false;go.textContent=v26Config().source==='device'?'Chưa có giọng Mỹ – thử lại':'Không tải đủ MP3 – thử lại';return;}el.remove();modal.classList.remove('vmg24-waiting');begin();};el.querySelector('.vmg24-cancel').onclick=function(){v26Release();el.remove();modal.classList.remove('vmg24-waiting');closeModal('vmg-game-modal');vmgOpenLobby();};go.focus();}
   function vmg24Reveal(cell,el){var p=vmgGame.themed&&vmgGame.themed.byWord[cell.wordKey];if(!p||!el)return;var art=document.createElement('div');art.className='vmg24-card-art';art.innerHTML=dbxCardHTML(Object.assign({},p,{ovr:vmg24Ovr(p),background:p.background||p.backgroup}));art.querySelectorAll('img').forEach(function(im){im.loading='eager';});el.appendChild(art);el.title=cell.text+' · '+p.name;el.setAttribute('aria-label',el.title);}
   function vmg24Energy(el){var x=vmgGame.themed;if(!x||!x.cfg.effects||reducedMotion())return;var pack=document.getElementById('vmg-pack-cell');if(!pack)return;var a=el.getBoundingClientRect(),b=pack.getBoundingClientRect(),d=document.createElement('i');d.className='vmg24-energy';d.style.left=(a.left+a.width/2-7)+'px';d.style.top=(a.top+a.height/2-7)+'px';document.body.appendChild(d);d.getBoundingClientRect();d.style.transform='translate('+(b.left+b.width/2-a.left-a.width/2)+'px,'+(b.top+b.height/2-a.top-a.height/2)+'px) scale(.25)';d.style.opacity='0';setTimeout(function(){d.remove();},520);}
   function vmg24FillAdmin(){var c=vmg24Config(settings.vmg.themed);['nation','club','pos','priority'].forEach(function(k){document.getElementById('vmg24-'+k).value=c[k];});['unowned','effects'].forEach(function(k){document.getElementById('vmg24-'+k).checked=c[k];});var max=vmg24Pool().reduce(function(m,p){return Math.max(m,vmg24Ovr(p));},0);document.getElementById('vmg24-admin-ovr').textContent=max?'Max OVR '+max+' · '+VMG24_TIERS.map(function(t,i){return t+' '+vmg24Range(max,i);}).join(' · '):'Max OVR sẽ được tính khi tải kho cầu thủ.';}
@@ -28388,7 +28558,7 @@ function roadmapIcon(def, locked){
           if(p && p.streak >= 3) masteredCount++;
           else if(p && p.seen > 0) learningCount++;
         });
-        statsEl.innerHTML = (next==='listen'?'Từ phù hợp Nghe &amp; Gõ: ':'Kho từ: ')+'<b>' + eligible.length + ' từ</b> · Đã nhớ vững: <b>' + masteredCount + '</b> · Đang học: <b>' + learningCount + '</b>';
+        statsEl.innerHTML = (next==='gap'?'Kho Điền từ '+vmg28Config().level+': ':next==='listen'?'Từ phù hợp Nghe &amp; Gõ: ':'Kho từ: ')+'<b>' + eligible.length + ' từ</b> · Đã nhớ vững: <b>' + masteredCount + '</b> · Đang học: <b>' + learningCount + '</b>';
         if(btnStart) btnStart.disabled = false;
       }
     }
@@ -28405,6 +28575,7 @@ function roadmapIcon(def, locked){
       console.warn('Lỗi vmgUpdateLobbyUI:', e);
     }
     openModalTop('vmg-lobby-modal');
+    vmg28FetchBank(false);
 
     // Tải ngầm kho từ mới nhất nếu có kết nối Firebase
     try {
@@ -28419,12 +28590,13 @@ function roadmapIcon(def, locked){
     var nextMode=vmgNextMode();
     var words = vmgPick12Words(nextMode);
     if(!words || words.length < 12){
-      alert(nextMode==='listen'?'Nghe & Gõ cần 12 từ/cụm từ hợp lệ, khác nhau. Công thức ngữ pháp và chuỗi biến đổi từ được dành cho Nối từ. Vui lòng bổ sung từ vựng.':'Kho từ chưa đủ 12 từ vựng hợp lệ để bắt đầu ván đấu. Vui lòng thêm từ vào kho!');
+      alert(nextMode==='listen'?(v26Strict()?'Cần ít nhất 12 từ có MP3 đã kiểm duyệt cho giọng đang chọn. Import manifest hoặc tạm chọn giọng Mỹ thiết bị trong Admin. ':'')+'Nghe & Gõ cần 12 từ/cụm từ hợp lệ, khác nhau. Công thức ngữ pháp và chuỗi biến đổi từ được dành cho Nối từ. Vui lòng bổ sung từ vựng.':'Kho từ chưa đủ 12 từ vựng hợp lệ để bắt đầu ván đấu. Vui lòng thêm từ vào kho!');
       return;
     }
 
     var vm = vmgGetDayData(new Date()), themed=vmg24Prepare(vm,words);
     if(!themed){alert('Chưa có chủ đề đủ 12 cầu thủ. Vui lòng chờ tải kho cầu thủ hoặc kiểm tra trọng số chủ đề trong Admin.');return;}
+    v26Release();
     closeModal('vmg-lobby-modal');
     vmgGame.themed=themed;vmgGame.finalTier=null;vmgGame.actualTier=null;vmgGame.finalUsed=null;vmgGame.completedAt=null;vmgGame.rewardDate=null;vmgGame.rewardClaimed=false;
     var modal24=document.getElementById('vmg-game-modal');modal24.classList.toggle('vmg24-match',!!themed);modal24.classList.toggle('vmg25-listen',nextMode==='listen');modal24.classList.remove('vmg24-waiting');modal24.querySelectorAll('.vmg24-intro').forEach(function(e){e.remove();});
@@ -28447,7 +28619,7 @@ function roadmapIcon(def, locked){
     vmgGame.mode = nextMode; // Admin rule is authoritative for each new round.
     var gameDef=vmgGameDef(vmgGame.mode);
     var wrapEl=document.getElementById('vmg-grid-wrap');
-    if(wrapEl)wrapEl.classList.toggle('is-listen',vmgGame.mode==='listen');
+    if(wrapEl){wrapEl.classList.toggle('is-listen',vmgGame.mode==='listen');wrapEl.classList.toggle('is-gap',vmgGame.mode==='gap');}document.getElementById('vmg28-packslot').replaceChildren();
     gameDef.build(words);
 
     // Đặt lại hiển thị header
@@ -28655,10 +28827,11 @@ function roadmapIcon(def, locked){
     var inp = document.getElementById('vmg-ls-input');
     if(inp) setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 250);
   }
-  function vmgLsSpeak(){
-    var sp = document.getElementById('vmg-ls-speaker');
+  function vmgLsSpeak(slow){
+    if(!vmgGame.active||!vmgLs.word)return;
+    var word=vmgLs.word, sp = document.getElementById('vmg-ls-speaker');
     if(sp) sp.classList.add('is-speaking');
-    vmgSpeakAsync(vmgLs.display).then(function(){ if(sp) sp.classList.remove('is-speaking'); });
+    vmgSpeakAsync(vmgLs.display,null,word,'word',{listen:true,slow:slow===true}).then(function(ok){ if(sp) sp.classList.remove('is-speaking');if(!ok&&vmgGame.active&&vmgLs.word===word&&!v26Playing){var msg=document.getElementById('vmg-ls-msg');if(msg)msg.textContent='Chưa phát được âm thanh. Chạm nghe lại hoặc kiểm tra âm lượng.';} });
   }
   function vmgLsLoadWord(i){
     var w = vmgGame.words[i]; if(!w) return;
@@ -28770,7 +28943,7 @@ function roadmapIcon(def, locked){
 
     // Ô tiếng Anh luôn được đọc khi chạm: chạm trước, chạm sau, đang khóa do nối sai, hay đã nối xong
     if(cellData.lang === 'en'){
-      vmgSpeak(cellData.text);
+      vmgSpeak(cellData.text,cellData.word);
     }
     if(cellData.isMatched || vmgGame.locked) return;
 
@@ -28823,7 +28996,7 @@ function roadmapIcon(def, locked){
       if(!vmgGame.themed||vmgGame.themed.cfg.effects)try{ seSfx('pass_clean'); }catch(e){}
 
       // Nối đúng: nếu chạm ô tiếng Anh trước thì đọc lại để khắc sâu (chạm sau đã được đọc ở trên)
-      if(secondCell.lang === 'vi' && firstCell.lang === 'en'){ vmgSpeak(firstCell.text); }
+      if(secondCell.lang === 'vi' && firstCell.lang === 'en'){ vmgSpeak(firstCell.text,firstCell.word); }
 
       // Hiệu ứng giọt nước rơi từ 2 ô vào pack trung tâm
       if(vmgGame.themed){vmg24Energy(firstEl);vmg24Energy(secondEl);vmg24Reveal(firstCell,firstEl);vmg24Reveal(secondCell,secondEl);}else{vmgSpawnDroplet(firstEl);vmgSpawnDroplet(secondEl);}
@@ -28910,6 +29083,7 @@ function roadmapIcon(def, locked){
   /* ---- THẮNG CUỘC HOÀN THÀNH 12/12 CẶP ---- */
   async function vmgOnWin(){
     if(!vmgGame.active)return;
+    v26Release();vmgVoiceStop();
     var remaining24=vmgGame.deadline-(vmgGame.completedAt!=null?vmgGame.completedAt:performance.now());
     if(vmgGame.themed&&remaining24<0){vmgOnTimeOut();return;}
     vmgGame.finalUsed=Math.max(0,vmgGame.durationMs-Math.max(0,remaining24));
@@ -29075,7 +29249,7 @@ function roadmapIcon(def, locked){
     var s = timeUsedSec % 60;
     var timeStr = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
 
-    titleEl.textContent = '🎉 HOÀN THÀNH XUẤT SẮC!';
+    titleEl.textContent = '🎉 HOÀN THÀNH XUẤT SẮC!';var rh=resSec.querySelector('.vmg-review-head');if(rh)rh.textContent=vmgGame.mode==='gap'?'📚 12 câu đã điền trong ván đấu':'📚 12 từ vựng trong ván đấu';
     titleEl.className = 'vmg-res-title win';
     statsEl.innerHTML = 'Thời gian hoàn thành: <b>' + timeStr + '</b> · ' + (vmgGameDef(vmgGame.mode)||vmgGameDef('match')).errorLabel + ': <b>' + vmgGame.wrongCount + ' lần</b>';
 
@@ -29096,19 +29270,20 @@ function roadmapIcon(def, locked){
     // Danh sách 12 từ đã hoàn thành
     if(listEl){
       var html = '';
-      vmgGame.words.forEach(function(w){
+      vmgGame.words.forEach(function(w,idx){
         html += '<div class="vmg-review-item">' +
                   '<div class="vmg-review-word-row">' +
-                    '<span class="vmg-review-en">' + escHtml(w.en) +
-                      '<button type="button" class="vmg-speak-btn" onclick="vmgSpeak(\'' + escHtml(w.en).replace(/'/g, "\\'") + '\')">🔊</button>' +
+                    '<span class="vmg-review-en">' + escHtml(w.en) + v26IpaHTML(w) +
+                      '<button type="button" class="vmg-speak-btn" data-v26-review="word" data-v26-index="' + idx + '">🔊</button>' +
                     '</span>' +
                     '<span class="vmg-review-vi">' + escHtml(w.vi) + '</span>' +
                   '</div>' +
                   (w.ex ? ('<div class="vmg-review-ex">“' + escHtml(w.ex) + '”' +
-                            '<button type="button" class="vmg-speak-btn" onclick="vmgSpeak(\'' + escHtml(w.ex).replace(/'/g, "\\'") + '\')">🔊</button></div>') : '') +
+                            '<button type="button" class="vmg-speak-btn" data-v26-review="example" data-v26-index="' + idx + '">🔊</button></div>') : '') +
                 '</div>';
       });
       listEl.innerHTML = html;
+      listEl.querySelectorAll('[data-v26-review]').forEach(function(b){b.onclick=function(){var w=vmgGame.words[Number(b.dataset.v26Index)],kind=b.dataset.v26Review;if(w)vmgSpeak(kind==='example'?w.ex:w.en,w,kind);};});
     }
 
     resSec.style.display = 'flex';
@@ -29117,6 +29292,7 @@ function roadmapIcon(def, locked){
   /* ---- THẤT BẠI: HẾT GIỜ HOẶC THOÁT VÁN GIỮA CHỪNG ---- */
   function vmgOnTimeOut(){
     if(!vmgGame.active)return;
+    v26Release();vmgVoiceStop();
     try{ var _ai2 = document.activeElement; if(_ai2 && _ai2.id === 'vmg-ls-input') _ai2.blur(); }catch(e){}
     clearInterval(vmgGame.timerIv);
     vmgGame.active = false;
@@ -29184,7 +29360,7 @@ function roadmapIcon(def, locked){
     if(countEl) countEl.textContent = 'Đã xác nhận: 0/' + vmgUnmatchedList.length + ' từ';
     if(closeBtn){
       closeBtn.disabled = true;
-      closeBtn.textContent = 'Chờ nghe đọc hết các từ bên dưới...';
+      closeBtn.textContent = vmgGame.mode==='gap'?'Chạm xác nhận từng câu bên dưới...':'Chờ nghe đọc hết các từ bên dưới...';
       closeBtn.style.background = '';
       closeBtn.classList.remove('pulse');
     }
@@ -29195,11 +29371,11 @@ function roadmapIcon(def, locked){
         var exText = w.ex ? ('“' + escHtml(w.ex) + '”') : '(chưa có câu ví dụ)';
         htmlStr += '<div class="vmg-review-item" id="vmg-rev-item-' + idx + '" data-rev-idx="' + idx + '" onclick="vmgToggleReviewItem(' + idx + ')">' +
                     '<div class="vmg-review-word-row">' +
-                      '<span class="vmg-review-en">' + escHtml(w.en) +
+                      '<span class="vmg-review-en">' + escHtml(w.en) + v26IpaHTML(w) +
                         '<button type="button" class="vmg-speak-btn" data-action="toggle" title="Nghe đọc 3 lần">🔊</button>' +
                       '</span>' +
                       '<span class="vmg-review-vi">' + escHtml(w.vi) + '</span>' +
-                      '<span class="vmg-review-badge" id="vmg-rev-badge-' + idx + '">👉 Chạm để nghe đọc 3 lần</span>' +
+                      '<span class="vmg-review-badge" id="vmg-rev-badge-' + idx + '">' + (vmgGame.mode==='gap'?'👉 Chạm xác nhận đã đọc câu':'👉 Chạm để nghe đọc 3 lần') + '</span>' +
                     '</div>' +
                     '<div class="vmg-review-ex">' + exText + 
                       (w.ex ? ('<button type="button" class="vmg-speak-btn" data-action="speak-ex" title="Nghe câu ví dụ">🔊</button>') : '') +
@@ -29216,7 +29392,7 @@ function roadmapIcon(def, locked){
           if(btn && btn.getAttribute('data-action') === 'speak-ex'){
             e.stopPropagation();
             var w = vmgUnmatchedList[rIdx];
-            if(w && w.ex) vmgSpeak(w.ex);
+            if(w && w.ex) vmgSpeak(w.ex,w,'example');
             return;
           }
           vmgToggleReviewItem(rIdx);
@@ -29241,11 +29417,11 @@ function roadmapIcon(def, locked){
 
     try {
       // Đọc tự động lặp lại 3 lần theo yêu cầu của người dùng
-      for(var rep = 1; rep <= 3; rep++){
+      for(var rep = 1; rep <= (vmgGame.mode==='gap'?0:3); rep++){
         if(badgeEl){
           badgeEl.innerHTML = '🔊 Đang đọc lần ' + rep + '/3...';
         }
-        await vmgSpeakAsync(w.en);
+        await vmgSpeakAsync(w.en,null,w,'word');
         if(rep < 3){
           await new Promise(function(r){ setTimeout(r, 400); });
         }
@@ -29256,7 +29432,7 @@ function roadmapIcon(def, locked){
     itemEl.classList.remove('is-reading');
     itemEl.classList.add('is-checked');
     if(badgeEl){
-      badgeEl.innerHTML = '✓ Đã thuộc (3/3)';
+      badgeEl.innerHTML = vmgGame.mode==='gap'?'✓ Đã ôn câu':'✓ Đã thuộc (3/3)';
     }
 
     try{ seSfx('click'); }catch(e){}
@@ -29294,7 +29470,7 @@ function roadmapIcon(def, locked){
 
   /* ---- THOÁT VÁN GIỮA CHỪNG ---- */
   function vmgExitGame(){
-    if(!vmgGame.active){
+    if(!vmgGame.active){v26Release();vmgVoiceStop();
       closeModal('vmg-game-modal');
       if(vmgGame.themed)vmgOpenLobby();
       return;
@@ -30120,8 +30296,8 @@ function roadmapIcon(def, locked){
       var el = document.getElementById(id);
       if(el && typeof map[id] === 'number') el.value = map[id];
     });
-    vmgRuleFill(v.modeRule);vmg24FillAdmin();
-    vmgVoiceFill(v.voice); vmgVoiceStatus('');
+    vmgRuleFill(v.modeRule);vmg24FillAdmin();vmg28FillAdmin();
+    vmgVoiceFill(v.voice);v26Fill(v26Config(v.pronunciation));v26Refresh(); vmgVoiceStatus('');
   }
 
   /* ---- LƯU CẤU HÌNH TRÒ CHƠI ---- */
@@ -30150,7 +30326,7 @@ function roadmapIcon(def, locked){
     var m = mixMastEl ? (parseInt(mixMastEl.value, 10) || 0) : 15;
     settings.vmg.mix = { confused: c, fresh: f, mastered: m };
 
-    settings.vmg.modeRule=rule;settings.vmg.themed=themedCfg;
+    settings.vmg.modeRule=rule;settings.vmg.themed=themedCfg;settings.vmg.gap28=vmg28Config({level:document.getElementById('vmg28-level').value,mode:document.getElementById('vmg28-mode').value});
     if(!safeSet('kidchart_settings',settings)){settings.vmg=oldVmg;error.textContent='Không thể lưu cài đặt trên thiết bị.';return;}
     vmgRuleFill(rule);
     try{vmgRenderEntryCard(currentDay);vmgUpdateLobbyUI();}catch(e){console.warn('VMG rule refresh',e);}
@@ -31249,7 +31425,11 @@ function roadmapIcon(def, locked){
       var myPlayers = loadPlayers();
       marketDefaultPool.forEach(function(item){
         if(item.isCoach) item.unlocked = isCoachUnlocked(item.cid, item.vid);
-        else item.owned = myPlayers.some(function(x){ return x && (x.dbId === item.dbId || x.id === item.dbId); });
+        else {
+          item.raw = shardBase(item.raw || {dbId:item.dbId});
+          item.price = fragBuyPrice(item.raw);
+          item.owned = myPlayers.some(function(x){ return x && (x.dbId === item.dbId || x.id === item.dbId); });
+        }
       });
       return { items: marketDefaultPool, isFiltering: false };
     }
@@ -31658,6 +31838,15 @@ function roadmapIcon(def, locked){
     var prog = roadmapProgress();
     var userFrags = parseInt(prog.frags, 10) || 0;
     var price = marketPendingItem.price;
+    if(marketPendingItem.type === 'player'){
+      var latest = shardBase(marketPendingItem.base);
+      var latestPrice = fragBuyPrice(latest);
+      if(latestPrice !== price){
+        alert('Giá đổi mảnh đã cập nhật. Bạn hãy kiểm tra giá mới trước khi xác nhận.');
+        openCardDetailModal(latest, 'market', 'player');
+        return;
+      }
+    }
 
     if(userFrags < price){
       alert('Bạn không đủ mảnh ghép để đổi thẻ này!');
