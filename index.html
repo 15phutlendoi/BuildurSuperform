@@ -2,7 +2,7 @@
 <html lang="vi"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0F172A">
-<title>Dream Team V39.2 – Quản lý Cú Sút Quyết Định</title>
+<title>Dream Team V39.3 – Khôi phục thẻ đại diện &amp; kỳ sút</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Lexend:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -12036,13 +12036,13 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
       </div>
     </section>
     <section class="ap-pane" id="appane-shootreset" role="tabpanel" aria-labelledby="aptab-shootreset" hidden>
-      <div><h3 class="ap-pane-title">⚽ Quản lý Cú Sút Quyết Định</h3><p class="ap-pane-desc">V39.2 · Cho sút lại theo hồ sơ và kỳ tính điểm. Chỉ thay đổi kết quả sút; không thay đổi điểm học, kỹ năng, mức bơm bóng hoặc kho thẻ.</p></div>
+      <div><h3 class="ap-pane-title">⚽ Quản lý Cú Sút Quyết Định</h3><p class="ap-pane-desc">V39.3 · Cho sút lại theo hồ sơ và kỳ tính điểm; kiểm tra cả kỳ chỉ còn trên máy. Chỉ thay đổi kết quả sút; không thay đổi điểm học, kỹ năng, mức bơm bóng hoặc kho thẻ.</p></div>
       <div class="ap-switcher" data-apswitch></div>
       <style>
       #appane-shootreset .v392-panel{background:#172334;border:1px solid #43556e;border-radius:14px;padding:14px;display:grid;gap:12px;color:#e2e8f0}#appane-shootreset label{display:grid;gap:5px;font-size:13px;font-weight:700}#appane-shootreset select{min-height:44px;width:100%;border:1px solid #64748b;border-radius:8px;background:#0f172a;color:#f8fafc;padding:8px;font-size:16px}#appane-shootreset button{min-height:44px}#appane-shootreset button:disabled{opacity:.45;cursor:not-allowed}#appane-shootreset .v392-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#appane-shootreset .v392-kpis div{padding:9px;background:#0f172a;border-radius:9px;display:grid;gap:4px}#appane-shootreset .v392-kpis b{font-size:18px;color:#fcd34d}#appane-shootreset .v392-kpis small{color:#cbd5e1}#appane-shootreset .v392-slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:10px}#appane-shootreset .v392-slot{min-width:0;padding:8px 3px;text-align:center;border:1px solid #52647a;border-radius:8px;background:#253448;display:grid;gap:4px;font-size:12px}#appane-shootreset .v392-slot small{overflow-wrap:anywhere}#appane-shootreset .v392-slot.goal{background:#174734;border-color:#55a779}#appane-shootreset .v392-slot.miss{background:#5a2d35;border-color:#b86a73}#appane-shootreset .v392-warn{color:#fca5a5;font-weight:700}#appane-shootreset .v392-log{padding:8px 0;border-bottom:1px solid #39495d;font-size:13px}#v392-reset{background:#7f2634;border:1px solid #fb7185;color:white;border-radius:10px;font-size:15px;font-weight:800;padding:10px}#v392-status{overflow-wrap:anywhere;font-size:13px;margin:0}#appane-shootreset p{line-height:1.5}
       </style>
-      <div class="v392-panel"><label>Kỳ tính điểm trên Firebase<select id="v392-period" disabled></select></label><button class="btn-secondary" type="button" id="v392-refresh">Tải lại danh sách &amp; kết quả</button><div id="v392-summary" aria-live="polite">Chưa tải dữ liệu kỳ.</div><label>Phạm vi Reset<select id="v392-mode"><option value="last">Cho sút lại lượt cuối cùng</option><option value="all">Reset toàn bộ lượt sút (tối đa 5)</option></select></label><p class="hint-text">Đóng game trên các thiết bị khác trước khi Reset. Không cho Reset nếu đã quay thưởng hoặc có thẻ chỉ định. Sao lưu và kết quả mới được lưu cùng một lần ghi có điều kiện trên Firebase.</p><button type="button" id="v392-reset" disabled>Reset kết quả sút</button><p id="v392-status" role="status" aria-live="polite"></p></div>
-      <div class="v392-panel"><b>Lịch sử Reset · 10 lần gần nhất</b><div id="v392-history">Chưa tải.</div><button type="button" class="btn-secondary" id="v392-download" disabled>Xuất toàn bộ sao lưu JSON của kỳ</button></div>
+      <div class="v392-panel"><label>Kỳ tính điểm (Firebase / trên máy)<select id="v392-period" disabled></select></label><label>Không thấy kỳ? Nhập đúng ngày bắt đầu kỳ<input type="date" id="v393-date" style="min-height:44px;background:#0f172a;color:white;border:1px solid #64748b;border-radius:8px;padding:8px"></label><button type="button" class="btn-secondary" id="v393-find">Kiểm tra kỳ theo ngày bắt đầu</button><button class="btn-secondary" type="button" id="v392-refresh">Tải lại danh sách &amp; kết quả</button><div id="v392-summary" aria-live="polite">Chưa tải dữ liệu kỳ.</div><label>Phạm vi Reset<select id="v392-mode"><option value="last">Cho sút lại lượt cuối cùng</option><option value="all">Reset toàn bộ lượt sút (tối đa 5)</option></select></label><p class="hint-text">Đóng game trên các thiết bị khác trước khi Reset. Không cho Reset nếu có bằng chứng đã nhận thưởng. Kỳ bị xóa hoặc lệch dữ liệu chỉ được khôi phục toàn bộ để sút lại (khóa thưởng kỳ đó). Sao lưu và kết quả mới ghi cùng một lần có điều kiện trên Firebase.</p><button type="button" id="v392-reset" disabled>Reset kết quả sút</button><p id="v392-status" role="status" aria-live="polite"></p></div>
+      <div class="v392-panel"><b>Lịch sử Reset · 10 lần gần nhất</b><div id="v392-history">Chưa tải.</div><button type="button" class="btn-secondary" id="v392-download" disabled>Xuất JSON đối chiếu và sao lưu của kỳ</button></div>
     </section>
     <section class="ap-pane" id="appane-rewards" role="tabpanel" aria-labelledby="aptab-rewards" hidden>
       <div><h3 class="ap-pane-title">🎁 Phần thưởng</h3><p class="ap-pane-desc">Kho quà xuất hiện trên vòng quay khi con vượt mốc tháng.</p></div>
@@ -13433,8 +13433,8 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
   /* V39.2 — Reset Cú Sút Quyết Định: ETag CAS, lịch sử cùng node, chống ghi lại kết quả cũ. */
   var v392Queues = Object.create(null), v392Pending = Object.create(null);
   var v392ResetBusy = false, v392ShotRequest = false, v392Preview = null, v392LoadToken = 0;
-  var V392_SHOT_FIELDS = ['shots','shot','shootWon','shootLost','goalCelebrated'];
-  var V392_PROTECTED = ['shootResetRevision','shootResetHistory'];
+  var V392_SHOT_FIELDS = ['shots','shot','shootWon','shootLost','goalCelebrated','final'];
+  var V392_PROTECTED = ['shootResetRevision','shootResetHistory','shootRecoveryRewardLock'];
   function v392Clone(x){ return JSON.parse(JSON.stringify(x == null ? null : x)); }
   function v392Canonical(x){
     if(x == null) return null;
@@ -13465,6 +13465,46 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     return {shots:a,goals:g,status:m.prize||m.shootWon||(m.shot&&m.shots==null&&m.shot.goal)||(a.length===5&&g>=3)?'won':m.shootLost||(m.shot&&m.shots==null&&!m.shot.goal)||a.length===5?'lost':'open'};
   }
   function v392SameShots(a,b){return v392Rev(a)===v392Rev(b)&&v392Eq(v392Shots(a),v392Shots(b))&&v392Status(a).status===v392Status(b).status&&v392Eq(a.prize,b.prize)&&v392Eq(a.designatedPicks,b.designatedPicks);}
+  function v393PeriodKey(k){return /^\d{4}-(0[1-9]|1[0-2])(?:-s(0[1-9]|[12]\d|3[01]))?$/.test(k);}
+  function v393Result(m){return !!(m&&(m.shot||m.shootWon||m.shootLost||m.goalCelebrated||m.final||m.prize||Object.keys(m.shots||{}).length||Object.keys(m.designatedPicks||{}).length));}
+  function v393ArchiveKey(code,period){return 'dbcd_v393_recovery:'+encodeURIComponent(code)+':'+period;}
+  function v393Archive(code,period,m){
+    if(!v393PeriodKey(period)||!m||!v393Result(m))return;
+    try{var key=v393ArchiveKey(code,period),old=safeGet(key);if(old&&old.data&&v392Rev(old.data)>v392Rev(m))return;
+      // Không thay mất bằng chứng đã nhận thưởng bằng bản có ít thông tin hơn.
+      if(old&&old.data&&v392Claimed(old.data)&&!v392Claimed(m))return;
+      localStorage.setItem(key,JSON.stringify({profile:code,period:period,at:Date.now(),data:m}));
+    }catch(e){console.warn('V39.3 recovery archive',e);}
+  }
+  function v393ArchiveRead(code,period){var a=safeGet(v393ArchiveKey(code,period));return a&&a.profile===code&&a.period===period&&a.data?a.data:null;}
+  function v393LiveLocal(period){var m=(typeof monthCache!=='undefined'&&monthCache&&monthCache[period])||safeGet('kidchart_month_'+period);return m&&v392Canonical(m)?v392Clone(m):null;}
+  function v393LocalRecord(code,period,remote){
+    var live=v393LiveLocal(period), old=v393ArchiveRead(code,period);
+    if(old&&v392Claimed(old))return {data:old,source:'bản sao có lịch sử nhận thưởng',live:live};
+    if(old&&remote&&v392Rev(remote)>v392Rev(old))old=null;
+    if(old&&(!live||(!v393Result(live)&&v393Result(old))))return {data:old,source:'bản sao trên máy',live:live};
+    return {data:live,source:'dữ liệu trên máy',live:live};
+  }
+  function v393RecoveryInfo(remote,local){
+    var r=remote||{},l=local||{};
+    if(v392Claimed(r)||v392Claimed(l))return {locked:true,recovery:false,reason:'Đã có bằng chứng nhận thưởng (Firebase hoặc trên máy). Không Reset.'};
+    if(!remote&&!local)return {locked:true,recovery:false,reason:'Không có node Firebase và không có bản sao kỳ trên máy. Cần khôi phục từ JSON sao lưu; không tự tạo kỳ rỗng.'};
+    if(!remote)return {locked:!v393Result(local),recovery:true,reason:'Node Firebase đã mất; chỉ có thể khôi phục từ bản sao của đúng hồ sơ. Không cấp thưởng lại cho kỳ khôi phục.'};
+    if(local&&v392Rev(remote)<v392Rev(local))return {locked:true,recovery:false,reason:'Phiên bản Firebase thấp hơn dữ liệu trên máy; cần đối chiếu bản sao trước khi sửa.'};
+    if(local&&v392Rev(remote)===v392Rev(local)&&(!v392SameShots(r,l)||(!v392Shots(r).length&&!v393Result(r)&&v393Result(l))))return {locked:false,recovery:true,reason:'Kết quả Firebase và máy không khớp. Reset toàn bộ, sao lưu cả hai và khóa nhận thưởng kỳ này.'};
+    if(!v392Shots(r).length&&v393Result(r))return {locked:false,recovery:true,reason:'Kỳ có cờ kết quả/GIF cũ nhưng không còn lượt sút. Reset toàn bộ và khóa thưởng để tránh nhận trùng.'};
+    return {locked:!v392Shots(r).length,recovery:false,reason:v392Shots(r).length?'Có dữ liệu sút trên Firebase.':'Kỳ chưa có kết quả sút cần Reset.'};
+  }
+  function v393RecoveryPlan(remote,local,code,period,at,id){
+    var info=v393RecoveryInfo(remote,local);if(info.locked||!info.recovery)throw Error(info.reason);
+    var n=v392Clone(remote||local), before=v392Clone(remote), lc=v392Clone(local);
+    n.shootResetRevision=Math.max(v392Rev(remote),v392Rev(local))+1;
+    if(n.shootResetHistory!=null&&(typeof n.shootResetHistory!=='object'||Array.isArray(n.shootResetHistory)))throw Error('Lịch sử sao lưu không hợp lệ.');
+    n.shootResetHistory=n.shootResetHistory||{};if(n.shootResetHistory[id])throw Error('Trùng mã sao lưu.');
+    n.shootResetHistory[id]={at:at,profile:code,period:period,mode:'all',recovery:true,remoteMissing:!remote,remoteBefore:before,localBefore:lc,removed:Math.max(v392Shots(remote||{}).length,v392Shots(local||{}).length),remaining:0,revisionBefore:v392Rev(remote),revisionAfter:n.shootResetRevision};
+    V392_SHOT_FIELDS.forEach(function(k){delete n[k];});n.shots=[];n.goalCelebrated=false;n.shootRecoveryRewardLock=true;
+    return n;
+  }
   function v392Path(code,key){return FIREBASE_BASE+'/kidchart/'+encodeURIComponent(code)+'/'+encodeURIComponent(key)+'.json';}
   async function v392Read(code,key){
     var r=await fetch(v392Path(code,key),{headers:{'X-Firebase-ETag':'true'},cache:'no-store'});
@@ -13489,6 +13529,10 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     return v392Queue(code,key,async function(){
       if(!Object.prototype.hasOwnProperty.call(v392Pending,id))v392Pending[id]=base;
       var old=v392Pending[id]||{}, read=await v392Read(code,key), remote=read.data||{};
+      if(read.data===null&&(v393Result(old)||v393Result(next)||v392Rev(old)>0||v392Rev(next)>0)){
+        v393Archive(code,key.slice(15),v393Result(next)?next:old);
+        throw Error('Kỳ có kết quả trên máy nhưng không còn trên Firebase. Dùng Admin → Reset Cú Sút để đối chiếu/khôi phục.');
+      }
       if(v392Rev(remote)!==v392Rev(next))throw Error('Kỳ đã được Reset trên thiết bị khác. Tải lại trang trước khi tiếp tục.');
       var merged=read.data===null?v392Clone(next):v392Clone(remote), keys=Array.from(new Set(Object.keys(old).concat(Object.keys(next))));
       keys.forEach(function(k){
@@ -13521,6 +13565,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     return v392Queue(code,node,async function(){
       v392EnsureClean(code,node);
       var r=await v392Read(code,node), remote=r.data||{};
+      if(!r.data)throw Error('Kỳ chưa tồn tại trên Firebase. Cần đồng bộ dữ liệu học hoặc khôi phục kỳ trước khi sút.');
       if(!v392SameShots(local,remote)||v392Status(remote).status!=='open'||v392Claimed(remote))throw Error('Kết quả sút đã thay đổi. Hãy tải lại trang.');
       var m=v392Clone(remote);m.shots=v392Shots(remote).concat([shot]);delete m.shot;
       await v392CAS(code,node,r.tag,m);
@@ -13534,7 +13579,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     return v392Queue(code,node,async function(){
       v392EnsureClean(code,node);
       var r=await v392Read(code,node), remote=r.data||{};
-      if(!v392SameShots(local,remote)||v392Status(remote).status!=='won'||v392Claimed(remote))throw Error('Kỳ chưa thắng hoặc đã nhận thưởng. Hãy tải lại trang để kiểm tra.');
+      if(remote.shootRecoveryRewardLock||!v392SameShots(local,remote)||v392Status(remote).status!=='won'||v392Claimed(remote))throw Error('Kỳ chưa thắng hoặc đã nhận thưởng. Hãy tải lại trang để kiểm tra.');
       var m=v392Clone(remote);m.prize=prize;m.goalCelebrated=true;
       await v392CAS(code,node,r.tag,m);
       if(syncId!==code)throw Error('Hồ sơ đã thay đổi; hãy tải lại.');
@@ -13554,7 +13599,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     if(n.shootResetHistory[backupId])throw Error('Mã sao lưu đã tồn tại.');
     n.shootResetHistory[backupId]={at:at,profile:code,period:period,mode:mode,actorRole:'admin',before:fields,revisionBefore:v392Rev(m),revisionAfter:n.shootResetRevision,removed:mode==='last'?1:a.length,remaining:mode==='last'?a.length-1:0};
     n.shots=mode==='last'?a.slice(0,-1):[];
-    delete n.shot;delete n.shootWon;delete n.shootLost;n.goalCelebrated=false;
+    delete n.shot;delete n.shootWon;delete n.shootLost;delete n.final;n.goalCelebrated=false;
     return n;
   }
 
@@ -13577,13 +13622,14 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
   }
   function cloudFetchAll(){
     return fetch(FIREBASE_BASE + '/kidchart/' + encodeURIComponent(syncId) + '.json')
-      .then(function(res){ return res.ok ? res.json() : null; })
+      .then(function(res){ if(!res.ok)throw Error('HTTP '+res.status);syncOnline=true;return res.json(); })
       .catch(function(e){ console.warn('cloud fetch failed', e); syncOnline = false; return null; });
   }
   function bootstrapCloudSync(){
     setSyncStatus('Đang đồng bộ dữ liệu...');
     return cloudFetchAll().then(function(cloudData){
       if(cloudData && typeof cloudData === 'object'){
+        allLocalMonthKeys().forEach(function(key){var l=safeGet(key),r=cloudData[key];try{if(v393Result(l)&&(!r||(v392Rev(r)===v392Rev(l)&&(!v392SameShots(l,r)||(!v393Result(r)&&v393Result(l))))))v393Archive(syncId,key.slice(15),l);}catch(e){v393Archive(syncId,key.slice(15),l);}});
         Object.keys(cloudData).forEach(function(key){
           try{ localStorage.setItem(key, JSON.stringify(cloudData[key])); }
           catch(e){ console.warn('local write failed', e); }
@@ -13593,7 +13639,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
         var seed = {};
         allLocalKidchartKeys().forEach(function(key){
           var v = safeGet(key);
-          if(v !== null) seed[key] = v;
+          if(v !== null){if(key.indexOf('kidchart_month_')===0&&(v393Result(v)||v392Rev(v)>0)){v393Archive(syncId,key.slice(15),v);return;}seed[key] = v;}
         });
         if(Object.keys(seed).length){
           fetch(FIREBASE_BASE + '/kidchart/' + encodeURIComponent(syncId) + '.json', {
@@ -13668,7 +13714,8 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
         var k = localStorage.key(i);
         if(k && k.indexOf('kidchart_')===0 && k!=='kidchart_syncid' && k!=='kidchart_player_db') keys.push(k);
       }
-      keys.forEach(function(k){ localStorage.removeItem(k); });
+      var owner=localStorage.getItem('kidchart_syncid');
+      keys.forEach(function(k){if(owner&&k.indexOf('kidchart_month_')===0)v393Archive(owner,k.slice(15),safeGet(k));localStorage.removeItem(k);});
     }catch(e){ console.warn('wipe failed', e); }
   }
   function switchToUser(code, name, landing){
@@ -13847,6 +13894,16 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     }catch(e){}
   }
 
+  function v393LoginCards(raw){
+    if(typeof raw==='string'){try{raw=JSON.parse(raw);}catch(e){return [];}}
+    if(!raw||typeof raw!=='object')return [];
+    return Object.keys(raw).map(function(k){
+      var r=raw[k];if(!r||typeof r!=='object'||!r.name)return null;
+      var id=r.dbId!=null?String(r.dbId).trim():(/^p\d+$/.test(k)?k:'');if(!id)return null;
+      var o=[r.baseOvr,r.realOvr,r.ovr].find(function(v){return v!=null&&v!==''&&Number.isFinite(Number(v))&&Number(v)>0;});
+      return {dbId:id,name:String(r.name),pos:String(r.pos||r.position||''),realOvr:Number(o)||0,background:r.background||r.backgroup||'',image:r.image||'',battle:r.battle||{},rarity:r.rarity||''};
+    }).filter(Boolean);
+  }
   function showAuthScreen(canCancel){
     return new Promise(function(resolve){
       var CLU = 'https://res.cloudinary.com/tgvj8prc/image/upload/f_auto,q_auto/';
@@ -13866,14 +13923,14 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
         i.classList.remove('bad'); void i.offsetWidth; i.classList.add('bad');
         try{ i.focus(); if(i.select) i.select(); }catch(e){}
       };
-      var dbById = {}, dbP = null, paintT = 0, pickedCode = '', pickT = 0;
+      var dbById = Object.create(null), dbP = null, paintT = 0, pickedCode = '', pickT = 0;
 
       /* Hình nền đổi theo thời gian: dùng đúng bộ hình nền của màn hình chính (#bg-stage, appBgChange nằm ở script điều hướng) */
       var bgTimer = setInterval(function(){ if(document.hidden) return; try{ if(window.appBgChange) window.appBgChange(false, 0); }catch(e){} }, 14000);
       function cleanup(){ clearInterval(bgTimer); clearTimeout(paintT); clearTimeout(pickT); document.documentElement.classList.remove('au-on'); el.remove(); }
 
       function inkOn(hex){ var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; return (r * 299 + g * 587 + b * 114) / 1000 > 150 ? '#0F172A' : '#FFFFFF'; }
-      function cdn(f){ return f ? CLU + encodeURIComponent(f) : ''; }
+      function cdn(f){ f=String(f||'').trim(); if(/^https:\/\//i.test(f))return uEsc(f); if(!f||/^[a-z]+:/i.test(f))return ''; return uEsc(CLU+f.split('/').map(encodeURIComponent).join('/')); }
       function info(code){
         var u = userDirectory[code] || {}, p = u.pub || {}, un = String(u.name || '').trim();
         var tn = (typeof p.n === 'string') ? p.n.trim().slice(0, 24) : '';
@@ -13881,16 +13938,16 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
                  user: (tn && un && un !== tn) ? un : '',   // tên người dùng hiện thêm ngay dưới tên đội (không lặp lại khi trùng)
                  color: /^#[0-9a-fA-F]{6}$/.test(p.c || '') ? p.c : '#10B981',
                  icon: (typeof p.i === 'string' && p.i) ? p.i.slice(0, 8) : '⚽',
-                 card: (typeof p.k === 'string') ? p.k : '', bonus: (typeof p.b === 'number') ? p.b : 0 };
+                 card: (typeof p.k === 'string'||typeof p.k === 'number') ? String(p.k).trim() : '', bonus: Number.isFinite(Number(p.b)) ? Number(p.b) : 0 };
       }
-      function loadDb(){   // CSDL cầu thủ dùng chung (chỉ cần để vẽ thẻ đại diện)
+      function loadDb(){   // V39.3: chỉ chuẩn hóa các trường hình ảnh trước đăng nhập, không gọi Club Master.
         if(dbP) return dbP;
-        dbP = fetch(FIREBASE_BASE + '/kidchart_player_db.json').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }).then(function(raw){
-          var list = []; try{ list = normalizePlayerDb(raw); }catch(e){}
-          if(!list.length){ try{ list = normalizePlayerDb(JSON.parse(localStorage.getItem('kidchart_player_db') || 'null')); }catch(e){} }
-          list.forEach(function(p){ if(p && p.dbId) dbById[p.dbId] = p; });
+        dbP = fetch(FIREBASE_BASE + '/kidchart_player_db.json',{cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }).then(function(raw){
+          var list= v393LoginCards(raw);
+          if(!list.length)list=v393LoginCards(safeGet('kidchart_player_db'));
+          list.forEach(function(p){dbById[p.dbId]=p;});
           return list.length;
-        });
+        }).finally(function(){dbP=null;});
         return dbP;
       }
       function cardHTML(dbId, bonus){
@@ -13971,7 +14028,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
       paintGrid();
       fetchUserDirectory().then(function(){
         paintGrid(); hydratePubs();
-        if(Object.keys(userDirectory).some(function(c){ return info(c).card; })) loadDb().then(function(){ paintGrid(); });
+        if(Object.keys(userDirectory).some(function(c){ return info(c).card; })) loadDb().then(function(){ paintGrid(); var art=el.querySelector(".lg-pv-art"); if(art&&pickedCode)art.innerHTML=artHTML(pickedCode); });
       });
 
       /* ----- hộp thoại (đăng nhập · đổi mật khẩu · quản trị) ----- */
@@ -14539,7 +14596,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     if(typeof data.goalCelebrated !== 'boolean') data.goalCelebrated = false;
     if(!data.prize) data.prize = null;
     if(!Array.isArray(data.shots)){   // dữ liệu cũ: mỗi kỳ chỉ 1 cú sút → đổi sang danh sách lượt sút (vào/có quà = đã thắng, trượt = đã thua)
-      data.shots = data.shot ? [data.shot] : [];
+      try{data.shots=v392Shots(data);}catch(e){console.warn('Lịch sử sút cần đối chiếu',e);data.shots=data.shot?[data.shot]:[];}
       if(data.shot){ if(data.shot.goal || data.prize) data.shootWon = true; else data.shootLost = true; }
     }
     monthCache[ymKey] = data;
@@ -25845,7 +25902,7 @@ function roadmapIcon(def, locked){
     var prog = st.shots.length && isOpen ? ' Đã ghi ' + st.goals + ' bàn, còn ' + st.left + ' lượt.' : '';
     var hintTxt;
     if(isWon){
-      hintTxt = month.prize ? 'Chiến thắng rồi! Ấn vào hình để xem lại phần thưởng nhé! 🏆' : 'Chiến thắng rồi! Ấn vào hình để quay thưởng nhé! 🏆';
+      hintTxt = month.shootRecoveryRewardLock ? 'Chiến thắng! Kỳ khôi phục chỉ để sút lại, không cấp thưởng.' : month.prize ? 'Chiến thắng rồi! Ấn vào hình để xem lại phần thưởng nhé! 🏆' : 'Chiến thắng rồi! Ấn vào hình để quay thưởng nhé! 🏆';
     } else if(isLost){
       hintTxt = 'Hết ' + SHOOT_SHOTS + ' lượt sút kỳ này (ghi ' + st.goals + ' bàn, cần từ ' + SHOOT_WIN_GOALS + ' bàn). Kỳ sau bơm căng hơn nhé!';
     } else if(!examOk){
@@ -25898,7 +25955,7 @@ function roadmapIcon(def, locked){
       } else if(isWon){
         rState = 'ready'; rIcon = '🏆';
         rTitle = 'Chiến thắng! Ghi ' + st.goals + ' bàn';
-        rSub = 'Ấn vào hình để quay thưởng 🎡';
+        rSub = month.shootRecoveryRewardLock?'Kỳ khôi phục · không cấp thưởng lại':'Ấn vào hình để quay thưởng 🎡';
       } else if(isLost){
         rState = 'missed'; rIcon = '😢';
         rTitle = 'Hết ' + SHOOT_SHOTS + ' lượt sút';
@@ -26729,7 +26786,7 @@ function roadmapIcon(def, locked){
     if(desBusy||v392ResetBusy) return;
     var monthKey = desCurrentMonthKey || currentPeriod.key;
     var month = loadMonth(monthKey);
-    if(!month.prize){triggerToast('low','Cần quay thưởng trước khi chọn thẻ.');return;}
+    if(month.shootRecoveryRewardLock||!month.prize){triggerToast('low','Kỳ chưa đủ điều kiện chọn thẻ thưởng.');return;}
     var left = desLeftOf(month);
     if(left <= 0){
       if(typeof triggerToast === 'function') triggerToast('low', 'Con đã dùng hết 5 lượt chọn thẻ của kỳ này rồi!');
@@ -26789,7 +26846,7 @@ function roadmapIcon(def, locked){
     if(v392ResetBusy)return;
     desCurrentMonthKey = monthKey || prizeMonth || currentPeriod.key;
     var month = loadMonth(desCurrentMonthKey);
-    if(!month.prize){triggerToast('low','Cần quay thưởng trước khi chọn thẻ.');return;}
+    if(month.shootRecoveryRewardLock||!month.prize){triggerToast('low','Kỳ chưa đủ điều kiện chọn thẻ thưởng.');return;}
     month.designatedPicks = month.designatedPicks || [];
     saveMonth(desCurrentMonthKey);
 
@@ -26856,6 +26913,7 @@ function roadmapIcon(def, locked){
     if(v392ResetBusy) return;
     var month = loadMonth(monthKey);
     if(shootState(month,0).status!=='won') return;
+    if(month.shootRecoveryRewardLock){triggerToast('okay','Chiến thắng! Kỳ được khôi phục chỉ để sút lại, không cấp thưởng trùng.');return;}
     prizeMonth = monthKey;
     var period = periodFromKey(monthKey);
     var t = periodTotals(period);
@@ -26897,7 +26955,7 @@ function roadmapIcon(def, locked){
     if(spinning||v392ResetBusy||v392ShotRequest) return;
     var monthKey = prizeMonth || currentPeriod.key;
     var month = loadMonth(monthKey);
-    if(month.prize||shootState(month,0).status!=='won') return;
+    if(month.shootRecoveryRewardLock||month.prize||shootState(month,0).status!=='won') return;
     var rewards = settings.rewards;
     if(!rewards.length)return;
     var n = rewards.length;
@@ -27104,78 +27162,99 @@ function roadmapIcon(def, locked){
     if(!box)return;btn.disabled=true;dl.disabled=true;box.textContent='Chưa tải dữ liệu kỳ.';hist.textContent='';
     if(!p||p.code!==syncId||p.period!==v392El('period').value)return;
     try{
-      var m=p.read.data, st=v392Status(m), locked=v392Claimed(m), picks=v392Array(m.designatedPicks,'Thẻ chỉ định');
-      box.innerHTML='<div class="v392-kpis"><div><small>Lượt sút</small><b>'+st.shots.length+'/5</b></div><div><small>Bàn thắng</small><b>'+st.goals+'/5</b></div><div><small>Kết quả</small><b>'+({open:'Đang mở',won:'Thắng',lost:'Thua'}[st.status])+'</b></div></div><div class="v392-slots">'+Array.from({length:5},function(_,i){var s=st.shots[i];return '<div class="v392-slot '+(s?(s.goal?'goal':'miss'):'')+'"><b>'+(i+1)+'</b><span>'+(s?(s.goal?'Vào':'Trượt'):'Chưa sút')+'</span><small>'+uEsc(s&&s.shooterName||'')+'</small></div>';}).join('')+'</div><p>Vòng quay: <b>'+uEsc(m.prize?(m.prize.name||'Đã nhận'):'Chưa nhận')+'</b> · Thẻ chỉ định: <b>'+picks.length+'/5</b></p>'+(locked?'<p class="v392-warn">Đã phát sinh phần thưởng. Reset bị khóa để không nhận thưởng trùng.</p>':'');
+      var m=p.read.data||p.local.data||{}, st=v392Status(m), info=p.info, locked=info.locked, picks=v392Array(m.designatedPicks,'Thẻ chỉ định');
+      box.innerHTML='<div class="v392-kpis"><div><small>Lượt sút</small><b>'+st.shots.length+'/5</b></div><div><small>Bàn thắng</small><b>'+st.goals+'/5</b></div><div><small>Kết quả</small><b>'+({open:'Đang mở',won:'Thắng',lost:'Thua'}[st.status])+'</b></div></div><div class="v392-slots">'+Array.from({length:5},function(_,i){var s=st.shots[i];return '<div class="v392-slot '+(s?(s.goal?'goal':'miss'):'')+'"><b>'+(i+1)+'</b><span>'+(s?(s.goal?'Vào':'Trượt'):'Chưa sút')+'</span><small>'+uEsc(s&&s.shooterName||'')+'</small></div>';}).join('')+'</div><p>Vòng quay: <b>'+uEsc(m.prize?(m.prize.name||'Đã nhận'):'Chưa nhận')+'</b> · Thẻ chỉ định: <b>'+picks.length+'/5</b></p>'+'<p class="v392-warn">'+uEsc(info.reason)+'</p><p>Firebase: '+(p.read.data?'Có node':'Không có node')+' · '+uEsc(p.local.source)+': '+(p.local.data?v392Shots(p.local.data).length+' lượt':'Không có')+'</p>'+(m.shootRecoveryRewardLock?'<p>Khóa thưởng kỳ khôi phục đang bật.</p>':'');
       var records=Object.entries(m.shootResetHistory||{}).sort(function(a,b){return (b[1].at||0)-(a[1].at||0);});
       hist.innerHTML=records.length?records.slice(0,10).map(function(e){var r=e[1];return '<div class="v392-log"><b>'+uEsc(new Date(r.at).toLocaleString('vi-VN'))+'</b> · '+(r.mode==='last'?'Lượt cuối':'Toàn bộ')+' · bỏ '+uEsc(r.removed)+' lượt · còn '+uEsc(r.remaining)+' lượt</div>';}).join(''):'Chưa có lịch sử Reset.';
-      dl.disabled=!records.length||v392ResetBusy;
-      btn.disabled=locked||!st.shots.length||v392Busy();
+      dl.disabled=(!records.length&&!p.local.data&&!p.read.data)||v392ResetBusy;
+      if(info.recovery)v392El('mode').value='all';v392El('mode').disabled=info.recovery||v392ResetBusy;
+      btn.textContent=info.recovery?'Khôi phục / Reset toàn bộ (khóa thưởng)':'Reset kết quả sút';
+      btn.disabled=locked||v392Busy();
     }catch(e){box.textContent=e.message;v392Msg(e.message,true);}
   }
+  function v393AddPeriod(sel,key,label){if(!v393PeriodKey(key))return;var o=document.createElement('option');o.value=key;o.textContent=formatPeriodLabel(periodFromKey(key))+' · '+key+' ['+label+']';sel.appendChild(o);}
   async function v392LoadPeriods(){
     if(authRole!=='admin'||v392ResetBusy)return;
     var token=++v392LoadToken,code=syncId,sel=v392El('period'),previous=sel.value;
-    v392Preview=null;v392Paint();sel.disabled=true;v392Msg('Đang đọc các kỳ đã lưu trên Firebase…');
+    v392Preview=null;v392Paint();sel.disabled=true;v392Msg('Đang đối chiếu kỳ Firebase và dữ liệu trên máy…');
     try{
       var r=await fetch(FIREBASE_BASE+'/kidchart/'+encodeURIComponent(code)+'.json?shallow=true',{cache:'no-store'});
       if(!r.ok)throw Error('Không đọc được danh sách kỳ (HTTP '+r.status+').');
       var data=await r.json();if(token!==v392LoadToken||syncId!==code)return;
-      var keys=Object.keys(data||{}).filter(function(k){return /^kidchart_month_\d{4}-(0[1-9]|1[0-2])(?:-s(0[1-9]|[12]\d|3[01]))?$/.test(k);}).map(function(k){return k.slice(15);}).sort().reverse();
-      sel.innerHTML='';keys.forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=formatPeriodLabel(periodFromKey(k))+' · '+k;sel.appendChild(o);});
-      if(!keys.length){v392Msg('Hồ sơ chưa có kỳ nào trên Firebase.',true);return;}
+      var cloud=new Set(Object.keys(data||{}).filter(k=>k.startsWith('kidchart_month_')).map(k=>k.slice(15)).filter(v393PeriodKey));
+      var local=new Set(allLocalMonthKeys().map(k=>k.slice(15)).concat(Object.keys(monthCache||{})).filter(v393PeriodKey));
+      var prefix='dbcd_v393_recovery:'+encodeURIComponent(code)+':';try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.startsWith(prefix)&&v393PeriodKey(k.slice(prefix.length)))local.add(k.slice(prefix.length));}}catch(e){}
+      var keys=Array.from(new Set([...cloud,...local,currentPeriod.key,getPeriodRange(new Date()).key,...(v393PeriodKey(previous)?[previous]:[])])).sort().reverse();
+      sel.innerHTML='';keys.forEach(k=>v393AddPeriod(sel,k,cloud.has(k)?'Firebase'+(local.has(k)?' + máy':''):local.has(k)?'Chỉ trên máy':'Kỳ cần kiểm tra'));
       sel.value=keys.includes(previous)?previous:keys.includes(currentPeriod.key)?currentPeriod.key:keys[0];sel.disabled=false;await v392LoadPeriod();
-    }catch(e){if(token===v392LoadToken)v392Msg(e.message,true);}
+    }catch(e){if(token===v392LoadToken){v392Msg(e.message,true);sel.disabled=false;}}
+  }
+  async function v393FindPeriod(){
+    if(authRole!=='admin'||v392ResetBusy)return;
+    var v=document.getElementById('v393-date').value, m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);if(!m){v392Msg('Nhập ngày bắt đầu kỳ (ví dụ 10/11/2026).',true);return;}
+    var key=m[1]+'-'+m[2]+(m[3]==='01'?'':'-s'+m[3]);if(!v393PeriodKey(key))return;
+    var sel=v392El('period');if(!Array.from(sel.options).some(o=>o.value===key))v393AddPeriod(sel,key,'Kiểm tra thủ công');sel.disabled=false;sel.value=key;await v392LoadPeriod();
   }
   async function v392LoadPeriod(){
     if(authRole!=='admin'||v392ResetBusy)return;
     var token=++v392LoadToken,code=syncId,period=v392El('period').value,node='kidchart_month_'+period;
-    v392Preview=null;v392Paint();if(!period)return;v392Msg('Đang tải kết quả kỳ…');
+    v392Preview=null;v392Paint();if(!v393PeriodKey(period))return;v392Msg('Đang tải và đối chiếu kết quả kỳ…');
     try{
-      await v392Drain(code,node);v392EnsureClean(code,node);
+      await v392Drain(code,node);
       var read=await v392Read(code,node);if(token!==v392LoadToken||code!==syncId||period!==v392El('period').value)return;
-      if(!read.data)throw Error('Kỳ không còn tồn tại trên Firebase.');
-      v392Preview={code:code,period:period,read:read};v392Msg('Đã đọc dữ liệu trực tiếp từ Firebase.');v392Paint();
+      var local=v393LocalRecord(code,period,read.data),info=v393RecoveryInfo(read.data,local.data);
+      if(!info.recovery&&Object.prototype.hasOwnProperty.call(v392Pending,code+'/'+node)){info.locked=true;info.reason='Còn dữ liệu chưa đồng bộ. Hãy xuất bản sao và đối chiếu trước khi Reset.';}
+      v392Preview={code:code,period:period,read:read,local:local,info:info};v392Msg(info.reason,info.locked);v392Paint();
     }catch(e){if(token===v392LoadToken)v392Msg(e.message,true);}
   }
   async function v392AdminReset(){
     if(authRole!=='admin'||v392Busy()||!v392Preview)return;
-    var p=v392Preview,code=syncId,period=v392El('period').value,node='kidchart_month_'+period,mode=v392El('mode').value;
-    if(p.code!==code||p.period!==period)return;
+    var p=v392Preview,code=syncId,period=v392El('period').value,node='kidchart_month_'+period,mode=p.info.recovery?'all':v392El('mode').value;
+    if(p.code!==code||p.period!==period||p.info.locked)return;
     try{
-      var st=v392Status(p.read.data), local=safeGet(node);
-      if(local&&(!v392SameShots(local,p.read.data)||v392Claimed(local)))throw Error('Dữ liệu trên máy khác Firebase hoặc đã nhận thưởng. Hãy sao lưu và tải lại trang trước khi Reset.');
-      if(v392Claimed(p.read.data)||!st.shots.length)throw Error('Không đủ điều kiện Reset.');
-      var removed=mode==='last'?1:st.shots.length;
-      if(!confirm('RESET CÚ SÚT QUYẾT ĐỊNH\nHồ sơ: '+userLabel(code)+'\nKỳ: '+period+'\nXóa '+removed+' lượt sút, giữ '+(st.shots.length-removed)+' lượt.\nGiữ nguyên điểm, mức bơm bóng, kho thẻ. Sao lưu tự động trên Firebase.\nĐảm bảo các thiết bị khác của hồ sơ đã đóng game.\nBạn xác nhận Reset?'))return;
-      v392ResetBusy=true;v392Paint();v392El('period').disabled=true;v392El('refresh').disabled=true;v392El('mode').disabled=true;v392Msg('Đang lưu sao lưu và Reset cùng một giao dịch…');
-      await v392Drain(code,node);v392EnsureClean(code,node);
+      var a=v392Shots(p.read.data||p.local.data||{}), removed=mode==='last'?1:Math.max(a.length,p.info.recovery?v392Shots(p.local.data||{}).length:0);
+      var detail=p.info.recovery?'KHÔI PHỤC KỲ (khóa thưởng)\n'+p.info.reason+'\n'+(p.read.data?'Giữ nguyên dữ liệu học trên Firebase; bản trên máy được lưu toàn bộ trong lịch sử, không hợp nhất điểm tự động.':'Khôi phục các trường học tập từ bản sao hiện có trên máy, không thể xác minh dữ liệu đã bị xóa khác bản sao.'):'RESET CÚ SÚT QUYẾT ĐỊNH\nXóa '+removed+' lượt sút, giữ '+(a.length-removed)+' lượt. Giữ nguyên điểm học, mức bơm bóng và kho thẻ.';
+      if(!confirm(detail+'\nHồ sơ: '+userLabel(code)+'\nKỳ: '+formatPeriodLabel(periodFromKey(period))+' ('+period+')\nĐóng các thiết bị khác trước khi tiếp tục. Sao lưu tự động.\nBạn xác nhận?'))return;
+      v392ResetBusy=true;v392Paint();v392El('period').disabled=true;v392El('refresh').disabled=true;v392El('mode').disabled=true;document.getElementById('v393-find').disabled=true;v392Msg('Đang lưu sao lưu và kết quả mới…');
+      await v392Drain(code,node);
       var id='r_'+Date.now()+'_'+Math.random().toString(36).slice(2,10);
       await v392Queue(code,node,async function(){
         if(authRole!=='admin'||syncId!==code)throw Error('Phiên quản trị đã thay đổi.');
-        var fresh=await v392Read(code,node);
-        if(fresh.tag!==p.read.tag)throw Error('Dữ liệu đã thay đổi từ lúc xem trước. Hãy tải lại kỳ và xác nhận lại.');
-        var nowLocal=safeGet(node);if(nowLocal&&(!v392SameShots(nowLocal,fresh.data)||v392Claimed(nowLocal)))throw Error('Dữ liệu trên máy đã thay đổi. Không Reset.');
-        var next=v392ResetPlan(fresh.data,mode,code,period,Date.now(),id);
+        var fresh=await v392Read(code,node);if(fresh.tag!==p.read.tag)throw Error('Firebase đã thay đổi. Tải lại kỳ để xác nhận.');
+        var loc=v393LocalRecord(code,period,fresh.data);
+        if(!v392Eq(loc.data,p.local.data)||!v392Eq(loc.live,p.local.live))throw Error('Dữ liệu máy đã thay đổi. Tải lại kỳ.');
+        var info=v393RecoveryInfo(fresh.data,loc.data);if(info.locked||info.recovery!==p.info.recovery)throw Error(info.reason);
+        if(!info.recovery)v392EnsureClean(code,node);
+        var next=info.recovery?v393RecoveryPlan(fresh.data,loc.data,code,period,Date.now(),id):v392ResetPlan(fresh.data,mode,code,period,Date.now(),id);
+        if(info.recovery&&loc.live&&!v392Eq(loc.live,loc.data)){
+          next.shootResetHistory[id].localLiveBefore=v392Clone(loc.live);
+          if(!fresh.data){
+            var keep=V392_SHOT_FIELDS.concat(V392_PROTECTED,['prize','designatedPicks']);
+            Object.keys(loc.live).forEach(function(k){if(keep.indexOf(k)<0&&!v392Eq(loc.live[k],null))next[k]=v392Clone(loc.live[k]);});
+          }
+        }
         await v392CAS(code,node,fresh.tag,next);
+        delete v392Pending[code+'/'+node];
         if(syncId===code){
-          v392UpdateLocal(period,next,!safeGet(node)&&!monthCache[period]);
-          if(currentPeriod.key===period){shooterSetPick(null);shotResultHide();}
-          ['prize-modal','designated-card-modal','shooter-modal'].forEach(function(k){var e=document.getElementById(k);if(e)e.classList.remove('open');});
-          try{renderMonthly();renderWeek();renderBadges();}catch(e){console.warn('V39.2 refresh',e);}
+          v392UpdateLocal(period,next,info.recovery||!loc.live);
+          try{localStorage.removeItem(v393ArchiveKey(code,period));}catch(e){}
+          if(currentPeriod.key===period){shooterSetPick(null);shotResultHide();shotBoardPrev={key:'',n:0};}
+          ['prize-modal','designated-card-modal','shooter-modal'].forEach(k=>{var e=document.getElementById(k);if(e)e.classList.remove('open');});
+          try{renderMonthly();renderWeek();renderBadges();}catch(e){console.warn('V39.3 refresh',e);}
         }
       });
-      v392Preview=null;v392ResetBusy=false;await v392LoadPeriod();v392Msg('Firebase đã xác nhận Reset. Đã sao lưu '+removed+' lượt bị xóa; mã '+id+(v392Preview?'.':'. Chưa tải lại được màn hình; hãy bấm Tải lại.'),false);
-    }catch(e){v392Preview=null;v392Msg('Không thực hiện Reset / chưa xác nhận được: '+e.message,true);}
-    finally{v392ResetBusy=false;v392El('period').disabled=false;v392El('refresh').disabled=false;v392El('mode').disabled=false;v392Paint();}
+      v392Preview=null;v392ResetBusy=false;await v392LoadPeriod();v392Msg('Firebase đã xác nhận '+(p.info.recovery?'khôi phục (khóa thưởng)':'Reset')+'. Mã sao lưu '+id+'. Hãy tải lại game trên thiết bị người chơi.',false);
+    }catch(e){v392Preview=null;v392Msg('Không thực hiện / chưa xác nhận được: '+e.message,true);}
+    finally{v392ResetBusy=false;v392El('period').disabled=false;v392El('refresh').disabled=false;v392El('mode').disabled=false;document.getElementById('v393-find').disabled=false;v392Paint();}
   }
   function v392Download(){
     if(authRole!=='admin'||!v392Preview||v392Preview.code!==syncId)return;
-    var p=v392Preview, data={profile:p.code,period:p.period,shootResetHistory:p.read.data.shootResetHistory||{}};
+    var p=v392Preview,data={profile:p.code,period:p.period,cloud:p.read.data,local:p.local.data,liveLocal:p.local.live,shootResetHistory:(p.read.data||{}).shootResetHistory||{}};
     var url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='shoot_reset_'+p.code+'_'+p.period+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);
   }
   function v392Init(){
     if(authRole!=='admin')return;
-    var pane=v392El('reset');if(!pane.dataset.wired){pane.dataset.wired='1';pane.addEventListener('click',v392AdminReset);v392El('refresh').addEventListener('click',v392LoadPeriods);v392El('period').addEventListener('change',v392LoadPeriod);v392El('download').addEventListener('click',v392Download);}
+    var pane=v392El('reset');if(!pane.dataset.wired){pane.dataset.wired='1';pane.addEventListener('click',v392AdminReset);v392El('refresh').addEventListener('click',v392LoadPeriods);v392El('period').addEventListener('change',v392LoadPeriod);v392El('download').addEventListener('click',v392Download);document.getElementById('v393-find').addEventListener('click',v393FindPeriod);}
     apRenderSwitchers();v392LoadPeriods();
   }
 
@@ -41952,7 +42031,7 @@ function roadmapIcon(def, locked){
   var teamCardPick = null;   // thẻ đại diện đang chọn trong hộp thoại: {id, b} hoặc null
   function teamCurCard(){
     var p = (userDirectory[syncId] && userDirectory[syncId].pub) || {};
-    return (typeof p.k === 'string' && p.k) ? {id:p.k, b:(typeof p.b === 'number' ? p.b : 0)} : null;
+    return ((typeof p.k === 'string'||typeof p.k === 'number') && String(p.k).trim()) ? {id:String(p.k).trim(), b:(Number(p.b)||0)} : null;
   }
   function teamOwnedCards(){   // mỗi cầu thủ 1 thẻ (lấy bản cộng OVR cao nhất), xếp OVR giảm dần
     var at = {}, out = [];
