@@ -1,8 +1,9 @@
 <!DOCTYPE html>
+<!-- Dream Team V41.1 :: Coach Heritage + Supreme Collection + ImageKit Cinematic Pack assets -->
 <html lang="vi"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0F172A">
-<title>Dream Team V40.4 – English Passport · English Academy · V40.4.4 ImageKit · Player Update</title>
+<title>Dream Team V42.5 – Arena Mini-game Questions</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Lexend:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -2528,6 +2529,133 @@
   @media (prefers-reduced-motion:reduce){ .wtb-u, .wtb-hp i{ transition:none; } .wtb-u.hit, .wtb-u.tg, .wtb-fl{ animation:none; } }
 
   @media (prefers-reduced-motion:reduce){ .wt-bob, .wt-wave, .wt-rip, .wt-sp{ animation:none !important; } .wt-rip, .wt-sp{ display:none; } .wt-hi{ transition:none; } .wt-bcard{ transition:none; } }
+
+  /* ===== World Tour V42 · Globe 3D ===== */
+  .wt-stage-v42{ padding:10px; gap:10px; }
+  .wt-v42-toolbar{ width:100%; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .wt-v42-title{ color:var(--wt-sand); font:900 22px/1.1 Georgia,serif; letter-spacing:.2px; }
+  .wt-v42-sub{ color:#D9E6F2; font-size:13px; }
+  .wt-v42-switches{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .wt-v42-switch{ min-height:40px; padding:0 14px; border-radius:999px; border:2px solid rgba(227,179,65,.4); background:rgba(8,26,48,.86); color:#fff; font:800 13.5px/1 inherit; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.22); }
+  .wt-v42-switch.active{ background:linear-gradient(180deg,#F6E08A,#E3B341); color:#2A2216; border-color:#F7EAAE; }
+  .wt-globe-shell{ width:100%; display:flex; gap:12px; align-items:stretch; }
+  .wt-globe-wrap{ position:relative; flex:1 1 auto; min-width:0; min-height:min(64dvh,640px); border:2px solid var(--wt-gold); border-radius:18px; overflow:hidden; box-shadow:0 0 0 3px rgba(12,35,64,.9), 0 16px 34px rgba(0,0,0,.48); background:radial-gradient(120% 110% at 50% 0,#0D3055 0,#07172A 70%); }
+  .wt-globe-canvas{ position:absolute; inset:0; }
+  .wt-globe-canvas canvas{ display:block; width:100% !important; height:100% !important; }
+  .wt-globe-empty{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:16px; text-align:center; color:#fff; font:700 14px/1.5 inherit; }
+  .wt-globe-hud{ position:absolute; left:14px; top:14px; z-index:4; display:flex; flex-direction:column; gap:8px; pointer-events:none; }
+  .wt-globe-chip{ display:inline-flex; align-items:center; gap:8px; width:max-content; max-width:min(76vw,320px); padding:9px 12px; border-radius:999px; background:rgba(8,26,48,.8); border:1px solid rgba(255,255,255,.14); box-shadow:0 6px 18px rgba(0,0,0,.28); color:#fff; }
+  .wt-globe-chip b{ color:#F6E08A; }
+  .wt-globe-tip{ color:#D9E6F2; font-size:12px; }
+  .wt-globe-side{ flex:0 0 min(380px,33vw); min-width:300px; display:flex; }
+  .wt-globe-side .wt-pop-in{ width:100%; background:linear-gradient(180deg,#102C49,#0A1B31); border:2px solid rgba(227,179,65,.45); height:100%; min-height:min(64dvh,640px); }
+  .wt-globe-side .wt-pop-n{ font-size:26px; }
+  .wt-globe-side .wt-pop-st{ font-size:15px; }
+  .wt-globe-side .wt-pop-go{ margin-top:auto; }
+  .wt-globe-side .wt-pop-cards{ margin-top:12px; }
+  .wt-globe-side .wt-pop-x{ display:none !important; }
+  .wt-globe-note{ display:flex; align-items:center; justify-content:center; text-align:center; width:100%; padding:16px; border-radius:16px; border:2px dashed rgba(227,179,65,.4); background:rgba(10,27,49,.75); color:#D9E6F2; font-size:14px; }
+  .wt-stage-v42 .wt-dock{ border-top:1px solid rgba(227,179,65,.24); padding-top:8px; }
+  .wt-stage-v42 .wt-dk-list{ padding-bottom:2px; }
+  @media (max-width:920px){ .wt-globe-shell{ flex-direction:column; } .wt-globe-wrap{ min-height:46dvh; } .wt-globe-side{ min-width:0; width:100%; flex-basis:auto; } .wt-globe-side .wt-pop-in{ min-height:auto; } }
+
+
+  /* V42.1 reference-driven World Tour, scoped to the globe view. */
+  .wt-stage-v42{padding:8px;gap:10px;background:radial-gradient(ellipse at 26% 35%,#0e3153 0%,#08192d 60%,#060f1e 100%);}
+  .wt-stage-v42 .wt-v42-toolbar{box-sizing:border-box;padding:5px 12px 8px;border-bottom:1px solid #e6bf65;border-radius:0 0 16px 16px;background:linear-gradient(135deg,#081728 0%,#102e4d 55%,#081728 100%);}
+  .wt-v42-brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 280px;}
+  .wt-v42-brand img{width:clamp(125px,19vw,245px);height:auto;max-height:70px;object-fit:contain;flex:none;}
+  .wt-v42-title{font-size:clamp(17px,2vw,27px);color:#ffe1a0;line-height:1.1;}
+  .wt-v42-sub{font-size:clamp(11px,1.15vw,14px);color:#e2edf8;line-height:1.35;}
+  .wt-v42-switches{gap:6px;}
+  .wt-v42-switch{font:800 12px/1.1 var(--font-body,sans-serif);min-height:40px;padding:7px 12px;border:1px solid #b89454;}
+  .wt-v42-switch.active{background:linear-gradient(#fff0bd,#dcae4c);color:#12223a;border-color:#ffe2a0;}
+  .wt-globe-shell{display:grid;grid-template-columns:minmax(0,62fr) minmax(0,38fr);gap:10px;align-items:stretch;height:var(--wt42-h,clamp(430px,68dvh,760px));}
+  .wt-globe-wrap{min-height:0;height:100%;box-sizing:border-box;border:1.5px solid #efce85;border-radius:18px;background:radial-gradient(ellipse at 50% 48%,#163c63 0%,#081a30 55%,#040d1c 100%);box-shadow:inset 0 0 45px #071321;}
+  .wt-globe-wrap::before{content:'';position:absolute;inset:0;opacity:.35;pointer-events:none;background-image:radial-gradient(circle,#d6e9ff 0 1px,transparent 1.5px),radial-gradient(circle,#f9d78c 0 .7px,transparent 1.2px);background-size:91px 103px,147px 131px;background-position:18px 30px,42px 11px;}
+  .wt-globe-canvas{touch-action:none;}
+  .wt-globe-hud{left:10px;top:10px;gap:6px;max-width:70%;}
+  .wt-globe-chip{font-size:12px;padding:6px 10px;max-width:100%;width:fit-content;border:1px solid #cda85b88;background:#071a2ee8;}
+  .wt-globe-chip img{width:34px;height:34px;object-fit:contain;flex:none;}
+  .wt42-bottom-tools{position:absolute;bottom:10px;left:10px;right:10px;display:flex;align-items:center;justify-content:space-between;gap:6px;z-index:5;pointer-events:none;}
+  .wt42-bottom-tools button{pointer-events:auto;background:#081a30dd;color:#fff0cb;border:1px solid #d6b370;border-radius:20px;min-height:36px;padding:5px 12px;font:700 12px/1.1 var(--font-body,sans-serif);}
+  .wt42-map-status{font-size:11px;color:#d4e4f7;background:#081a30da;padding:5px 8px;border-radius:8px;max-width:70%;}
+  .wt-globe-side{min-width:0;min-height:0;height:100%;width:100%;display:block;}
+  .wt-stage-v42 .wt-globe-side .wt-pop-in{position:relative;display:flex;flex-direction:column;gap:8px;box-sizing:border-box;width:100%;height:100%;min-height:0;max-height:none!important;overflow:auto;overflow-x:hidden;padding:clamp(10px,1.2vw,18px);border:1.5px solid #ebc77b;border-radius:18px;background:linear-gradient(145deg,#142d49 0%,#081b31 57%,#0b2037 100%);color:#f5f7fb;box-shadow:inset 0 1px 0 #fff1,0 9px 22px #0003;}
+  .wt-globe-side .wt-pop-in>*{flex:none;min-width:0;}
+  .wt-globe-side .wt-pop-h{padding:0;gap:10px;}
+  .wt-globe-side .wt-pop-h .wt-f{width:clamp(42px,5vw,70px);height:clamp(42px,5vw,70px);border:3px solid #e8bd62;box-shadow:0 0 0 2px #a37330,0 0 12px #f5c95955;}
+  .wt-globe-side .wt-pop-n{color:#ffe2a1;font-size:clamp(21px,2.4vw,32px);overflow-wrap:anywhere;}
+  .wt-globe-side .wt-pop-s{color:#ffdfdf;font-size:12px;line-height:1.5;}
+  .wt-globe-side .wt-pop-s .wt42-state{display:inline-block;padding:2px 8px;border:1px solid #da6864;border-radius:20px;background:#7f1728;color:#fff;}
+  .wt-globe-side .wt-pop-s.won .wt42-state{background:#634813;border-color:#f0cf83;color:#fff4ce;}
+  .wt-globe-side .wt-pop-s small{color:#e8dfca;display:inline-block;margin-left:4px;}
+  .wt-globe-side .wt-pop-st{font-size:clamp(12px,1.25vw,16px);line-height:1.45;color:#f1f5fb;margin:2px 0; -webkit-line-clamp:3;}
+  .wt-globe-side .wt-pop-more{color:#ff807b;font-weight:800;margin:0;padding:1px 0;text-align:left;}
+  .wt-globe-side .wt42-bosshead{border-top:1px solid #ba9554;padding-top:8px;}
+  .wt-globe-side h5,.wt42-section{color:#ffda81;font-size:clamp(13px,1.4vw,18px);font-weight:900;margin:0 0 5px;}
+  .wt42-bossline{display:flex;gap:8px;align-items:center;border:1px solid #c9a45b;border-radius:9px;padding:6px 8px;background:linear-gradient(125deg,#122c46 82%,#651a2e 83%,#a42b3e 87%,#122c46 88%);font-size:clamp(11px,1.15vw,14px);}
+  .wt42-bossline .wt-f{width:38px;height:38px;}
+  .wt42-bossline b{color:#fff;display:block;}.wt42-bossline small{display:block;color:#d4e1ef;font-size:11px;line-height:1.3;}
+  .wt-globe-side .wt-pop-cards{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.1fr);gap:8px;margin:0;align-items:start;}
+  .wt-globe-side .wt-pop-cards>div{min-width:0;}
+  .wt-globe-side .wt-pop-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;}
+  .wt-globe-side .wt-pc,.wt-globe-side .wt-pc.rw{width:100%;min-width:0;box-sizing:border-box;}
+  .wt-globe-side .wt-pc .fc-card{width:100%!important;max-width:100%;min-width:0;}
+  .wt-globe-side .wt-pc>b{color:#f1f5fb;font-size:clamp(9px,.9vw,12px);}
+  .wt-globe-side .wt-pop-rw{padding-left:6px;border-left:1px dashed #bda060;}
+  .wt-globe-side .wt-pop-rw small{color:#f5e4b6;}
+  .wt-globe-side .wt-pop-go{margin-top:auto;padding-top:8px;gap:6px;border-top:1px dashed #d9b96e;}
+  .wt-globe-side .wt-pop-note{color:#edf4fb;font-size:clamp(11px,1.12vw,14px);font-weight:600;line-height:1.4;}
+  .wt-globe-side .wt-pop-note b{color:#ffda81;}
+  .wt-globe-side .wt-pop-go .wt-btn{min-height:43px;min-width:0;flex-basis:100%;border-radius:28px;background:linear-gradient(#ed5663,#a70e25 56%,#70091c);border:1.5px solid #ffe3a0;color:white;box-shadow:0 0 12px #e4b54d33,inset 0 1px 2px #fff7;font-size:clamp(14px,1.6vw,20px);font-weight:900;}
+  .wt-globe-side .wt-pop-go .wt-btn:disabled{opacity:.6;}
+  .wt-stage-v42 .wt-dock{padding:6px;border:1px solid #ab874e;border-radius:15px;background:#07172bd9;box-sizing:border-box;}
+  .wt-stage-v42 .wt-pass{display:flex;align-items:center;gap:4px;background:linear-gradient(#fff1c1,#dbaf58);}
+  .wt-stage-v42 .wt-pass img{width:24px;height:24px;object-fit:contain;}
+  .wt-stage-v42 .wt-dk{border-width:1px;min-height:40px;}.wt-stage-v42 .wt-dk.on{background:linear-gradient(#fff1bd,#e4ba5c);}
+  .wt42-marker{position:relative;width:40px;height:40px;border:0;background:none;display:grid;place-items:center;padding:0;cursor:pointer;pointer-events:auto;touch-action:manipulation;transform:translateY(-38%);}
+  .wt42-marker>img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 4px var(--mk,#f1cc69));}
+  .wt42-marker .wt-f{position:absolute;width:19px;height:19px;top:6px;left:50%;transform:translateX(-50%);border:1px solid #f7de9b;}
+  .wt42-marker.selected{width:53px;height:53px;}.wt42-marker.selected .wt-f{width:22px;height:22px;top:10px;}
+  .wt42-marker .wt42-ring{position:absolute;width:64px;height:64px;top:0;left:50%;transform:translateX(-50%);pointer-events:none;opacity:.75;z-index:-1;}
+  .wt42-marker .wt42-dot{display:none;width:22px;height:22px;background:var(--mk);border:2px solid #fff;border-radius:50%;box-shadow:0 0 8px var(--mk);}
+  .wt42-flight{position:absolute;z-index:5;width:clamp(90px,15vw,160px);right:8px;bottom:50px;pointer-events:none;object-fit:contain;}
+  .wt42-reward-fx{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;z-index:0;opacity:.7;}
+  .wt42-reward-box{position:relative;isolation:isolate;}.wt42-reward-box>*:not(.wt42-reward-fx){position:relative;z-index:1;}
+  @media (max-width:920px) and (orientation:landscape){.wt-globe-shell{grid-template-columns:1fr;}.wt-v42-brand img{width:120px;}.wt-globe-wrap{height:clamp(320px,56dvh,560px);}.wt-globe-side{height:auto;min-height:0;}.wt-globe-side .wt-pop-in{padding:9px;gap:5px;height:auto;}}
+  @media (orientation:landscape) and (max-height:800px) and (min-width:921px){.wt-globe-side .wt-pop-in{gap:6px;padding:11px}.wt-globe-side .wt-pc{max-width:clamp(72px,12dvh,112px);margin-inline:auto}.wt-globe-side .wt-pc.rw{max-width:clamp(80px,13dvh,124px)}.wt-globe-side .wt-pop-st{-webkit-line-clamp:2}.wt-globe-side .wt-pop-st.open{-webkit-line-clamp:unset}.wt-globe-side .wt-pop-go{gap:5px}.wt-globe-side .wt-pop-h .wt-f{width:52px;height:52px}}
+  @media (orientation:portrait),(max-width:640px){.wt-globe-shell{height:auto;grid-template-columns:1fr;}.wt-globe-wrap{height:clamp(270px,51dvh,530px);}.wt-globe-side{height:auto;}.wt-stage-v42 .wt-globe-side .wt-pop-in{height:auto;overflow:visible;}.wt-globe-side .wt-pop-cards{max-width:500px;width:100%;align-self:center;}}
+
+  /* V42.2 — maximize globe viewport; retain a usable side panel. */
+  @media (orientation:landscape) and (min-width:641px){
+    #wtour-view .wt-stage-v42{padding:4px 6px;gap:5px;}
+    #wtour-view .wt-v42-toolbar{gap:4px;flex-wrap:nowrap;min-height:38px;}
+    #wtour-view .wt-v42-brand{gap:5px;min-width:0;}
+    #wtour-view .wt-v42-brand img{width:clamp(95px,12vw,155px);max-height:42px;object-fit:contain;}
+    #wtour-view .wt-v42-title{font-size:clamp(13px,1.5vw,19px);}
+    #wtour-view .wt-v42-toolbar{padding-bottom:4px;}
+    #wtour-view .wt-v42-sub{font-size:11px;}
+    #wtour-view .wt-v42-switches{gap:4px;flex-wrap:nowrap;}
+    #wtour-view .wt-v42-switch{min-height:32px;padding:3px 7px;font-size:11px;white-space:nowrap;}
+    #wtour-view .wt-globe-shell{grid-template-columns:minmax(0,var(--wt422-left,58%)) minmax(360px,var(--wt422-side,42%));justify-content:space-between;gap:8px;align-items:stretch;height:var(--wt42-h,70dvh);}
+    #wtour-view .wt-globe-wrap{position:relative;display:flex;align-items:center;justify-content:center;border-radius:14px;height:100%;min-height:100%;}
+    #wtour-view .wt-globe-canvas{inset:auto;position:absolute;left:50%;top:50%;width:var(--wt422-square,100%);height:var(--wt422-square,100%);transform:translate(-50%,-50%);}
+    #wtour-view .wt-globe-hud{top:7px;left:7px;max-width:96%;gap:3px;}
+    #wtour-view .wt-globe-chip{padding:4px 7px;font-size:10px;}
+    #wtour-view .wt-globe-chip img{width:24px;height:24px;}
+    #wtour-view .wt-globe-tip{display:none;}
+    #wtour-view .wt42-bottom-tools{bottom:5px;left:6px;right:6px;}
+    #wtour-view .wt42-bottom-tools button{min-height:30px;}
+    #wtour-view .wt-stage-v42 .wt-dock{padding:3px 5px;}
+    #wtour-view .wt-stage-v42 .wt-dk{min-height:34px;padding-block:3px;}
+    #wtour-view .wt-globe-side{height:100%;min-height:0;}
+    #wtour-view .wt-globe-side .wt-pop-in{padding:10px;gap:6px;height:var(--wt422-square,100%);}
+    #wtour-view .wt-globe-side .wt-pop-cards{max-width:520px;width:100%;align-self:center;}
+  }
+  @media (orientation:landscape) and (max-width:850px){#wtour-view .wt-v42-brand>div{display:none;}#wtour-view .wt-v42-switch{font-size:10px;padding:4px 6px;}}
+  .wt422-modes{display:flex;gap:7px;margin:0 0 10px;flex-wrap:wrap;}.wt422-modes button{flex:1;min-width:110px;}.wt422-modes button.on{background:#e5b54d;color:#221b10;}
+  .wt422-borrow{display:grid;gap:8px;margin:8px 0;}.wt422-borrow label{display:grid;gap:4px;font-weight:800;color:#49391e;font-size:13px;}.wt422-borrow select{width:100%;min-width:0;min-height:39px;border:1px solid #b99759;border-radius:8px;background:#fff8e9;color:#29221b;padding:6px;font-size:14px;}.wt422-loanrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:6px;}.wt422-borrow p{margin:0;font-size:12px;line-height:1.4;color:#54472f;}.wt422-borrow .wt-btn{width:100%;}.wt422-loanpreview{display:flex;align-items:center;gap:7px;font-size:12px;}.wt422-loanpreview .fc-card{width:48px;flex:none;}
 
   /* Popup chi tiết + thẻ vừa bốc từ hộp quà 9 ô */
   .pd-art-wrap{ width:150px; }
@@ -10253,17 +10381,32 @@ html.dt-missing-ball_kim .pump-btn[data-dt-ball="kim"] .pump-ball-img::after{con
 #pk11-show .pk23-full-card{width:100%;height:100%;margin:0;background:transparent;}
 #pk11-show .pk23-full-card > .fc-card{width:100%;height:100%;margin:0;}
 #pk11-show.pk13-track .pk23-full-card > .fc-card{transform:none!important;animation:none!important;filter:none!important;}
+/* V41.9: opaque silhouette underneath transparent player art, only during the real-card portion of Unpack.
+   Avoid showing the example player's face or lettering through alpha gaps. No impact on the contract card. */
+#pk11-show.pk13-track[data-pk23-face="full"] .pk23-full-card::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(155deg,#49321e 0%,#16263d 24%,#101827 76%,#392819 100%);
+  clip-path:polygon(4% 12%,17% 9%,35% 3%,45% 4%,50% 1%,55% 4%,65% 3%,82% 9%,96% 12%,97% 27%,99% 35%,98% 48%,97% 55%,99% 76%,96% 88%,89% 93%,69% 96%,50% 99%,31% 96%,11% 93%,4% 88%,1% 76%,3% 55%,0% 48%,1% 35%,3% 27%);
+}
+#pk11-show.pk13-track[data-pk23-face="full"] .pk23-full-card{isolation:isolate;}
+
 #pk11-show.pk13-track .pk23-full-card .fc-card::before,#pk11-show.pk13-track .pk23-full-card .fc-card::after,#pk11-show.pk13-track .pk23-full-card .fc-beam-line,#pk11-show.pk13-track .pk23-full-card .fc-sig-fire path{animation:none!important;}
 
 #pk11-show.pk16-prelude .pk11-scene{filter:brightness(.59)}
 #pk11-show.pk16-prelude .pk11-video{opacity:0!important;visibility:hidden}
 #pk11-show.pk16-prelude .pk11-vignette{visibility:visible}
 
-/* V17: live team identity fitted to the actual stadium LED panel. */
-.pk-team-board{position:absolute;z-index:1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:var(--pk-team-gap,8px);padding:var(--pk-team-pad,8px);overflow:hidden;pointer-events:none;user-select:none;color:#fff8e7;background:radial-gradient(ellipse at 50% 105%,#b6142c55,transparent 65%),linear-gradient(115deg,#6f001b40,#34000d40);border-radius:2px;text-align:center;line-height:1.13}
+/* V17.2: home-stadium identity overlay for both hanging flags. */
+.pk-team-board{position:absolute;inset:0;z-index:2;pointer-events:none;user-select:none;color:#fff8e7;--pk-team-color:#9b112a;--pk-team-font:18px;--pk-team-icon:34px}
 .pk-team-board[hidden],.modal-box:not(.pk-mode)>.pk-team-board{display:none!important}
-.pk-team-board .pk-team-emblem{display:grid;place-items:center;flex:0 0 auto;width:var(--pk-team-emblem,42px);height:var(--pk-team-emblem,42px);font-size:var(--pk-team-icon,28px);line-height:1;border:1.5px solid #ffe4a2;border-radius:23%;background:linear-gradient(145deg,var(--pk-team-color,#9b112a),#230910);box-shadow:0 0 12px #f7ca6970,inset 0 0 7px #fff3;box-sizing:border-box}
-.pk-team-board .pk-team-title{min-width:0;max-width:100%;font-weight:900;font-size:var(--pk-team-font,22px);letter-spacing:.035em;text-transform:uppercase;overflow-wrap:anywhere;text-shadow:0 2px 3px #35000b,0 0 9px #ffd57e5c;line-height:1.13}
+/* V41.7 — flags calibrated in original stadium image coordinates. */
+.pk-team-board .pk-home-flag{position:absolute;display:block;overflow:visible;pointer-events:none;margin:0;padding:0}
+.pk-team-board .pk-home-crest{position:relative;width:100%;height:100%;margin:0;padding:0;overflow:visible}
+.pk-team-board .pk-home-icon{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;line-height:1;background:none!important;border:0!important;box-shadow:none!important;padding:0;margin:0;color:inherit;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;filter:drop-shadow(0 1px 1px #56360a70);white-space:nowrap}
+.pk-team-board .pk-home-glyph{display:block;flex:0 0 auto;line-height:1;white-space:nowrap;font:inherit;letter-spacing:0;margin:0;padding:0}
+.pk-team-board .pk-home-icon img{width:100%;height:100%;object-fit:contain}
+.pk-team-board .pk-home-ribbon{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.pk-team-board .pk-home-name{fill:#6B0F1A;stroke:#fff2bd;stroke-width:.23;paint-order:stroke fill;font-family:Arial,sans-serif;font-weight:900;letter-spacing:.05px;text-anchor:middle}
 #pk11-show .pk-team-board{z-index:2}
 #pk11-show.playing:not(.pk15-fallback)>.pk-team-board{display:none!important}
 #pk11-show.pk-team-ready .pk11-brand{display:none}
@@ -10562,6 +10705,47 @@ html.dt-missing-ball_kim .pump-btn[data-dt-ball="kim"] .pump-ball-img::after{con
 #vmg-grid-wrap.is-gap .vmg28-gap{display:flex;flex-direction:column;align-items:stretch;gap:7px;max-width:960px;margin:0 auto;width:100%;padding:0}#vmg-grid-wrap.is-gap .vmg28-puzzle{display:block;position:relative;padding:0;background:none;border:0;box-shadow:none;width:100%;min-width:0}.vmg28-puzzle>.vmg28-kicker,.vmg28-puzzle>#vmg28-piece-count,.vmg28-puzzle>#vmg28-player{display:none!important}#vmg28-packslot:not(.west39-reward){display:none!important}#vmg28-packslot.west39-reward{display:flex!important;position:absolute;inset:0;z-index:20;align-items:center;justify-content:center;flex-direction:column;background:rgba(42,28,12,.72);border-radius:12px;gap:6px}#vmg28-packslot.west39-reward #vmg-pack-cell{width:clamp(85px,17vh,160px);cursor:pointer;pointer-events:auto}.west39-ui{display:flex;flex-direction:column;gap:4px;color:#fff1d5}.west39-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#47311e;border-radius:7px;padding:5px 9px;font-size:clamp(10px,1.6vw,14px)}.west39-head b{color:#f8cf84}.west39-stage{position:relative;overflow:hidden;aspect-ratio:16/9;width:min(100%, calc(39vh * 16 / 9));margin:auto;border:2px solid #b98b50;border-radius:10px;background:linear-gradient(#83b3cc,#ddb77c);isolation:isolate}.west39-world{position:absolute;inset:0;overflow:hidden;transform-origin:50% 60%}.west39-sprite{position:absolute;object-fit:contain;pointer-events:none;user-select:none;will-change:transform,opacity}.west39-fx{position:absolute;width:12%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:12;pointer-events:none}.west39-message{position:absolute;bottom:1%;right:1%;max-width:60%;padding:4px 8px;border-radius:6px;background:rgba(48,30,16,.86);color:#fff1d1;z-index:15;font-size:clamp(10px,1.7vw,14px);text-align:right}.west39-progress{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}.west39-progress span{background:#4e3b2c;color:#e8d0a7;border:1px solid #94764b;border-radius:5px;text-align:center;padding:2px;font-size:12px}.west39-progress .done{background:#395d43;color:#ebffe3}.west39-progress .current{background:#c18d44;color:#231709}.west39-hear{align-self:flex-end;border:1px solid #b79260;border-radius:6px;padding:3px 9px;background:#503b29;color:#ffedd0;font-size:12px}.west39-fence{position:absolute;left:79%;width:18%;top:45%;height:9%;z-index:3;border-top:5px solid #977045;border-bottom:5px solid #977045;pointer-events:none;background:repeating-linear-gradient(90deg,#936d41 0 5px,transparent 5px 35px)}#vmg-grid-wrap.is-gap .vmg28-question{width:100%;max-width:none;gap:5px;padding:8px 12px;background:#392c23;border:1px solid #967345;color:#fff0d1}#vmg-grid-wrap.is-gap .vmg28-sentence{font-size:clamp(20px,3vmin,30px);min-height:0}#vmg-grid-wrap.is-gap .vmg28-choices button{min-height:44px;font-size:clamp(16px,2.6vmin,23px)}#vmg-grid-wrap.is-gap .vmg28-feedback{min-height:1.25em}.west39-admin label{display:inline-flex;gap:6px;align-items:center;margin:5px;flex-wrap:wrap}.west39-admin textarea{width:100%}.west39-admin fieldset{display:flex;flex-wrap:wrap}.west39-admin summary{cursor:pointer;color:#e8be7a}@media(max-width:650px) and (orientation:portrait){.west39-stage{width:100%}.west39-head{font-size:10px}}@media(max-height:480px) and (orientation:landscape){#vmg-grid-wrap.is-gap .vmg28-gap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.west39-stage{width:100%}.west39-head{font-size:10px}#vmg-grid-wrap.is-gap .vmg28-choices button{min-height:38px}}
 </style>
 <style>#vmg-game-modal #vmg24-wrong.limit-near{color:#ffbd9b!important;background:#542f27;border-radius:7px;padding:3px 6px} #vmg-game-modal #vmg24-wrong{white-space:nowrap}</style>
+<style id="dt418-contract-layout">
+/* V41.8 — post-movie contract only. Keep movie tracking and signed animation unchanged. */
+#sig-ov.rs.info:not(.signed) .sg-stage{
+  width:min(var(--pk-center-width,56vw),620px)!important;max-width:none!important;
+  left:50%!important;right:auto!important;transform:translateX(-50%);
+  flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
+  padding:max(12px,env(safe-area-inset-top)) 4px max(12px,env(safe-area-inset-bottom))!important;
+  gap:clamp(8px,1.2vh,14px)!important;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+}
+#sig-ov.rs.info:not(.signed) .sg-showcase{flex:none!important;width:100%!important;min-width:0!important;max-width:none!important;gap:0!important;margin:auto 0 0!important}
+#sig-ov.rs.info:not(.signed) .sg-card-slot{height:min(32dvh,270px)!important;width:auto!important;aspect-ratio:var(--fc-ar,.74)!important;max-width:94%!important;max-height:none!important;filter:drop-shadow(0 5px 12px #0009)}
+#sig-ov.rs.info:not(.signed) .sg-info{flex:none!important;width:100%!important;min-width:0!important;max-width:100%!important;max-height:none!important;padding:12px!important;gap:8px!important;border-radius:14px;margin:0 0 auto!important;overflow:visible!important;animation:sgInfoSlideInBottom .6s cubic-bezier(.2,.8,.2,1) .25s both!important;}
+#sig-ov.rs.ls.info:not(.signed) .sg-info{animation:sgInfoSlideInBottom .6s cubic-bezier(.2,.8,.2,1) .25s both!important;}
+#sig-ov.rs.info:not(.signed) .sg-grid{gap:6px!important;grid-template-columns:repeat(2,minmax(0,1fr))}
+#sig-ov.rs.info:not(.signed) .sg-chip{padding:6px 7px!important;gap:6px;border-radius:8px}
+#sig-ov.rs.info:not(.signed) .sg-chip-ico{font-size:18px}
+#sig-ov.rs.info:not(.signed) .sg-chip-ico img{width:21px;height:18px;object-fit:contain}
+#sig-ov.rs.info:not(.signed) .sg-chip-lbl{font-size:11px;letter-spacing:0}
+#sig-ov.rs.info:not(.signed) .sg-chip-val{font-size:14px;white-space:normal;overflow-wrap:anywhere}
+#sig-ov.rs.info:not(.signed) .sg-head-row{gap:5px}
+#sig-ov.rs.info:not(.signed) .sg-head .sg-nm{font-size:clamp(21px,2.8vw,30px)!important;overflow-wrap:anywhere;text-align:center;margin:4px 0}
+#sig-ov.rs.info:not(.signed) .sg-tag{font-size:11px;padding:4px 8px}
+#sig-ov.rs.info:not(.signed) .sg-pos-badge,#sig-ov.rs.info:not(.signed) .sg-ovr-badge{font-size:12px;padding:3px 6px}
+#sig-ov.rs.info:not(.signed) .sg-sub{gap:4px}
+#sig-ov.rs.info:not(.signed) .sg-sign-zone{position:static!important;margin-top:4px!important;gap:5px!important;padding-bottom:0!important}
+#sig-ov.rs.info:not(.signed) .sg-sign-actions{display:flex!important;flex-direction:row!important;gap:6px!important;flex-wrap:wrap!important}
+#sig-ov.rs.info:not(.signed) .sg-sign-btn,#sig-ov.rs.info:not(.signed) .sg-frag-btn{flex:1 1 150px!important;min-width:0!important;min-height:44px!important;max-width:100%!important;white-space:normal!important;line-height:1.2!important;font-size:13px!important;padding:7px 9px!important;text-align:center}
+#sig-ov.rs.info:not(.signed) .sg-tap-sub{font-size:11px;line-height:1.2}
+@media (orientation:landscape) and (max-height:520px){
+  #sig-ov.rs.info:not(.signed) .sg-card-slot{height:min(31dvh,160px)!important}
+  #sig-ov.rs.info:not(.signed) .sg-info{padding:8px!important;gap:5px!important}
+}
+@media (orientation:portrait){
+  #sig-ov.rs.info:not(.signed) .sg-stage{width:min(var(--pk-center-width,92vw),620px)!important}
+  #sig-ov.rs.info:not(.signed) .sg-card-slot{height:min(28dvh,240px)!important}
+}
+</style>
+<style id="aq425-css">
+#bt-quiz-opts .bt-opt,.wt-qo .wt-opt,.mt-qopts .mt-opt{white-space:normal;overflow-wrap:anywhere;line-height:1.35;height:auto;min-height:44px;}
+#bt-quiz-q,.wt-q,.mt-qq{white-space:normal;overflow-wrap:anywhere;}
+</style>
 </head>
 <body>
 <!-- ===== MÀN TẢI TRƯỚC (preload): chỉ hiện ở lần đầu / khi có phiên bản tài nguyên mới ===== -->
@@ -10643,14 +10827,14 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
   #daily-box-modal.pk-mode #daily-box-lead {
     position: relative !important;
     z-index: 3 !important;
-    font-size: clamp(12px, 2.5vw, 15px) !important;
+    font-size: clamp(11px, 2.1vw, 15px) !important;
     font-weight: 600 !important;
     color: #E2E8F0 !important;
     text-shadow: 0 2px 8px rgba(0,0,0,0.9) !important;
-    max-width: 600px !important;
+    max-width: 560px !important;
     margin: 0 auto !important;
     text-align: center !important;
-    line-height: 1.35 !important;
+    line-height: 1.28 !important;
   }
 
   /* Lưới 9 ô: 3 cột căn giữa hoàn hảo cả ngang và dọc */
@@ -10660,16 +10844,24 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     z-index: 2 !important;
     display: grid !important;
     grid-template-columns: repeat(3, 1fr) !important;
-    gap: clamp(8px, 1.8vh, 16px) clamp(8px, 1.8vw, 16px) !important;
+    gap: clamp(8px, 1.35vh, 14px) clamp(8px, 1.2vw, 14px) !important;
     justify-content: center !important;
     align-content: center !important;
     align-items: center !important;
     justify-items: center !important;
     margin: auto !important;
-    width: min(88vw, calc((100dvh - 180px) * 0.75), 440px) !important;
-    max-width: 440px !important;
+    width: min(74vw, calc((100dvh - 235px) * 0.58), 360px) !important;
+    max-width: 360px !important;
     padding: 0 !important;
     box-sizing: border-box !important;
+  }
+  @media (orientation: landscape) and (min-width: 900px){
+    #daily-box-modal.pk-mode .daily-box-grid,
+    .modal-box.pk-mode .daily-box-grid {
+      width: min(56vw, calc((100dvh - 220px) * 0.56), 342px) !important;
+      max-width: 342px !important;
+      gap: clamp(7px, 1vh, 12px) clamp(8px, 1vw, 12px) !important;
+    }
   }
 
   /* Nút đóng ở dưới cùng */
@@ -10748,6 +10940,13 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     animation-delay: var(--ph, 0s);
     position: relative;
     z-index: 1;
+  }
+  #daily-box-modal.pk-mode .daily-box-grid .pk-float,
+  #skp-grid.daily-box-grid .pk-float{
+    width: 88%;
+    height: auto;
+    aspect-ratio: var(--pk-ar, 0.59);
+    max-height: 100%;
   }
   @keyframes pk-float-anim {
     0% { transform: translateY(0); }
@@ -12358,7 +12557,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
       </div>
       <div class="ap-card">
         <h4>🧠 Kho câu hỏi (Firebase) <span class="ap-chip-now">Có tác dụng ngay</span></h4>
-      <p class="hint-text" id="qbank-status" style="margin:2px 0 6px">Đang kiểm tra…</p>
+      <p class="hint-text" id="qbank-status" style="margin:2px 0 6px">Đang kiểm tra…</p><p class="hint-text" id="aq425-status">Kho mini-game Đấu Trường: tự đồng bộ khi vào Đấu Trường.</p>
       <div class="reward-row">
         <button type="button" id="btn-qbank-import" class="btn-secondary">Cập nhật từ file .json</button>
         <button type="button" id="btn-qbank-export" class="btn-secondary">Tải kho hiện tại</button>
@@ -16180,7 +16379,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     try{ if(Object.keys(QZ_SEEN).length > 4000) QZ_SEEN = {}; localStorage.setItem(QZ_SEEN_KEY, JSON.stringify(QZ_SEEN)); }catch(e){}
   }
   // "Họ" câu hỏi: chủ đề khoa học, hoặc tiền tố id (en-adv, toan-nc, tv…) — để tránh ra liền nhiều câu cùng dạng
-  function qzFam(q){ if(q.gen) return 'gen'; if(q.topic) return 'sci-' + q.topic; var f = String(q.id || '').replace(/[-_]?\d+$/, ''); return f || q.subject; }
+  function qzFam(q){ if(q.family) return q.family; if(q.gen) return 'gen'; if(q.topic) return 'sci-' + q.topic; var f = String(q.id || '').replace(/[-_]?\d+$/, ''); return f || q.subject; }
   // Túi xáo trộn: lấy lần lượt hết n phần tử rồi mới xáo lại; không để phần tử cuối túi cũ trùng phần tử đầu túi mới
   function qzBagNext(name, n){
     var b = QZ_BAG[name];
@@ -16377,11 +16576,61 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     if(!q.gen){ var h = qzHash(k); QZ_SEEN[h] = (QZ_SEEN[h] || 0) + 1; qzSeenSave(); }
     QZ_FAM.push(qzFam(q)); if(QZ_FAM.length > 2) QZ_FAM.shift();
   }
+  /* V42.5 — Arena English bridge. Read mini-game banks; never write question nodes or learning progress. */
+  var AQ425={pool:[],at:0,loadAt:0,loading:null,counts:{}};
+  function aq425Norm(v){return String(v||'').normalize('NFKC').replace(/[‘’]/g,"'").trim().toLowerCase().replace(/\s+/g,' ');}
+  function aq425Level(w,fallback){var l=String(w.level||'').toUpperCase();return ({A1:1,A2:1,B1:2,B2:3})[l]||fallback||1;}
+  function aq425Build(){
+    var out=[],seen=new Set(),counts={},legacy=vmgGetEffectiveBank(),cfg=a402Config();
+    function add(f,w,l,prompt,answers,explain){
+      prompt=String(prompt||'').trim();answers=answers.map(x=>String(x||'').trim());
+      if(!prompt||prompt.length>300||answers.length!==4||answers.some(x=>!x||x.length>130)||new Set(answers.map(aq425Norm)).size!==4)return;
+      var k=aq425Norm(prompt)+'||'+aq425Norm(answers[0]);if(seen.has(k))return;seen.add(k);
+      out.push({id:'aq425-'+f+'-'+qzHash(k),family:'aq425-'+f,subject:'anh',level:l,question:prompt,answers:answers,explain:String(explain||'').slice(0,300)});counts[f]=(counts[f]||0)+1;
+    }
+    // Match / Listen & Type / Sky Abyss / Lava Trail use the same effective vocabulary bank.
+    var words=a402MergeWords(legacy).filter(w=>vmg25ListenEligible(w)&&a402LevelOK(w,cfg)&&['match','listen','find','lava'].some(m=>a402Route(w,m))&&String(w.vi).trim().length<=95);
+    var byEn=new Map(),byVi=new Map(),unique=[],pairs=new Set();
+    function put(map,k,v){if(!map.has(k))map.set(k,new Set());map.get(k).add(v);}
+    words.forEach(w=>{var e=aq425Norm(w.en),v=aq425Norm(w.vi);if(!e||!v)return;put(byEn,e,v);put(byVi,v,e);var k=e+'|'+v;if(!pairs.has(k)){pairs.add(k);unique.push(w);}});
+    var groups=new Map();unique.forEach(w=>{var k=aq425Norm(w.topic)+'|'+aq425Norm(w.pos);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(w);});
+    function shares(a,b){var x=aq425Norm(a),y=aq425Norm(b);if(x===y||x.includes(y)||y.includes(x))return true;var aa=x.split(/[;,/|()]+/).map(z=>z.trim()).filter(Boolean),bb=y.split(/[;,/|()]+/).map(z=>z.trim()).filter(Boolean);return aa.some(z=>bb.includes(z));}
+    function vocabOpts(w,i,dir){var correct=dir==='vi'?w.vi:w.en,e=aq425Norm(w.en),v=aq425Norm(w.vi),used=new Set([aq425Norm(correct)]),opts=[correct],g=groups.get(aq425Norm(w.topic)+'|'+aq425Norm(w.pos))||[];
+      function scan(list,start){for(var j=0;j<Math.min(list.length,96)&&opts.length<4;j++){var d=list[(start+j)%list.length],de=aq425Norm(d.en),dv=aq425Norm(d.vi),val=dir==='vi'?d.vi:d.en,key=aq425Norm(val);if(used.has(key)||de===e||shares(d.vi,w.vi)||(byEn.get(e)||new Set()).has(dv)||(byVi.get(v)||new Set()).has(de))continue;if(dir==='vi'&&opts.some(x=>shares(x,val)))continue;used.add(key);opts.push(val);}}
+      if(g.length)scan(g,i%g.length);if(unique.length)scan(unique,(i+1)%unique.length);return opts;}
+    unique.forEach((w,i)=>{var en=String(w.en).trim(),vi=String(w.vi).trim(),l=aq425Level(w),e=aq425Norm(en),v=aq425Norm(vi);
+      // Avoid ambiguous headwords/meanings with multiple known translations.
+      if(a402Route(w,'match')&&byEn.get(e).size===1)add('meaning',w,l,'“'+en+'” có nghĩa là gì?',vocabOpts(w,i,'vi'),en+' = '+vi);
+      if((a402Route(w,'match')||a402Route(w,'listen'))&&byVi.get(v).size===1)add('word',w,l,'Từ/cụm từ tiếng Anh nào có nghĩa “'+vi+'”?',vocabOpts(w,i,'en'),en+' = '+vi);
+      if((a402Route(w,'find')||a402Route(w,'lava'))&&/^[a-z]{3,14}$/i.test(en)&&byVi.get(v).size===1){
+        var masked=en[0]+' _ '.repeat(en.length-2)+en[en.length-1];
+        add('spelling',w,l,'Hoàn thành từ “'+masked+'” có nghĩa “'+vi+'”.',vocabOpts(w,i,'en'),en+' = '+vi);
+      }
+    });
+    // Wild West: retain original blank, verb, approved distractors and explanation.
+    vmg28Bank().forEach(w=>{var accepted=[w.en].concat(w.acceptedAnswers||[]).map(k401AnswerNorm),opts=w.options||[];if(opts.length!==3||opts.some(o=>accepted.includes(k401AnswerNorm(o))))return;add('tense',w,aq425Level(w),'Chia '+(w.answerKind==='auxiliary'?'trợ động từ':'động từ')+' ('+w.verb+' · '+(VMG34_TENSES[w.tense]||w.tense)+' · '+({affirmative:'Khẳng định',negative:'Phủ định',question:'Nghi vấn'}[w.form]||w.form)+'): '+w.gap,[w.en].concat(opts),w.explain+(w.exVi?' · '+w.exVi:''));});
+    // Find the Line: select the original English sentence from its existing Vietnamese translation.
+    // All distractors are different source sentences (not invented ungrammatical sentences).
+    var lines=vmg31Bank(vmg373Bank()).filter(w=>a402LevelOK(w,cfg)&&String(w.ex).length<=110&&String(w.exVi).length<=145),tr=new Map(),sent=new Map();
+    lines.forEach(w=>{put(tr,aq425Norm(w.exVi),aq425Norm(w.ex));put(sent,aq425Norm(w.ex),aq425Norm(w.exVi));});
+    lines.forEach((w,i)=>{var v=aq425Norm(w.exVi),e=aq425Norm(w.ex);if(tr.get(v).size!==1||sent.get(e).size!==1)return;var opts=[w.ex],keys=new Set([e].concat((w.acceptedLines||[]).map(aq425Norm)));
+      for(var j=1;j<Math.min(lines.length,100)&&opts.length<4;j++){var d=lines[(i+j)%lines.length],de=aq425Norm(d.ex);if(keys.has(de)||shares(d.exVi,w.exVi))continue;keys.add(de);opts.push(d.ex);}
+      add('line',w,aq425Level(w,({easy:1,medium:2,hard:3})[vmg31Band(w)]),'Chọn câu tiếng Anh khớp bản dịch: “'+w.exVi+'”',opts,w.ex+' = '+w.exVi);
+    });
+    AQ425.counts=counts;return out;
+  }
+  function aq425Status(){var el=document.getElementById('aq425-status');if(!el)return;var c=AQ425.counts||{};el.textContent='Đấu Trường · kho mini-game: '+AQ425.pool.length+' câu (nghĩa '+(c.meaning||0)+', chọn từ '+(c.word||0)+', chính tả '+(c.spelling||0)+', chia thì '+(c.tense||0)+', câu dịch '+(c.line||0)+'). '+(AQ425.loading?'Đang đồng bộ nguồn…':'Chỉ dùng nội dung đủ điều kiện; không ghi vào kho câu hỏi gốc.');}
+  function aq425Pool(){if(!AQ425||!Array.isArray(VMG28_BANK)||!Array.isArray(A402_WORDS)||typeof settings==='undefined'||!settings.vmg)return [];if(!AQ425.at||Date.now()-AQ425.at>60000){try{AQ425.pool=aq425Build();AQ425.at=Date.now();aq425Status();}catch(e){console.warn('Arena mini-game bridge:',e);AQ425.at=Date.now();}}return AQ425.pool;}
+  function aq425Warm(){if(!AQ425||!Array.isArray(VMG28_BANK)||!Array.isArray(A402_WORDS)||AQ425.loading||Date.now()-AQ425.loadAt<300000)return;AQ425.loadAt=Date.now();
+    var jobs=[vmgFetchCloudBank,vmg28FetchBank,vmg373Fetch,k401ReloadLive,k401ReloadLine,a402LoadContent].map(fn=>Promise.resolve().then(()=>fn(false)));
+    AQ425.loading=Promise.allSettled(jobs).then(()=>{AQ425.at=0;}).finally(()=>{AQ425.loading=null;aq425Pool();aq425Status();});aq425Status();}
+  function aq425Take(pool,lv,used){var c=pool.filter(p=>p.level===lv&&(!used||!used[qzKey(p)]));if(!c.length)return null;var recent=new Set(QUIZ_RECENT.slice(-10)),fresh=c.filter(p=>!recent.has(qzKey(p)));if(fresh.length)c=fresh;var fam=Array.from(new Set(c.map(p=>p.family))),last=QZ_FAM.slice(-2),different=fam.filter(f=>!last.includes(f));if(different.length)fam=different;var f=qzPickOne(fam);return qzTakeBalanced(c.filter(p=>p.family===f));}
+
   /* opt.streak = số câu đúng liên tiếp của người chơi (chỉ đấu trường truyền vào). Không truyền → hành vi như cũ. */
   function quizPick(t, opt){
     var streak = (opt && opt.streak) | 0, bonus = quizStreakBonus(streak);
-    var lv = quizPickLevel(t || 0, streak), pool = quizCuratedPool(), q = null;
-    var sub = quizPickSubject(pool);   // theo tỷ lệ % ở ⚙️ Cài đặt (mặc định 50% Toán · 40% Tiếng Anh · 10% Tiếng Việt)
+    var lv = quizPickLevel(t || 0, streak), pool = quizCuratedPool(), q = null, mini = aq425Pool();
+    var sub = quizPickSubject(pool.concat(mini));   // theo tỷ lệ % ở ⚙️ Cài đặt (mặc định 50% Toán · 40% Tiếng Anh · 10% Tiếng Việt)
     if(sub === 'toan'){
       // toán nâng cao soạn sẵn (kho) xen với toán máy tự tạo; mức càng khó (và chuỗi càng dài) càng hay ra câu soạn sẵn
       var curM = pool.filter(function(p){ return p.subject === 'toan' && p.level === lv; });
@@ -16391,7 +16640,11 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
       else for(var k = 0; k < 20; k++){ q = genMathQuestion(lv); if(QUIZ_RECENT.indexOf(qzKey(q)) < 0) break; }
     } else {
       var cand = pool.filter(function(p){ return p.subject === sub && p.level === lv; });
-      q = qzTakeBalanced(qzWiden(pool, sub, lv, cand, streak > QZ_STREAK_FREE));
+      var oldSub=pool.filter(p=>p.subject===sub);
+      if(sub==='anh'&&mini.length&&(!oldSub.length||Math.random()<.75))q=aq425Take(mini,lv);
+      if(!q&&oldSub.length)q=qzTakeBalanced(qzWiden(pool, sub, lv, cand, streak > QZ_STREAK_FREE));
+      if(!q&&sub==='anh'&&mini.length){var ml=[1,2,3].sort((a,b)=>Math.abs(a-lv)-Math.abs(b-lv));for(var i=0;i<ml.length&&!q;i++)q=aq425Take(mini,ml[i]);}
+      if(!q)q=genMathQuestion(lv);
     }
     qzMarkSeen(q);
     var correctText = q.answers[0], opts = qzShuffle(q.answers.slice());
@@ -16994,9 +17247,10 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     var PACK_FX = {
     enabled: true,
     assets: {
-      pack: 'https://res.cloudinary.com/tgvj8prc/image/upload/v1796004585/Glossy_Blue_and_Gold_Football_Pack.png',
-      stadium: 'https://res.cloudinary.com/tgvj8prc/image/upload/v1796028165/Red_and_White_Stadium_Celebration.png',
-      video: 'https://res.cloudinary.com/tgvj8prc/video/upload/v1796028160/gemini_generated_video_142b0fd1.mp4',
+      pack: 'https://ik.imagekit.io/dreamteams/PACK/Dream%20Team%20Player%20Pack%20Wrapper.png',
+      stadium: 'https://ik.imagekit.io/dreamteams/PACK/Pack-Background.png',
+      revealBg: 'https://ik.imagekit.io/dreamteams/PACK/Unpack-Background.png',
+      video: 'https://ik.imagekit.io/dreamteams/PACK/Unpack.mp4',
       spot: {
         LIVE: 'https://res.cloudinary.com/tgvj8prc/image/upload/v1793787192/CITYPNG.COM_PNG_Light_Spot_Spotlight_-_1500x1500.png',
         RARE: 'https://res.cloudinary.com/tgvj8prc/image/upload/v1793787191/CITYPNG.COM_HD_Blue_Turquoise_Light_Spot_Spotlight_PNG_-_1500x1500.png',
@@ -17004,7 +17258,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
         SIG:  'https://res.cloudinary.com/tgvj8prc/image/upload/v1793787192/CITYPNG.COM_Yellow_Light_Spot_Spotlight_-_1500x1500.png'
       }
     },
-    packAspect: 0.6667,
+    packAspect: 0.59,
     videoAR: 16 / 9,
     cardRatio: 0.74,
     videoPack: {
@@ -17012,7 +17266,16 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
       visible: {cx: 0.507, cy: 0.512, h: 0.614, w: 0.2156}
     },
     videoCard: {x0: 0.3386, y0: 0.0705, x1: 0.6501, y1: 0.8949},
-    clipCardRatio: 0.6704,
+    /* V41.7: measured on Pack-Background and Unpack-Background, both 2048×1152.
+       Coordinates below use a 1024×576 reference (half-resolution), not viewport percentages. */
+    teamFlags: {
+      imageW:1024,imageH:576,
+      left:{x:254,y:120,w:88,h:174,iconX:44,iconY:77,iconSize:43,ribbon:'M 16 113 Q 44 105 72 119',textWidth:52},
+      right:{x:679,y:120,w:89,h:174,iconX:42,iconY:77,iconSize:43,ribbon:'M 15 119 Q 43 105 71 113',textWidth:52}
+    },
+    clipCardRatio: 0.63, /* chỉ còn dùng cho luồng cũ; luồng clip dùng PK24_RATIO theo từng mặt */
+    clipCardFit: { scaleX: 1, scaleY: 1, offsetX: 0, offsetY: 0 }, /* tracking back/front giữ nguyên */
+    clipFullBleed: { scaleX: 1.12, scaleY: 1.10 }, /* V41.9: che mép thẻ ví dụ chỉ ở mặt thật */
     cover: {inflate: 1.06, padPx: 3, edgePadPx: 10},
     bgAt: 3.69,
     edgeAt: [3.6667, 4.2917],
@@ -17053,17 +17316,19 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
       var remote = cloud + (kind || 'image') + '/upload/' + name;
       return packaged ? [local+name,remote] : [remote,local+name];
     }
-    var oldPack=PACK_FX.assets.pack, oldStadium=PACK_FX.assets.stadium;
-    var pack=[oldPack,cloud+'image/upload/Glossy_Blue_and_Gold_Football_Pack.png',local+'pack_red.png'], stadium=['https://res.cloudinary.com/tgvj8prc/image/upload/v1796028165/Red_and_White_Stadium_Celebration.png',cloud+'image/upload/Red_and_White_Stadium_Celebration.png',local+'Red_and_White_Stadium_Celebration.png'];
-    var clip=['https://res.cloudinary.com/tgvj8prc/video/upload/v1796028160/gemini_generated_video_142b0fd1.mp4',cloud+'video/upload/gemini_generated_video_142b0fd1.mp4',local+'gemini_generated_video_142b0fd1.mp4'];
-    if(packaged){stadium.unshift(stadium.pop());clip.unshift(clip.pop());}
+    var oldPack=PACK_FX.assets.pack, oldStadium=PACK_FX.assets.stadium, oldReveal=(PACK_FX.assets.revealBg||PACK_FX.assets.stadium);
+    var pack=[oldPack,'https://ik.imagekit.io/dreamteams/PACK/Dream%20Team%20Player%20Pack%20Wrapper.png',cloud+'image/upload/Glossy_Blue_and_Gold_Football_Pack.png',local+'pack_red.png'], stadium=[PACK_FX.assets.stadium,'https://ik.imagekit.io/dreamteams/PACK/Pack-Background.png','https://res.cloudinary.com/tgvj8prc/image/upload/v1796028165/Red_and_White_Stadium_Celebration.png',cloud+'image/upload/Red_and_White_Stadium_Celebration.png',local+'Red_and_White_Stadium_Celebration.png'];
+    var unpack=[PACK_FX.assets.revealBg||PACK_FX.assets.stadium,'https://ik.imagekit.io/dreamteams/PACK/Unpack-Background.png','https://res.cloudinary.com/tgvj8prc/image/upload/v1796028165/Red_and_White_Stadium_Celebration.png',cloud+'image/upload/Red_and_White_Stadium_Celebration.png',local+'Red_and_White_Stadium_Celebration.png'];
+    /* V41.4: bảng tracking chỉ đúng với Unpack.mp4 mới → bỏ các clip cũ khỏi danh sách dự phòng (clip sai sẽ làm thẻ lật lệch). Khi mở local, đặt Unpack.mp4 vào ./pack_assets/. */
+    var clip=[PACK_FX.assets.video||'https://ik.imagekit.io/dreamteams/PACK/Unpack.mp4','https://ik.imagekit.io/dreamteams/PACK/Unpack.mp4',local+'Unpack.mp4'];
+    if(packaged){stadium.unshift(stadium.pop());unpack.unshift(unpack.pop());clip.unshift(clip.pop());}
     PACK_FX.assets.video=clip[0]; document.documentElement.style.setProperty('--pk-stadium','url("'+stadium[0]+'")');
-    PACK_FX.assets.pack=pack[0]; PACK_FX.assets.stadium=stadium[0]; PACK_FX.packAspect=0.59;
+    PACK_FX.assets.pack=pack[0]; PACK_FX.assets.stadium=stadium[0]; PACK_FX.assets.revealBg=unpack[0]; PACK_FX.packAspect=0.59;
     // Resolve unavailable image resources once, before later pack grids are rendered.
     function resolve(list, key, old){
       var i=0; function next(){if(i>=list.length){PACK_FX.assets[key]=old;return;} var u=list[i++],im=new Image();im.onload=function(){PACK_FX.assets[key]=u;if(key==='stadium')document.documentElement.style.setProperty('--pk-stadium','url("'+u+'")');};im.onerror=next;im.src=u;} next();
     }
-    resolve(pack,'pack',oldPack); resolve(stadium,'stadium',oldStadium);
+    resolve(pack,'pack',oldPack); resolve(stadium,'stadium',oldStadium); resolve(unpack,'revealBg',oldReveal);
     document.addEventListener('error',function(e){var im=e.target;if(!im||im.tagName!=='IMG'||!(im.classList.contains('pk-img')||im.classList.contains('vmg-pack-img-bg')||im.classList.contains('vmg-pack-img-color')))return;var n=Number(im.dataset.pk11Fallback||0);var list=pack;while(n<list.length){try{if(im.src!==new URL(list[n],document.baseURI).href)break;}catch(err){n++;continue;}n++;}if(n<list.length){im.dataset.pk11Fallback=String(n+1);im.src=list[n];}},true);
     return {urls:urls, pack:pack,stadium:stadium,clip:clip,oldPack:oldPack,oldStadium:oldStadium,active:null,
       variants:{LIVE:{duration:10,color:'#e7eef8',title:'PHỔ THÔNG',power:.46,tones:[392,523.25]},RARE:{duration:10,color:'#55cbff',title:'ĐẶC BIỆT HIẾM',power:.68,tones:[392,523.25,659.25]},ICON:{duration:10,color:'#ffd36b',title:'HUYỀN THOẠI',power:.85,tones:[261.63,392,523.25,783.99]},SIG:{duration:10,color:'#ff9b4d',title:'CHỮ KÝ SIÊU HIẾM',power:1,tones:[130.81,261.63,392,523.25,783.99]}}};
@@ -17564,68 +17829,30 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     }
   }
 
-  /* V13: tracked front surface, measured from uploaded clip 1280×720, frames 156–239 at 24fps.
-     Back and front use separate tracked surfaces, with per-player artwork. */
-  var PK13_TRACK = [{"t":6.5,"q":[619.71,150.67,661.35,212.68,663.17,563.22,617.68,598.1]},{"t":6.541667,"q":[593.65,136.76,682.91,211.07,677.47,544.66,597.49,572.48]},{"t":6.583333,"q":[571.98,139.47,699.85,214.2,696.04,548.42,575.92,581.96]},{"t":6.625,"q":[552.3,137.5,712.97,214.26,710.11,547.75,565.27,577.53]},{"t":6.666667,"q":[539.61,145.59,727.86,212.7,722.3,551.43,545.16,579.34]},{"t":6.708333,"q":[525.37,150.48,737.4,208.15,733.1,551.28,538.8,574.24]},{"t":6.75,"q":[517.09,159.64,747.13,204.35,745.37,556.57,531.57,570.84]},{"t":6.791667,"q":[518.2,169.71,749.38,205.3,758.12,568.76,516.47,587.15]},{"t":6.833333,"q":[512.69,172.62,758.54,202.74,761.17,566.33,512.2,580.88]},{"t":6.875,"q":[510.14,176.69,762.92,200.87,763.0,565.98,509.43,577.71]},{"t":6.916667,"q":[508.6,179.83,765.84,199.88,766.24,570.79,505.23,580.49]},{"t":6.958333,"q":[505.7,182.07,768.69,200.05,768.69,569.09,505.7,577.56]},{"t":7.0,"q":[506.2,186.29,769.84,199.37,773.26,574.12,505.64,580.42]},{"t":7.041667,"q":[506.71,190.35,772.04,197.81,772.08,573.22,506.46,576.73]},{"t":7.083333,"q":[506.7,191.2,772.03,198.83,772.06,575.68,506.43,579.28]},{"t":7.125,"q":[506.95,194.63,772.34,198.83,772.34,576.1,506.95,579.28]},{"t":7.166667,"q":[507.35,195.83,772.6,199.11,772.64,578.26,507.1,578.36]},{"t":7.208333,"q":[507.28,199.11,772.64,199.33,772.64,578.36,507.28,580.47]},{"t":7.25,"q":[507.28,199.92,772.64,201.35,772.64,578.36,507.28,581.26]},{"t":7.291667,"q":[507.28,200.96,771.92,201.85,772.64,578.86,507.0,582.22]},{"t":7.333333,"q":[507.69,204.1,770.43,204.25,775.05,580.56,506.96,585.11]},{"t":7.375,"q":[507.69,204.1,769.87,204.55,775.05,580.56,506.96,585.11]},{"t":7.416667,"q":[507.86,204.1,769.49,206.6,775.11,583.67,506.96,585.11]},{"t":7.458333,"q":[507.74,206.6,769.49,206.6,774.57,580.92,507.17,583.67]},{"t":7.5,"q":[508.01,206.69,770.42,205.69,773.86,583.67,507.55,583.66]},{"t":7.541667,"q":[508.02,208.49,770.42,205.69,773.86,585.29,507.55,583.66]},{"t":7.583333,"q":[508.02,208.49,769.69,208.2,773.86,585.29,507.34,585.15]},{"t":7.625,"q":[508.02,208.49,769.6,208.41,774.23,585.29,507.3,585.26]},{"t":7.666667,"q":[508.03,208.7,769.48,208.42,774.51,585.4,507.3,585.3]},{"t":7.708333,"q":[508.03,208.7,769.48,208.42,774.53,585.4,507.3,585.3]},{"t":7.75,"q":[507.89,208.6,769.32,208.59,774.51,584.89,507.09,586.49]},{"t":7.791667,"q":[507.77,208.32,769.26,208.67,774.4,584.43,506.99,587.18]},{"t":7.833333,"q":[507.65,208.19,769.26,208.67,774.28,583.91,506.99,587.21]},{"t":7.875,"q":[507.65,207.86,769.91,208.43,773.82,583.91,507.03,587.7]},{"t":7.916667,"q":[507.73,207.77,770.15,208.01,773.41,585.89,507.2,587.21]},{"t":7.958333,"q":[507.76,207.86,770.72,207.82,773.68,586.16,507.33,587.3]},{"t":8.0,"q":[507.88,207.78,770.72,207.62,773.68,587.72,507.39,587.3]},{"t":8.041667,"q":[507.88,207.78,770.93,207.46,773.68,587.72,507.42,587.3]},{"t":8.083333,"q":[507.74,207.46,771.29,207.46,773.51,587.3,507.41,587.3]},{"t":8.125,"q":[507.74,207.46,771.29,207.46,773.51,587.3,507.41,587.3]},{"t":8.166667,"q":[507.79,207.69,771.09,207.66,774.45,587.92,507.29,587.74]},{"t":8.208333,"q":[507.79,207.69,771.09,207.66,774.45,587.92,507.29,587.74]},{"t":8.25,"q":[507.51,207.11,772.84,207.11,772.84,586.36,507.51,586.36]},{"t":8.291667,"q":[507.51,207.11,772.84,207.11,772.84,586.36,507.51,586.36]},{"t":8.333333,"q":[507.51,207.11,772.84,207.11,772.84,586.36,507.51,586.36]},{"t":8.375,"q":[507.51,207.11,772.84,207.11,772.84,586.36,507.51,586.36]},{"t":8.416667,"q":[507.51,207.11,772.84,207.11,772.84,586.36,507.51,586.36]},{"t":8.458333,"q":[507.51,207.11,772.84,207.11,772.84,586.36,507.51,586.36]},{"t":8.5,"q":[507.51,207.11,772.84,207.11,772.84,586.36,507.51,586.36]},{"t":8.541667,"q":[507.01,206.65,772.16,207.26,772.2,583.19,506.75,591.1]},{"t":8.583333,"q":[507.01,206.65,772.16,207.26,772.2,583.19,506.75,591.1]},{"t":8.625,"q":[508.0,207.88,772.97,206.29,773.08,587.18,507.04,586.48]},{"t":8.666667,"q":[508.51,208.49,773.2,204.44,773.41,588.41,507.04,586.48]},{"t":8.708333,"q":[508.62,208.49,773.2,204.44,773.42,588.44,506.99,586.63]},{"t":8.75,"q":[509.21,207.13,772.87,204.7,773.42,589.47,505.24,588.67]},{"t":8.791667,"q":[509.73,206.13,772.57,205.79,773.41,590.15,503.65,590.04]},{"t":8.833333,"q":[509.76,205.88,772.47,205.8,773.41,590.21,503.26,590.89]},{"t":8.875,"q":[509.95,205.73,772.46,205.85,773.41,590.44,502.99,591.08]},{"t":8.916667,"q":[510.09,205.7,772.4,205.85,773.43,590.64,502.48,591.66]},{"t":8.958333,"q":[510.17,205.7,772.4,205.85,773.44,590.78,502.46,591.66]},{"t":9.0,"q":[510.31,205.97,772.5,205.62,773.57,591.22,502.19,591.21]},{"t":9.041667,"q":[510.54,205.98,772.51,205.62,773.66,591.54,502.19,591.21]},{"t":9.083333,"q":[510.57,206.13,772.51,205.98,773.67,591.56,501.74,591.54]},{"t":9.125,"q":[510.59,206.12,772.51,206.12,773.75,591.95,501.08,591.95]},{"t":9.166667,"q":[510.84,206.13,772.47,206.13,773.76,591.96,500.81,591.96]},{"t":9.208333,"q":[510.59,206.12,772.51,206.12,773.82,591.95,500.81,591.95]},{"t":9.25,"q":[508.85,205.86,772.95,205.86,774.63,591.2,501.32,591.2]},{"t":9.291667,"q":[508.85,205.86,772.95,205.86,774.63,591.2,501.32,591.2]},{"t":9.333333,"q":[507.75,205.67,772.89,205.67,775.03,590.66,502.14,590.66]},{"t":9.375,"q":[507.74,205.67,772.83,205.67,775.09,590.66,502.15,590.66]},{"t":9.416667,"q":[506.85,206.18,771.11,206.18,778.45,592.1,502.82,592.1]},{"t":9.458333,"q":[506.82,206.18,771.11,206.18,778.62,592.1,502.87,592.1]},{"t":9.5,"q":[505.47,205.96,771.11,205.96,778.82,591.48,504.17,591.48]},{"t":9.541667,"q":[505.39,205.7,771.6,205.7,778.62,590.72,504.34,590.72]},{"t":9.583333,"q":[505.24,205.45,772.65,205.45,778.15,590.03,504.41,590.03]},{"t":9.625,"q":[505.13,205.24,773.34,205.24,777.53,589.44,504.51,589.44]},{"t":9.666667,"q":[504.79,204.37,775.45,204.59,775.46,587.57,504.77,587.7]},{"t":9.708333,"q":[504.79,204.37,775.46,204.53,775.46,587.57,504.79,587.65]},{"t":9.75,"q":[504.89,204.3,775.55,203.76,775.55,587.93,504.89,587.68]},{"t":9.791667,"q":[504.92,204.62,775.57,203.63,775.57,588.0,504.92,587.53]},{"t":9.833333,"q":[504.9,204.3,775.56,202.7,775.56,588.44,504.9,587.68]},{"t":9.875,"q":[505.13,203.76,775.77,201.93,775.77,588.8,505.13,587.94]},{"t":9.916667,"q":[504.95,203.41,775.61,201.62,775.61,588.94,504.95,588.1]},{"t":9.958333,"q":[505.04,203.29,775.69,201.36,775.69,589.07,505.04,588.16]}];
-  var PK13_BACK_TRACK = [{"t":5.25,"q":[620,210,652,211,652,509,620,509]},{"t":5.291666666666667,"q":[601,205,674,210,674,519,601,514]},{"t":5.333333333333333,"q":[585,200,699,207,699,523,585,516]},{"t":5.375,"q":[563,195,716,204,716,527,563,522]},{"t":5.416666666666667,"q":[542,191,730,199,730,531,542,527]},{"t":5.458333333333333,"q":[528,188,747,194,747,535,528,532]},{"t":5.5,"q":[512,185,763,192,763,540,512,537]},{"t":5.541666666666667,"q":[508,181,773,187,773,543,508,540]},{"t":5.583333333333333,"q":[506,179,779,182,779,547,506,545]},{"t":5.625,"q":[513,180,778,176,778,550,513,548]},{"t":5.666666666666667,"q":[527,181,770,172,770,552,527,546]},{"t":5.708333333333333,"q":[545,182,753,168,753,555,545,544]},{"t":5.75,"q":[564,185,731,163,731,558,564,540]},{"t":5.791666666666667,"q":[594,191,705,158,705,558,594,534]},{"t":5.833333333333333,"q":[620,180,671,157,671,556,620,532]},{"t":5.875,"q":[601,165,665,190,665,539,601,557]},{"t":5.916666666666667,"q":[577,165,686,185,686,550,577,558]},{"t":5.958333333333333,"q":[550,167,712,187,712,556,550,560]},{"t":6.0,"q":[524,170,738,187,738,561,524,562]},{"t":6.041666666666667,"q":[509,174,754,187,754,565,509,563]},{"t":6.083333333333333,"q":[494,177,769,187,769,567,494,565]},{"t":6.125,"q":[489,177,782,182,782,568,489,566]},{"t":6.166666666666667,"q":[495,177,786,180,786,571,495,570]},{"t":6.208333333333333,"q":[505,176,783,175,783,572,505,570]},{"t":6.25,"q":[517,176,772,168,772,572,517,568]},{"t":6.291666666666667,"q":[537,176,755,160,755,571,537,566]},{"t":6.333333333333333,"q":[560,176,737,155,737,570,560,561]},{"t":6.375,"q":[587,177,707,150,707,570,587,554]},{"t":6.416666666666667,"q":[613,178,675,150,675,568,613,545]},{"t":6.458333333333333,"q":[625,175,653,155,653,567,625,540]}];
-  function pk13BackQuad(t){
-    var f=Math.max(0,Math.min(PK13_BACK_TRACK.length-1,t*24-126)), i=Math.floor(f), k=f-i;
-    var a=PK13_BACK_TRACK[i].q,b=PK13_BACK_TRACK[Math.min(i+1,PK13_BACK_TRACK.length-1)].q;
-    return a.map(function(v,j){return v+(b[j]-v)*k;});
+  /* V41.4 · Tracking đo lại từ clip Unpack.mp4 mới (1280×720, 24fps, 10s).
+     Clip có 3 mặt thẻ liên tiếp, mỗi mặt xoay quanh trục dọc:
+       'back'  (vùng xanh #1, khung 153–181; khiên xanh lộ ra từ khung ~154 dưới ánh chớp nên thẻ DOM che từ khung 153)  → 'front' (vùng xanh #2, khung 182–197) → 'full' (thẻ thật, khung 198–239).
+     Mỗi dòng: [khung, mặt(1|2|3), TLx,TLy, TRx,TRy, BRx,BRy, BLx,BLy] = hộp bao (bbox) của hình khiên trong không gian clip 1280×720,
+     đã có phối cảnh. Hai mốc cạnh mỏng (edge-on) là khung 181.2 và 197.5: tại đó đổi mặt và thẻ DOM mờ đi để lộ cạnh kim loại của clip. */
+  var PK24_FIRST=153, PK24_LAST=239, PK24_EDGE1=181.2, PK24_EDGE2=197.5;
+  var PK24_TRACK=[[153,1,536.4,196.9,750.3,197.2,750.8,528.7,537.1,530.4],[154,1,536.4,196.9,750.3,197.2,750.8,528.7,537.1,530.4],[155,1,536.4,196.9,750.3,197.2,750.8,528.7,537.1,530.4],[156,1,536.4,196.9,750.3,197.2,750.8,528.7,537.1,530.4],[157,1,536.4,196.9,750.3,197.2,750.8,528.7,537.1,530.4],[158,1,536.4,196.9,750.3,197.2,750.8,528.7,537.1,530.4],[159,1,536.4,196.9,750.3,197.2,750.8,528.7,537.1,530.4],[160,1,536.4,196.9,750.3,197.2,750.8,528.7,537.1,530.4],[161,1,535.1,196.9,751.2,197.1,750.9,533,535.2,533],[162,1,534.4,196.9,751.4,196.4,752.1,535,535.1,535],[163,1,535.3,196.5,753.1,196.5,752.4,536.9,534,537.3],[164,1,533.4,196.1,754.5,194.9,753.4,538.9,533.8,538.3],[165,1,532.7,195.4,754.7,194.2,755.6,539.8,532.8,539.8],[166,1,533,196.5,754.8,191.9,755.8,542,532.4,540.9],[167,1,532.6,196,756.2,191.7,756.4,543,532.5,541.7],[168,1,533,198.1,755.4,188.1,757.4,545.3,532.4,541.9],[169,1,533.6,198.4,756.4,186.2,756.5,547.5,533.4,542.1],[170,1,534.5,199.4,756.4,183.8,756.2,548.8,534.5,543],[171,1,536.4,201.3,754.4,181,755.1,551.5,536.4,542.5],[172,1,540.5,202.8,751.5,176.2,753.4,553.4,540.5,543.9],[173,1,544.3,204.1,749.5,173.1,749.4,555.8,544.6,543.4],[174,1,550.8,204.2,744,170.4,744.8,557.1,550.4,544.4],[175,1,557.3,206.9,737.5,164.8,736.8,561.1,557.5,543.2],[176,1,567,206.4,728.9,161.4,727.3,562.9,564.5,544.1],[177,1,577.3,208.6,716.7,157.7,715.5,563.1,575.9,543.5],[178,1,588.1,212.1,702.5,152,700.6,566.5,588.5,543.4],[179,1,603.9,220.6,686.6,147.1,683.3,572.1,601.1,541.7],[180,1,621,202.6,667.2,144,665.6,579.5,614.7,541.6],[181,1,636,211,641,155.3,641,582.7,636,527],[182,2,625.9,147.7,663.2,195.6,663.5,549.9,625.3,567.2],[183,2,604.3,142.4,684.5,209.2,683.1,547.1,600.7,570.2],[184,2,576.5,150.8,704.1,203.8,704,548,577.8,568.3],[185,2,556,152.6,723.9,202.1,725.5,549.5,554.3,570],[186,2,535.6,156.5,742,198.8,741.7,551,535.6,568],[187,2,523.4,164.2,756.5,192.6,756.1,552.6,521.1,565.8],[188,2,513.4,172.2,768.6,185.8,768.3,556.4,513.2,563],[189,2,511.2,179,774.7,178.7,775,560.2,511.1,560.2],[190,2,513.4,186.2,776.7,172.2,776.8,563.4,513.7,557.2],[191,2,522.6,193.6,772.7,164.1,772.3,566.2,522.8,555],[192,2,533,200.7,763.5,154.5,761.8,570.6,535.1,550.7],[193,2,548.9,204.6,746.6,148.9,747.7,574.3,548.3,548.7],[194,2,564.9,212.4,725.6,141.5,725.6,576,565.5,544.9],[195,2,585.1,225.1,703.4,133.2,702.8,579.9,584,543.6],[196,2,607.4,212.7,679,133,674.9,581.1,603.6,542.7],[197,2,632,206.5,642,149,642,590.2,632,532.7],[198,3,628.7,147.3,662.3,204.4,662.3,530.8,628.7,587.9],[199,3,608.2,149.1,678,204.7,678,531.1,608.2,586.7],[200,3,588.4,147.8,693.9,201.5,693.9,532.8,588.4,586.6],[201,3,568.6,148,709.1,198.7,709.1,534.7,568.6,585.4],[202,3,552.6,146,723.2,211.7,725.2,546,549.2,576.3],[203,3,540.1,149.7,737.2,206.7,735.4,549.3,537.3,568.2],[204,3,527.7,150.9,744.1,207.1,743.4,546.2,524,572.7],[205,3,519.3,155.4,752.9,203.6,751.6,547.6,517.3,568.1],[206,3,513.1,159.3,759.1,201.1,758.3,548.7,511.3,566.7],[207,3,508.5,162.1,764.4,198.9,763.6,549.7,506.6,565.9],[208,3,505.3,165.9,768.4,196.5,768.4,551.1,503.1,564.9],[209,3,503,168.6,771.6,194.4,771.7,551.9,501.1,563.6],[210,3,501.3,171.4,775.4,191.3,774.9,553,500,561.9],[211,3,500,172.6,776.3,190.7,776.2,553.2,499,561.8],[212,3,499.4,174.5,777.6,189,777.7,553.8,498.6,561],[213,3,499.3,176.6,778.8,187.7,779.1,554.7,498.2,560.1],[214,3,498.9,177.1,779.6,186.6,779.4,554.9,498.3,559.4],[215,3,499.2,178.6,779.8,185.8,780.1,555.6,498.4,558.9],[216,3,499.3,180.2,780.5,183.9,780.7,556.2,499.3,557.9],[217,3,500,182,781,182,781,557,500,557],[218,3,500,182,781,182,781,557,500,557],[219,3,500,182,781,182,781,557,500,557],[220,3,500,182,781,182,781,557,500,557],[221,3,500,182,781,182,781,557,500,557],[222,3,500,182,781,182,781,557,500,557],[223,3,500,182,781,182,781,557,500,557],[224,3,500,182,781,182,781,557,500,557],[225,3,500,182,781,182,781,557,500,557],[226,3,500,182,781,182,781,557,500,557],[227,3,500,182,781,182,781,557,500,557],[228,3,500,182,781,182,781,557,500,557],[229,3,500,182,781,182,781,557,500,557],[230,3,500,182,781,182,781,557,500,557],[231,3,500,182,781,182,781,557,500,557],[232,3,500,182,781,182,781,557,500,557],[233,3,500,182,781,182,781,557,500,557],[234,3,500,182,781,182,781,557,500,557],[235,3,500,182,781,182,781,557,500,557],[236,3,500,182,781,182,781,557,500,557],[237,3,500,182,781,182,781,557,500,557],[238,3,500,182,781,182,781,557,500,557],[239,3,500,182,781,182,781,557,500,557]];
+  /* Tỉ lệ rộng/cao của từng mặt (đo từ hình khiên trong clip) → dùng làm khung layout của thẻ DOM. */
+  var PK24_RATIO={back:0.6358,front:0.6817,full:0.7493};
+  function pk24Quad(t){
+    var f=Math.max(PK24_FIRST,Math.min(PK24_LAST,t*24)),
+        i=Math.min(PK24_TRACK.length-2,Math.floor(f)-PK24_FIRST),
+        k=f-PK24_FIRST-i,a=PK24_TRACK[i],b=PK24_TRACK[i+1],q=[],j;
+    for(j=0;j<8;j++)q.push(a[2+j]+(b[2+j]-a[2+j])*k);
+    return q;
   }
-  function pk13Quad(t){
-    var f=Math.max(0,Math.min(PK13_TRACK.length-1,t*24-156)), i=Math.floor(f), k=f-i;
-    var a=PK13_TRACK[i].q,b=PK13_TRACK[Math.min(i+1,PK13_TRACK.length-1)].q;
-    return a.map(function(v,j){return v+(b[j]-v)*k;});
-  }
-  // Consecutive video frames 126–239, including interpolation across the old 155/156 seam.
-  var PK18_TRACK=PK13_BACK_TRACK.concat(PK13_TRACK);
-  function pk18TrackQuad(t){var f=Math.max(0,Math.min(PK18_TRACK.length-1,t*24-126)),i=Math.floor(f),a=PK18_TRACK[i].q,b=PK18_TRACK[Math.min(i+1,PK18_TRACK.length-1)].q,k=f-i;return a.map(function(v,j){return v+(b[j]-v)*k;});}
-  // V23: reveal each new face at the two existing edge-on positions.
-  // Stage 1: rear artwork; stage 2: portrait + background; stage 3: native full card.
-  function pk18Face(t){var f=t*24;return f<140.5?'back':f<155.5?'front':'full';}
-  // V22: a single continuous surface in video space. No stateful mode switch or
-  // refresh-rate-dependent lag. Preserve the V20 frontal size (.74, 1.03 height).
+  function pk18Face(t){var f=t*24;return f<PK24_EDGE1?'back':f<PK24_EDGE2?'front':'full';}
   function pk22Smooth(a,b,x){var u=Math.max(0,Math.min(1,(x-a)/(b-a)));return u*u*(3-2*u);}
-  function pk22Quad(t){
-    var f=Math.max(0,Math.min(PK18_TRACK.length-1,t*24-126)),i=Math.floor(f),u=f-i;
-    var p0=PK18_TRACK[Math.max(0,i-1)].q,p1=PK18_TRACK[i].q,p2=PK18_TRACK[Math.min(i+1,PK18_TRACK.length-1)].q,p3=PK18_TRACK[Math.min(i+2,PK18_TRACK.length-1)].q;
-    return p1.map(function(v,j){
-      var x=.5*((2*v)+(-p0[j]+p2[j])*u+(2*p0[j]-5*v+4*p2[j]-p3[j])*u*u+(-p0[j]+3*v-3*p2[j]+p3[j])*u*u*u);
-      return Math.max(Math.min(v,p2[j]),Math.min(Math.max(v,p2[j]),x));
-    });
-  }
-  function pk22Stats(q){
-    return {x:(q[0]+q[2]+q[4]+q[6])/4,y:(q[1]+q[3]+q[5]+q[7])/4,
-      h:(Math.hypot(q[6]-q[0],q[7]-q[1])+Math.hypot(q[4]-q[2],q[5]-q[3]))/2};
-  }
   function pk22Surface(t){
-    var raw=pk22Quad(t),r=pk22Stats(raw),frame=t*24;
-    // Symmetric time window only for centre and height, not the rapid width change.
-    // A wider window settles the card during the final hero shot.
-    var steady=pk22Smooth(7.02,7.35,t),step=(.7+2.3*steady)/24;
-    var x=0,y=0,h=0,weights=[1,2,3,2,1];
-    for(var i=-2;i<=2;i++){var z=pk22Stats(pk22Quad(t+i*step)),k=weights[i+2]/9;x+=z.x*k;y+=z.y*k;h+=z.h*k;}
-    h=Math.max(24,h*1.03);
-    var width=h*.74;
-    var projected=(Math.abs(raw[2]-raw[0])+Math.abs(raw[4]-raw[6]))/2;
-    var skew=Math.max(Math.abs(raw[3]-raw[1]),Math.abs(raw[5]-raw[7]))/Math.max(1,r.h);
-    var turn=Math.max(0,1-projected/Math.max(1,r.h*.74))+skew*.45;
-    var blend=pk22Smooth(.065,.32,turn)*(1-steady);
-    // At full face retain original card aspect; roll is limited and fades out.
-    var roll=Math.atan2((raw[3]-raw[1])+(raw[5]-raw[7]),(raw[2]-raw[0])+(raw[4]-raw[6]))*.5;
-    roll=Math.max(-.035,Math.min(.035,roll))*(1-steady);
-    var c=Math.cos(roll),s=Math.sin(roll),local=[-width/2,-h/2,width/2,-h/2,width/2,h/2,-width/2,h/2],q=[];
-    var uniform=h/Math.max(1,r.h);
-    for(var j=0;j<8;j+=2){
-      var rx=x+local[j]*c-local[j+1]*s,ry=y+local[j]*s+local[j+1]*c;
-      var wx=x+(raw[j]-r.x)*uniform,wy=y+(raw[j+1]-r.y)*uniform;
-      q.push(rx+(wx-rx)*blend,ry+(wy-ry)*blend);
-    }
-    // Only the narrow metallic edge is exposed when the face turns away.
-    var edge=Math.min(Math.abs(frame-140.5),Math.abs(frame-155.5));
-    var alpha=pk22Smooth(.12,1.25,edge)*pk22Smooth(126,127.25,frame);
-    return {q:q,opacity:alpha,blend:blend};
+    var f=t*24,
+        appear=pk22Smooth(PK24_FIRST-.5,PK24_FIRST+.5,f),
+        e1=pk22Smooth(.12,1.25,Math.abs(f-PK24_EDGE1)),
+        e2=pk22Smooth(.12,1.25,Math.abs(f-PK24_EDGE2));
+    return {q:pk24Quad(t),opacity:appear*e1*e2,face:pk18Face(t)};
   }
   function pk13Fit(root, video, card, t){
     var vr=video.getBoundingClientRect(),rr=root.getBoundingClientRect();
@@ -17633,52 +17860,74 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     if(!scale||!isFinite(scale))return;
     var ox=vr.left-rr.left+(vr.width-w*scale)/2,oy=vr.top-rr.top+(vr.height-h*scale)/2;
     var fit=pk22Surface(t),q=fit.q.map(function(v,j){return j%2?oy+v*h/720*scale:ox+v*w/1280*scale;});
-    var matrix=pkQuadMatrix(280,280/.74,q);
+    var cx=0,cy=0; for(var i=0;i<8;i+=2){cx+=q[i];cy+=q[i+1];} cx/=4; cy/=4;
+    // Tinh chỉnh tay (mặc định = không đổi). Đã đo trực tiếp từ clip nên không cần co/dịch.
+    var tweak=PACK_FX.clipCardFit||{scaleX:1,scaleY:1,offsetX:0,offsetY:0};
+    // Overscan in the tracked plane, not viewport pixels. Preserve the thin edge-on flip.
+    var bleed=PACK_FX.clipFullBleed||{scaleX:1.12,scaleY:1.10};
+    var amount=fit.face==='full'?pk22Smooth(PK24_EDGE2,PK24_EDGE2+3,t*24):0;
+    q=q.map(function(v,j){
+      var c=(j%2)?cy:cx, s=(j%2)?(tweak.scaleY||1):(tweak.scaleX||1), o=(j%2)?(tweak.offsetY||0):(tweak.offsetX||0);
+      var extra=(j%2)?bleed.scaleY:bleed.scaleX;
+      return c + (v-c)*s*(1+(extra-1)*amount) + o;
+    });
+    var ratio=PK24_RATIO[fit.face]||PK24_RATIO.full;
+    var baseW=280, baseH=baseW/ratio;
+    var matrix=pkQuadMatrix(baseW,baseH,q);
     if(/NaN|Infinity/.test(matrix)){card.style.opacity='0';return;}
-    card.style.transformOrigin='0 0';card.style.width='280px';card.style.height=(280/.74)+'px';
+    card.style.transformOrigin='0 0';card.style.width=baseW+'px';card.style.height=baseH+'px';
     card.style.transform=matrix;card.style.opacity=String(fit.opacity);
   }
 
   // Source image 1672 x 941; measured interior of the red scoreboard.
   // Match background-size:cover / background-position:center, never the video coordinates.
+  var pkFlagSerial=0,pkFlagMeasure=null;
   function pkTeamBoard(host){
     if(!host)return;
     var board=host.querySelector(':scope > .pk-team-board');
     if(!board){
       board=document.createElement('div');board.className='pk-team-board';board.hidden=true;
-      board.innerHTML='<span class="pk-team-emblem" aria-hidden="true"></span><span class="pk-team-title"></span>';
-      host.prepend(board);
+      board.setAttribute('data-no-outline-icon','');board.setAttribute('aria-hidden','true');host.prepend(board);
     }
-    var team=typeof teamGet==='function'?teamGet():{};
-    board.querySelector('.pk-team-emblem').textContent=team.icon||'⚽';
-    board.querySelector('.pk-team-title').textContent=team.name||'Đội bóng của bạn';
-    board.style.setProperty('--pk-team-color',/^#[0-9a-f]{6}$/i.test(team.color||'')?team.color:'#9b112a');
+    var team=typeof teamGet==='function'?teamGet():{}, teamName=String(team.name||'Dream Team').trim().toLocaleUpperCase('vi'), teamIcon=team.icon||'⚽';
+    var TF=PACK_FX.teamFlags, serial=++pkFlagSerial;
+    board.replaceChildren();
+    ['left','right'].forEach(function(side){
+      var g=TF[side], el=document.createElement('div');el.className='pk-home-flag '+side;
+      var id='pk-ribbon-'+serial+'-'+side;
+      el.innerHTML='<div class="pk-home-crest"><span class="pk-home-icon" data-no-outline-icon></span><svg class="pk-home-ribbon" viewBox="0 0 '+g.w+' '+g.h+'" xmlns="http://www.w3.org/2000/svg"><defs><path id="'+id+'" d="'+g.ribbon+'"/></defs><text class="pk-home-name" font-size="9.5"><textPath href="#'+id+'" startOffset="50%"></textPath></text></svg></div>';
+      var icon=el.querySelector('.pk-home-icon'),glyph=document.createElement('span');glyph.className='pk-home-glyph';glyph.textContent=teamIcon;icon.appendChild(glyph);
+      el.querySelector('textPath').textContent=teamName;board.appendChild(el);
+    });
     function fit(){
-      var stadium=PACK_FX.assets.stadium||'';
-      if(!/Red(?:_|%20| )and(?:_|%20| )White(?:_|%20| )Stadium(?:_|%20| )Celebration\.png(?:[?#].*)?$/i.test(stadium)){
-        board.hidden=true;host.classList.remove('pk-team-ready');return;
-      }
-      var w=host.clientWidth,h=host.clientHeight;if(!w||!h){board.hidden=true;return;}
-      var scale=Math.max(w/1672,h/941),iw=1672*scale,ih=941*scale;
-      var ox=(w-iw)/2,oy=(h-ih)/2;
-      // Insets avoid covering the existing red neon rim. Clip to visible viewport on narrow phones.
-      var x0=Math.max(6,ox+iw*.394),x1=Math.min(w-6,ox+iw*.606);
-      var y0=Math.max(4,oy+ih*.249),y1=Math.min(h-4,oy+ih*.38);
-      var bw=x1-x0,bh=y1-y0;
-      if(bw<48||bh<18){board.hidden=true;host.classList.remove('pk-team-ready');return;}
-      board.hidden=false;board.style.left=x0+'px';board.style.top=y0+'px';board.style.width=bw+'px';board.style.height=bh+'px';
-      var em=Math.min(bh*.68,bw*.24),pad=Math.max(2,bh*.085),gap=Math.max(3,bh*.10),name=board.querySelector('.pk-team-title');
-      board.style.setProperty('--pk-team-emblem',em+'px');board.style.setProperty('--pk-team-icon',em*.68+'px');board.style.setProperty('--pk-team-pad',pad+'px');board.style.setProperty('--pk-team-gap',gap+'px');
-      var font=Math.min(bh*.43, (bw-em-2*pad-gap)/Math.max(3.1,Math.min(12,(team.name||'Đội bóng của bạn').length*.50)));
-      board.style.setProperty('--pk-team-font',Math.max(8,font)+'px');
-      // Fit unusually wide names without truncation; two lines are allowed.
-      for(var j=0;j<10&&name.scrollHeight>bh-2*pad+1&&font>8;j++){font*=.9;board.style.setProperty('--pk-team-font',Math.max(8,font)+'px');}
-      host.style.setProperty('--pk-team-bottom',(y1+Math.max(6,bh*.10))+'px');host.classList.add('pk-team-ready');
+      var w=board.clientWidth,h=board.clientHeight;
+      if(!w||!h){w=host.clientWidth;h=host.clientHeight;}
+      if(!w||!h){board.hidden=true;return;}
+      // Same cover/center transform as the stadium. Both provided backgrounds share flag geometry.
+      var S=Math.max(w/TF.imageW,h/TF.imageH),ox=(w-TF.imageW*S)/2,oy=(h-TF.imageH*S)/2;
+      board.hidden=false;
+      ['left','right'].forEach(function(side){
+        var el=board.querySelector('.pk-home-flag.'+side),g=TF[side];
+        el.style.left=(ox+g.x*S)+'px';el.style.top=(oy+g.y*S)+'px';el.style.width=g.w*S+'px';el.style.height=g.h*S+'px';
+        var icon=el.querySelector('.pk-home-icon');icon.style.left=(g.iconX*S)+'px';icon.style.top=(g.iconY*S)+'px';icon.style.width=icon.style.height=(g.iconSize*S)+'px';icon.style.fontSize=(g.iconSize*S)+'px';
+        // Center the *visible* emoji, not its advance box (emoji fonts differ on iOS/Windows).
+        var glyph=icon.querySelector('.pk-home-glyph');
+        if(glyph){
+          glyph.style.transform='none';
+          try{var ctx=pkFlagMeasure||(pkFlagMeasure=document.createElement('canvas').getContext('2d'));if(ctx){ctx.font=icon.style.fontSize+' '+getComputedStyle(icon).fontFamily;ctx.textAlign='left';var m=ctx.measureText(teamIcon);var shift=(m.width-(m.actualBoundingBoxRight-m.actualBoundingBoxLeft))/2;if(isFinite(shift))glyph.style.transform='translateX('+Math.max(-g.iconSize*S*.2,Math.min(g.iconSize*S*.2,shift))+'px)';}}catch(e){}
+        }
+        var txt=el.querySelector('text');txt.setAttribute('font-size','9.5');txt.removeAttribute('textLength');txt.removeAttribute('lengthAdjust');
+        var length=txt.getComputedTextLength();if(length>g.textWidth){txt.setAttribute('font-size',Math.max(6,9.5*g.textWidth/length));if(txt.getComputedTextLength()>g.textWidth){txt.setAttribute('textLength',g.textWidth);txt.setAttribute('lengthAdjust','spacingAndGlyphs');}}
+      });
+      // Reserve the real gap between the inner edges of the two hanging flags.
+      var left=Math.max(12,ox+(TF.left.x+TF.left.w+9)*S),right=Math.min(w-12,ox+(TF.right.x-9)*S);
+      host.style.setProperty('--pk-center-width',Math.max(0,right-left)+'px');
+      host.style.setProperty('--pk-team-bottom','52%');host.classList.add('pk-team-ready');
     }
     if(board._pkObserver)board._pkObserver.disconnect();
     if(typeof ResizeObserver==='function'){board._pkObserver=new ResizeObserver(fit);board._pkObserver.observe(host);}
-    else{if(board._pkFit)window.removeEventListener('resize',board._pkFit);board._pkFit=fit;window.addEventListener('resize',fit);}
-    fit();
+    else{if(board._pkFit)window.removeEventListener('resize',board._pkFit);board._pkFit=fit;window.addEventListener('resize',board._pkFit);}
+    fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(board.isConnected)fit();});
   }
   function pkTeamBoardRelease(host){
     var board=host&&host.querySelector(':scope > .pk-team-board');if(!board)return;
@@ -17689,7 +17938,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     if(PK11.active)return;
     var root=document.createElement('section');root.id='pk11-show';root.className='pk18-confirm';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','Xác nhận chọn pack');
     root.style.setProperty('--pk11-stadium','url("'+PACK_FX.assets.stadium+'"),url("'+PK11.oldStadium+'")');
-    root.innerHTML='<div class="pk11-scene"></div><div class="pk11-vignette"></div><div class="pk11-wait"><div class="pk11-kicker">PACK BÍ ẨN</div><button type="button" class="pk11-touch" aria-label="Mở pack cầu thủ ngay"><img class="pk-img" alt="Pack cầu thủ" draggable="false"></button><div class="pk18-actions"><button type="button" class="pk11-cta">Mở pack cầu thủ ngay</button><button type="button" class="pk18-rechoose">Tôi muốn chọn lại</button></div></div>';
+    root.innerHTML='<div class="pk11-scene"></div><div class="pk11-vignette"></div><div class="pk11-wait"><div class="pk11-kicker">PACK BÍ ẨN</div><button type="button" class="pk11-touch" aria-label="Mở gói thẻ Dream Team ngay"><img class="pk-img" alt="Gói thẻ Dream Team" draggable="false"></button><div class="pk18-actions"><button type="button" class="pk11-cta">Mở gói thẻ Dream Team ngay</button><button type="button" class="pk18-rechoose">Tôi muốn chọn lại</button></div></div>';
     document.body.appendChild(root);pkTeamBoard(root);root.querySelector('img').src=PACK_FX.assets.pack;
     var closed=false;
     function key(e){if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close(true);}else if(e.key==='Tab'){var a=Array.from(root.querySelectorAll('button')),i=a.indexOf(document.activeElement);e.preventDefault();e.stopImmediatePropagation();a[(i+(e.shiftKey?-1:1)+a.length)%a.length].focus();}}
@@ -17708,7 +17957,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     root.style.setProperty('--pk11-accent','#ffd36b');root.style.setProperty('--pk12-power',String(cfg.power));
     root.style.setProperty('--pk11-stadium','url("'+PACK_FX.assets.stadium+'"),url("'+PK11.oldStadium+'")');
     root.innerHTML='<div class="pk11-scene"></div><video class="pk11-video" playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"></video><div class="pk11-vignette"></div><div class="pk12-finale" aria-hidden="true"></div>'
-      +'<div class="pk11-brand">BAYERN <span>· ULTIMATE REVEAL</span></div><div class="pk11-wait"><div class="pk11-kicker">PACK BÍ ẨN</div><button type="button" class="pk11-touch" aria-label="Mở pack cầu thủ ngay"><img class="pk-img" alt="Pack cầu thủ đỏ" draggable="false"></button><button type="button" class="pk11-cta">Mở pack cầu thủ ngay</button></div>'
+      +'<div class="pk11-brand">DREAMTEAM <span>· CINEMATIC PACK REVEAL</span></div><div class="pk11-wait"><div class="pk11-kicker">PACK BÍ ẨN</div><button type="button" class="pk11-touch" aria-label="Mở gói thẻ Dream Team ngay"><img class="pk-img" alt="Gói thẻ Dream Team" draggable="false"></button><button type="button" class="pk11-cta">Mở gói thẻ Dream Team ngay</button></div>'
       +'<img class="pk11-fallbackpack pk-img" alt="" draggable="false"><div class="pk11-hint" aria-live="polite"><div class="pk15-clue"><div class="pk11-label"></div><div class="pk11-value"></div></div></div><div class="pk11-reveal"><div class="pk11-rarity"></div><div class="pk11-card"></div></div>'
       +'<div class="pk18-steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="pk11-progress"><i></i></div>';
     document.body.appendChild(root);
@@ -17748,10 +17997,11 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     info.forEach(function(it){if(it.img&&cdnReady()){var im=document.createElement('img');im.alt='';im.decoding='async';im.hidden=true;im.onload=function(){im.hidden=false;};im.onerror=function(){im.hidden=true;};im.src=cdnUrl(it.img);if(im.complete&&im.naturalWidth>0)im.hidden=false;it.node=im;}});
     var sources=PK11.clip.slice(), source=0, started=false, finished=false, raf=0, startAt=0, lastFrame=0, lastMedia=0, lastAdvance=0, fallback=false, phase=-2, waitingForVideo=false, clipStarted=false, preludeAt=0;
     var PRELUDE=7.20;
-    var burst=5.15, revealAt=6.50;
+    var burst=6.10, revealAt=6.50; /* burst = khung 147 (tia sáng nổ pack) của clip mới */
+    var vfcT=null,vfcId=0;
     var ac=null,finalePlayed=false,reduceMotion=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
     function prepareSound(){if(!pkSoundOn())return;try{var AC=window.AudioContext||window.webkitAudioContext;if(AC){ac=new AC();if(ac.resume)ac.resume().catch(function(){});}}catch(e){}}
-    function finale(){if(finalePlayed)return;finalePlayed=true;root.style.setProperty('--pk11-accent',cfg.color);root.classList.add('pk12-final');
+    function finale(){if(finalePlayed)return;finalePlayed=true;root.style.setProperty('--pk11-accent',cfg.color);root.style.setProperty('--pk11-stadium','url("'+(PACK_FX.assets.revealBg||PACK_FX.assets.stadium)+'"),url("'+(PACK_FX.assets.stadium||PK11.oldStadium)+'")');root.classList.add('pk12-final');
       var fx=root.querySelector('.pk12-finale');if(!reduceMotion&&fx){for(var j=0;j<Math.round(18+cfg.power*50);j++){var sp=document.createElement('i'),a=j*2.399963,r=32+((j*73)%100)*.36;sp.style.setProperty('--px',Math.cos(a)*r+'vmin');sp.style.setProperty('--py',Math.sin(a)*r+'vmin');sp.style.setProperty('--delay',(j%9)*.013+'s');sp.style.setProperty('--rot',(j*47%360)+'deg');fx.appendChild(sp);}}
       if(ac&&pkSoundOn()){try{var at=ac.currentTime;cfg.tones.forEach(function(hz,j){var o=ac.createOscillator(),g=ac.createGain(),start=at+j*.025;o.type=j===0?'triangle':'sine';o.frequency.value=hz;g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(.055*cfg.power,start+.025);g.gain.exponentialRampToValueAtTime(.0001,start+.65);o.connect(g);g.connect(ac.destination);o.start(start);o.stop(start+.68);});}catch(e){}}
     }
@@ -17770,7 +18020,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
       var sp=document.createElement('span');sp.textContent=info[i].text;val.appendChild(sp);
     }
     function lockKeys(e){if(['Escape','Tab',' ','Enter'].indexOf(e.key)>=0){e.preventDefault();e.stopImmediatePropagation();}}
-    function stop(){document.removeEventListener('keydown',lockKeys,true);pkTeamBoardRelease(root);if(ac){try{ac.close().catch(function(){});}catch(e){}ac=null;}cancelAnimationFrame(raf);video.onerror=null;try{video.pause();video.removeAttribute('src');video.load();}catch(e){}root.remove();if(PK11.active&&PK11.active.root===root)PK11.active=null;}
+    function stop(){document.removeEventListener('keydown',lockKeys,true);pkTeamBoardRelease(root);if(ac){try{ac.close().catch(function(){});}catch(e){}ac=null;}cancelAnimationFrame(raf);try{if(vfcId&&video.cancelVideoFrameCallback)video.cancelVideoFrameCallback(vfcId);}catch(e){}video.onerror=null;try{video.pause();video.removeAttribute('src');video.load();}catch(e){}root.remove();if(PK11.active&&PK11.active.root===root)PK11.active=null;}
     function finish(skip){if(finished)return;finished=true;var rect=!skip&&phase===4?card.getBoundingClientRect():null;stop();
       var called=false;function done(){if(called)return;called=true;pkCleanup();if(onComplete)onComplete();}
       try{sigRun(base,done,false,'result',{context:context,playerObj:p,fromRect:rect});}catch(e){console.error('V13 result',e);done();}
@@ -17789,11 +18039,15 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
       hint.style.setProperty('--pk15-scale',String(reduceMotion?1:scale));hint.style.setProperty('--pk15-opacity',String(reduceMotion?1:alpha));
       if(k===3&&ovr>0){var span=val.querySelector('span');if(span)span.textContent=String(Math.round(ovr*(.48+.52*Math.min(1,f/.68))));}
     }
+    function armVfc(){
+      if(!video.requestVideoFrameCallback)return;
+      try{vfcId=video.requestVideoFrameCallback(function(now,meta){if(finished)return;if(meta&&typeof meta.mediaTime==='number')vfcT=meta.mediaTime;armVfc();});}catch(e){}
+    }
     function beginClip(now){
       clipStarted=true;phase=-1;hint.classList.remove('show');root.classList.remove('pk16-prelude');root.classList.add('playing');
       startAt=now;lastAdvance=now;waitingForVideo=true;lastFrame=0;lastMedia=0;
       if(fallback||reduceMotion){useFallback();return;}
-      try{video.currentTime=0;requestPlay();}catch(e){useFallback();}
+      try{vfcT=null;video.currentTime=0;armVfc();requestPlay();}catch(e){useFallback();}
     }
     function tick(now){
       if(finished)return;
@@ -17805,6 +18059,8 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
       var t;
       if(!fallback){
         var mt=video.currentTime||0;
+        // Dùng đúng mốc thời gian của khung đang hiển thị (iPad/Safari: currentTime có thể chạy trước khung thật).
+        if(vfcT!==null&&Math.abs(vfcT-mt)<0.25)mt=vfcT;
         if(mt>lastMedia+.005){lastMedia=mt;lastAdvance=now;waitingForVideo=false;video.style.opacity='1';root.classList.add('pk13-track');}
         if(!video.ended&&((waitingForVideo&&now-lastAdvance>4000)||(!waitingForVideo&&now-lastAdvance>3500))){if(lastFrame<.05&&source<sources.length)setSource();else useFallback();}
         t=fallback?lastFrame:Math.max(lastFrame,mt);
@@ -17814,10 +18070,10 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
       root.classList.toggle('pk11-burst',t>=burst&&t<burst+.42);root.classList.toggle('pk11-fallback-charge',fallback&&t<burst);
       phase=t>=revealAt?4:-1;
       if(!fallback&&root.classList.contains('pk13-track')){
-        var visible=t>=126/24,face=pk18Face(t);
+        var visible=t>=(PK24_FIRST-1)/24,face=pk18Face(t);
         showFace(face);rv.classList.toggle('show',visible&&(face==='full'||faceReady.back||(face==='front'&&faceReady.front)));
         if(visible)pk13Fit(root,video,card,t);
-        if(t>=7.05)finale();
+        if(t>=8.70)finale();
       }else if(phase===4){showFace('full');rv.classList.add('show');finale();}
       if((!fallback&&video.ended)||(fallback&&t>=cfg.duration)){finish(false);return;}raf=requestAnimationFrame(tick);
     }
@@ -18941,7 +19197,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     }
 
     var ov = document.createElement('div'); ov.id = 'sig-ov'; ov.className = land ? 'ls' : 'pt';
-    if(typeof PK11 !== 'undefined') ov.style.setProperty('--pk-stadium','url("'+PACK_FX.assets.stadium+'"),url("'+PK11.oldStadium+'")');
+    if(typeof PK11 !== 'undefined') ov.style.setProperty('--pk-stadium','url("'+(resultMode?(PACK_FX.assets.revealBg||PACK_FX.assets.stadium):PACK_FX.assets.stadium)+'"),url("'+PACK_FX.assets.stadium+'")');
     ov.style.setProperty('--sg-glow', rarCfg.c || '#F59E0B');
     ov.style.setProperty('--sg-c', rarCfg.c || '#F59E0B');
 
@@ -19315,7 +19571,8 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     var fragBtn = document.getElementById('sg-frag-btn');
     if(fragBtn) fragBtn.onclick = function(e){ e.stopPropagation(); convertContractToFrags(); };
 
-    ov.onclick = function(){
+    ov.onclick = function(e){
+      if(!signed && resultMode && e && e.target.closest && e.target.closest('.sg-info')) return;
       if(signed) end();
       else if(ov.classList.contains('flip') || ov.classList.contains('info')) signContract();
       else if(ov.classList.contains('boom')) end();
@@ -20261,7 +20518,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
       + '<label class="cp-pk"><span>Sơ đồ</span><select class="cp-sel" id="cp-formation" aria-label="Chọn sơ đồ chiến thuật">' + cpFormationOptionsHTML(cid, f.id) + '</select></label>'
       + '</div>';
   }
-  function renderCoachPanel(){
+  function dt41OriginalRenderCoachPanel(){
     try{ renderCoachPanelInner(); }
     catch(err){
       if(window.console) console.warn('renderCoachPanel', err);
@@ -22313,6 +22570,7 @@ function roadmapIcon(def, locked){
   }
 
     function cmBuyCoach(coachId, vId, price){
+    if(dt41Ready() && !dt41Buyable(coachId)){triggerToast('low','Thẻ lưu trữ hoặc Supreme không thể mua.');return;}
     var cInfo = COACHES_DB[coachId];
     if(!cInfo) return;
     var v = cInfo.versions && cInfo.versions[vId];
@@ -22659,6 +22917,7 @@ function roadmapIcon(def, locked){
   });
 
   function renderBattlePick(){
+    aq425Warm();
     var grid = document.getElementById('battle-pick-grid');
     var hint = document.getElementById('battle-pick-hint');
     if(!grid) return;
@@ -33465,6 +33724,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
   window.closeCardDetailModal = closeCardDetailModal;
 
   function marketConfirmBuy(){
+    if(dt41Ready() && marketPendingItem && marketPendingItem.type !== 'player' && !dt41Buyable(marketPendingItem.cid)){alert('Thẻ này không còn trong kho mua.');return;}
     if(!marketPendingItem) return;
     var prog = roadmapProgress();
     var userFrags = parseInt(prog.frags, 10) || 0;
@@ -34242,7 +34502,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
   var WTR = FIREBASE_BASE + '/kidchart_wtour_rooms/', WT_ROOM_KEY = 'dbcd_wt_room';
   var wtGoneN = 0, wtLive = null, wtCode = '', wtRoom = null, wtPoll = 0, wtMy = '', wtErr = '', wtSel = '';   // wtSel = ws của ghim đang chọn để thi đấu (chọn tự do, không theo thứ tự)
   function wtHide(){
-    wtDropSheet(); wtPopClose();
+    wt42Dispose(); wtDropSheet(); wtPopClose();
     if(typeof wtbStop === 'function') wtbStop();
     if(wtPoll){ clearInterval(wtPoll); wtPoll = 0; }
     var v = document.getElementById('wtour-view'); if(v) v.style.display = 'none';
@@ -34275,6 +34535,15 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
     ['Ecuador',-2.0,-77.5,253.5,404], ['Switzerland',46.8182,8.2275,541.7,200.0], ['Turkey',39.0,35.0,645.3,236.3]
   ];
   var WT_FIT = null;
+  var wtViewMode = 'globe', wtGlobe = null, wtGlobeHost = null, wtGlobePromise = null, wtGlobeSel = '', wtGlobeCfg = null;
+  var wt42Skin='satellite', wt42Rotate=true, wt42Geo=null, wt42GeoPromise=null, wt42Observer=null, wt42FlightTimer=0, wt42RenderToken=0;
+  var WT42_BASE='https://ik.imagekit.io/dreamteams/DreamTeam_WorldTour/';
+  var WT42_ASSET={header:'01_worldtour_header_logo.png',marker:'02_worldtour_globe_marker.png',won:'03_worldtour_conquest_badge.png',pulse:'05_worldtour_globe_pin_pulse.gif',ring:'06_worldtour_hud_target_ring.gif',flight:'07_worldtour_airplane_route.gif',reward:'08_worldtour_reward_burst.gif'};
+  var WT42_GEO='https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries_vnm.geojson';
+  try{wt42Skin=localStorage.getItem('dt_wt42_skin')==='atlas'?'atlas':'satellite';}catch(e){}
+  function wt42Img(key,cls,alt){return '<img class="'+(cls||'')+'" src="'+WT42_BASE+WT42_ASSET[key]+'" alt="'+uEsc(alt||'')+'" decoding="async" onerror="this.style.display=\'none\'">';}
+  function wt42Reduced(){return window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}
+
   function wtFeat(la, lo){ la /= 50; lo /= 100; return [1, lo, la, lo * lo, lo * la, la * la]; }
   function wtSolve(A, B){   // giải A·X = B (khử Gauss), B là ma trận n×2
     var n = A.length, M = A.map(function(r, i){ return r.concat(B[i]); }), i, j, k, p, t, f;
@@ -34339,13 +34608,78 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
     });
     return h + '</div></div>';
   }
-  function wtStageHTML(cfg){
+  function wtModeTabs(cfg){
+    var dw=wtDateWeek(cfg), curNm=dw?(dw.nation||'Điểm đến tuần này'):'Chưa có chặng đang mở';
+    function btn(mode,label,active){return '<button type="button" class="wt-v42-switch'+(active?' active':'')+'" data-wt-mode-switch="'+mode+'" aria-pressed="'+(active?'true':'false')+'">'+label+'</button>';}
+    return '<div class="wt-v42-toolbar"><div class="wt-v42-brand">'+wt42Img('header','','Dream Team World Tour')+'<div><div class="wt-v42-title">Global Conquest · V42.2</div><div class="wt-v42-sub">Điểm đến tuần này: <b style="color:#ffe1a0">'+uEsc(curNm)+'</b></div></div></div><div class="wt-v42-switches">'+btn('satellite','🌐 Vệ tinh + biên giới',wtViewMode==='globe'&&wt42Skin==='satellite')+btn('atlas','◈ Bản đồ quốc gia',wtViewMode==='globe'&&wt42Skin==='atlas')+btn('map','🗺 Bản đồ 2D',wtViewMode==='map')+'</div></div>';
+  }
+  function wtDockHTML(cfg){
     var ws = cfg.weeks.filter(function(w){ return w.ws; }), cl = wtClaims(), dw = wtDateWeek(cfg), n = ws.filter(function(w){ return cl[w.ws]; }).length;
-    return '<div class="wt-stage"><div class="wt-body"><div class="wt-map">' + wtMapHTML(cfg) + '<button type="button" class="wt-zout" data-wt-close aria-label="Thu nhỏ bản đồ">⤺ Thu nhỏ bản đồ</button></div></div><div class="wt-dock"><span class="wt-pass" title="Hộ chiếu">🛂 ' + n + '/' + ws.length + '</span><div class="wt-dk-list" role="list">'
+    return '<div class="wt-dock"><span class="wt-pass" title="Hộ chiếu">'+wt42Img('won','','')+' ' + n + '/' + ws.length + '</span><div class="wt-dk-list" role="list">'
       + ws.map(function(w){ var won = !!cl[w.ws]; return '<button type="button" role="listitem" class="wt-dk' + (won ? ' won' : '') + (dw && dw.ws === w.ws ? ' now' : '') + '" data-wt-pin="' + uEsc(w.ws) + '">' + wtFaceHTML(w) + '<span>' + uEsc(w.nation || 'Điểm đến') + '</span>' + (won ? '<em>★</em>' : '') + '</button>'; }).join('')
-      + '</div><span class="wt-chip-host" id="wt-chip-host"></span></div></div>';
+      + '</div><span class="wt-chip-host" id="wt-chip-host"></span></div>';
+  }
+  function wtGlobeSideHTML(ws){
+    var w=wtLive&&wtLive.weeks.find(function(q){return q.ws===ws;});
+    if(!w)return '<div class="wt-globe-note">Chạm một điểm đến để xem đội Boss và phần thưởng.</div>';
+    var h=wtPopHTML(w).replace(/<button[^>]*data-wt-close[^>]*>[\s\S]*?<\/button>/,'');
+    h=h.replace(/(<p class="wt-pop-s[^>]*>)([^<]+)(<small>)/,'$1<span class="wt42-state">$2</span>$3');
+    var names=w.bossIds.map(function(id){return PLAYER_DB_BY_ID[id]&&PLAYER_DB_BY_ID[id].name;}).filter(Boolean).join(' · ');
+    var head='<div class="wt42-bosshead"><div class="wt42-section">♛ Đội Boss</div><div class="wt42-bossline">'+wtFaceHTML(w)+'<div><b>'+uEsc(w.nation||'Đội chủ nhà')+'</b><small>'+uEsc(names||'Đội chủ nhà của chặng')+'</small></div></div></div>';
+    return h.replace('<div class="wt-pop-cards">',head+'<div class="wt-pop-cards">').replace('<h5>Đội Boss</h5>','<h5>Đội hình</h5>').replace('<h5>Phần thưởng</h5>','<h5>🎁 Thưởng</h5>');
+  }
+  function wtGlobeStageHTML(cfg){
+    var ws=cfg.weeks.filter(function(w){return w.ws;}),dw=wtDateWeek(cfg);
+    if(!wtGlobeSel||!ws.some(function(w){return w.ws===wtGlobeSel;}))wtGlobeSel=(dw&&dw.ws)||(ws[0]&&ws[0].ws)||'';
+    var curLabel=dw?'Tuần đang mở: '+(dw.nation||'Điểm đến'):'Chọn một điểm đến';
+    return '<div class="wt-stage wt-stage-v42">'+wtModeTabs(cfg)+'<div class="wt-globe-shell"><div class="wt-globe-wrap"><div id="wt-globe" class="wt-globe-canvas"><div class="wt-globe-empty">Đang khởi tạo quả cầu 3D…</div></div><div class="wt-globe-hud"><div class="wt-globe-chip">'+wt42Img('marker','','')+'<span><b>Dream Team World Tour</b><br><small>'+uEsc(curLabel)+'</small></span></div><div class="wt-globe-chip wt-globe-tip">Kéo để xoay · Chụm để zoom · Chạm ghim để chọn</div></div><div class="wt42-bottom-tools"><span class="wt42-map-status" id="wt42-map-status" role="status">Đang tải biên giới…</span><button type="button" data-wt-rotate aria-pressed="'+wt42Rotate+'">'+(wt42Rotate?'⏸ Dừng xoay':'▶ Tự xoay')+'</button></div></div><aside class="wt-globe-side" id="wt-globe-side">'+wtGlobeSideHTML(wtGlobeSel)+'</aside></div>'+wtDockHTML(cfg)+'</div>';
+  }
+  function wtStageHTML(cfg){
+    if(wtViewMode === 'globe') return wtGlobeStageHTML(cfg);
+    return '<div class="wt-stage">' + wtModeTabs(cfg) + '<div class="wt-body"><div class="wt-map">' + wtMapHTML(cfg) + '<button type="button" class="wt-zout" data-wt-close aria-label="Thu nhỏ bản đồ">⤺ Thu nhỏ bản đồ</button></div></div>' + wtDockHTML(cfg) + '</div>';
   }
   function wtFmt(ds){ var d = wtD(ds); return d.getDate() + '/' + (d.getMonth() + 1); }
+  /* V42.2 — borrowed team, server room is private to the controller at application level. */
+  var wt422Mode='borrow',wt422Owner='',wt422Friends=null,wt422LoadState='',wt422Loans=[{owner:'',card:''},{owner:'',card:''}],wt422Star=0,wt422Busy=false,wt422LoadToken=0;
+  function wt422Is(room){return !!(room&&room.mode==='borrow_v422');}
+  function wt422Allowed(room){return !wt422Is(room)||room.host===syncId;}
+  function wt422Reset(){if(wt422Owner!==syncId){wt422Owner=syncId;wt422Friends=null;wt422LoadState='';wt422Loans=[{owner:'',card:''},{owner:'',card:''}];wt422Star=0;wt422LoadToken++;}}
+  function wt422Cards(raw){return hydratePlayers(wtList(raw).filter(function(p){return p&&p.dbId&&PLAYER_DB_BY_ID[p.dbId];})).filter(function(p){return p&&p.id&&p.battle;}).sort(function(a,b){return (b.ovr||0)-(a.ovr||0);});}
+  function wt422CardOf(owner,id){var f=wt422Friends&&wt422Friends.find(function(x){return x.code===owner;});return f&&f.cards.find(function(p){return String(p.id)===id;});}
+  async function wt422Load(){
+    wt422Reset();if(wt422LoadState==='loading')return;var token=++wt422LoadToken,owner=syncId;wt422LoadState='loading';wtPaintStub();
+    try{if(!owner)throw Error('Chưa có hồ sơ đồng bộ');var fr=await frnReq('GET',frnFrPath(owner));var codes=Object.keys(fr||{}).filter(function(c){return c!==owner&&fr[c]&&fr[c].st==='ok';});
+      var results=await Promise.all(codes.map(async function(c){try{var raw=await frFetch(c,'kidchart_players');return {code:c,name:userNameOf(c),cards:wt422Cards(raw)};}catch(e){return {code:c,name:userNameOf(c),cards:[],failed:true};}}));
+      if(token!==wt422LoadToken||owner!==syncId)return;wt422Friends=results;wt422LoadState='ready';
+    }catch(e){if(token!==wt422LoadToken||owner!==syncId)return;wt422LoadState='error';}
+    wtPaintStub();
+  }
+  function wt422Snap(owner,c){return {id:owner,name:userNameOf(owner),borrowed:true,card:{id:String(c.dbId),ownedId:String(c.id),name:c.name,ovr:c.ovr||c.realOvr||0,pos:c.pos||c.position||'',bt:wtbSnap(c)}};}
+  function wt422HTML(cur){
+    wt422Reset();var fs=wt422Friends||[],lv=cur&&cur.levels||[1,2,3];if(lv.indexOf(wt422Star)<0)wt422Star=lv[0];
+    var h='<div class="wt422-borrow"><p>Mượn tối đa 2 thẻ của bạn bè đã kết bạn. Bạn không cần online. Con tự trả lời lần lượt mọi câu hỏi; thẻ mượn không bị tiêu hao hay nâng cấp.</p>';
+    if(wt422LoadState==='loading')return h+'<p>Đang đọc kho thẻ bạn bè…</p></div>';
+    if(wt422LoadState!=='ready')return h+'<button type="button" class="wt-btn alt" data-wt-act="borrow-load">'+(wt422LoadState==='error'?'Tải lại kho thẻ':'Tải kho thẻ bạn bè')+'</button></div>';
+    if(!fs.some(function(f){return f.cards.length;}))return h+'<p>Chưa tìm thấy thẻ mượn. Kết bạn tại Giao hữu hoặc tải lại nếu mạng lỗi.</p><button type="button" class="wt-btn alt" data-wt-act="borrow-load">Tải lại</button></div>';
+    wt422Loans.forEach(function(l,i){var f=fs.find(function(x){return x.code===l.owner;});var c=wt422CardOf(l.owner,l.card);h+='<div class="wt422-loanrow"><label>Đồng đội '+(i+1)+'<select data-wt422-owner="'+i+'"><option value="">Không chọn</option>'+fs.map(function(x){return '<option value="'+uEsc(x.code)+'"'+(x.code===l.owner?' selected':'')+(x.cards.length?'':' disabled')+'>'+uEsc(x.name)+(x.failed?' (lỗi tải)':'')+'</option>';}).join('')+'</select></label><label>Cầu thủ<select data-wt422-card="'+i+'"'+(!f?' disabled':'')+'><option value="">Chọn thẻ</option>'+(f?f.cards.map(function(x){return '<option value="'+uEsc(String(x.id))+'"'+(String(x.id)===l.card?' selected':'')+'>'+uEsc(x.name)+' · OVR '+(x.ovr||0)+'</option>';}).join(''):'')+'</select></label></div>'+(c?'<div class="wt422-loanpreview">'+(fcCardHTML(c)||'')+'<b>'+uEsc(c.name)+' · OVR '+(c.ovr||0)+'</b></div>':'');});
+    var d=wtDiffNorm(wtLive&&wtLive.diff)[wt422Star-1];h+='<label>Độ khó<select data-wt422-star>'+lv.map(function(n){return '<option value="'+n+'"'+(n===wt422Star?' selected':'')+'>'+uEsc(wtStarsTxt(n))+'</option>';}).join('')+'</select></label><p>Boss +'+d.ovr+' OVR, +'+d.pct+'% sức mạnh · Thưởng +'+d.plus+' OVR. Chỉ con dùng lượt và nhận thưởng.</p>'+wtQuotaNote();
+    var ok=wtMy&&wt422Loans.some(function(l){return !!wt422CardOf(l.owner,l.card);})&&battleLeftToday()>0&&!wt422Busy;
+    return h+'<button type="button" class="wt-btn" data-wt-act="borrow-start"'+(ok?'':' disabled')+'>'+(wt422Busy?'Đang lập đội…':'⚔️ Lập đội mượn & thi đấu')+'</button><button type="button" class="wt-btn alt" data-wt-act="borrow-load"'+(wt422Busy?' disabled':'')+'>Làm mới kho bạn bè</button></div>';
+  }
+  document.addEventListener('change',function(e){var x=e.target;if(!x||!x.closest||!x.closest('#wt-stub')||wt422Busy)return;var i;if(x.hasAttribute('data-wt422-owner')){i=+x.getAttribute('data-wt422-owner');wt422Loans[i]={owner:x.value,card:''};}else if(x.hasAttribute('data-wt422-card')){i=+x.getAttribute('data-wt422-card');wt422Loans[i].card=x.value;}else if(x.hasAttribute('data-wt422-star'))wt422Star=+x.value;else return;wtPaintStub();});
+  async function wt422Start(cur){
+    if(wt422Busy||wtCode||!cur)return;var me=wtMe(),owner=syncId,week=cur.ws,chosen=wt422Loans.filter(function(l){return l.owner&&l.card;}).map(function(l){return Object.assign({},l);});
+    if(!me||!chosen.length||battleLeftToday()<=0)return;wt422Busy=true;wtPaintStub();
+    try{var slots={0:me},seen=new Set([String(me.card.id)]),fr=await frnReq('GET',frnFrPath(owner));
+      for(var i=0;i<chosen.length;i++){var l=chosen[i];if(!fr||!fr[l.owner]||fr[l.owner].st!=='ok')throw Error('Bạn chưa kết bạn hoặc đã hủy kết bạn.');var cards=wt422Cards(await frFetch(l.owner,'kidchart_players')),c=cards.find(function(x){return String(x.id)===l.card;});if(!c)throw Error('Thẻ mượn không còn trong kho bạn bè.');if(seen.has(String(c.dbId)))throw Error('Hãy chọn các thẻ cầu thủ khác nhau.');seen.add(String(c.dbId));slots[i+1]=wt422Snap(l.owner,c);}
+      var room={mode:'borrow_v422',ws:week,nation:cur.nation,host:owner,state:'locked',created:Date.now(),diff:wt422Star,slots:slots,res:{}};
+      var start=wtEffortStart(wtLive),ids=Object.keys(slots),points=await Promise.all(ids.map(function(k){return wtWeekPoints(slots[k].id,start);}));
+      ids.forEach(function(k,i){if(points[i].ok===false)throw Error('Không đọc được điểm học tập của đồng đội.');room.res[k]={id:slots[k].id,pts:points[i].total|0,done:true};});room.boss=wtBossCalc(room,wtLive,cur);
+      if(syncId!==owner||wtSel!==week||!document.getElementById('wt-sheet')||battleMode!=='wtour'||wtCode||battleLeftToday()<=0)throw Error('Chặng hoặc hồ sơ đã thay đổi.');
+      for(var j=0;j<6;j++){var code='';for(var k=0;k<4;k++)code+='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'.charAt(Math.floor(Math.random()*32));var ok=await wtbCas(code,room);if(ok===null)throw Error('Không tạo được phòng, hãy kiểm tra kết nối.');if(!ok)continue;if(syncId!==owner||wtSel!==week||battleMode!=='wtour'||!document.getElementById('wt-sheet')||wtCode||battleLeftToday()<=0){await wtPut(code,null);return;}wtPay(code);wtEnter(code,room);if(await wtbOpen())wtDropSheet();return;}
+      throw Error('Chưa tạo được phòng riêng.');
+    }catch(e){wtErr=e.message||'Không lập được đội mượn.';wtToast(wtErr);}finally{wt422Busy=false;wtPaintStub();}
+  }
   function wtMe(){
     var c = battleOwnedCards().filter(function(p){ return String(p.dbId) === wtMy; })[0]; if(!c) return null;
     var bt = null; try{ bt = wtbSnap(c); }catch(e){}   // chỉ số chiến đấu thực (đã nâng cấp): để máy khác dựng đúng thẻ này trong trận Boss
@@ -34365,6 +34699,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
   }
   function wtStubHTML(cur){
     if(wtCode && wtRoom){
+      if(wt422Is(wtRoom))return '<p class="wt-kick">Đội hình mượn · chỉ con điều khiển</p>'+wtMembers(wtRoom).map(function(i){var m=wtRoom.slots[i];return '<div class="wt-seat"><div><b>'+uEsc(m.name)+(i?' · Mượn':' · Của con')+'</b><small>'+uEsc(m.card.name)+'</small></div><span class="wt-ovr">'+(m.card.ovr|0)+'</span></div>';}).join('')+'<p class="wt-boss">Con tự trả lời mọi câu hỏi, không cần chờ bạn online.</p><div class="wt-row">'+wtFightBtns()+'<button type="button" class="wt-btn alt" data-wt-act="leave">Đóng đội hình</button></div>';
       var n = wtMembers(wtRoom).length, host = wtRoom.host === syncId, locked = wtRoom.state === 'locked';
       return '<p class="wt-kick">Mã phòng · gửi cho bạn bè</p><div class="wt-code" aria-label="Mã phòng">' + uEsc(wtCode) + '</div>'
         + [0, 1, 2].map(function(i){ return wtSeatHTML(wtRoom, i); }).join('') + wtDiffHTML(cur, host, locked)
@@ -34374,15 +34709,17 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
         + '<button type="button" class="wt-btn alt" data-wt-act="leave">' + (host ? 'Đóng phòng' : 'Rời phòng') + '</button></div>';
     }
     var cards = battleOwnedCards().slice().sort(function(a, b){ return (b.ovr || 0) - (a.ovr || 0); }).slice(0, 60);
-    return '<p class="wt-kick">1. Chọn cầu thủ mang đi thi đấu</p>'
+    var modes='<div class="wt422-modes"><button type="button" class="wt-btn alt '+(wt422Mode==='borrow'?'on':'')+'" data-wt-act="borrow-mode">🤝 Đội hình mượn</button><button type="button" class="wt-btn alt '+(wt422Mode==='online'?'on':'')+'" data-wt-act="online-mode">👥 Phòng online</button></div>';
+    return modes+'<p class="wt-kick">1. Chọn cầu thủ của con</p>'
       + (cards.length ? '<div class="wt-picks">' + cards.map(function(p){ return '<button type="button" class="wt-pick' + (String(p.dbId) === wtMy ? ' on' : '') + '" data-wt-act="pick" data-id="' + uEsc(String(p.dbId)) + '" aria-pressed="' + (String(p.dbId) === wtMy) + '" aria-label="' + uEsc(p.name) + '">' + (fcCardHTML(p) || uEsc(p.name)) + '</button>'; }).join('') + '</div>' : '<p class="wt-boss">Con chưa có cầu thủ nào. Hãy nhận thẻ ở Kho cầu thủ trước nhé!</p>')
-      + '<p class="wt-kick">2. Mở phòng mới hoặc nhập mã của bạn</p>' + wtQuotaNote() + '<div class="wt-row"><button type="button" class="wt-btn" data-wt-act="create"' + (wtMy && battleLeftToday() > 0 ? '' : ' disabled') + '>Mở phòng</button></div>'
-      + '<div class="wt-row"><input class="wt-in" id="wt-code" maxlength="4" placeholder="MÃ" aria-label="Mã phòng của bạn bè" autocomplete="off"><button type="button" class="wt-btn alt" data-wt-act="join"' + (wtMy && battleLeftToday() > 0 ? '' : ' disabled') + '>Vào phòng</button></div>'
+      + (wt422Mode==='borrow'?wt422HTML(cur):('<p class="wt-kick">2. Mở phòng mới hoặc nhập mã của bạn</p>' + wtQuotaNote() + '<div class="wt-row"><button type="button" class="wt-btn" data-wt-act="create"' + (wtMy && battleLeftToday() > 0 ? '' : ' disabled') + '>Mở phòng</button></div>'
+      + '<div class="wt-row"><input class="wt-in" id="wt-code" maxlength="4" placeholder="MÃ" aria-label="Mã phòng của bạn bè" autocomplete="off"><button type="button" class="wt-btn alt" data-wt-act="join"' + (wtMy && battleLeftToday() > 0 ? '' : ' disabled') + '>Vào phòng</button></div>'))
       + (wtErr ? '<p class="wt-err" role="alert">' + uEsc(wtErr) + '</p>' : '');
   }
-  function wtPaintStub(){ var el = document.getElementById('wt-stub'); if(el) el.innerHTML = wtStubHTML(wtLive && wtCurWeek(wtLive)); wtPaintChip(); }
+  function wtPaintStub(){ var el = document.getElementById('wt-stub'); if(el) el.innerHTML = wtStubHTML(wtLive && wtCurWeek(wtLive)); wtPaintChip(); var side=document.getElementById('wt-globe-side');if(side&&wtGlobeSel){var key=JSON.stringify([wtCode,wtRoom&&wtRoom.state,wtRoom&&wtRoom.ws,wtClaims(),battleLeftToday()]);if(side._wt42Key!==key){side._wt42Key=key;var open=!!side.querySelector('.wt-pop-st.open');side.innerHTML=wtGlobeSideHTML(wtGlobeSel);var st=side.querySelector('.wt-pop-st'),bt=side.querySelector('.wt-pop-more');if(st&&bt){if(open){st.classList.add('open');bt.hidden=false;bt.textContent='Thu gọn ▴';bt.setAttribute('aria-expanded','true');}else if(st.scrollHeight>st.clientHeight+1)bt.hidden=false;}}} }
   function wtPaintChip(){ var h = document.getElementById('wt-chip-host'); if(h) h.innerHTML = (wtCode && wtRoom) ? '<button type="button" class="wt-room-chip" data-wt-act="sheet">🚪 Phòng ' + uEsc(wtCode) + (wtRoom.nation ? ' · ' + uEsc(wtRoom.nation) : '') + '</button>' : ''; }
   async function wtRender(){
+    var renderToken=++wt42RenderToken; wt42Dispose();
     if(wtb) wtbStop();
     wtbStop(); wtDropSheet(); wtPopClose();
     var v = document.getElementById('wtour-view'); if(!v) return;
@@ -34391,17 +34728,20 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
     var r1 = document.getElementById('battle-size-1'); if(r1 && r1.parentNode) r1.parentNode.style.display = 'none';
     v.style.display = ''; v.innerHTML = '<p class="wt-empty">Đang mở bản đồ…</p>';
     try{ var r = await fetch(WT_URL), d = r.ok ? await r.json() : null; wtLive = wtNorm(d); }catch(e){ wtLive = wtNorm(null); }
-    if(battleMode !== 'wtour') return;
+    if(battleMode !== 'wtour' || renderToken!==wt42RenderToken) return;
     if(!wtLive.weeks.length){ v.innerHTML = '<p class="wt-empty">Chuyến du lịch vòng quanh thế giới sắp khởi hành. Quay lại sau nhé! ✈️</p>'; return; }
     if(!wtCode){ try{ wtCode = localStorage.getItem(WT_ROOM_KEY) || ''; }catch(e){} }
     if(wtCode){
       wtRoom = await wtGetRoom(wtCode);
       var rw = wtRoom && wtLive.weeks.filter(function(w){ return w.ws === wtRoom.ws; })[0];
-      if(!rw){ wtCode = ''; wtRoom = null; try{ localStorage.removeItem(WT_ROOM_KEY); }catch(e){} } else wtSel = wtRoom.ws;
+      if(!rw||!wt422Allowed(wtRoom)||!wtMembers(wtRoom).some(function(i){return wtRoom.slots[i].id===syncId;})){ wtCode = ''; wtRoom = null; try{ localStorage.removeItem(WT_ROOM_KEY); }catch(e){} } else wtSel = wtRoom.ws;
     }
+    if(renderToken!==wt42RenderToken||battleMode!=='wtour')return;
     if(wtSel && !wtLive.weeks.some(function(w){ return w.ws === wtSel; })) wtSel = '';
     v.innerHTML = wtStageHTML(wtLive);
-    wtPaintChip(); wtFit(true); requestAnimationFrame(function(){ wtFit(true); }); setTimeout(function(){ wtFit(true); }, 450);
+    wtPaintChip();
+    if(wtViewMode === 'globe'){ wtGlobeInit(wtLive); }
+    else { wtFit(true); requestAnimationFrame(function(){ wtFit(true); }); setTimeout(function(){ wtFit(true); }, 450); }
     if(wtCode && wtRoom && wtCurWeek(wtLive)) wtOpenSheet();
     if(wtCode && !wtPoll) wtPoll = setInterval(wtTick, 2500);
   }
@@ -34418,7 +34758,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
     if(!room && ++wtGoneN < 2) return;   // phòng phải «biến mất» 2 lần liên tiếp mới coi là đã đóng
     if(room) wtGoneN = 0;
     if(!room){ if(wtRoom && wtRoom.state === 'lobby') wtRefund(wtCode); wtCode = ''; wtRoom = null; wtErr = 'Phòng đã đóng.'; try{ localStorage.removeItem(WT_ROOM_KEY); }catch(e){} clearInterval(wtPoll); wtPoll = 0; }
-    else if(wtMembers(room).every(function(i){ return room.slots[i].id !== syncId; })){ wtCode = ''; wtRoom = null; wtErr = 'Con không còn trong phòng này.'; clearInterval(wtPoll); wtPoll = 0; }
+    else if(!wt422Allowed(room)||wtMembers(room).every(function(i){ return room.slots[i].id !== syncId; })){ wtCode = ''; wtRoom = null; wtErr = 'Con không còn trong phòng này.'; clearInterval(wtPoll); wtPoll = 0; }
     else {
       wtRoom = room;
       if(room.state === 'locked' && !room.boss && wtLive){
@@ -34432,6 +34772,10 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
   async function wtAct(act, el){
     var cur = wtLive && wtCurWeek(wtLive); wtErr = '';
     try{
+      if(wt422Busy&&act!=='sheet-x')return;
+      if(act==='borrow-mode'||act==='online-mode'){wt422Mode=act==='borrow-mode'?'borrow':'online';wtPaintStub();if(wt422Mode==='borrow'&&!wt422Friends)wt422Load();return;}
+      if(act==='borrow-load'){await wt422Load();return;}
+      if(act==='borrow-start'){await wt422Start(cur);return;}
       if(act === 'go'){ var gw = el.getAttribute('data-ws'); if(wtCode && wtRoom && wtRoom.ws !== gw) return; wtSel = gw; wtOpenSheet(); return; }
       if(act === 'leave-go'){ var lw = el.getAttribute('data-ws'); await wtAct('leave', el); wtSel = lw; wtOpenSheet(); return; }
       if(act === 'sheet'){ wtOpenSheet(); return; }
@@ -34468,6 +34812,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
         var rm = await wtGetRoom(c);
         if(!rm) wtErr = 'Không tìm thấy phòng ' + c + '. Kiểm tra lại mã nhé.';
         else if(!wtLive.weeks.some(function(w){ return w.ws === rm.ws; })) wtErr = 'Phòng này thuộc chuyến bay khác.';
+        else if(wt422Is(rm)) wtErr='Đây là đội hình mượn riêng, không thể tham gia.';
         else if(rm.state !== 'lobby') wtErr = 'Phòng đã chốt team.';
         else if(wtMembers(rm).some(function(i){ return rm.slots[i].id === syncId; })) return wtEnter(c, rm);
         else {
@@ -34562,10 +34907,12 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
   }
   function wtPopClose(){
     var p = document.getElementById('wt-pop'); if(p) p.remove();
-    Array.prototype.forEach.call(document.querySelectorAll('#wtour-view .wt-pin2.show, #wtour-view .wt-dk.on'), function(n){ n.classList.remove('show', 'on'); });
+    Array.prototype.forEach.call(document.querySelectorAll('#wtour-view .wt-pin2.show'), function(n){ n.classList.remove('show'); });
+    if(wtViewMode !== 'globe'){ Array.prototype.forEach.call(document.querySelectorAll('#wtour-view .wt-dk.on'), function(n){ n.classList.remove('on'); }); }
     var s = document.querySelector('#wtour-view .wt-stage'); if(s){ s.classList.remove('popping'); if(s.classList.contains('focus')) wtFocusOff(s); }
   }
   function wtPopOpen(ws){
+    if(wtViewMode === 'globe') return wtGlobeSelect(ws, true);
     var v = document.getElementById('wtour-view'), stage = v && v.querySelector('.wt-stage'), pin = stage && stage.querySelector('.wt-pin2[data-ws="' + ws + '"]'),
         w = wtLive && wtLive.weeks.filter(function(q){ return q.ws === ws; })[0];
     if(!stage || !pin || !w) return;
@@ -34578,8 +34925,151 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
     wtFocusOn(stage, pin, pop);
     var stx = pop.querySelector('.wt-pop-st'), mbt = pop.querySelector('.wt-pop-more'); if(stx && mbt && stx.scrollHeight > stx.clientHeight + 1) mbt.hidden = false;
   }
+  function wtGlobeResize(){
+    if(!wtGlobeHost || !wtGlobe || !wtGlobeHost.isConnected) return;
+    var r = wtGlobeHost.getBoundingClientRect();
+    if(r.width > 20 && r.height > 20){ try{ wtGlobe.width(Math.round(r.width)).height(Math.round(r.height)); }catch(e){} }
+  }
+  function wtEnsureGlobe(){
+    if(window.Globe)return Promise.resolve(window.Globe);
+    if(wtGlobePromise)return wtGlobePromise;
+    wtGlobePromise=new Promise(function(resolve,reject){
+      var el=document.createElement('script'),tm=setTimeout(function(){el.remove();reject(new Error('Globe.gl timeout'));},18000);
+      el.src='https://unpkg.com/globe.gl';el.async=true;
+      el.onload=function(){clearTimeout(tm);if(window.Globe)resolve(window.Globe);else reject(new Error('Globe.gl unavailable'));};
+      el.onerror=function(){clearTimeout(tm);el.remove();reject(new Error('Globe.gl unavailable'));};document.head.appendChild(el);
+    }).catch(function(e){wtGlobePromise=null;throw e;});return wtGlobePromise;
+  }
+  function wt42Dispose(){
+    if(wt42Observer){wt42Observer.disconnect();wt42Observer=null;}
+    clearTimeout(wt42FlightTimer);
+    var g=wtGlobe;wtGlobe=null;wtGlobeHost=null;
+    if(g){try{g.pauseAnimation();}catch(e){} try{if(typeof g._destructor==='function')g._destructor();else{g.controls().dispose();g.renderer().dispose();}}catch(e){}}
+  }
+  function wt42Size(){
+    var stage=document.querySelector('#wtour-view .wt-stage-v42');if(!stage||!stage.offsetWidth)return;
+    var shell=stage.querySelector('.wt-globe-shell'),bar=stage.querySelector('.wt-v42-toolbar'),dock=stage.querySelector('.wt-dock'),tb=document.querySelector('.tab-bar');
+    var bot=tb&&tb.offsetHeight?Math.max(0,innerHeight-tb.getBoundingClientRect().top):0;
+    var landscape=innerWidth>innerHeight&&innerWidth>=641;
+    var top=Math.max(0,stage.getBoundingClientRect().top), fixedTop=wtTopInset();
+    if(landscape){
+      var shellW=(shell&&shell.clientWidth)||stage.clientWidth||innerWidth;
+      var gap=8;
+      var chromeH=(bar?bar.offsetHeight:38)+(dock?dock.offsetHeight:38)+10;
+      var shellH=Math.max(390,Math.floor(innerHeight-fixedTop-bot-chromeH));
+      var sideW=Math.max(360,Math.min(470,Math.round(shellW*0.42)));
+      var leftW=Math.max(360,shellW-sideW-gap);
+      var sq=Math.max(380,Math.min(leftW-6,shellH-6));
+      stage.style.setProperty('--wt422-left',leftW+'px');
+      stage.style.setProperty('--wt422-side',sideW+'px');
+      stage.style.setProperty('--wt422-square',sq+'px');
+      stage.style.setProperty('--wt42-h',shellH+'px');
+    }else{
+      var available=Math.floor(innerHeight-top-bot-(bar?bar.offsetHeight:44)-(dock?dock.offsetHeight:42)-28);
+      stage.style.setProperty('--wt42-h',Math.max(270,available)+'px');
+      stage.style.removeProperty('--wt422-left');
+      stage.style.removeProperty('--wt422-side');
+      stage.style.removeProperty('--wt422-square');
+    }
+  }
+  function wt42Status(msg){var st=document.getElementById('wt42-map-status');if(st)st.textContent=msg;}
+  function wt42ThinRing(r){
+    if(r.length<8)return r;var a=[r[0]],last=r[0];
+    for(var i=1;i<r.length-1;i++){var p=r[i],dx=Math.abs(p[0]-last[0]),dy=p[1]-last[1];if(Math.hypot(Math.min(dx,360-dx),dy)>.18){a.push(p);last=p;}}
+    a.push(r[r.length-1]);return a.length>=4?a:r;
+  }
+  function wt42Countries(){
+    if(wt42Geo)return Promise.resolve(wt42Geo);if(wt42GeoPromise)return wt42GeoPromise;
+    var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort();},35000);
+    wt42GeoPromise=fetch(WT42_GEO,{signal:ctl.signal}).then(function(r){if(!r.ok)throw Error('GeoJSON '+r.status);return r.json();}).then(function(j){
+      if(!j||!Array.isArray(j.features)||!j.features.length)throw Error('GeoJSON empty');
+      wt42Geo=j.features.filter(function(f){return f.geometry&&['Polygon','MultiPolygon'].indexOf(f.geometry.type)>=0;}).map(function(f,i){var g=f.geometry,p=f.properties||{};return {type:'Feature',properties:{name:p.NAME_VI||p.name_vi||p.ADMIN||p.admin||p.NAME||p.name||'',index:i},geometry:{type:g.type,coordinates:g.type==='Polygon'?g.coordinates.map(wt42ThinRing):g.coordinates.map(function(poly){return poly.map(wt42ThinRing);})}};});return wt42Geo;
+    }).catch(function(e){wt42GeoPromise=null;throw e;}).finally(function(){clearTimeout(tm);});return wt42GeoPromise;
+  }
+  function wt42SkinApply(){
+    var g=wtGlobe;if(!g)return;var atlas=wt42Skin==='atlas';
+    g.globeImageUrl(atlas?'https://unpkg.com/three-globe/example/img/earth-dark.jpg':'https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg');
+    g.bumpImageUrl(atlas?null:'https://unpkg.com/three-globe/example/img/earth-topology.png');
+    g.polygonCapColor(function(f){return wt42Skin==='atlas'?['#234a62','#345d75','#526d67','#425a83','#6f5c61','#586e92'][f.properties.index%6]:'rgba(0,0,0,0)';}).polygonSideColor('rgba(0,0,0,0)').polygonStrokeColor(function(){return wt42Skin==='atlas'?'#f4d791':'#e6c36e';}).polygonAltitude(.003).polygonCapCurvatureResolution(5).polygonsTransitionDuration(0).polygonLabel(function(f){return uEsc(f.properties.name);});
+    wt42Status('Đang tải biên giới…');
+    wt42Countries().then(function(f){if(wtGlobe!==g)return;g.polygonsData(f);wt42Status('Natural Earth · Góc nhìn Việt Nam · Khái quát');}).catch(function(){if(wtGlobe===g)wt42Status('Chưa tải được biên giới · thử lại hoặc chọn 2D');});
+  }
+  function wt42Marker(d){
+    var b=document.createElement('button');b.type='button';b.className='wt42-marker'+(d.selected?' selected':'');b.style.setProperty('--mk',d.color);b.title=d.name;b.setAttribute('aria-label',d.name);b.innerHTML=wt42Img(d.now&&!d.won&&!wt42Reduced()?'pulse':(d.won?'won':'marker'),'wt42-pin-image','')+'<span class="wt42-dot"></span>'+wtFaceHTML(d.week)+(d.selected&&!wt42Reduced()?wt42Img('ring','wt42-ring',''):'');
+    var img=b.querySelector('.wt42-pin-image');img.addEventListener('error',function(){b.querySelector('.wt42-dot').style.display='block';});
+    b.addEventListener('click',function(e){e.stopPropagation();wtGlobeSelect(d.ws,true);});return b;
+  }
+  function wt42Flight(){var host=wtGlobeHost&&wtGlobeHost.parentNode;if(!host||wt42Reduced())return;var old=host.querySelector('.wt42-flight');if(old)old.remove();clearTimeout(wt42FlightTimer);var im=document.createElement('img');im.className='wt42-flight';im.src=WT42_BASE+WT42_ASSET.flight;im.alt='';im.onerror=function(){im.remove();};host.appendChild(im);wt42FlightTimer=setTimeout(function(){im.remove();},1900);}
+  function wt42Visibility(){if(!wtGlobe||!wtGlobeHost)return;var visible=wtGlobeHost.isConnected&&!!wtGlobeHost.offsetWidth&&!document.hidden&&battleMode==='wtour'&&!document.getElementById('wt-sheet');try{if(visible)wtGlobe.resumeAnimation();else wtGlobe.pauseAnimation();}catch(e){}}
+  document.addEventListener('visibilitychange',wt42Visibility);
+
+  function wtGlobePoints(cfg){
+    var cl = wtClaims(), dw = wtDateWeek(cfg);
+    return cfg.weeks.filter(function(w){ return w.ws; }).map(function(w, i){
+      var won = !!cl[w.ws], now = !!(dw && dw.ws === w.ws), sel = w.ws === wtGlobeSel;
+      return {
+        ws: w.ws, name: w.nation || 'Điểm đến', lat: w.lat || 0, lng: w.lon || 0, week:w, won:won, now:now, selected:sel,
+        color: sel ? '#FDE68A' : (won ? '#E3B341' : (now ? '#EF4444' : '#7DD3FC')),
+        size: sel ? 1.15 : (now ? .95 : .72), alt: sel ? .18 : (won ? .11 : .09), order: i,
+        label: '<div style="padding:8px 10px;border-radius:12px;background:rgba(8,26,48,.92);color:#fff;border:1px solid rgba(227,179,65,.45);font:700 12px/1.35 sans-serif"><div style="color:#FDE68A;font-size:13px">' + uEsc(w.nation || 'Điểm đến') + '</div><div>' + uEsc(wtFmt(w.ws) + ' – ' + wtFmt(wtAdd(w.ws, 6))) + '</div></div>'
+      };
+    });
+  }
+  function wtGlobeArcs(cfg){
+    var ws = cfg.weeks.filter(function(w){ return w.ws; }), claims=wtClaims(), out = [];
+    for(var i = 1; i < ws.length; i++){
+      out.push({
+        startLat: ws[i - 1].lat || 0, startLng: ws[i - 1].lon || 0,
+        endLat: ws[i].lat || 0, endLng: ws[i].lon || 0,
+        color: claims[ws[i-1].ws]&&claims[ws[i].ws] ? '#F6CE6C' : '#71B6EE', dash: claims[ws[i-1].ws]&&claims[ws[i].ws] ? .72 : .22,
+        alt: .22 + Math.min(.18, Math.abs((ws[i].lon||0) - (ws[i-1].lon||0)) / 540)
+      });
+    }
+    return out;
+  }
+  function wtGlobeRings(cfg){
+    var out = [], dw = wtDateWeek(cfg), sel = cfg.weeks.filter(function(w){ return w.ws === wtGlobeSel; })[0], cur = dw && cfg.weeks.filter(function(w){ return w.ws === dw.ws; })[0];
+    if(cur) out.push({ lat: cur.lat || 0, lng: cur.lon || 0, color: '#EF4444', maxR: 6.5, repeat: 1400 });
+    if(sel && (!cur || sel.ws !== cur.ws)) out.push({ lat: sel.lat || 0, lng: sel.lon || 0, color: '#FDE68A', maxR: 5.8, repeat: 1800 });
+    return out;
+  }
+  function wtGlobeApply(cfg){
+    if(!wtGlobe) return;
+    var pts = wtGlobePoints(cfg), arcs = wtGlobeArcs(cfg), rings = wtGlobeRings(cfg);
+    wtGlobe.htmlElementsData(pts).arcsData(arcs).ringsData(wt42Reduced()?[]:rings);
+  }
+  function wtGlobeSelect(ws, fly){
+    if(!wtLive || !ws) return;
+    var w = wtLive.weeks.filter(function(q){ return q.ws === ws; })[0]; if(!w) return;
+    wtGlobeSel = ws;
+    Array.prototype.forEach.call(document.querySelectorAll('#wtour-view .wt-dk.on'), function(n){ n.classList.remove('on'); });
+    Array.prototype.forEach.call(document.querySelectorAll('#wtour-view .wt-dk'), function(n){ if(n.getAttribute('data-wt-pin') === ws){ n.classList.add('on'); var list=n.parentElement, nr=n.getBoundingClientRect(), lr=list.getBoundingClientRect();if(nr.left<lr.left)list.scrollLeft-=lr.left-nr.left+4;else if(nr.right>lr.right)list.scrollLeft+=nr.right-lr.right+4; } });
+    var side = document.getElementById('wt-globe-side'); if(side) side.innerHTML = wtGlobeSideHTML(ws);
+    wtGlobeApply(wtLive);
+    if(fly && wtGlobe){try{wt42Rotate=false;wtGlobe.controls().autoRotate=false;var rb=document.querySelector('[data-wt-rotate]');if(rb){rb.textContent='▶ Tự xoay';rb.setAttribute('aria-pressed','false');}wt42Flight();wtGlobe.pointOfView({lat:w.lat,lng:w.lon,altitude:1.75},wt42Reduced()?0:1050);}catch(e){}}
+    var stx = side && side.querySelector('.wt-pop-st'), mbt = side && side.querySelector('.wt-pop-more'); if(stx && mbt && stx.scrollHeight > stx.clientHeight + 1) mbt.hidden = false;
+  }
+  function wtGlobeInit(cfg){
+    wtGlobeCfg=cfg;var host=document.getElementById('wt-globe');if(!host||host._wt42Loading)return;host._wt42Loading=true;if(innerWidth>innerHeight&&innerWidth>=641){var stage=host.closest('.wt-stage-v42'),dy=stage?stage.getBoundingClientRect().top-wtTopInset()-2:0;if(dy>3)window.scrollTo(0,window.pageYOffset+dy);}wt42Size();requestAnimationFrame(wt42Size);
+    wtEnsureGlobe().then(function(Ctor){
+      if(document.getElementById('wt-globe')!==host||wtViewMode!=='globe'||battleMode!=='wtour')return;
+      host.innerHTML='';wtGlobeHost=host;
+      var g;try{g=Ctor()(host);}catch(e){g=new Ctor(host);}wtGlobe=g;
+      g.backgroundColor('rgba(0,0,0,0)').showAtmosphere(true).atmosphereColor('#4fbaff').atmosphereAltitude(.16)
+       .htmlLat('lat').htmlLng('lng').htmlAltitude(.015).htmlElement(wt42Marker).htmlElementVisibilityModifier(function(el,v){el.style.visibility=v?'visible':'hidden';el.style.pointerEvents=v?'auto':'none';})
+       .arcStartLat('startLat').arcStartLng('startLng').arcEndLat('endLat').arcEndLng('endLng').arcColor(function(d){return [d.color,d.color];}).arcDashLength('dash').arcDashGap(.42).arcDashAnimateTime(wt42Reduced()?0:3600).arcStroke(.44).arcAltitude('alt')
+       .ringLat('lat').ringLng('lng').ringColor(function(d){return function(t){return t>.85?'rgba(0,0,0,0)':d.color;};}).ringMaxRadius('maxR').ringPropagationSpeed(1.6).ringRepeatPeriod('repeat');
+      try{var c=g.controls();c.autoRotate=wt42Rotate&&!wt42Reduced();c.autoRotateSpeed=.45;c.enablePan=false;c.minDistance=160;c.maxDistance=450;g.renderer().setPixelRatio(Math.min(devicePixelRatio||1,1.5));}catch(e){}
+      wt42SkinApply();wtGlobeResize();wtGlobeApply(cfg);
+      var focusWs=wtGlobeSel||((wtDateWeek(cfg)||{}).ws)||((cfg.weeks[0]||{}).ws)||'';if(focusWs)wtGlobeSelect(focusWs,false);
+      var cur=cfg.weeks.find(function(w){return w.ws===focusWs;})||cfg.weeks[0];if(cur)g.pointOfView({lat:cur.lat,lng:cur.lon,altitude:1.82},0);
+      if(typeof ResizeObserver==='function'){wt42Observer=new ResizeObserver(function(){if(wtGlobe===g){wtGlobeResize();wt42Visibility();}});wt42Observer.observe(host);}
+      wt42Visibility();
+    }).catch(function(){if(document.getElementById('wt-globe')!==host)return;wt42Dispose();host.innerHTML='<div class="wt-globe-empty">Không tải được quả cầu 3D. Chọn Bản đồ 2D để tiếp tục.</div>';wt42Status('Chế độ 2D vẫn khả dụng');}).finally(function(){host._wt42Loading=false;});
+  }
+
   /* ---- phòng chơi (chọn cầu thủ, mở/vào phòng, làm quiz, đánh Boss) nổi giữa màn hình ---- */
-  function wtDropSheet(){ var s = document.getElementById('wt-sheet'); if(s) s.remove(); }
+  function wtDropSheet(){ var s = document.getElementById('wt-sheet'); if(s) s.remove(); wt42Visibility(); }
   function wtCloseSheet(){ wtDropSheet(); wtPaintChip(); }
   function wtOpenSheet(){
     var cur = wtLive && wtCurWeek(wtLive); if(!cur) return;
@@ -34588,7 +35078,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
     s.innerHTML = '<div class="wt-sheet-p"><button type="button" class="wt-sheet-x" data-wt-act="sheet-x" aria-label="Đóng">✕</button><div class="wt-ticket"><div class="wt-main">' + wtFaceHTML(cur)
       + '<p class="wt-kick">Chuyến bay tới</p><h3 class="wt-nation">' + uEsc(cur.nation) + '</h3><p class="wt-dates">Lịch mở ' + wtFmt(cur.ws) + ' – ' + wtFmt(wtAdd(cur.ws, 6)) + '</p>'
       + (cur.story ? '<p class="wt-story">' + uEsc(cur.story) + '</p>' : '') + '<p class="wt-boss">Đội chủ nhà: ' + cur.bossIds.filter(Boolean).map(function(id){ var q = PLAYER_DB_BY_ID[id]; return uEsc(q ? q.name : '?'); }).join(', ') + '</p></div><div class="wt-stub" id="wt-stub"></div></div></div>';
-    document.body.appendChild(s); wtPaintStub();
+    document.body.appendChild(s); wtPaintStub(); wt42Visibility();if(!wtCode&&wt422Mode==='borrow'&&!wt422Friends&&wt422LoadState!=='loading')wt422Load();
   }
   /* ---- bản đồ vừa khít màn hình (iPad): tính chiều cao còn trống giữa thanh trên và thanh menu dưới ---- */
   function wtTopInset(){
@@ -34614,26 +35104,38 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
       if(Math.abs(dy) > 2){ try{ window.scrollTo({ top: window.pageYOffset + dy, behavior: 'instant' }); }catch(e){ window.scrollTo(0, window.pageYOffset + dy); } }
     }
   }
-  window.addEventListener('resize', function(){ var v = document.getElementById('wtour-view'); if(v && v.querySelector('.wt-stage')){ wtPopClose(); wtFit(false); } });
+  window.addEventListener('resize', function(){ var v = document.getElementById('wtour-view'); if(!v || !v.querySelector('.wt-stage')) return; if(wtViewMode === 'globe'){ wt42Size(); wtGlobeResize(); } else { wtPopClose(); wtFit(false); } });
   document.addEventListener('keydown', function(e){ if(e.key !== 'Escape') return; if(document.getElementById('wt-sheet')) wtCloseSheet(); else wtPopClose(); });
   document.addEventListener('click', function(e){
     var tg = e.target && e.target.closest ? e.target : null; if(!tg) return;
+    var sw = tg.closest('#wtour-view [data-wt-mode-switch]');
+    if(sw){
+      var md=sw.getAttribute('data-wt-mode-switch');
+      if(md==='map'){if(wtViewMode!=='map'){wtViewMode='map';wtPopClose();wtRender();}return;}
+      if(md==='atlas'||md==='satellite'){wt42Skin=md;try{localStorage.setItem('dt_wt42_skin',md);}catch(e){}if(wtViewMode!=='globe'){wtViewMode='globe';wtRender();}else{document.querySelectorAll('#wtour-view [data-wt-mode-switch]').forEach(function(x){var on=x.getAttribute('data-wt-mode-switch')===md;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));});if(wtGlobe)wt42SkinApply();else if(wtLive)wtGlobeInit(wtLive);}}return;
+    }
+    var rot=tg.closest('#wtour-view [data-wt-rotate]');if(rot){wt42Rotate=!wt42Rotate;if(wtGlobe)wtGlobe.controls().autoRotate=wt42Rotate&&!wt42Reduced();rot.textContent=wt42Rotate?'⏸ Dừng xoay':'▶ Tự xoay';rot.setAttribute('aria-pressed',String(wt42Rotate));return;}
     if(tg.id === 'wt-sheet'){ wtCloseSheet(); return; }
-    if(tg.closest('#wtour-view [data-wt-close]')){ wtPopClose(); return; }
-    var more = tg.closest('#wt-pop [data-wt-more]');
+    if(tg.closest('#wtour-view [data-wt-close]')){ if(wtViewMode === 'globe') return; wtPopClose(); return; }
+    var more = tg.closest('#wt-pop [data-wt-more], #wt-globe-side [data-wt-more]');
     if(more){
-      var pp = document.getElementById('wt-pop'), st2 = pp.querySelector('.wt-pop-st'), open = st2.classList.toggle('open');
+      var pp = more.closest('.wt-pop-in') || document.getElementById('wt-pop'), st2 = pp && pp.querySelector('.wt-pop-st'); if(!st2) return;
+      var open = st2.classList.toggle('open');
       more.textContent = open ? 'Thu gọn ▴' : 'Xem thêm ▾'; more.setAttribute('aria-expanded', open ? 'true' : 'false');
       return;
     }
     var ref = tg.closest('#wtour-view [data-wt-pin], #wtour-view .wt-pin2');
     if(ref){
-      var ws = ref.getAttribute('data-wt-pin') || ref.getAttribute('data-ws'), cp = document.getElementById('wt-pop');
-      if(cp && cp.getAttribute('data-ws') === ws) wtPopClose(); else wtPopOpen(ws);
+      var ws = ref.getAttribute('data-wt-pin') || ref.getAttribute('data-ws');
+      if(wtViewMode === 'globe'){ wtGlobeSelect(ws, true); }
+      else {
+        var cp = document.getElementById('wt-pop');
+        if(cp && cp.getAttribute('data-ws') === ws) wtPopClose(); else wtPopOpen(ws);
+      }
       return;
     }
-    if(tg.closest('#wt-pop')) return;
-    if(document.getElementById('wt-pop') && tg.closest('#wtour-view .wt-stage')) wtPopClose();
+    if(tg.closest('#wt-pop') || tg.closest('#wt-globe-side')) return;
+    if(wtViewMode !== 'globe' && document.getElementById('wt-pop') && tg.closest('#wtour-view .wt-stage')) wtPopClose();
   });
   function wtSlotOf(room){ return wtMembers(room).filter(function(i){ return room.slots[i].id === syncId; })[0]; }
   function wtRight(r){ return wtList(r && r.a).filter(function(x){ return x === 1; }).length; }
@@ -34676,7 +35178,8 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
   /* chọn 1 câu theo lĩnh vực (mức 2 ≈ lớp 3); lĩnh vực chưa có câu trong kho thì rơi về Toán máy tự tạo */
   function wtPickQ(sub, used){
     var pool = quizCuratedPool(), q = null;
-    for(var n = 0; n < 8; n++){
+    if(sub==='anh'){var mini=aq425Pool();if(mini.length&&(Math.random()<.75||!pool.some(p=>p.subject==='anh')))q=aq425Take(mini,2,used);if(!q&&!pool.some(p=>p.subject==='anh'))q=aq425Take(mini,1,used)||aq425Take(mini,3,used);}
+    if(!q)for(var n = 0; n < 8; n++){
       if(sub === 'toan' || !pool.some(function(p){ return p.subject === sub; })){
         var cm = pool.filter(function(p){ return p.subject === 'toan' && p.level === 2; });
         q = (sub === 'toan' && cm.length && Math.random() < 0.45) ? qzPickOne(cm) : genMathQuestion(2);
@@ -34875,6 +35378,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
   }
   function wtbWho(W, i){ var s = W.room && W.room.slots && W.room.slots[i]; return s && s.name ? s.name : ('Ghế ' + (i + 1)); }
   function wtbFresh(W, seat){
+    if(wt422Is(W.room))return W.room.host===syncId;
     if(seat === W.seat) return true;
     var s = W.f && W.f.seen && W.f.seen['s' + seat];
     return typeof s === 'number' && wtbNow() - s < WTB_STALE;
@@ -34906,6 +35410,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
     var rx = await wtGetRoomX(wtCode); if(!rx.ok) return wtbFail('Mất kết nối mạng, thử lại nhé.');
     var room = rx.room;
     if(!room) return wtbFail('Phòng không còn nữa.');
+    if(!wt422Allowed(room))return wtbFail('Đội hình mượn chỉ dành cho chủ phòng.');
     if(room.state !== 'locked' || !room.boss) return wtbFail('Boss chưa sẵn sàng. Đợi cả đội nộp bài nhé.');
     var seat = wtSlotOf(room); if(seat === undefined) return wtbFail('Con không còn trong phòng này.');
     if(wtbWon(room)) return wtbFail('Đội đã hạ Boss tuần này rồi! 🏆');
@@ -34939,6 +35444,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
       if(!room){ if(++W.gone < 3) return;   // phải thấy «phòng không còn» 3 lần liên tiếp mới coi là đã đóng
         wtbStop(); wtCode = ''; wtRoom = null; wtErr = 'Phòng đã đóng.'; try{ localStorage.removeItem(WT_ROOM_KEY); }catch(e){} await wtRender(); return; }
       W.gone = 0;
+      if(!wt422Allowed(room)){wtbStop();wtCode='';wtRoom=null;return;}
       W.room = room; wtRoom = room;
       var att = wtbAttOf(room);
       if(att !== W.att){   // có người bấm «Thử lại» → sang lần mới
@@ -35031,7 +35537,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
     try{ v.scrollIntoView({ block: 'start' }); }catch(e){}
     if(!W.pre && !W.entered){   // trận thật bắt đầu: màn giới thiệu 2 đội như Đấu nhanh
       W.entered = 1; W.entering = true;
-      wtbaSay('⚔️ Vào trận 3v3 với Boss <b>' + uEsc(W.room.nation || '') + '</b>!', 'Đội con đánh trước · cả đội cùng trả lời câu hỏi để tung đòn mạnh');
+      wtbaSay('⚔️ Vào trận 3v3 với Boss <b>' + uEsc(W.room.nation || '') + '</b>!', (wt422Is(W.room)?'Đội con đánh trước · con trả lời lần lượt cho cả đội':'Đội con đánh trước · cả đội cùng trả lời câu hỏi để tung đòn mạnh'));
       var done = function(){ W.entering = false; };
       try{ bt3Entrance(st).then(done, done); }catch(e){ done(); }
     }
@@ -35156,7 +35662,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
   /* ---- vẽ trạng thái chờ / phòng chờ / kết quả ---- */
   function wtbPaint(W){
     var room = W.room, mem = wtMembers(room), tries = wtbTries(room);
-    mem.forEach(function(i){ var d = document.getElementById('wtba-dot' + i); if(d) d.textContent = wtbFresh(W, i) ? '🟢' : '⚪'; });
+    mem.forEach(function(i){ var d = document.getElementById('wtba-dot' + i); if(d) d.textContent = wt422Is(room)?(i?'🤝':'🎮'):(wtbFresh(W, i) ? '🟢' : '⚪'); });
     if(W.flowing) return;
     if(!W.b || W.pre){   // phòng chờ ngay trên sân đấu: ai bấm «Bắt đầu» thì cả phòng vào trận
       var pr = wtbPresent(W), all = pr.length >= mem.length, waited = (Date.now() - W.since) / 1000, can = all || (pr.length >= 2 && waited >= 25) || waited >= 45;
@@ -35164,10 +35670,10 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
       if(W.panelKey === key) return; W.panelKey = key;
       var duo = mem.length === 2, T = WTB_TUNE;
       wtbaSay('⚔️ Sân đấu World Tour · lần ' + W.att + '/' + tries,
-        mem.map(function(i){ return (wtbFresh(W, i) ? '🟢 ' : '⚪ ') + escHtml(wtbWho(W, i)); }).join(' &nbsp;·&nbsp; ') + '<br><small>'
+        mem.map(function(i){ return (wt422Is(room)?(i?'🤝 ':'🎮 '):(wtbFresh(W, i) ? '🟢 ' : '⚪ ')) + escHtml(wtbWho(W, i)); }).join(' &nbsp;·&nbsp; ') + '<br><small>'
         + (duo ? '🤝 Đội 2 bạn đấu 3 Boss nhận <b>Thế đồng đội</b>: Thể lực +' + Math.round((T.duo.hp - 1) * 100) + '%, điểm đòn ×' + T.duo.score + ', Boss yếu bớt ' + Math.round((1 - T.duo.bossDmg) * 100) + '% sát thương. Cả hai cùng đúng = COMBO!'
           : '🔥 Cả đội cùng trả lời đúng = <b>COMBO ĐỒNG ĐỘI</b>. Boss dưới nửa Thể lực sẽ NỔI GIẬN!')
-        + (can ? '' : '<br>Đợi đủ ' + mem.length + ' bạn vào sân (hoặc vài giây nếu có bạn chưa vào được)…') + '</small>');
+        + (wt422Is(room)?'<br>Con điều khiển cả đội; trả lời lần lượt mọi câu hỏi.':(can ? '' : '<br>Đợi đủ ' + mem.length + ' bạn vào sân (hoặc vài giây nếu có bạn chưa vào được)…')) + '</small>');
       wtbaControls(W, '<button type="button" class="btn-primary" id="wtba-start"' + (can ? '' : ' disabled') + '>⚔️ Bắt đầu trận</button>' + wtbaLeaveBtn(), function(c){
         var sb = c.querySelector('#wtba-start'); if(sb) sb.onclick = function(){ sb.disabled = true; wtbStart(); };
         var lb = c.querySelector('#wtba-leave'); if(lb) lb.onclick = function(){ wtbaHome(W); };
@@ -35179,11 +35685,11 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
     if(W.playing || W.queue.length || W.entering) return;
     var nx = wtbNext(b), txt, key2;
     if(!nx) return;
-    if(nx.k === 'h'){ mark3(nx.seat, -1); txt = nx.seat === W.seat ? '⏳ Sắp đến lượt con…' : '⏳ Đợi <b>' + escHtml(wtbWho(W, nx.seat)) + '</b> chọn mục tiêu…'; key2 = 'w:h' + nx.seat + ':' + W.applied; }
+    if(nx.k === 'h'){ mark3(nx.seat, -1); txt = (wt422Is(room)||nx.seat === W.seat) ? '⏳ Sắp đến lượt con…' : '⏳ Đợi <b>' + escHtml(wtbWho(W, nx.seat)) + '</b> chọn mục tiêu…'; key2 = 'w:h' + nx.seat + ':' + W.applied; }
     else { mark3(peekAttacker3(b, 1), -1); txt = '🟪 Boss đang chuẩn bị ra đòn…'; key2 = 'w:b:' + W.applied; }
     if(W.panelKey !== key2){
       W.panelKey = key2; wtbaSay('Vòng <b>' + ((W.st && W.st.rnd || 0) + 1) + '</b> · ' + txt, '');
-      wtbaControls(W, wtbaLeaveBtn(), function(c){ var lb = c.querySelector('#wtba-leave'); if(lb) lb.onclick = function(){ if(confirm('Rời sân đấu? Đồng đội vẫn đánh tiếp, máy sẽ đánh thay con.')) wtbaHome(W); }; });
+      wtbaControls(W, wtbaLeaveBtn(), function(c){ var lb = c.querySelector('#wtba-leave'); if(lb) lb.onclick = function(){ if(confirm(wt422Is(W.room)?'Rời sân đấu? Có thể quay lại đội hình để tiếp tục.':'Rời sân đấu? Đồng đội vẫn đánh tiếp, máy sẽ đánh thay con.')) wtbaHome(W); }; });
     }
   }
   /* ===== Kinh nghiệm ⚡ khi đánh Boss World Tour =====
@@ -35279,6 +35785,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
   function wtbDecide(W){
     if(!W.b || W.pre || W.b.finished || W.queue.length || W.playing || W.entering) return;
     var nx = wtbNext(W.b); if(!nx) return;
+    if(wt422Is(W.room)){if(W.room.host!==syncId)return;if(nx.k==='h'){if(!W.flowing&&wtbNow()-W.lastAt>900&&W.flow!==W.applied){W.flow=W.applied;wt422Turn(W,W.applied,nx.seat);}return;}if(!W.flowing&&wtbNow()-W.lastAt>1400&&!(W.autoSeq===W.applied&&Date.now()-W.autoAt<4000)){W.autoSeq=W.applied;W.autoAt=Date.now();wtbAuto(W,'boss',nx);}return;}
     var qn = W.f && W.f.qs && W.f.qs['q' + W.applied], aKey = W.att + ':' + W.applied;
     if(qn && nx.k === 'h' && wtList(qn.need).indexOf(W.seat) >= 0 && W.ansKey !== aKey && !(W.f.ans && W.f.ans['q' + W.applied] && W.f.ans['q' + W.applied]['s' + W.seat])){ W.ansKey = aKey; wtbAnswer(W, W.applied, qn); }
     var idle = wtbNow() - W.lastAt, drv = wtbDriver(W) === W.seat;
@@ -35310,6 +35817,17 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
   /* ---- lượt của chính bé: chọn mục tiêu → câu hỏi → ghi đòn ---- */
   /* LỰC CHIẾN CẢ TEAM: bé đến lượt chọn mục tiêu → máy bé đăng 1 câu hỏi (qs/q<lượt>) → mọi bé đang online cùng trả lời, mỗi người ghi điểm của mình
      (đúng = số giây còn lại 1–10, sai / hết giờ = 0; ans/q<lượt>/s<ghế>) → máy bé ra đòn cộng tổng, quy về thang 1–10 của engine (tổng ÷ số người trong team) rồi ghi đòn. */
+  async function wt422Turn(W,seq,seat){
+    if(!wt422Allowed(W.room))return;var gone=function(){return wtb!==W||W.applied!==seq||W.dead;};W.flowing=true;var committed=false;
+    try{var b=W.b,foes=alive3(b,1),target=foes[0],secs=settings.quizSeconds||15;if(foes.length>1){target=await wtbPickTarget(W,seat,gone);if(gone()||target<0)return;}
+      var mem=wtMembers(W.room),p=[0,0,0],S=0,anyOk=0,lm=0,okN=0;
+      for(var i=0;i<mem.length;i++){var sd=mem[i],q=quizPick(W.init.qt||.5);W.borrowQuestion={index:i+1,total:mem.length,name:wtbWho(W,sd),seat:sd};var res=await wtbAsk(W,q,secs,gone);if(gone()||res.gone)return;var sc=res.ok?Math.min(10,Math.max(1,res.secLeft|0)):0;p[sd]=sc;S+=sc;if(res.ok){anyOk=1;okN++;}lm=Math.max(lm,res.secLeft|0);await wtbSleep(res.ok?750:1500);if(gone())return;}
+      b.rot[0]=seat;var miss=S===0&&Math.random()<battleMissChance(b,peekAttacker3(b,0),target)?1:0;
+      var ev={s:0,k:seat,t:target,r:S,m:miss,o:anyOk,l:lm,p:p,S:S,cb:mem.length>=2&&okN===mem.length?1:0,at:{'.sv':'timestamp'}};
+      W.hold=true;for(var j=0;j<4;j++){var wrote=await wtbCas(wtbEvPath(W,seq),ev);if(wrote!==null){committed=true;break;}await wtbSleep(600);if(gone())return;}
+      if(!committed&&!gone())wtbDiag(W,'Mất kết nối khi ghi đòn. Câu hỏi lượt này sẽ được mở lại.');
+    }catch(e){if(!gone())wtbReport(W,e,'borrow-turn');}finally{delete W.borrowQuestion;W.hold=false;W.flowing=false;W.panelKey='';if(!committed&&!gone())W.flow=-1;wtbClearTargets();}
+  }
   async function wtbMyTurn(W, seq, seat){
     var gone = function(){ return wtb !== W || W.applied !== seq; };
     W.flowing = true;
@@ -35379,7 +35897,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
       var subj = QUIZ_SUBJECTS[q.subject] || QUIZ_SUBJECTS.khac, tp = QUIZ_TOPICS[q.topic];
       if(tp){ chip.textContent = '🔬 Science · ' + tp.ic + ' ' + tp.en + ' · ' + tp.vi; chip.style.color = tp.c; chip.style.borderColor = tp.c; chip.style.background = tp.c + '26'; box.style.boxShadow = 'inset 0 0 0 2px ' + tp.c + '66, 0 0 14px ' + tp.c + '55'; }
       else { chip.textContent = subj.ic + ' ' + subj.name; chip.style.color = ''; chip.style.borderColor = ''; chip.style.background = ''; box.style.boxShadow = ''; }
-      var stk = btEl('bt-quiz-streak'); if(stk) stk.textContent = '🤝 Cả đội cùng trả lời';
+      var stk = btEl('bt-quiz-streak'); if(stk) stk.textContent = W.borrowQuestion?('🎮 Câu '+W.borrowQuestion.index+'/'+W.borrowQuestion.total+' · '+W.borrowQuestion.name):'🤝 Cả đội cùng trả lời';
       btEl('bt-quiz-q').textContent = q.question; fb.innerHTML = '';
       optsEl.innerHTML = q.options.map(function(o, i){ return '<button type="button" class="bt-opt" data-i="' + i + '">' + escHtml(o) + '</button>'; }).join('');
       box.classList.remove('urgent'); box.style.display = ''; if(mid) mid.style.display = 'none'; if(v) v.classList.add('bt-quizing');
@@ -35446,7 +35964,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
   }
   async function wtbRetry(){
     var W = wtb; if(!W) return;
-    var room = await wtGetRoom(W.code); if(!room) return;
+    var room = await wtGetRoom(W.code); if(!room||!wt422Allowed(room)) return;
     var att = wtbAttOf(room);
     if(att !== W.att || att >= wtbTries(room) || wtbWon(room)) return;
     if(!wtAttPay(W.code, att + 1)){ W.panelKey = ''; try{ if(typeof triggerToast === 'function') triggerToast('low', '⚠️ ' + wtNoTurn()); }catch(e){} return; }   // hết 🎟️ thì không thử lại được
@@ -35513,6 +36031,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
   async function wtbClaimAct(){
     var W = wtb, room = (W && W.room) || wtRoom; if(!room || !wtLive) return;
     var week = wtLive.weeks.filter(function(w){ return w.ws === room.ws; })[0], ws = room.ws, code = W ? W.code : wtCode;
+    if(!wt422Allowed(room))return;
     var star = wtStarOf(room), cl = wtClaims(); if(wtClaimLv(ws, star)){ if(W) W.panelKey = ''; return; }
     var won = wtbWon(room) || (W && W.b && W.b.finished && W.b.winner === 0); if(!won) return;
     var mark = await wtbCas(code + '/claimed/' + encodeURIComponent(syncId), { dev: wtDev(), at: { '.sv': 'timestamp' } });
@@ -35538,7 +36057,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
   function wtRewardReveal(base, rec){
     var o = document.createElement('div'); o.className = 'cm-reveal';
     var card = base ? '<div class="cm-rv-card">' + playerCardHTML(base, false) + '</div>' : '';
-    o.innerHTML = '<div class="cm-rv-box"><div class="cm-rv-t">' + (base ? '🎁 Thẻ thưởng World Tour!' : '🛂 Con dấu hộ chiếu!') + '</div>' + card
+    o.innerHTML = '<div class="cm-rv-box wt42-reward-box">'+(wt42Reduced()?'':wt42Img('reward','wt42-reward-fx',''))+'<div class="cm-rv-t">' + (base ? '🎁 Thẻ thưởng World Tour!' : '🛂 Con dấu hộ chiếu!') + '</div>' + card
       + '<div class="cm-rv-n">' + (rec.got === 'card' ? uEsc(base.name || '') + ' đã về Kho cầu thủ của con, tự động +' + (rec.plus != null ? rec.plus : WT_REWARD_OVR) + ' Overall!' : (rec.got === 'frags' ? 'Con đã có ' + uEsc(base.name || 'cầu thủ này') + ' rồi nên thẻ được đổi thành <b>' + (rec.n | 0) + ' 🧩 mảnh ghép</b> cho Hành trình!' : 'Chặng này đã được đóng dấu vàng trên hộ chiếu của con.')) + '</div>'
       + '<button type="button" class="btn-primary" data-cm="rv-ok">Tuyệt vời!</button></div>';
     document.body.appendChild(o);
@@ -35924,6 +36443,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
   }
 
   function unlockCoach(coachId, vId){
+    if(dt41Ready() && !dt41Buyable(coachId)) return;
     var un = getCoachUnlocks();
     var k = coachId + '~' + (vId || coachId);
     un[k] = Date.now();
@@ -35945,7 +36465,69 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
     return null;
   }
 
-  function buildCoachRuntimeTables(){
+  /* DREAMTEAM COACH HERITAGE V41 – inserted within original Dream Team script */
+function dt41CoachRow(id){return (typeof COACHES_DB!=='undefined'&&COACHES_DB&&COACHES_DB[id])||null;}
+function dt41Version(c){return c&&c.versions&&c.versions[c.mainVersion]||null;}
+function dt41Ready(){return Object.values(typeof COACHES_DB==='undefined'?{}:COACHES_DB||{}).some(function(c){return c&&c.collectionStatus==='reward'&&c.album;});}
+function dt41Owned(id){var c=dt41CoachRow(id);return !!(c&&isCoachUnlocked(id,c.mainVersion));}
+function dt41Progress(a){var done=0;var rows=(a.requirements||[]).map(function(r){var choices=(r.ids||[]).filter(function(id){return !!dt41CoachRow(id);});var own=choices.filter(dt41Owned);if(own.length)done++;return {title:r.title,ids:choices,owned:own};});return {done:done,total:rows.length,rows:rows,complete:rows.length>0&&done===rows.length};}
+function dt41Buyable(id){var c=dt41CoachRow(id);return !!(c&&c.active!==false&&c.collectionStatus!=='reward'&&c.collectionStatus!=='archived');}
+function dt41StyleAllowed(id){var c=dt41CoachRow(id);return !c||c.active!==false||dt41Owned(id);}
+function dt41AIStyle(id){var c=dt41CoachRow(id);return !c||c.active!==false;}
+function dt41OwnershipKey(){var un=getCoachUnlocks()||{};return Object.keys(un).filter(function(k){return !!un[k];}).sort().join('|');}
+var dt41LastOwnedKey='';
+var dt41AllStyles=[];
+function buildCoachRuntimeTables(){
+ if(!dt41Ready())return dt41OriginalBuildCoachRuntimeTables();
+ var changed=[];
+ try{
+  // Keep old tactics available to resumed matches and remote opponents, but not in the purchase pool.
+  Object.keys(COACHES_DB).forEach(function(id){var c=COACHES_DB[id],v=dt41Version(c);if(!v)return;if(c.active===false||v.active===false){changed.push([c,v,c.active,v.active]);c.active=true;v.active=true;}});
+  dt41OriginalBuildCoachRuntimeTables();dt41AllStyles=SEASON_STYLES.slice();
+ }finally{changed.forEach(function(x){x[0].active=x[2];x[1].active=x[3];});}
+ SEASON_STYLES=dt41AllStyles.filter(function(s){return dt41StyleAllowed(s.id);});
+ dt41LastOwnedKey=dt41OwnershipKey();
+}
+function dt41RefreshOwnership(){if(dt41Ready()&&dt41LastOwnedKey!==dt41OwnershipKey())buildCoachRuntimeTables();}
+function dt41Claim(a){
+ var c=dt41CoachRow(a.rewardId),v=dt41Version(c);if(!c||!v||c.collectionStatus!=='reward'||!c.album||!dt41Progress(c.album).complete||dt41Owned(a.rewardId))return false;
+ // Existing per-user unlock storage, not a new global album state. No shards or source cards consumed.
+ var un=getCoachUnlocks();un[a.rewardId+'~'+c.mainVersion]=Date.now();saveCoachUnlocks(un);buildCoachRuntimeTables();
+ try{triggerToast('high','🏆 SUPREME · '+a.rewardName+' đã mở khóa!');}catch(e){}
+ try{renderCoachPanel();}catch(e){}
+ return true;
+}
+function dt41Equip(id){
+ if(!dt41Owned(id)||!dt41CoachRow(id)||typeof SE_STYLE[id]==='undefined')return false;
+ var f=currentFormation(loadSquad()),s=sLoad();if(!s.styleBy)s.styleBy={};s.styleBy[f.id]=id;sSave(s);renderCoachPanel();try{cpSize();}catch(e){}return true;
+}
+function dt41Esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function dt41Card(id,owned){var c=dt41CoachRow(id),v=dt41Version(c);if(!c||!v)return '';var img=String(v.image||'');return '<div class="dt41-card '+(owned?'owned':'locked')+'"><div class="dt41-art">'+(img?'<img loading="lazy" referrerpolicy="no-referrer" src="'+dt41Esc(img)+'" alt="" onerror="this.hidden=true">':'')+'<span>'+dt41Esc(c.name)+'</span></div><b>'+dt41Esc(v.label)+'</b><small>'+dt41Esc(v.tier)+' · '+(owned?'Đã sở hữu':'Chưa sở hữu')+'</small></div>';}
+function dt41EnsureCSS(){if(document.getElementById('dt41-css'))return;var s=document.createElement('style');s.id='dt41-css';s.textContent=`
+#dt41-album{position:fixed;inset:0;z-index:2147483000;background:#080c17df;display:flex;align-items:center;justify-content:center;padding:clamp(8px,2vw,25px);box-sizing:border-box;color:#fff;font-family:inherit}
+#dt41-album .dt41-shell{width:min(1100px,100%);height:min(94dvh,850px);background:linear-gradient(145deg,#28101e,#10182a 55%);border:2px solid #e9be66;border-radius:20px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 80px #0008;box-sizing:border-box}
+#dt41-album .dt41-top{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:16px;border-bottom:1px solid #c3954c66;background:#71182b;color:#fff}
+#dt41-album .dt41-top h2{font-size:clamp(16px,2.6vmin,25px);margin:0;color:#ffe8aa}#dt41-album .dt41-top small{font-size:12px;color:#fff5dc}
+#dt41-album button,.dt41-launch{cursor:pointer;border:1px solid #e1bd70;background:#781b30;color:#fff4d5;font-weight:800;border-radius:10px;padding:9px 13px;font-family:inherit;touch-action:manipulation}#dt41-album button:disabled{opacity:.48;cursor:default}#dt41-album button.dt41-gold{background:#dcb463;color:#28151c}#dt41-album .dt41-scroll{overflow:auto;overscroll-behavior:contain;padding:16px;flex:1;min-height:0}#dt41-album .dt41-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:12px}#dt41-album .dt41-tile{border:1px solid #a98242;border-radius:14px;background:#202339;padding:14px;min-height:120px;text-align:left;color:#fff;display:flex;flex-direction:column;gap:8px}#dt41-album .dt41-tile strong{font-size:17px;color:#ffe19d}#dt41-album .dt41-bar{height:7px;border-radius:20px;background:#ffffff25;overflow:hidden}#dt41-album .dt41-bar i{display:block;height:100%;background:linear-gradient(90deg,#a67434,#ffe2a2);border-radius:20px}#dt41-album .dt41-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,30%);gap:16px}#dt41-album .dt41-milestone{margin-bottom:12px;background:#1d263b;border-radius:12px;padding:12px}#dt41-album .dt41-milestone h3{font-size:14px;margin:0 0 10px;color:#ffe1a0}#dt41-album .dt41-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,135px));gap:10px}#dt41-album .dt41-card{min-width:0;border:1px solid #a98242;border-radius:9px;padding:6px;background:#111827;text-align:center;font-size:12px;display:flex;flex-direction:column;gap:4px;overflow:hidden}#dt41-album .dt41-art{position:relative;aspect-ratio:.74;background:radial-gradient(ellipse,#783347,#142036);border-radius:6px;display:grid;place-items:center;overflow:hidden;color:#ffe6a5;font-weight:bold;text-align:center}#dt41-album .dt41-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#10182a;z-index:1}#dt41-album .dt41-art img[hidden]{display:none}#dt41-album .dt41-card.locked .dt41-art img{filter:grayscale(.9) brightness(.55)}#dt41-album .dt41-card small{color:#b9c5d4}#dt41-album .dt41-card.owned small{color:#a6f1bc}#dt41-album .dt41-reward{border:1px solid #d5a54d;background:linear-gradient(#54172b,#202339);border-radius:15px;padding:14px;align-self:start;display:grid;gap:10px;text-align:center}#dt41-album .dt41-reward .dt41-card{max-width:185px;margin:auto;width:100%;box-sizing:border-box}#dt41-album .dt41-reward h3{color:#ffdc82;margin:0}#dt41-album .dt41-reward p{font-size:13px;line-height:1.5;margin:0;color:#eee}#dt41-album .dt41-note{font-size:12px;line-height:1.5;color:#d3c9b8;margin:0 0 12px}#dt41-album .dt41-celebrate{animation:dt41Pulse .65s ease 2}@keyframes dt41Pulse{50%{box-shadow:0 0 50px #ffd979;transform:scale(1.015)}}@media(max-width:640px){#dt41-album .dt41-detail{grid-template-columns:1fr}#dt41-album .dt41-reward{grid-row:1}#dt41-album .dt41-shell{height:95dvh}#dt41-album .dt41-top{padding:10px}#dt41-album .dt41-scroll{padding:10px}}@media(prefers-reduced-motion:reduce){#dt41-album .dt41-celebrate{animation:none}}
+`;document.head.appendChild(s);}
+function dt41Albums(){return Object.values(COACHES_DB||{}).filter(function(c){return c&&c.collectionStatus==='reward'&&c.album;}).sort(function(a,b){return a.order-b.order;}).map(function(c){return c.album;});}
+function dt41Open(aid,celebrate){
+ dt41RefreshOwnership();dt41EnsureCSS();var old=document.getElementById('dt41-album');if(old)old.remove();var modal=document.createElement('div');modal.id='dt41-album';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Coach Collection Album');
+ var all=dt41Albums(),a=all.find(function(x){return x.id===aid;}),completed=all.filter(function(x){return dt41Owned(x.rewardId);}).length;
+ var content='';
+ if(!a){content='<p class="dt41-note">Sưu tập đủ các dấu mốc trong từng album để nhận thẻ Supreme. Các phiên bản cùng dấu mốc được tính thay thế nhau; không mất thẻ gốc hoặc mảnh ghép khi nhận thưởng.</p><div class="dt41-grid">'+all.map(function(x){var p=dt41Progress(x),own=dt41Owned(x.rewardId);return '<button class="dt41-tile" data-album="'+dt41Esc(x.id)+'"><strong>'+dt41Esc(x.title)+'</strong><span>'+dt41Esc(x.rewardName)+'</span><div class="dt41-bar"><i style="width:'+Math.round(p.done/Math.max(p.total,1)*100)+'%"></i></div><small>'+p.done+'/'+p.total+' dấu mốc · '+(own?'Supreme đã sở hữu':p.complete?'Sẵn sàng nhận thưởng':'Đang sưu tập')+'</small></button>';}).join('')+'</div>';
+ }else{var p=dt41Progress(a),own=dt41Owned(a.rewardId);content='<button data-action="back">← Tất cả album</button><h2 style="color:#ffe19d;margin:14px 0 7px">'+dt41Esc(a.title)+'</h2><p class="dt41-note">'+p.done+'/'+p.total+' dấu mốc. Thẻ cùng dấu mốc chỉ cần sở hữu một phiên bản.</p><div class="dt41-detail"><div>'+p.rows.map(function(r){return '<section class="dt41-milestone"><h3>'+(r.owned.length?'✓ ':'○ ')+dt41Esc(r.title)+'</h3><div class="dt41-cards">'+r.ids.map(function(id){return dt41Card(id,dt41Owned(id));}).join('')+'</div></section>';}).join('')+'</div><aside class="dt41-reward '+(celebrate?'dt41-celebrate':'')+'"><h3>SUPREME EXCLUSIVE</h3>'+dt41Card(a.rewardId,own)+'<p>+4 điểm sức mạnh mỗi cầu thủ. Thêm +6 khi bị dẫn hoặc ở 3 tình huống cuối. Chỉ trong Mùa giải, khi chọn thẻ này làm HLV.</p><button class="dt41-gold" data-action="'+(own?'equip':'claim')+'" '+(!own&&!p.complete?'disabled':'')+'>'+(own?'Dùng làm HLV':'Nhận thẻ Supreme')+'</button></aside></div>';}
+ modal.innerHTML='<div class="dt41-shell"><header class="dt41-top"><div><h2>🏆 COACH COLLECTION ALBUM</h2><small>SUPREME '+completed+'/'+all.length+'</small></div><button data-action="close" aria-label="Đóng">✕</button></header><main class="dt41-scroll">'+content+'</main></div>';
+ modal.addEventListener('click',function(e){var b=e.target.closest('button');if(!b){if(e.target===modal)modal.remove();return;}if(b.dataset.album){dt41Open(b.dataset.album);return;}switch(b.dataset.action){case 'close':modal.remove();break;case 'back':dt41Open();break;case 'claim':if(a&&dt41Claim(a))dt41Open(a.id,true);else dt41Open(a&&a.id);break;case 'equip':if(a&&dt41Equip(a.rewardId)){modal.remove();try{triggerToast('high','Đã chọn HLV Supreme cho sơ đồ hiện tại!');}catch(e){}}break;}});
+ modal.addEventListener('keydown',function(e){if(e.key==='Escape')modal.remove();});document.body.appendChild(modal);modal.querySelector('[data-action="close"]').focus();
+}
+function dt41AddAlbumButton(){var box=document.getElementById('coach-panel');if(!box||!dt41Ready()||box.querySelector('.dt41-launch'))return;dt41EnsureCSS();var b=document.createElement('button');b.className='dt41-launch';b.type='button';var all=dt41Albums();b.textContent='🏆 Coach Collection Album · '+all.filter(function(a){return dt41Owned(a.rewardId);}).length+'/'+all.length+' Supreme';b.style.cssText='width:100%;margin:8px 0 5px';b.onclick=function(){dt41Open();};box.prepend(b);}
+function renderCoachPanel(){dt41RefreshOwnership();dt41OriginalRenderCoachPanel();dt41AddAlbumButton();}
+function sStyleInfo(id){return (dt41AllStyles||[]).find(function(s){return s.id===id;})||dt41OriginalStyleInfo(id);}
+function dt41Buff(m,side){var t=m&&m.teams&&m.teams[side],c=t&&dt41CoachRow(t.style),v=dt41Version(c),b=v&&v.supremeBuff;if(!c||c.collectionStatus!=='reward'||!b)return 0;var burst=(m.goals&&m.goals[side]<m.goals[1-side])||(Number(m.i)>=Math.max(0,Number(m.N)-Number(b.lastScenarios||3)));return Math.min(10,Math.max(0,Number(b.base)||0)+(burst?Math.max(0,Number(b.burst)||0):0));}
+function seS(m,side,p){return dt41OriginalSeS(m,side,p)+dt41Buff(m,side);}
+
+function dt41OriginalBuildCoachRuntimeTables(){
     try{
       var stylesList = [];
       for(var cid in COACHES_DB){
@@ -35997,7 +36579,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
     }
   }
 
-  var COACHES_DB_VERSION = 'v3_20261106_img_upgrade';
+  var COACHES_DB_VERSION = 'v41_heritage_album_20261208';
   /* HLV luôn được tải từ Firebase /kidchart_coaches (không lưu cứng). Bản trong localStorage chỉ là bộ nhớ đệm để hiện tức thì. */
   function coachUIRefresh(){
     [function(){ if(typeof renderCoachPanel === 'function') renderCoachPanel(); },
@@ -36149,7 +36731,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
     while(n > 4 && 2 * (n - 1) > weeks.length) n -= 2;
     var R = 2 * (n - 1), rng = sRng(hashStr('S' + sem.id + ':' + tier));
     var base = 58 + 3.2 * (tier - 1) + cfg.diff;
-    var names = sShuffle(SEASON_TEAM_POOL, rng), styles = sShuffle(SEASON_STYLES, rng);
+    var names = sShuffle(SEASON_TEAM_POOL, rng), styles = sShuffle(SEASON_STYLES.filter(function(s){return dt41AIStyle(s.id);}), rng);
     var teams = [{id:0, me:true, name:'My Team'}];
     for(var i = 1; i < n; i++) teams.push({id:i, name:names[i - 1], ovr:Math.round(base + (rng() - 0.5) * 10), style:styles[(i - 1) % styles.length].id});
     return {id:sem.id, name:sem.name, tier:tier, n:n, R:R, teams:teams, weeks:weeks.slice(0, R), rounds:{}, status:'active',
@@ -36894,7 +37476,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
     return i >= m.N ? 93 : Math.round((i + 0.5) * 90 / m.N);
   }
   function seTotal(m){ return m.N + (m.xt ? 1 : 0) + (m.etBase != null ? m.etN : 0); }   // m.N KHÔNG đổi (SE_TB và kịch bản trận tính theo m.i * 12 / m.N); hiệp phụ chỉ cộng thêm m.etN tình huống
-  function seS(m, side, p){
+  function dt41OriginalSeS(m, side, p){
     var t = m.teams[side], syn = (m._syn && m._syn[side] != null) ? m._syn[side] : seSynergy(t).bonus, st = SE_STYLE[t.style], extra = 0;
     if(st.trail && m.goals[side] < m.goals[1 - side]) extra += st.trail;
     if(st.late && m.i >= m.N - 3) extra += st.late;
@@ -37688,7 +38270,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
   function sNm(t, id){ var p = sFindP(t, id); return p ? escHtml(p.n) : '?'; }
   function sEffOvr(p){ return Math.round(p.o * p.fit * (1 + p.f / 100) * seFat(p.stam) * (1 + sWxPct(SE_WX_CUR, p) / 100)); }
   function sStamCls(v){ return v >= 60 ? '#34D399' : (v >= 35 ? '#FBBF24' : '#F87171'); }
-  function sStyleInfo(id){ return SEASON_STYLES.filter(function(x){ return x.id === id; })[0] || SEASON_STYLES[3]; }
+  function dt41OriginalStyleInfo(id){ return SEASON_STYLES.filter(function(x){ return x.id === id; })[0] || SEASON_STYLES[3]; }
   function sAvgStam(t){ var s = 0; t.pitch.forEach(function(p){ s += p.stam; }); return Math.round(s / t.pitch.length); }
   function sPRow(p, slot, kind, i, sel, ro){
     var cb = p.gone === 'red' ? ' 🟥' : (p.gone === 'inj' ? ' 🚑' : (p.yc === 1 ? ' 🟨' : '')), ar = sArrow(p.f), fit = p.fit < 0.97 ? ' <span title="Lệch vị trí" style="color:#FBBF24">⚠</span>' : '';
