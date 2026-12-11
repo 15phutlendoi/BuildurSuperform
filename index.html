@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<!-- Dream Team V43.5 :: Mini Game Answer Feedback & Stable Layout (base V43.4; presentation only) -->
+<!-- Dream Team V44.2 :: Coach Card Evolution (base V43.6; presentation only) -->
 <html lang="vi"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0F172A">
-<title>Dream Team V43.5 – Mini Game Feedback & Stable UI</title>
+<title>Dream Team V44.2 – Coach Card Evolution</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Lexend:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -7181,6 +7181,7 @@
   @keyframes wnTwinkle{ 0%,100%{ opacity:.15; transform:scale(.6) rotate(0); } 50%{ opacity:1; transform:scale(1.25) rotate(25deg); } }
   #welcome-modal .wn-preview-bar{ margin:-4px -4px 10px; padding:6px 10px; border-radius:10px; background:rgba(56,189,248,.14); border:1px dashed rgba(56,189,248,.6); color:#BAE6FD; font-size:12px; font-weight:800; }
   #welcome-modal .wn-banner-wrap{ position:relative; margin:2px auto 12px; border-radius:20px; overflow:hidden; border:2px solid rgba(251,191,36,.72); box-shadow:0 18px 44px rgba(0,0,0,.42), 0 0 0 3px rgba(255,255,255,.07) inset; background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015)); max-width:min(92vw,760px); }
+  #welcome-modal .wn-banner-wrap[hidden]{display:none!important;}
   #welcome-modal .wn-banner-wrap::before{ content:''; position:absolute; inset:0; pointer-events:none; background:linear-gradient(112deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%); background-size:240% 100%; background-position:140% 0; animation:wnBannerSweep 3.8s ease-in-out .5s infinite; }
   #welcome-modal .wn-banner-wrap::after{ content:''; position:absolute; inset:auto 0 0 0; height:32%; pointer-events:none; background:linear-gradient(180deg,transparent,rgba(0,0,0,.2)); }
   #welcome-modal .wn-banner-img{ display:block; width:100%; height:auto; max-height:min(76vh,980px); object-fit:contain; background:#12070a; }
@@ -10890,6 +10891,40 @@ body #season-modal .mt-opt:disabled:not(.selected):not(.ok):not(.bad){opacity:.3
 .dt431-hidden-element .el-icon-inline img{width:38px!important;height:38px!important;object-fit:contain;}
 .dt431-hidden-element small{font-size:10px;color:#cbd5e1;font-weight:600;}
 </style>
+<style id="dt442-coach-css">
+/* Full original art, anchored at top-left. Decorative effects confined to edge. */
+.player-card.dt442-coach{--dt442-edge:#8d9aac;--dt442-light:#d5e0ec;--dt442-dark:#23364b;--dt442-ink:#f4f8ff;aspect-ratio:128/180;min-width:0;position:relative;width:100%;}
+.player-card.dt442-live{--dt442-edge:#459ce0;--dt442-light:#b8e4ff;--dt442-dark:#113b66}
+.player-card.dt442-rare{--dt442-edge:#b5c4d0;--dt442-light:#f6faff;--dt442-dark:#495560}
+.player-card.dt442-icon{--dt442-edge:#d6aa4a;--dt442-light:#ffe6a2;--dt442-dark:#61400f}
+.player-card.dt442-sig{--dt442-edge:#dbab55;--dt442-light:#ffe1a0;--dt442-dark:#831b34}
+.player-card.dt442-supreme{--dt442-edge:#c2a1ff;--dt442-light:#f2e6ff;--dt442-dark:#4d266d}
+.player-card.coach-card.dt442-coach .dt442-face{container-type:inline-size;width:100%;height:100%;aspect-ratio:128/180;box-sizing:border-box;position:relative;overflow:hidden!important;border:0!important;border-radius:6%;background:#101722;box-shadow:0 2px 6px #0007,0 0 5px var(--dt442-edge);isolation:isolate;}
+.dt442-art{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:left top!important;display:block;max-width:none!important;max-height:none!important;z-index:1;}
+.dt442-coach [hidden]{display:none!important}
+.dt442-placeholder{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(16px,24cqw,56px);background:linear-gradient(145deg,var(--dt442-dark),#0c1420);color:var(--dt442-light)}
+.dt442-edge{position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--dt442-edge);border:1px solid var(--dt442-edge);box-sizing:border-box;}
+.dt442-rare .dt442-edge{border:1px solid #dce6ef;box-shadow:inset 1px 1px 0 #fff9,inset -1px -1px 0 #82909e;}
+.dt442-icon .dt442-edge{box-shadow:inset 0 0 0 1px #ffdfa1,inset 0 0 6px #ffe4a655}
+.dt442-sig .dt442-edge{box-shadow:inset 0 0 0 1px #ffdd96,inset 0 0 7px #cf294b88;border-color:#f2be67}
+.dt442-flag{position:absolute;left:4%;top:3.5%;z-index:3;width:21%;aspect-ratio:1.48;display:grid;place-items:center;background:#101722d9;border-radius:10%;box-shadow:0 1px 3px #000a;overflow:hidden;pointer-events:none;}
+.dt442-flag img{width:100%!important;height:100%!important;object-fit:contain!important;display:block;}
+.dt442-flag-fallback{font-size:clamp(9px,17cqw,32px);line-height:1;}
+.dt442-meta{position:absolute;top:3.5%;right:3.5%;z-index:3;display:flex;flex-direction:column;align-items:stretch;gap:2px;max-width:55%;pointer-events:none;text-align:center;font-family:system-ui,sans-serif;font-weight:900;line-height:1.1;}
+.dt442-tier,.dt442-form{padding:2px 4px;border-radius:4px;white-space:nowrap;box-shadow:0 1px 3px #000a;font-size:clamp(7px,10.2cqw,16px);}
+.dt442-tier{color:var(--dt442-ink);background:linear-gradient(145deg,var(--dt442-dark),#101722);border:1px solid var(--dt442-light);letter-spacing:.03em;}
+.dt442-form{color:#fff;background:#101722e8;border:1px solid var(--dt442-edge);font-size:clamp(7px,9.5cqw,15px);}
+.dt442-rare .dt442-tier{background:linear-gradient(145deg,#f2f6fa,#8b9daa);color:#162230;}
+.dt442-icon .dt442-tier{background:linear-gradient(145deg,#ffeab0,#be8d36);color:#332004;}
+.dt442-sig .dt442-tier{background:linear-gradient(145deg,#a42c47,#5d1027);color:#ffeab0;}
+@media(hover:hover){.dt442-icon:hover .dt442-edge,.dt442-sig:hover .dt442-edge{animation:dt442Glow 1.6s ease-in-out infinite alternate}}
+@keyframes dt442Glow{to{box-shadow:inset 0 0 0 1px var(--dt442-light),inset 0 0 10px var(--dt442-edge)}}
+@media(prefers-reduced-motion:reduce){.dt442-edge{animation:none!important}}
+#dt41-album .dt41-card .dt442-coach{width:100%;height:auto;aspect-ratio:128/180;}
+#dt41-album .dt41-card.locked .dt442-coach{filter:grayscale(.7);opacity:.65;}
+.dt442-admin-art{width:66px;flex:none;}.dt442-admin-preview{width:112px;flex:none;}
+#admin-coach-edit-modal #coach-image-preview-wrap{align-items:flex-start;}
+</style>
 </head>
 <body>
 <!-- ===== MÀN TẢI TRƯỚC (preload): chỉ hiện ở lần đầu / khi có phiên bản tài nguyên mới ===== -->
@@ -12816,22 +12851,23 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
               </div>
               <div>
                 <label style="font-size:12px;font-weight:700;color:#CBD5E1">Giá mảnh ghép:</label>
-                <input type="number" id="cedit-price" min="0" max="2000" step="5" required style="width:100%;background:#1E293B;border:1px solid #475569;color:#fff;border-radius:6px;padding:6px">
+                <input type="number" id="cedit-price" min="0" max="1000000000" step="1" required style="width:100%;background:#1E293B;border:1px solid #475569;color:#fff;border-radius:6px;padding:6px">
               </div>
               <div>
                 <label style="font-size:12px;font-weight:700;color:#CBD5E1">Thứ tự sắp xếp:</label>
-                <input type="number" id="cedit-order" min="0" max="99" required style="width:100%;background:#1E293B;border:1px solid #475569;color:#fff;border-radius:6px;padding:6px">
+                <input type="number" id="cedit-order" min="0" max="1000000" required style="width:100%;background:#1E293B;border:1px solid #475569;color:#fff;border-radius:6px;padding:6px">
               </div>
             </div>
+            <div><label for="cedit-country">Quốc tịch (có thể chỉnh sửa; trống dùng bảng tra)</label><input id="cedit-country" type="text" style="width:100%;background:#1E293B;border:1px solid #475569;color:#fff;border-radius:6px;padding:6px"><small id="cedit-country-hint" class="hint-text"></small></div>
             <div>
               <label style="font-size:12px;font-weight:700;color:#CBD5E1">Nhãn phiên bản / Thời kỳ:</label>
               <input type="text" id="cedit-label" placeholder="VD: Arsenal 1996–2018" style="width:100%;background:#1E293B;border:1px solid #475569;color:#fff;border-radius:6px;padding:6px">
             </div>
             <div>
-              <label style="font-size:12px;font-weight:700;color:#CBD5E1">Link ảnh Cloudinary (Thẻ HLV):</label>
-              <input type="url" id="cedit-image" placeholder="https://res.cloudinary.com/.../coach.png" style="width:100%;background:#1E293B;border:1px solid #475569;color:#fff;border-radius:6px;padding:6px">
+              <label style="font-size:12px;font-weight:700;color:#CBD5E1">Link ảnh ImageKit / HTTPS (Thẻ HLV):</label>
+              <input type="url" id="cedit-image" placeholder="https://ik.imagekit.io/.../coach.webp" style="width:100%;background:#1E293B;border:1px solid #475569;color:#fff;border-radius:6px;padding:6px">
               <div id="coach-image-preview-wrap" style="margin-top:6px;display:flex;align-items:center;gap:10px">
-                <img id="coach-image-preview" src="" alt="Xem trước ảnh HLV" style="width:60px;height:60px;border-radius:8px;object-fit:cover;border:1.5px solid #F59E0B;display:none">
+                <div id="coach-image-preview" class="dt442-admin-preview"></div>
                 <span id="coach-image-status" style="font-size:12px;color:#94A3B8">Chưa có ảnh (sẽ dùng huy hiệu mặc định)</span>
               </div>
             </div>
@@ -17221,7 +17257,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
         cid: cid,
         vid: mv,
         name: coach.name,
-        nation: coach.country || (coach.born && coach.born.indexOf('·') !== -1 ? coach.born.split('·')[1].trim() : ''),
+        nation: dt442Country(coach),
         label: cVer.label || ''
       };
       var previewHtml = (typeof marketCoachCardHTML === 'function') ? marketCoachCardHTML(coachObj) : '';
@@ -20576,6 +20612,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
   }
 
   function fcCardHTML(p, extraCls){
+    if(p&&(p.isCoach||p.pos==='HLV'))return marketCoachCardHTML(p);
     if(!p || !cdnReady()) return '';
     p=club374Apply(p);
     var name = escHtml(p.name);
@@ -20675,7 +20712,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     var v = (c.versions && c.versions[mv]) || {};
     var st = v.style || {};
     var card = (typeof marketCoachCardHTML === 'function') ? marketCoachCardHTML({cid:cid, vid:mv, name:c.name}) : '';
-    var rows = [['🌍 Quốc tịch', c.country], ['🎂 Sinh', c.born], ['🛡️ CLB', c.clubs], ['🎯 Chiến thuật', v.label]].filter(function(r){ return r[1]; });
+    var rows = [['🌍 Quốc tịch', dt442Country(c)], ['🎂 Sinh', c.born], ['🛡️ CLB', c.clubs], ['🎯 Chiến thuật', v.label]].filter(function(r){ return r[1]; });
     var chips = Object.keys(CP_STYLE_LABELS).filter(function(k){ return st[k] != null; }).map(function(k){
       return '<span style="background:rgba(30,41,59,.8);border-radius:6px;padding:1px 6px;margin:2px 3px 0 0;display:inline-block">' + CP_STYLE_LABELS[k][0] + ': <b style="color:#FDE047">' + CP_STYLE_LABELS[k][1](st[k]) + '</b></span>';
     }).join('');
@@ -22696,9 +22733,7 @@ function roadmapIcon(def, locked){
           + '</button>';
       }
 
-      var coachImgHtml = cVer.image
-        ? ('<img src="' + escHtml(cVer.image) + '" alt="' + escHtml(coach.name) + '" style="width:72px;height:72px;border-radius:12px;object-fit:cover;border:2px solid #F59E0B">')
-        : ('<div style="width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,#1E293B,#0F172A);border:2px solid #F59E0B;display:flex;align-items:center;justify-content:center;font-size:32px">🧭</div>');
+      var coachImgHtml = '<div class="dt442-admin-art">'+marketCoachCardHTML({cid:chCoachInfo.coachId,vid:chCoachInfo.vId})+'</div>';
 
       html += '<div class="cm-shop-coach-shelf" style="margin-bottom:16px;background:linear-gradient(135deg,rgba(30,41,59,0.85),rgba(15,23,42,0.95));border:1.5px solid rgba(245,158,11,0.4);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:14px;box-shadow:0 6px 18px rgba(0,0,0,0.4)">'
         + coachImgHtml
@@ -28233,9 +28268,7 @@ function roadmapIcon(def, locked){
       var c = COACHES_DB[cid];
       var mv = c.mainVersion || 'v1';
       var v = (c.versions && c.versions[mv]) || {};
-      var imgHtml = v.image
-        ? ('<img src="' + escHtml(v.image) + '" style="width:40px;height:40px;border-radius:8px;object-fit:cover;border:1px solid #F59E0B">')
-        : ('<div style="width:40px;height:40px;border-radius:8px;background:#1E293B;border:1px solid #475569;display:flex;align-items:center;justify-content:center;font-size:18px">🧭</div>');
+      var imgHtml = '<div class="dt442-admin-art">'+marketCoachCardHTML({cid:cid,vid:mv})+'</div>';
 
       return '<div style="display:flex;align-items:center;gap:12px;background:rgba(30,41,59,0.7);border:1px solid rgba(148,163,184,0.2);padding:10px 14px;border-radius:10px">'
         + imgHtml
@@ -28262,6 +28295,7 @@ function roadmapIcon(def, locked){
     document.getElementById('cedit-id-display').value = cid;
     document.getElementById('cedit-id-display').readOnly = true;
     document.getElementById('cedit-name').value = c.name || '';
+    document.getElementById('cedit-country').value = c.country || '';
     document.getElementById('cedit-chapter').value = v.chapter != null ? v.chapter : 1;
     document.getElementById('cedit-price').value = v.price != null ? v.price : 400;
     document.getElementById('cedit-order').value = c.order != null ? c.order : 1;
@@ -28274,26 +28308,15 @@ function roadmapIcon(def, locked){
   }
 
   function updateCoachImagePreview(url){
-    var img = document.getElementById('coach-image-preview');
-    var st = document.getElementById('coach-image-status');
-    if(!img || !st) return;
-    if(url && url.indexOf('http') === 0){
-      img.src = url;
-      img.style.display = 'block';
-      img.onerror = function(){
-        img.style.display = 'none';
-        st.textContent = '⚠️ Không tải được ảnh từ link này';
-        st.style.color = '#EF4444';
-      };
-      img.onload = function(){
-        st.textContent = '✅ Ảnh hợp lệ (Cloudinary)';
-        st.style.color = '#22C55E';
-      };
-    } else {
-      img.style.display = 'none';
-      st.textContent = 'Chưa có ảnh (sẽ dùng huy hiệu mặc định)';
-      st.style.color = '#94A3B8';
-    }
+    var host=document.getElementById('coach-image-preview'), st=document.getElementById('coach-image-status');if(!host||!st)return;
+    var id=document.getElementById('cedit-id').value,c=(COACHES_DB&&COACHES_DB[id])||{},mv=c.mainVersion||'v1',v=(c.versions&&c.versions[mv])||{};
+    var draft=Object.assign({},c,{name:document.getElementById('cedit-name').value,country:document.getElementById('cedit-country').value.trim()});
+    var vv=Object.assign({},v,{image:String(url||'').trim()});
+    host.innerHTML=dt442CardHTML(draft,vv,id,mv,{});
+    var im=host.querySelector('.dt442-art'),hint=document.getElementById('cedit-country-hint');
+    if(hint)hint.textContent=draft.country?'Quốc tịch đã nhập':('Bảng tra: '+(dt442Country(draft)||'chưa xác định'));
+    st.textContent=(dt442Tier(vv)||'Chưa có loại thẻ')+' · '+(dt442Formation(vv)||'Chưa có sơ đồ')+(im?' · Đang tải ảnh…':' · Chưa có ảnh');st.style.color='#CBD5E1';
+    if(im){im.addEventListener('load',function(){st.textContent=(dt442Tier(vv)||'HLV')+' · '+(dt442Formation(vv)||'—')+' · Ảnh tải thành công';st.style.color='#22C55E';});im.addEventListener('error',function(){st.textContent='Không tải được ảnh';st.style.color='#EF4444';});if(im.complete&&im.naturalWidth)st.textContent='Ảnh tải thành công';}
   }
 
   function deleteCoachAdmin(cid){
@@ -28389,6 +28412,7 @@ function roadmapIcon(def, locked){
         document.getElementById('cedit-id-display').value = '';
         document.getElementById('cedit-id-display').readOnly = false;
         document.getElementById('cedit-name').value = '';
+        document.getElementById('cedit-country').value = '';
         document.getElementById('cedit-chapter').value = 1;
         document.getElementById('cedit-price').value = 400;
         document.getElementById('cedit-order').value = Object.keys(COACHES_DB).length;
@@ -28408,6 +28432,7 @@ function roadmapIcon(def, locked){
     var imgInput = document.getElementById('cedit-image');
     if(imgInput){
       imgInput.oninput = function(){ updateCoachImagePreview(imgInput.value.trim()); };
+      ['cedit-country','cedit-name'].forEach(function(k){document.getElementById(k).addEventListener('input',function(){updateCoachImagePreview(imgInput.value.trim());});});
     }
 
     var editForm = document.getElementById('coach-edit-form');
@@ -28431,8 +28456,9 @@ function roadmapIcon(def, locked){
         };
 
         c.name = document.getElementById('cedit-name').value.trim();
-        c.order = parseInt(document.getElementById('cedit-order').value, 10) || 1;
-        c.active = true;
+        c.country = document.getElementById('cedit-country').value.trim();
+        c.order = Number(document.getElementById('cedit-order').value);
+        if(c.active==null)c.active=true;
 
         var mv = c.mainVersion || id;
         var v = (c.versions && c.versions[mv]) || {
@@ -28444,8 +28470,8 @@ function roadmapIcon(def, locked){
         };
 
         v.label = document.getElementById('cedit-label').value.trim();
-        v.chapter = parseInt(document.getElementById('cedit-chapter').value, 10) || 1;
-        v.price = parseInt(document.getElementById('cedit-price').value, 10) || 400;
+        v.chapter = Number(document.getElementById('cedit-chapter').value);
+        v.price = Number(document.getElementById('cedit-price').value);
         v.image = document.getElementById('cedit-image').value.trim();
         v.desc = document.getElementById('cedit-desc').value.trim();
 
@@ -33612,59 +33638,47 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
 
   function findClubLogo(clubNamesStr){return club374FileForName(clubNamesStr);}
 
+  /* V44.2 Coach Card Evolution — presentation only; Firebase remains authoritative. */
+  var DT442_COUNTRY_NAMES = {"Alessio Lisci":"Italy","Antonio Conte":"Italy","Carlo Ancelotti":"Italy","Enzo Maresca":"Italy","Francesco Farioli":"Italy","Gian Piero Gasperini":"Italy","Luciano Spalletti":"Italy","Marco Baroni":"Italy","Massimiliano Allegri":"Italy","Maurizio Sarri":"Italy","Simone Inzaghi":"Italy","Stefano Pioli":"Italy","Thiago Motta":"Italy","Vincenzo Italiano":"Italy","Walter Mazzarri":"Italy","Alfred Schreuder":"Netherlands","Arne Slot":"Netherlands","Erik ten Hag":"Netherlands","Giovanni van Bronckhorst":"Netherlands","Johan Cruyff":"Netherlands","Peter Bosz":"Netherlands","Ruud van Nistelrooy":"Netherlands","Ange Postecoglou":"Australia","Brendan Rodgers":"Northern Ireland","Brian Priske":"Denmark","Kasper Hjulmand":"Denmark","Thomas Frank":"Denmark","Bruno Lage":"Portugal","José Mourinho":"Portugal","Luís Castro":"Portugal","Paulo Fonseca":"Portugal","Rui Borges":"Portugal","Rúben Amorim":"Portugal","Sérgio Conceição":"Portugal","Carlos Corberán":"Spain","Ernesto Valverde":"Spain","Gaizka Garitano":"Spain","Imanol Alguacil":"Spain","Iñigo Pérez":"Spain","Jagoba Arrasate":"Spain","José Bordalás":"Spain","Luis Enrique":"Spain","Manolo González":"Spain","Marcelino García":"Spain","Mikel Arteta":"Spain","Míchel":"Spain","Pep Guardiola":"Spain","Unai Emery":"Spain","Vicente del Bosque":"Spain","Xabi Alonso":"Spain","Xavi Hernández":"Spain","Arsene Wenger":"France","Christophe Galtier":"France","Zinedine Zidane":"France","Cristian Chivu":"Romania","Danny Röhl":"Germany","Edin Terzić":"Germany","Franz Beckenbauer":"Germany","Hansi Flick":"Germany","Julian Nagelsmann":"Germany","Jürgen Klopp":"Germany","Marco Rose":"Germany","Matthias Jaissle":"Germany","Sebastian Hoeneß":"Germany","Thomas Tuchel":"Germany","David Moyes":"Scotland","Sir Alex Ferguson":"Scotland","Diego Cocca":"Argentina","Diego Simeone":"Argentina","Eduardo Coudet":"Argentina","Jorge Sampaoli":"Argentina","Matías Almeyda":"Argentina","Mauricio Pellegrino":"Argentina","Mauricio Pochettino":"Argentina","Eddie Howe":"England","Graham Potter":"England","Sean Dyche":"England","Gerhard Struber":"Austria","Oliver Glasner":"Austria","Manuel Pellegrini":"Chile","Niko Kovač":"Croatia","Nuri Şahin":"Turkey","Pellegrino Matarazzo":"United States","Philippe Clement":"Belgium","Vincent Kompany":"Belgium","Urs Fischer":"Switzerland","Veljko Paunović":"Serbia"};
+  var DT442_COUNTRY_ALIASES = {"Pháp":"France","Đức":"Germany","Hà Lan":"Netherlands","Tây Ban Nha":"Spain","Ý":"Italy","Italia":"Italy","Bồ Đào Nha":"Portugal","Anh":"England","Bắc Ireland":"Northern Ireland","Đan Mạch":"Denmark","Áo":"Austria","Thụy Sĩ":"Switzerland","Thổ Nhĩ Kỳ":"Turkey","Mỹ":"United States","Hoa Kỳ":"United States","Bỉ":"Belgium","Úc":"Australia","Scotland":"Scotland","Romania":"Romania","Argentina":"Argentina","Croatia":"Croatia","Serbia":"Serbia","Chile":"Chile","Turkey":"Turkey","Türkiye":"Turkey","USA":"United States"};
+  var DT442_FLAG_FILES = {"Italy":"flags_23_128x128_27.png","Netherlands":"flags_23_128x128_34.png","Australia":"flags_23_128x128_195.png","Northern Ireland":"flags_23_128x128_35.png","Denmark":"flags_23_128x128_13.png","Portugal":"flags_23_128x128_38.png","Spain":"flags_23_128x128_45.png","France":"flags_23_128x128_18.png","Romania":"flags_23_128x128_39.png","Germany":"flags_23_128x128_21.png","Scotland":"flags_23_128x128_42.png","Argentina":"flags_23_128x128_52.png","England":"flags_23_128x128_14.png","Austria":"flags_23_128x128_4.png","Croatia":"flags_23_128x128_10.png","Turkey":"flags_23_128x128_48.png","United States":"flags_23_128x128_95.png","Belgium":"flags_23_128x128_7.png","Switzerland":"flags_23_128x128_47.png","Serbia":"flags_23_128x128_51.png"};
+  var DT442_COUNTRY_CODES = {"Italy":"IT","Netherlands":"NL","Australia":"AU","Northern Ireland":"GB-NIR","Denmark":"DK","Portugal":"PT","Spain":"ES","France":"FR","Romania":"RO","Germany":"DE","Scotland":"GB-SCT","Argentina":"AR","England":"GB-ENG","Austria":"AT","Chile":"CL","Croatia":"HR","Turkey":"TR","United States":"US","Belgium":"BE","Switzerland":"CH","Serbia":"RS"};
+  function dt442Country(coach, item){
+    coach=coach||{}; item=item||{};
+    var raw=String(coach.country||item.nation||'').trim();
+    if(!raw && coach.born && coach.born.indexOf('·')!==-1)raw=coach.born.split('·')[1].trim();
+    if(!raw)raw=DT442_COUNTRY_NAMES[coach.name||item.name]||'';
+    return DT442_COUNTRY_ALIASES[raw]||raw;
+  }
+  function dt442Formation(v){
+    v=v||{};var ideal=v.style&&v.style.ideal, a=Array.isArray(ideal)&&Array.isArray(ideal[0])?ideal[0]:ideal;
+    function valid(x){return Array.isArray(x)&&x.length>=2&&x.length<=5&&x.every(function(n){return Number.isInteger(n)&&n>0&&n<=9;})&&x.reduce(function(t,n){return t+n;},0)===10;}
+    if(valid(a))return a.join('-');
+    if(valid(v.news&&v.news.fm))return v.news.fm.join('-');
+    return '';
+  }
+  function dt442Tier(v){var t=String(v.assetTier||v.tier||'').toUpperCase();return ['LIVE','RARE','ICON','SIG','SUPREME'].includes(t)?t:'';}
+  function dt442FlagHTML(n){
+    if(!n||n==='Toàn Cầu'||n==='Quốc tế')return '';
+    var file=DT442_FLAG_FILES[n]||findNationFlag(n), code=DT442_COUNTRY_CODES[n]||'', emoji='';
+    if(code.length===2)emoji=String.fromCodePoint(127397+code.charCodeAt(0),127397+code.charCodeAt(1));
+    if(code==='GB-ENG')emoji='🏴\uDB40\uDC67\uDB40\uDC62\uDB40\uDC65\uDB40\uDC6E\uDB40\uDC67\uDB40\uDC7F';
+    if(code==='GB-SCT')emoji='🏴\uDB40\uDC67\uDB40\uDC62\uDB40\uDC73\uDB40\uDC63\uDB40\uDC74\uDB40\uDC7F';
+    if(n==='Chile'&&!file)return '<span class="dt442-flag" title="Chile" aria-label="Chile"><svg viewBox="0 0 30 20" width="100%" height="100%" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="10" width="30" height="10" fill="#d52b1e"/><rect width="10" height="10" fill="#0039a6"/><path d="M5 1.8 5.9 4.1 8.4 4.1 6.4 5.6 7.2 8 5 6.5 2.8 8 3.6 5.6 1.6 4.1 4.1 4.1Z" fill="#fff"/></svg></span>';
+    var fallback='<span class="dt442-flag-fallback"'+(file?' hidden':'')+'>'+escHtml(emoji||'🌐')+'</span>';
+    return '<span class="dt442-flag" title="'+escHtml(n)+'" aria-label="'+escHtml(n)+'">'+(file?'<img src="'+escHtml(cdnUrl(file))+'" alt="'+escHtml(n)+'" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">':'')+fallback+'</span>';
+  }
+  function dt442CardHTML(coach,v,cid,vid,item){
+    coach=coach||{};v=v||{};item=item||{};
+    var t=dt442Tier(v), form=dt442Formation(v), n=dt442Country(coach,item), name=coach.name||item.name||'HLV', img=v.image||item.image||'';
+    var safe=/^https?:\/\//i.test(img)?img:(img?cdnUrl(img):'');
+    var art=safe?'<img class="dt442-art" src="'+escHtml(safe)+'" alt="'+escHtml(name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="dt442-placeholder" hidden>🧭</span>':'<span class="dt442-placeholder">🧭</span>';
+    return '<div class="player-card fc-only coach-card dt442-coach dt442-'+(t||'neutral').toLowerCase()+'" data-market-item="coach" data-cid="'+escHtml(cid||'')+'" data-vid="'+escHtml(vid||'')+'" aria-label="'+escHtml([name,t,form,n].filter(Boolean).join(' · '))+'"><div class="fc-card dt442-face">'+art+'<div class="dt442-edge" aria-hidden="true"></div>'+dt442FlagHTML(n)+((t||form)?'<div class="dt442-meta">'+(t?'<span class="dt442-tier">'+t+'</span>':'')+(form?'<span class="dt442-form">'+form+'</span>':'')+'</div>':'')+'</div></div>';
+  }
   function marketCoachCardHTML(c){
-    var rawId = c.cid || c.id || c.dbId || '';
-    var cid = String(rawId).replace(/^coach_/, '');
-    var coach = (COACHES_DB && COACHES_DB[cid]) || {};
-    var mv = c.vid || coach.mainVersion || (coach.versions ? Object.keys(coach.versions)[0] : 'v1');
-    var cVer = (coach.versions && coach.versions[mv]) || {};
-    var chNum = (cVer && cVer.chapter) ? cVer.chapter : (c.chapter || '★');
-    var thm = getCoachTheme(cid);
-
-    var cImg = (cVer && cVer.image) || c.image || '';
-    var imgHtml = cImg
-      ? ('<img class="fc-coach-img" src="' + escHtml(cImg) + '" alt="' + escHtml(c.name || coach.name || 'HLV') + '" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'; if(this.nextElementSibling) this.nextElementSibling.style.display=\'flex\';">'
-         + '<div class="fc-coach-avatar" style="display:none">🧭</div>')
-      : '<div class="fc-coach-avatar">🧭</div>';
-
-    var cNat = c.nation || coach.country || (coach.born && coach.born.indexOf('·') !== -1 ? coach.born.split('·')[1].trim() : '') || '';
-    var cClubs = c.club || coach.clubs || '';
-    var flagSrc = findNationFlag(cNat);
-    var clubSrc = findClubLogo(cClubs);
-
-    var flagHtml = flagSrc
-      ? ('<img class="fc-flag" src="' + cdnUrl(flagSrc) + '" alt="' + escHtml(cNat) + '" loading="lazy" onerror="this.remove()">')
-      : (cNat ? '<span style="font-size:9.5px;font-weight:800;color:#E2E8F0">🌍</span>' : '');
-
-    var clubHtml = clubSrc
-      ? ('<img class="fc-club" src="' + cdnUrl(clubSrc) + '" alt="" loading="lazy" onerror="this.remove()">')
-      : '';
-
-    var footHtml = (flagHtml || clubHtml)
-      ? ('<div class="fc-foot">' + flagHtml + ((flagHtml && clubHtml) ? '<i class="fc-sep"></i>' : '') + clubHtml + '</div>')
-      : '';
-
-    var coachName = c.name || coach.name || 'HLV';
-    var styleLabel = c.label || cVer.label || c.desc || 'Chiến thuật';
-
-    return '<div class="player-card fc-only coach-card" data-market-item="coach" data-cid="' + escHtml(cid) + '" data-vid="' + escHtml(mv) + '">'
-      + '<div class="fc-card" style="--coach-border:' + thm.border + '; --coach-glow:' + thm.glow + '; --coach-bg:' + thm.bg + '">'
-      +   '' /* Đã loại bỏ HLV và CH.x theo yêu cầu */
-      +   '<div class="fc-coach-frame">'
-      +     '<div class="fc-coach-slice-bg"></div>'
-      +     imgHtml
-      +     '<div class="fc-coach-beam"></div>'
-      +   '</div>'
-      +   '<div class="fc-coach-fade"></div>'
-      +   '<div class="fc-name"><span>' + escHtml(coachName.toUpperCase()) + '</span></div>'
-      +   footHtml
-      +   '<div class="fc-coach-style-badge"><span>' + escHtml(styleLabel) + '</span></div>'
-      +   '<svg class="fc-icon-beam" viewBox="0 0 100 135" preserveAspectRatio="none" aria-hidden="true">'
-      +     '<rect class="fc-beam-track" x="1.5" y="1.5" width="97" height="132" rx="7.5" ry="6.5"/>'
-      +     '<rect class="fc-beam-line" style="stroke:' + thm.border + '" x="1.5" y="1.5" width="97" height="132" rx="7.5" ry="6.5"/>'
-      +   '</svg>'
-      + '</div>'
-      + '</div>';
+    c=c||{};var cid=String(c.cid||c.coachId||c.id||c.dbId||'').replace(/^coach_/,''),coach=(COACHES_DB&&COACHES_DB[cid])||c.coach||{}, mv=c.vid||c.vId||coach.mainVersion||Object.keys(coach.versions||{})[0]||'v1';
+    var v=(coach.versions&&coach.versions[mv])||c.cVer||{};
+    return dt442CardHTML(coach,v,cid,mv,c);
   }
 
     function generateMarketDefaultPool(){
@@ -37085,7 +37099,7 @@ function dt41Equip(id){
  var f=currentFormation(loadSquad()),s=sLoad();if(!s.styleBy)s.styleBy={};s.styleBy[f.id]=id;sSave(s);renderCoachPanel();try{cpSize();}catch(e){}return true;
 }
 function dt41Esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function dt41Card(id,owned){var c=dt41CoachRow(id),v=dt41Version(c);if(!c||!v)return '';var img=String(v.image||'');return '<div class="dt41-card '+(owned?'owned':'locked')+'"><div class="dt41-art">'+(img?'<img loading="lazy" referrerpolicy="no-referrer" src="'+dt41Esc(img)+'" alt="" onerror="this.hidden=true">':'')+'<span>'+dt41Esc(c.name)+'</span></div><b>'+dt41Esc(v.label)+'</b><small>'+dt41Esc(v.tier)+' · '+(owned?'Đã sở hữu':'Chưa sở hữu')+'</small></div>';}
+function dt41Card(id,owned){var c=dt41CoachRow(id),v=dt41Version(c);if(!c||!v)return '';return '<div class="dt41-card '+(owned?'owned':'locked')+'">'+marketCoachCardHTML({cid:id,vid:c.mainVersion})+'<b>'+dt41Esc(v.label)+'</b><small>'+(owned?'Đã sở hữu':'Chưa sở hữu')+'</small></div>';}
 function dt41EnsureCSS(){if(document.getElementById('dt41-css'))return;var s=document.createElement('style');s.id='dt41-css';s.textContent=`
 #dt41-album{position:fixed;inset:0;z-index:2147483000;background:#080c17df;display:flex;align-items:center;justify-content:center;padding:clamp(8px,2vw,25px);box-sizing:border-box;color:#fff;font-family:inherit}
 #dt41-album .dt41-shell{width:min(1100px,100%);height:min(94dvh,850px);background:linear-gradient(145deg,#28101e,#10182a 55%);border:2px solid #e9be66;border-radius:20px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 80px #0008;box-sizing:border-box}
@@ -38968,7 +38982,7 @@ function dt41OriginalBuildCoachRuntimeTables(){
     var paper = '<div class="nw-wrap"><article class="nw"><div class="nw-i"><h5 class="nw-h">' + si.ic + ' ' + escHtml(si.name) + '</h5>'
       + '<p class="nw-lead">' + escHtml(SEASON_STYLE_DESC[cur] || '') + '</p>'
       + '<div class="nw-sec"><b>Cách vận hành</b><ol>' + nw.st.map(function(t, i){ return '<li><em>' + (i + 1) + '</em><span>' + escHtml(t) + '</span></li>'; }).join('') + '</ol></div>'
-      + '<div class="nw-coach"><div class="nw-av">' + nw.i + '</div><div><b>' + escHtml(nw.c) + '</b><span>' + escHtml(nw.b) + '</span><small>' + escHtml(nw.cl) + '</small></div></div>'
+      + '<div class="nw-coach"><div class="dt442-admin-art">' + (COACHES_DB[cur]?marketCoachCardHTML({cid:cur}):escHtml(nw.i||'HLV')) + '</div><div><b>' + escHtml(nw.c) + '</b><span>' + escHtml(nw.b) + '</span><small>' + escHtml(nw.cl) + '</small></div></div>'
       + '<ul class="nw-hn">' + nw.hn.map(function(t){ return '<li>🏆 ' + escHtml(t) + '</li>'; }).join('') + '</ul>'
       + '<div class="nw-fx"><small>Sơ đồ: ' + fl + ' · Chỉ số cầu thủ: ' + sl + ' · Hao thể lực: ' + (dr >= 1.2 ? 'cao' : (dr <= 0.9 ? 'thấp' : 'vừa')) + '</small><small style="color:#34D399">＋ ' + escHtml(pc.pro || '') + '</small><small style="color:#F87171">－ ' + escHtml(pc.con || '') + '</small></div></div>'
       + '<figure class="nw-b"><div class="nw-pitch">' + sNewsSVG(nw) + '</div><figcaption>Sơ đồ mẫu ' + nw.fm.join('-') + ' · số trên sân khớp với các bước bên trái<br><span class="lg p">chuyền bóng</span> <span class="lg m">chạy vị trí</span> <span class="lg d">ép / thu hẹp</span></figcaption></figure></article></div>';
