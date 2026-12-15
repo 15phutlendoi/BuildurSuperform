@@ -3,7 +3,7 @@
 <html lang="vi"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0F172A">
-<title>Dream Team · Fix08</title>
+<title>Dream Team · Fix10</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Lexend:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -10949,6 +10949,9 @@ body #season-modal .mt-opt:disabled:not(.selected):not(.ok):not(.bad){opacity:.3
 @media(prefers-reduced-motion:reduce){.vk *{animation:none!important}}
 </style><style>
 #shoot-stage{container-type:inline-size}
+#shoot-stage #shoot-fx{inset:0;width:100%;height:100%;opacity:1!important}
+#shoot-stage #month-ball-btn{background:none!important;box-shadow:none!important;width:max(44px,calc(var(--bd)*var(--ballscale)));border-radius:50%}
+#shoot-stage #month-ball-btn::before,#shoot-stage #month-ball-btn::after{content:none!important}
 #dc-film[hidden],#dc-status[hidden],#dc-back[hidden]{display:none!important}
 #dc-film{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:#090917;overflow:hidden;border-radius:inherit}
 #dc-film img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
@@ -10960,7 +10963,7 @@ body #season-modal .mt-opt:disabled:not(.selected):not(.ok):not(.bad){opacity:.3
 #shoot-stage .dc-host{z-index:0}
 #shoot-stage .dc-host canvas{z-index:1}
 #shoot-stage .dc-host:not(.pc45-gold-active),#shoot-stage .pc45-target,#shoot-stage.dc-kick :is(.pump-btn,.month-pct-label,.shoot-fx,.shooter-card){visibility:hidden}
-#shoot-stage .month-pct-label,#shoot-stage .dc-replay{position:absolute;left:59%;right:auto;bottom:6%;padding:.22em .45em;background:#171321db;color:#ffeb99;border:1px solid #efca74;border-radius:.55em;font:bold 4.3cqw/1.1 system-ui}
+#shoot-stage .month-pct-label,#shoot-stage .dc-replay{position:absolute;left:62%;right:auto;bottom:6%;padding:.22em .45em;background:#171321db;color:#ffeb99;border:1px solid #efca74;border-radius:.55em;font:bold 4.3cqw/1.1 system-ui}
 #shoot-stage .dc-replay{left:auto;right:3%;font-size:2.4cqw;z-index:5}
 #shoot-stage .shooter-card{top:55%;width:15%;right:60%}
 #shoot-stage .shooter-card.side-right{left:60%;right:auto}
@@ -12027,9 +12030,9 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
         <div class="shoot-stage" id="shoot-stage" data-ar="1.6" style="--ar:1.6">
           <div id="dc-film" hidden><button id="dc-back" type="button" hidden>Trở lại sân</button></div>
           <div id="dc-status" role="status" hidden></div>
-          <canvas id="shoot-fx" class="shoot-fx" aria-hidden="true"></canvas>
+          <canvas id="shoot-fx" width="1280" height="720" class="shoot-fx" aria-hidden="true"></canvas>
           <button id="month-ball-btn" class="pump-btn" type="button" aria-label="Ấn vào bóng để sút" style="--pump:0; --eager-speed:1.2s;">
-            <div id="month-ball-img" class="pump-ball-img" role="img" aria-label="Quả bóng đang được bơm"></div>
+
           </button>
           <div id="month-pct-label" class="month-pct-label">0%</div>
           <div id="shooter-card" class="shooter-card" hidden></div>
@@ -14788,7 +14791,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     var _prevU = window.__teamUserLabel || ''; window.__teamUserLabel = nm;
     if(_prevU !== nm && typeof window.__teamChipRender === 'function') try{ window.__teamChipRender(); }catch(e){}
     var _tm = safeGet('kidchart_team'); if(_tm && typeof _tm.name === 'string' && _tm.name.trim()) team = _tm.name.trim().slice(0, 24);
-    document.title = team + ' ⚽ Nhật Ký Đội Hình Trong Mơ · Fix08';
+    document.title = team + ' ⚽ Nhật Ký Đội Hình Trong Mơ · Fix10';
     var els = document.querySelectorAll('.brand-team-name');
     for(var i=0;i<els.length;i++) els[i].textContent = team;
   }
@@ -26528,7 +26531,7 @@ function roadmapIcon(def, locked){
     }
     if(valid()){dcStatus('Chưa tải được GIF · Trở lại sân');await dcWait(1300);}
   }
-  async function dcPlay(player,i,goal,key,token){
+  async function dcPlay(player,i,goal,key,token,pct=dcPct){
     const live=shootBusy;
     const valid=()=>dcVisible()&&currentPeriod.key===key&&token===shotResult.tok;
     if(!valid())return false;
@@ -26543,6 +26546,7 @@ function roadmapIcon(def, locked){
       if(dcRound!==r||!dcHost.classList.contains('pc45-gold-active'))r=null;
       if(r){
         const corner=[0,3,1,2,0][i%5],v=[.24,.69,.84,.37,.56][i%5];
+        r.ballPct=pct;dcTexture(pct);
         r.visualPlan=dcEngine.resolvePlan(true,goal?corner:(corner+1)%4,corner,v);
         if(!live){await dcWait(dcEngine.play(r,corner));return valid();}
         if(!reducedMotion()){
@@ -26576,7 +26580,7 @@ function roadmapIcon(def, locked){
     const layer=document.getElementById('shot-gif-layer');
     if(st.status==='open'){
       if(shotResult.url||!layer.hidden)shotResultHide();
-      dcWarm();dcPrepare(shooterChosen(),st.shots.length);
+      dcWarm();dcPrepare(shooterChosen(),st.shots.length);shootFxStart();
       return;
     }
     const signature=JSON.stringify([key,st.status,st.goals,st.shots,reducedMotion()]);
@@ -26595,7 +26599,7 @@ function roadmapIcon(def, locked){
       if(token!==shotResult.tok||key!==currentPeriod.key||!dcVisible())return;
       const rec=st.shots[i],player=players.find(p=>rec.shooterId&&p.id===rec.shooterId)||(rec.shooterName?{name:rec.shooterName}:null);
       label.textContent='Xem lại · '+(i+1)+'/'+st.shots.length;
-      if(!await dcPlay(player,i,rec.goal,key,token)){label.remove();return;}
+      if(!await dcPlay(player,i,rec.goal,key,token,rec.pct??dcPct)){label.remove();return;}
       i=(i+1)%st.shots.length;
       shotResult.timer=setTimeout(run,400);
     }
@@ -26617,168 +26621,190 @@ function roadmapIcon(def, locked){
   }
 
 
-  /* --- hiệu ứng năng lượng vẽ trên canvas (lửa + sét + quầng sáng + bộc phá) --- */
-  var shootFx = {I:0, state:'idle', run:false, last:0, t:0, parts:[], bolts:[], rings:[], acc:0, nextBolt:0, nextBurst:0, flash:0, W:0, H:0, dpr:1};
-  function shootPalette(E){
-    if(E < 0.45) return {aura:'56,189,248',  bolt:'96,165,250', boltMid:'191,219,254'};
-    if(E < 0.8)  return {aura:'251,146,60',  bolt:'167,139,250', boltMid:'233,213,255'};
-    return              {aura:'253,224,71',  bolt:'250,204,21',  boltMid:'254,249,195'};
-  }
-  function shootFxSet(I, state){
-    var F = shootFx; F.I = Math.max(0, Math.min(1, I)); F.state = state;
-    var btn = document.getElementById('month-ball-btn');
-    if(btn){
-      var f = 'none';
-      if(state === 'pump' || state === 'ready'){
-        var E = (state === 'ready') ? 1 : F.I, pal = shootPalette(E);
-        f = 'drop-shadow(0 0 ' + Math.round(6 + E*34) + 'px rgba(' + pal.aura + ',' + (0.25 + E*0.6).toFixed(2) + ')) brightness(' + (1 + E*0.16).toFixed(2) + ') saturate(' + (1 + E*0.35).toFixed(2) + ')';
-      } else { btn.style.setProperty('--jx', '0px'); btn.style.setProperty('--jy', '0px'); }
-      btn.style.setProperty('--ballfx', f);
+  // One texture per tier. All frames use the same world coordinates as the shooter.
+  const dcBallRoot='https://ik.imagekit.io/dreamteams/dreamteam-asset/DreamTeam_Season_Ball_Assets/';
+  const dcTextures=new Map();
+  let dcPct=0,dcRaf=0;
+  function dcTier(p){return p<50?'debong.gif':p<80?'dc-titan.webp':'dc-gold.webp';}
+  function dcTexture(p){
+    const file=dcTier(p);
+    if(!dcTextures.has(file)){
+      const slot={};dcTextures.set(file,slot);
+      const img=new Image();
+      img.onload=()=>{
+        if(file==='debong.gif'||(img.naturalWidth===1152&&img.naturalHeight===768))slot.img=img;
+      };
+      img.onerror=()=>{slot.failed=true;};
+      img.src=dcBallRoot+file;
+      if(file==='debong.gif')fetch(img.src).then(r=>r.arrayBuffer()).then(dt43Decode).then(g=>{
+        const strip=document.createElement('canvas');strip.width=g.w*3;strip.height=g.h*Math.ceil(g.frames.length/3);
+        const ctx=strip.getContext('2d');
+        if(g.w!==384||g.h!==384)return;slot.count=g.frames.length;
+        g.frames.forEach((f,i)=>ctx.putImageData(new ImageData(f.rgba,g.w,g.h),(i%3)*g.w,Math.floor(i/3)*g.h));
+        slot.strip=strip;
+      }).catch(()=>{});
     }
-    if(state === 'pump' || state === 'ready') shootFxStart();
-    else { var cv = document.getElementById('shoot-fx'); if(cv){ F.parts.length = 0; F.bolts.length = 0; F.rings.length = 0; cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); } }
+    return dcTextures.get(file);
+  }
+  // Local space is measured in ball radii. Both passes use the same clock.
+  function dcDrawEnergy(c,r,p,time,front=false){
+    if(r<15)return;
+    const gold=p>=80, e=Math.min(1,gold?(p-80)/20:(p-50)/29);
+    const t=time*.001, tau=2*Math.PI, sin=Math.sin,cos=Math.cos;
+    const rgb=gold?'255,119,3':'12,105,255',hot=gold?'255,214,53':'37,232,255';
+    const core=gold?'#fffbd9':'#f4ffff',phase=t*(gold?1.05+e*.9:.85+e*.65);
+    const gain=.76+.24*sin(phase*4);
+    let seed=19;
+    const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+    c.save();c.scale(r,r);c.globalCompositeOperation='lighter';
+    const alpha=c.globalAlpha;
+    function glow(x,y,w,h,color,a){
+      c.save();c.translate(x,y);c.scale(w,h);
+      const g=c.createRadialGradient(0,0,0,0,0,1);
+      g.addColorStop(0,'rgba('+color+','+a+')');g.addColorStop(.42,'rgba('+color+','+a*.36+')');g.addColorStop(1,'rgba('+color+',0)');
+      c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore();
+    }
+    function line(path,size,a){
+      c.lineJoin='round';c.lineCap='round';
+      c.globalAlpha=alpha*a;
+      c.strokeStyle='rgba('+rgb+',.18)';c.lineWidth=size*5;c.stroke(path);
+      c.strokeStyle='rgba('+hot+',.55)';c.lineWidth=size*2.45;c.stroke(path);
+      c.strokeStyle=core;c.lineWidth=size;c.stroke(path);c.globalAlpha=alpha;
+    }
+    function spark(x,y,k){
+      glow(x,y,k,k,hot,.87);glow(x,y,k*1.65,k*.095,'255,255,253',.94);
+      glow(x,y,k*.16,k*.7,'255,255,255',.85);
+    }
+    if(!front){
+      glow(0,.14,1.95,1.58,rgb,.63+gain*.24);
+      glow(0,.94,1.64,.29,rgb,.52);
+      glow(0,.95,1.28,.105,hot,.53);
+      for(let j=0;j<32;j++){
+        const a=tau*j/32+t*.45;
+        const k=.26+(.12+.12*e)*(.5+.5*sin(j*1.57+phase*6));
+        glow(.96*cos(a),.96*sin(a),k,k,hot,.55);
+      }
+      // Hot particles rise, ion sparks skim the rim.
+      for(let j=0;j<12+Math.floor(21*e);j++){
+        const u=(rand()+t*(.38+.52*rand()))%1, a=rand()*tau+u*(gold?.32:.97);
+        const d=1+u*(.23+.56*rand()), q=sin(Math.PI*u);
+        const x=cos(a)*d, y=sin(a)*d*.88-u*u*(gold?1.36:.36);
+        if(y>1.36)continue;
+        const k=.012+rand()*.025;
+        c.globalAlpha=alpha*q;c.fillStyle='rgb('+hot+')';
+        c.beginPath();c.ellipse(x,y,k*.68,k*(gold?2.6:1.4),gold?x*.29:a,0,tau);c.fill();
+        if(j%4===0)glow(x,y,.13,.13,hot,.57);
+        c.globalAlpha=alpha;
+      }
+    }
+    if(gold&&!front){
+      // Independent leaders start at the rim and fork in the upper hemisphere.
+      for(let j=0;j<5;j++){
+        const wave=phase*.92+j*.381966,cycle=Math.floor(wave),u=wave-cycle;
+        const life=.48+.32*e;
+        if(u>life)continue;
+        seed=173+j*5171+cycle*14251;
+        const a=3.05+j*.83+(rand()-.5)*.51;
+        const length=(.43+.6*e)*(.58+rand()*.42);
+        const reach=Math.min(1,u*10),strength=Math.min(1,u*18)*(1-Math.pow(u/life,1.6));
+        c.save();c.rotate(a);
+        // Midpoint displacement keeps each leader anchored between flickers.
+        function fork(x,y,dx,dy,width,intensity,depth){
+          const pts=[[x,y]];
+          function split(ax,ay,bx,by,n){
+            if(!n){pts.push([bx,by]);return;}
+            const h=(rand()-.5)*.54+.035*sin(phase*22+n);
+            const mx=(ax+bx)*.5+(by-ay)*h,my=(ay+by)*.5-(bx-ax)*h;
+            split(ax,ay,mx,my,n-1);split(mx,my,bx,by,n-1);
+          }
+          split(x,y,x+dx,y+dy,depth);
+          const d=new Path2D();d.moveTo(x,y);
+          for(let k=1;k<pts.length;k++)d.lineTo(...pts[k]);
+          line(d,width,intensity);
+          if(depth===5){
+            for(let k of [9,17,23]){
+              const sign=k===17?1:-1;
+              fork(...pts[k],dx*(.19+.13*rand()),sign*dx*(.16+rand()*.27),width*.47,intensity*.81,3);
+            }
+          }
+        }
+        fork(.94,0,length*reach,(rand()-.5)*.49*reach,.018+.009*e,strength,5);
+        glow(1,0,.36,.29,hot,.76*strength);
+        c.restore();
+      }
+    }
+    // Curved plasma filaments attach to the shell at both ends.
+    if(!front||!gold){
+      const count=front?1:gold?2:3;
+      for(let j=0;j<count;j++){
+        const a=phase*(front?-1.35:1.12)+j*tau/count+(front?.6:0);
+        const extent=front?.98:1.32+.42*e;
+        const path=new Path2D();
+        for(let k=0;k<=45;k++){
+          const v=k/45,ang=a+extent*v;
+          const jitter=.055*sin(v*27+t*12+j)+.03*sin(v*64-phase*18)+.022*sin(v*130+t*17);
+          const d=(front?.925:.97)+sin(v*Math.PI)*((front?.055:.12+.12*e)+jitter);
+          const x=cos(ang)*d,y=sin(ang)*d;
+          if(k===0)path.moveTo(x,y);else path.lineTo(x,y);
+          if(k===35)spark(x,y,front?.16:.25);
+        }
+        line(path,front?.014:.021,front?.55:.84);
+      }
+    }
+    if(front){
+      const a=t*(gold?1.65:-2.05);
+      spark(.905*cos(a),.905*sin(a),.24+.09*gain);
+      if(gold)spark(-.78,-.46,.16+.21*gain);
+      c.restore();return;
+    }
+    c.restore();
+  }
+  function dcPaintBall(c,p,r,now,spin=0){
+    const slot=dcTexture(p),t=reducedMotion()?0:now;
+    c.save();
+    if(p>=50)dcDrawEnergy(c,r,p,t);
+    if(p<50&&slot.strip){
+      const f=(Math.floor(t/110)+spin)%slot.count;
+      c.drawImage(slot.strip,f%3*384+90,Math.floor(f/3)*384+90,204,204,-r,-r,r*2,r*2);
+    }else if(p<50&&slot.img){
+      c.drawImage(slot.img,90,90,204,204,-r,-r,r*2,r*2);
+    }else if(slot.img){
+      const f=(Math.floor(t/95)+spin)%24,z=r*1.026;
+      c.drawImage(slot.img,f%6*192,Math.floor(f/6)*192,192,192,-z,-z,z*2,z*2);
+    }else{
+      // Only while the chosen texture is unavailable.
+      const g=c.createRadialGradient(-.35*r,-.42*r,.1*r,0,0,r);
+      g.addColorStop(0,'white');g.addColorStop(.6,p>=80?'#ffca25':p>=50?'#9bdcff':'#eee');g.addColorStop(1,p>=80?'#944405':'#394355');
+      c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.fillStyle=g;c.fill();
+      c.fillStyle=p>=80?'#8d460a':'#1a2942';c.beginPath();
+      for(let j=0;j<5;j++)c.lineTo(.4*r*Math.sin(j*1.25664),-.4*r*Math.cos(j*1.25664));
+      c.fill();
+    }
+    if(p>=50)dcDrawEnergy(c,r,p,t,true);
+    c.restore();
+  }
+  function dcRadius(p){return 32*(1+SHOOT_PUMP_GAIN*p/100);}
+  function shootFxSet(I,state){
+    if(state!=='kick')dcPct=Math.round(100*I);
+    if(dcRaf)cancelAnimationFrame(dcRaf);dcRaf=0;
+    const cv=document.getElementById('shoot-fx');cv.getContext('2d').clearRect(0,0,1280,720);
+    if(state!=='kick')shootFxStart();
   }
   function shootFxStart(){
-    var F = shootFx;
-    if(F.run || reducedMotion()) return;
-    var view = document.getElementById('view-shoot');
-    if(!view || !view.classList.contains('active')) return;
-    if(F.state !== 'pump' && F.state !== 'ready') return;
-    F.run = true; F.last = performance.now();
-    requestAnimationFrame(shootFxFrame);
+    if(dcRaf||!dcVisible()||dcStage.classList.contains('showing-gif'))return;
+    const c=document.getElementById('shoot-fx').getContext('2d');
+    function frame(t){
+      dcRaf=0;
+      if(!dcVisible()||dcStage.classList.contains('dc-kick')||dcStage.classList.contains('showing-gif'))return;
+      c.clearRect(0,0,1280,720);
+      const r=dcRadius(dcPct);
+      c.save();c.translate(640,667-r);
+      c.beginPath();c.ellipse(0,r*.92,r*1.13,r*.22,0,0,Math.PI*2);c.fillStyle='#160f0899';c.fill();
+      dcPaintBall(c,dcPct,r,t);c.restore();
+      dcRaf=requestAnimationFrame(frame);
+    }
+    dcRaf=requestAnimationFrame(frame);
   }
-  function fxBolt(F, cx, cy, R, E, ang, len, branch){
-    var segs = Math.max(5, Math.round(len / (R * 0.11 + 5))), step = len / segs, a = ang;
-    var x = cx + Math.cos(ang) * R * 0.92, y = cy + Math.sin(ang) * R * 0.92, pts = [[x, y]];
-    for(var i = 1; i <= segs; i++){
-      a = a * 0.55 + ang * 0.45 + (Math.random() - 0.5) * 1.15;
-      x += Math.cos(a) * step; y += Math.sin(a) * step; pts.push([x, y]);
-    }
-    var b = {pts:pts, age:0, life:0.12 + Math.random() * 0.16, w:1.4 + E * 3.4};
-    F.bolts.push(b);
-    if(!branch && E > 0.55 && segs > 6){
-      var n = Math.random() < 0.6 ? 1 : 2;
-      for(var k = 0; k < n; k++){
-        var at = pts[2 + Math.floor(Math.random() * (segs - 3))];
-        var sub = fxBolt(F, at[0], at[1], R, E * 0.8, ang + (Math.random() < 0.5 ? -1 : 1) * (0.5 + Math.random() * 0.5), len * 0.42, true);
-        sub.pts[0] = [at[0], at[1]];
-      }
-    }
-    return b;
-  }
-  function shootFxFrame(now){
-    var F = shootFx, st = document.getElementById('shoot-stage'), cv = document.getElementById('shoot-fx'), view = document.getElementById('view-shoot');
-    if(!st || !cv || !view || !view.classList.contains('active') || document.hidden || (F.state !== 'pump' && F.state !== 'ready')){ F.run = false; return; }
-    var dt = Math.min(0.05, Math.max(0.001, (now - F.last) / 1000)); F.last = now; F.t += dt;
-    var dpr = Math.min(1.5, window.devicePixelRatio || 1), cw = st.clientWidth * 1.2, ch = st.clientHeight * 1.2;
-    if(!cw || !ch){ requestAnimationFrame(shootFxFrame); return; }
-    if(F.W !== cw || F.H !== ch || F.dpr !== dpr){ cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr); F.W = cw; F.H = ch; F.dpr = dpr; }
-    var ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, cw, ch);
-    var ready = (F.state === 'ready'), E = ready ? 1 : F.I;
-    if(E <= 0.02){ F.run = false; return; }
-    var base = Math.min(st.clientWidth, st.clientHeight), R = st.clientWidth * SHOOT_BALL_SPOT.d * 0.5 * (1 + SHOOT_PUMP_GAIN * (ready ? 1 : F.I)) * 1.25, cx = (0.1 + SHOOT_BALL_SPOT.x) / 1.2 * cw, cy = (0.1 + SHOOT_BALL_SPOT.y) / 1.2 * ch, pal = shootPalette(E), i, p;
-    ctx.globalCompositeOperation = 'lighter';
-
-    // 1) quầng năng lượng: xanh điện → cam lửa → vàng trắng, nhịp đập nhanh dần
-    if(E > 0.08){
-      var pulse = 1 + 0.06 * Math.sin(F.t * (3 + 9 * E)), ar = R * (1.12 + 0.5 * E) * pulse;
-      var g = ctx.createRadialGradient(cx, cy, R * 0.55, cx, cy, ar);
-      g.addColorStop(0, 'rgba(' + pal.aura + ',' + (0.10 + 0.32 * E).toFixed(3) + ')');
-      g.addColorStop(0.65, 'rgba(' + pal.aura + ',' + (0.06 + 0.2 * E).toFixed(3) + ')');
-      g.addColorStop(1, 'rgba(' + pal.aura + ',0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, ar, 0, Math.PI * 2); ctx.fill();
-    }
-    // 2) lửa bốc cháy quanh quả bóng (từ ~30%)
-    if(E > 0.3){
-      F.acc += ((E - 0.3) / 0.7 * 110 + (ready ? 50 : 0)) * dt;
-      while(F.acc >= 1 && F.parts.length < 240){
-        F.acc -= 1;
-        var a0 = Math.random() * Math.PI * 2;
-        F.parts.push({x:cx + Math.cos(a0) * R * 0.95, y:cy + Math.sin(a0) * R * 0.95, vx:Math.cos(a0) * R * 0.28 + (Math.random() - 0.5) * R * 0.25,
-          vy:Math.sin(a0) * R * 0.2 - R * (0.45 + Math.random() * 0.8) * (0.6 + E), age:0, life:0.5 + Math.random() * 0.65, size:R * (0.07 + Math.random() * 0.13) * (0.7 + E)});
-      }
-      F.acc = Math.min(F.acc, 3);
-    }
-    for(i = F.parts.length - 1; i >= 0; i--){
-      p = F.parts[i]; p.age += dt;
-      if(p.age >= p.life){ F.parts.splice(i, 1); continue; }
-      p.x += p.vx * dt; p.y += p.vy * dt; p.vy -= R * 0.25 * dt;
-      var k = p.age / p.life, col = k < 0.35 ? '255,236,150' : (k < 0.7 ? '255,150,40' : '225,60,30'), al = (1 - k) * 0.8;
-      ctx.fillStyle = 'rgba(' + col + ',' + (al * 0.35).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(p.x, p.y, p.size * 1.9 * (1 - k * 0.4), 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = 'rgba(' + col + ',' + al.toFixed(3) + ')'; ctx.beginPath(); ctx.arc(p.x, p.y, p.size * (1 - k * 0.5), 0, Math.PI * 2); ctx.fill();
-    }
-    // 3) tia sét phóng ra từ quả bóng (từ ~20%), dày và dài dần
-    F.nextBolt -= dt;
-    if(E > 0.18 && F.nextBolt <= 0){
-      F.nextBolt = (1.0 - 0.9 * E) * (0.6 + Math.random() * 0.8);
-      var nb = 1 + Math.floor(E * 3);
-      for(i = 0; i < nb && F.bolts.length < 60; i++) fxBolt(F, cx, cy, R, E, Math.random() * Math.PI * 2, R * (0.3 + 0.9 * E) * (0.7 + Math.random() * 0.6), false);
-    }
-    // 4) bộc phá: sóng xung kích + sét toả mọi hướng (đủ 100% thì lặp lại; từ 90% thỉnh thoảng nổ nhỏ)
-    F.nextBurst -= dt;
-    if(E >= 0.9 && F.nextBurst <= 0){
-      var big = ready;
-      F.nextBurst = big ? 1.7 : 3.2;
-      F.rings.push({age:0, life:0.9, r0:R * 0.9, r1:R * (big ? 2.7 : 1.9)});
-      if(big) F.rings.push({age:-0.15, life:0.9, r0:R * 0.9, r1:R * 2.2});
-      var nr = big ? 16 : 8;
-      for(i = 0; i < nr && F.bolts.length < 60; i++) fxBolt(F, cx, cy, R, 1, (Math.PI * 2 * i / nr) + Math.random() * 0.3, R * (big ? 1.5 : 1.0) * (0.8 + Math.random() * 0.5), false);
-      F.flash = big ? 1 : 0.5;
-    }
-    for(i = F.rings.length - 1; i >= 0; i--){
-      p = F.rings[i]; p.age += dt;
-      if(p.age >= p.life){ F.rings.splice(i, 1); continue; }
-      if(p.age < 0) continue;
-      var kr = p.age / p.life;
-      ctx.strokeStyle = 'rgba(' + pal.bolt + ',' + ((1 - kr) * 0.85).toFixed(3) + ')'; ctx.lineWidth = 2 + 7 * (1 - kr);
-      ctx.beginPath(); ctx.arc(cx, cy, p.r0 + (p.r1 - p.r0) * kr, 0, Math.PI * 2); ctx.stroke();
-    }
-    if(F.flash > 0.01){
-      var gf = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.7);
-      gf.addColorStop(0, 'rgba(255,255,255,' + (F.flash * 0.55).toFixed(3) + ')'); gf.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = gf; ctx.beginPath(); ctx.arc(cx, cy, R * 1.7, 0, Math.PI * 2); ctx.fill();
-      F.flash *= Math.pow(0.02, dt);
-    }
-    // vẽ các tia sét (3 lớp: quầng rộng, thân màu, lõi trắng)
-    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    for(i = F.bolts.length - 1; i >= 0; i--){
-      var bo = F.bolts[i]; bo.age += dt;
-      if(bo.age >= bo.life){ F.bolts.splice(i, 1); continue; }
-      var fl = (1 - bo.age / bo.life) * (0.65 + Math.random() * 0.35);
-      ctx.beginPath(); ctx.moveTo(bo.pts[0][0], bo.pts[0][1]);
-      for(var j = 1; j < bo.pts.length; j++) ctx.lineTo(bo.pts[j][0], bo.pts[j][1]);
-      ctx.shadowColor = 'rgba(' + pal.bolt + ',0.9)'; ctx.shadowBlur = 10 + 12 * E;
-      ctx.strokeStyle = 'rgba(' + pal.bolt + ',' + (fl * 0.55).toFixed(3) + ')'; ctx.lineWidth = bo.w * 2.6; ctx.stroke();
-      ctx.shadowBlur = 0;
-      ctx.strokeStyle = 'rgba(' + pal.boltMid + ',' + (fl * 0.9).toFixed(3) + ')'; ctx.lineWidth = bo.w; ctx.stroke();
-      ctx.strokeStyle = 'rgba(255,255,255,' + fl.toFixed(3) + ')'; ctx.lineWidth = Math.max(1, bo.w * 0.4); ctx.stroke();
-    }
-    // 5) tia điện bò sát bề mặt quả bóng (từ ~40%)
-    if(E > 0.4){
-      var na = 2 + Math.floor(E * 3);
-      ctx.strokeStyle = 'rgba(' + pal.boltMid + ',0.85)'; ctx.lineWidth = 1.2 + E * 1.6; ctx.shadowColor = 'rgba(' + pal.bolt + ',0.9)'; ctx.shadowBlur = 8;
-      for(i = 0; i < na; i++){
-        var a1 = Math.random() * Math.PI * 2, span = 0.25 + Math.random() * 0.4, n2 = 7;
-        ctx.beginPath();
-        for(var q = 0; q <= n2; q++){
-          var aa = a1 + span * q / n2, rr = R * (1.0 + (Math.random() - 0.3) * 0.09);
-          if(q === 0) ctx.moveTo(cx + Math.cos(aa) * rr, cy + Math.sin(aa) * rr); else ctx.lineTo(cx + Math.cos(aa) * rr, cy + Math.sin(aa) * rr);
-        }
-        ctx.stroke();
-      }
-      ctx.shadowBlur = 0;
-    }
-    ctx.globalCompositeOperation = 'source-over';
-    // 6) quả bóng giật điện: rung mạnh dần từ ~50%
-    var btn = document.getElementById('month-ball-btn');
-    if(btn){
-      var amp = E > 0.5 ? (E - 0.5) / 0.5 * base * 0.006 : 0;
-      btn.style.setProperty('--jx', (amp ? (Math.random() - 0.5) * 2 * amp : 0).toFixed(2) + 'px');
-      btn.style.setProperty('--jy', (amp ? (Math.random() - 0.5) * 2 * amp : 0).toFixed(2) + 'px');
-    }
-    requestAnimationFrame(shootFxFrame);
-  }
-
   window.appShootFxStart = shootFxStart;   // switchTab nằm ở phạm vi khác nên gọi qua window
   
   /* ===== CHỌN NGƯỜI SÚT TRONG SÚT QUYẾT ĐỊNH =====
@@ -26967,7 +26993,9 @@ function roadmapIcon(def, locked){
     }
     // DT2: chọn hình bóng, không tham gia tính điểm/xác suất.
     var dtShooter = shooterChosen(), dtEl = dtShooter && dtShooter.battle && dtShooter.battle.element;
-    ballBtn.dataset.dtBall = pct >= 100 ? 'gold' : (pct >= 50 ? 'charge' : 'classic');
+    ballBtn.dataset.dcTier=dcTier(pct);
+    ballBtn.style.top=((667-dcRadius(pct))/7.2)+'%';
+    ballBtn.setAttribute('aria-label','Sút bóng '+(pct>=80?'Gold':pct>=50?'Titan':'thường')+' · '+pct+'%');
 
 
     if(!shootBusy) shooterCardHide();
@@ -32323,8 +32351,15 @@ function shotTrail(c,p,frame){
  const prev=shotApproach(p,Math.max(0,frame-i*length/5)),next=shotApproach(p,Math.max(0,frame-(i-1)*length/5));
  c.strokeStyle=p.style==='power'?'rgba(255,226,163,'+(.25*(1-i/6))+')':'rgba(245,249,255,'+(.22*(1-i/6))+')';c.lineWidth=Math.max(1,b.r*(.25-i*.026));c.beginPath();c.moveTo(prev.x,prev.y);c.lineTo(next.x,next.y);c.stroke();}c.restore();
 }
-function drawBall(c,texture,p,frame,hand){
+function drawBall(c,texture,p,frame,hand,round,now,elapsed){
  const b=ballPose(p,frame,hand);if(!b.opacity)return;const {x,y,r,ground,d,spin}=b;
+ if(round.decisive){
+   const pct=round.ballPct??0;
+   const extra=(dcRadius(pct)-32)*Math.max(0,Math.min(1,-elapsed/380));
+   c.save();c.globalAlpha=b.opacity;shotTrail(c,p,frame);
+   if(!b.held)shadow(c,x,ground,(r+extra)*1.24,(r+extra)*.24,.45);
+   c.translate(x,y-extra);dcPaintBall(c,pct,r+extra,now,spin);c.restore();return;
+ }
  shotTrail(c,p,frame);if(!b.held)shadow(c,x,ground,r*1.5,r*.3,.42*b.opacity*Math.max(.22,1-Math.max(0,ground-y-r)/280));
  c.save();c.globalAlpha=b.opacity;c.translate(x,y);c.scale(d,1);const z=r*1.04;c.drawImage(texture,spin%8*72,Math.floor(spin/8)*72,72,72,-z,-z,z*2,z*2);c.restore();
 }
@@ -32342,7 +32377,7 @@ function load(g,k){return new Promise(resolve=>{
 function stop(r){const g=session;if(!g||r&&g.r!==r)return;session=null;g.disposed=true;cancelAnimationFrame(g.raf||0);g.observer?.disconnect();document.removeEventListener('visibilitychange',g.visibility);g.cancel.forEach(f=>f());g.cancel=[];g.bg?.removeAttribute('src');g.host?.classList.remove('pc45-gold-active','pc46-pov');g.host?.classList.remove('pc45-gold-animating');g.ctx?.clearRect(0,0,1280,720);Object.keys(sprites).forEach(k=>delete sprites[k]);g.images={};g.queue.length=0;for(const cancel of [...g.faceCancels])cancel();g.faces.clear();jerseys.clear();keeperCache.clear();gloveMarks.clear();if(g.stage){g.stage.remove();g.canvas.width=1;g.canvas.height=1;}}
 function mount(r,previewHost){stop();const host=previewHost||document.getElementById('pc44'),goal=host?.querySelector('.pc44-goal');if(!goal)return;
  goal.querySelectorAll(':scope > .pc45-stage').forEach(el=>el.remove());
- const stage=document.createElement('div');stage.className='pc45-stage';stage.dataset.penaltyBuild='Fix08';stage.setAttribute('aria-hidden','true');
+ const stage=document.createElement('div');stage.className='pc45-stage';stage.dataset.penaltyBuild='Fix10';stage.setAttribute('aria-hidden','true');
  const bg=document.createElement('img');bg.alt='';bg.decoding='async';const canvas=document.createElement('canvas');canvas.width=1280;canvas.height=720;stage.append(bg,canvas);['A','B','C','D'].forEach((v,i)=>{const n=document.createElement('span');n.className='pc45-target';n.textContent=v;n.style.left=(i%2?67.34375:32.65625)+'%';n.style.top=(i<2?45.83333:64.16667)+'%';stage.append(n);});goal.prepend(stage);
  const g=session={r,host,goal,stage,bg,canvas,ctx:canvas.getContext('2d'),images:{},faces:new Map(),queue:[],loadingFaces:0,faceCancels:new Set(),results:{},cancel:[],raf:0,loaded:false,active:false,disposed:false,plan:null,kicker:null,keeper:null};
  if(!g.ctx){stop();return;}
@@ -32388,7 +32423,7 @@ function draw(g,now){g.raf=0;if(!valid(g)||!(g.r.studioLive?g.r.studioLive():pc4
  if(!p){for(let i=0;i<6;i++)if(g.images[i])sprites['face'+i]=g.images[i];refreshAppearance(g);}const ap=p?g.shotAppearance:g.appearance;
  c.clearRect(0,0,1280,720);paintPenaltyFlags(c,g,false);netRipple(c,p,age*.024);const moving=!!p&&elapsed>=0;c.save();c.translate(640,0);c.scale(moving&&p.keeper%3?-1:1,1);
  const hand=goalie(c,g.id,moving?(p.keeper<5?'high':'low')+(p.mode==='save'||p.mode==='catch'?'':'_'+(p.mode==='miss'?'miss':'wrong')):'idle',f,g.keeper,ap?.face,ap?.k,moving&&(p.mode==='save'||p.mode==='catch'));c.restore();
- striker(c,elapsed,g.left,ap?.p||profile,!p);if(p||!g.r.decisive)drawBall(c,g.images.ball,p,age*.024,{x:640+(moving&&p.keeper%3?-1:1)*hand.x,y:hand.y});impactAccent(c,p,age*.024);
+ striker(c,elapsed,g.left,ap?.p||profile,!p);if(p||!g.r.decisive)drawBall(c,g.images.ball,p,age*.024,{x:640+(moving&&p.keeper%3?-1:1)*hand.x,y:hand.y},g.r,now,elapsed);impactAccent(c,p,age*.024);
  }catch(e){console.warn('Penalty Gold: fallback to Core',e);g.host.dataset.pc45Status='render-fallback';stop();return;}
  g.raf=requestAnimationFrame(t=>draw(g,t));}
 
