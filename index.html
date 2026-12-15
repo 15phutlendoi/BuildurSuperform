@@ -3,7 +3,7 @@
 <html lang="vi"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0F172A">
-<title>Dream Team V45.2 – Gameplay Stability</title>
+<title>Dream Team · Fix03</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Lexend:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -14763,7 +14763,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     var _prevU = window.__teamUserLabel || ''; window.__teamUserLabel = nm;
     if(_prevU !== nm && typeof window.__teamChipRender === 'function') try{ window.__teamChipRender(); }catch(e){}
     var _tm = safeGet('kidchart_team'); if(_tm && typeof _tm.name === 'string' && _tm.name.trim()) team = _tm.name.trim().slice(0, 24);
-    document.title = team + ' ⚽ Nhật Ký Đội Hình Trong Mơ';
+    document.title = team + ' ⚽ Nhật Ký Đội Hình Trong Mơ · Fix03';
     var els = document.querySelectorAll('.brand-team-name');
     for(var i=0;i<els.length;i++) els[i].textContent = team;
   }
@@ -30263,7 +30263,7 @@ function a402AdminInit(){if(!k401Admin())return;var root=document.getElementById
   function vmg31Begin(){var r=vmg31State;vmg36Layout(r);requestAnimationFrame(()=>vmg36Layout(r));vmg372Unlock(r);vmg36Sound(r,'ambient',true);vmg372Sound(r,'enter','intro');r.introTimer=setTimeout(()=>{if(vmg36Live(r)&&!r.st.busy&&r.idx===0)!dt434HasMusic('line')&&vmg372Sound(r,'long_theme','intro');},3000);if(r.cfg.hint==='both')vmg31Speak();}
   function vmg31Load(i){if(i>0)vmgVoiceStop();var r=vmg31State,w=vmgGame.words[i];if(!w)return;r.idx=i;r.st=vmg31Make(w,r.cfg);vmg31El('qcount').textContent='Câu '+(i+1)+'/12 · '+vmg31Tokens(w.ex).length+' từ · Mở cửa '+(i+1);vmg31El('clue').textContent=r.cfg.hint==='progressive'?'Sắp xếp các từ thành câu đúng.':w.exVi;vmg31El('feedback').textContent='';vmg31El('hear').hidden=r.cfg.hint!=='both';vmg31Render();requestAnimationFrame(()=>{if(vmg31State===r&&r.idx===i&&!r.st.busy)vmg36Layout(r);});if(i>0&&r.cfg.hint==='both')vmg31Speak();}
   function vmg31Display(st,text){return text.split(' ').map(function(w){return st.caseMap[w]||w.replace(/^i(?=$|')/,'I');}).join(' ');}
-  function vmg31Render(){var r=vmg31State,st=r.st,a=vmg31El('answer'),p=vmg31El('pool'),used=new Set(st.slots.filter(function(x){return x!==null;}));a.replaceChildren();p.replaceChildren();function btn(text,cls){var b=document.createElement('button');b.type='button';b.className='vmg31-word '+(cls||'');b.textContent=text;return b;}st.slots.forEach(function(id,i){var t=st.tiles.find(function(t){return t.id===id;}),text=t?vmg31Display(st,t.ch):'___';if(t&&i===0)text=text[0].toUpperCase()+text.slice(1);text=text.replace(/\bi\b/g,'I');var b=btn(text,st.locks.has(i)?'hint':st.success?'mz-right':st.reject?(t&&t.ch===st.target[i]?'mz-right':'mz-wrong'):'');if(t)b.classList.add('mz361-word-filled','dt435-picked');var mx=Math.max(4,...st.tiles.map(x=>String(x.ch).length));b.style.setProperty('--dt427-word-width','clamp(62px,'+Math.min(20,mx+2)+'ch,150px)');b.setAttribute('aria-label','Vị trí '+(i+1));b.disabled=st.busy||st.locks.has(i)||!t;b.onclick=function(){if(!vmgGame.active||vmg31State!==r||r.st!==st||st.busy)return;st.slots[i]=null;vmg31Render();};a.appendChild(b);});var punct=document.createElement('span');punct.className='vmg31-punct';punct.textContent=st.end;a.appendChild(punct);st.tiles.forEach(function(t){var b=btn(vmg31Display(st,t.ch));if(used.has(t.id)){b.classList.add('dt435-picked');if(st.success||st.reject){var pos=st.slots.indexOf(t.id);b.classList.add(st.success||t.ch===st.target[pos]?'dt435-right':'dt435-wrong');}}b.disabled=st.busy||used.has(t.id)||vmg31Full(st);b.onclick=function(){if(!vmgGame.active||vmg31State!==r||r.st!==st||st.busy||st.slots.includes(t.id))return;var i=st.slots.indexOf(null);if(i<0)return;st.slots[i]=t.id;vmg36Sound(r,'word_place');vmg31Render();if(r.cfg.check==='auto'&&vmg31Full(st))vmg31Submit();};p.appendChild(b);});var full=vmg31Full(st);vmg31El('checkbtn').hidden=r.cfg.check==='auto'&&!(full&&st.locks.size===st.slots.length);vmg31El('checkbtn').disabled=!full||st.busy;vmg31El('clear').disabled=st.busy;}
+  function vmg31Render(){var r=vmg31State,st=r.st,a=vmg31El('answer'),p=vmg31El('pool'),used=new Set(st.slots.filter(function(x){return x!==null;}));a.replaceChildren();p.replaceChildren();function btn(text,cls){var b=document.createElement('button');b.type='button';b.className='vmg31-word '+(cls||'');b.textContent=text;return b;}st.slots.forEach(function(id,i){var t=st.tiles.find(function(t){return t.id===id;}),text=t?vmg31Display(st,t.ch):'___';if(t&&i===0)text=text[0].toUpperCase()+text.slice(1);text=text.replace(/\bi\b/g,'I');var b=btn(text,st.locks.has(i)?'hint':st.success?'mz-right':st.reject?(t&&t.ch===st.target[i]?'mz-right':'mz-wrong'):'');if(t)b.classList.add('mz361-word-filled','dt435-picked');var mx=Math.max(4,...st.tiles.map(x=>String(x.ch).length));b.style.setProperty('--dt427-word-width','clamp(62px,'+Math.min(20,mx+2)+'ch,150px)');b.setAttribute('aria-label','Vị trí '+(i+1));b.disabled=st.busy||st.locks.has(i)||!t;b.onclick=function(){if(!vmgGame.active||vmg31State!==r||r.st!==st||st.busy)return;st.slots[i]=null;vmg31Render();};a.appendChild(b);});var punct=document.createElement('span');punct.className='vmg31-punct';punct.textContent=st.end;a.appendChild(punct);st.tiles.forEach(function(t){var b=btn(vmg31Display(st,t.ch));if(used.has(t.id)){b.classList.add('dt435-source-used');b.setAttribute('aria-hidden','true');b.style.setProperty('visibility','hidden','important');b.style.pointerEvents='none';if(st.success||st.reject){var pos=st.slots.indexOf(t.id);b.classList.add(st.success||t.ch===st.target[pos]?'dt435-right':'dt435-wrong');}}b.disabled=st.busy||used.has(t.id)||vmg31Full(st);b.onclick=function(){if(!vmgGame.active||vmg31State!==r||r.st!==st||st.busy||st.slots.includes(t.id))return;var i=st.slots.indexOf(null);if(i<0)return;st.slots[i]=t.id;vmg36Sound(r,'word_place');vmg31Render();if(r.cfg.check==='auto'&&vmg31Full(st))vmg31Submit();};p.appendChild(b);});var full=vmg31Full(st);vmg31El('checkbtn').hidden=r.cfg.check==='auto'&&!(full&&st.locks.size===st.slots.length);vmg31El('checkbtn').disabled=!full||st.busy;vmg31El('clear').disabled=st.busy;}
   function vmg31Speak(){var r=vmg31State;if(!r||!vmgGame.active||r.st.busy||(r.cfg.hint!=='both'&&r.st.wrong<2))return;var w=vmgGame.words[r.idx];var duckToken=r.duckToken=(r.duckToken||0)+1;r.speaking=true;vmg37Mix(r);vmgSpeakAsync(w.ex,null,w,'example').then(function(ok){if(r.duckToken===duckToken){r.speaking=false;vmg37Mix(r);}if(!ok&&vmg36Live(r)&&vmgGame.words[r.idx]===w&&!r.st.busy)vmg31El('feedback').textContent='Chưa phát được giọng Mỹ. Con dùng các từ gợi ý nhé!';});}
   function vmg31Pass(cell,i,done){vmg36Advance(vmg31State,done);}
   function vmg31Submit(){var r=vmg31State;if(!r||!vmg36Live(r))return;var st=r.st;if(st.busy||!vmg31Full(st))return;if(performance.now()>=vmgGame.deadline){vmgOnTimeOut();return;}var w=vmgGame.words[r.idx],correct402=vmg31Correct(st);a402Record(w,correct402,(st.wrong||r.cfg.hint==='both')?1:0);if(!correct402){st.wrong++;vmgGame.wordsWithMistake[w.k]=true;vmgApplyPenalty();if(performance.now()>=vmgGame.deadline){vmgOnTimeOut();return;}var gate=r.nodes[r.maze.gates[r.idx]].querySelector('.mz36-door');var priorSlots=st.slots.slice(),priorLocks=new Set(st.locks),added=vmg31Lock(st,vmgGame.hintLetters),savedSlots=st.slots.slice(),savedLocks=new Set(st.locks);st.slots=priorSlots;st.locks=priorLocks;st.busy=true;st.reject=true;vmg31Render();vmg31El('feedback').textContent='Cửa chưa mở!';vmg372Reject(r,st,gate,priorSlots,priorLocks,savedSlots,savedLocks,added,w);return;}st.busy=true;st.success=true;var completed=performance.now(),cell=vmgGame.cells[r.idx];cell.isMatched=true;vmgGame.matchedPairs++;vmgGame.wrongStreak=0;vmg31El('feedback').textContent='Chính xác! '+w.ex;vmg31Render();document.getElementById('vmg-pair-count').textContent=vmgGame.matchedPairs+'/12 câu';if(vmgGame.matchedPairs===12){vmgGame.completedAt=completed;clearInterval(vmgGame.timerIv);}vmg31Pass(cell,r.idx,()=>{if(!vmg36Live(r))return;if(vmgGame.matchedPairs===12){vmg37EndMusic(r);vmgOnWin();}else vmg31Load(r.idx+1);});}
@@ -30415,6 +30415,20 @@ function vkBoard(r){
  r.track={map,path}
 }
 function vkChoices(s){return (s.vkOptions[s.step]||[]).filter(t=>t.hex.lostAt!==s.vkStart+s.step)}
+function vkEnsureSprites(r){
+ if(r.sprites)return r.sprites
+ const v=r.vk
+ r.sprites={river:new Image()}
+   r.sprites.river.onload=()=>{v.firstChild.style.backgroundImage='url("'+r.sprites.river.src+'")'}
+   vkLoad(r.sprites.river,'river')
+   for(let key of ['island','poses','tile','tile1','tile2','tile3','tile4','tile5','run','jump','slip']){
+    let im=new Image();r.sprites[key]=im
+    im.onload=()=>{if(r===vmg35State&&!r.busy){vkPaint(r);vkWarm(r)}}
+    vkLoad(im,key)
+   }
+
+ return r.sprites
+}
 function vkRender(r,s){
  let view=vmg35El('view'),v=r.vk
  if(!v){
@@ -30431,7 +30445,8 @@ function vkRender(r,s){
  }
  if(vmgGame.matchedPairs===12){if(v.querySelector('.vkprize'))return;vkOverlay(r,'victory',1800);v.lastChild.innerHTML='<div class="vkprize" style="background-image:var(--vk09-chest)" role="img" aria-label="Rương kho báu"></div>';return}
  if(r.busy){for(let b of v.lastChild.children)b.disabled=true;return}
- vkPaint(r);vkDrift(r);if(r.sprites.run.naturalWidth)vkWarm(r)
+ const sprites=vkEnsureSprites(r)
+ vkPaint(r);vkDrift(r);if(sprites.run.naturalWidth)vkWarm(r)
 }
 function vkDrift(r){
  if(!r.effects||r.vkLoop||!vmg35Live(r))return
@@ -30539,18 +30554,7 @@ function vkPaint(r,t=null,f=0,fall=0,drift=false){
  let progress=(i+(b===path[i+1]?follow:0))/(path.length-1),A=Math.min(w*.218,h*.181),near=vkChoices(s),menu=v.lastChild
  v.firstChild.style.backgroundSize=Math.max(w,h*1.42)+'px 100%'
  v.firstChild.style.transform='translateY(-7%)'
- const img=r.sprites
- if(!img){
-   r.sprites={river:new Image()}
-   r.sprites.river.onload=()=>{v.firstChild.style.backgroundImage='url("'+r.sprites.river.src+'")'}
-   vkLoad(r.sprites.river,'river')
-   for(let key of ['island','poses','tile','tile1','tile2','tile3','tile4','tile5','run','jump','slip']){
-    let im=new Image();r.sprites[key]=im
-    im.onload=()=>{if(r===vmg35State&&!r.busy){vkPaint(r);vkWarm(r)}}
-    vkLoad(im,key)
-   }
-   return
- }
+ const img=vkEnsureSprites(r)
  const ih=Math.min(h*.413,w*.54)*(.28+.52*progress+.20*progress**3),iw=ih*1.75,base=h*(.405+.057*progress)
  v.dataset.island=ih.toFixed(3)
  if(r.effects)vkFlow(g,w,h,img.river,performance.now()/1000)
@@ -30693,7 +30697,7 @@ function vkActor(g,r,p,id,n){
 }
 
 function vkWarm(r){
- if(r.warming||r.warmed===12-r.lives)return
+ if(r.warming||r.warmed===12-r.lives||!['poses','run','jump','slip'].every(k=>r.sprites?.[k]?.naturalWidth))return
  r.warming=true
  const id=12-r.lives,player=r.players[id],poses=[1,2,11,12,13,14,15,16,17,9,18,19,20,21,22,23,24,25,7,8]
  function tick(){
@@ -30821,6 +30825,476 @@ function vmg35Build(words){vmg35Stop();['vmg-grid','vmg-ls-packslot','vmg28-pack
   document.addEventListener('visibilitychange',function(){if(!vmg35State||vmgGame.mode!=='lava')return;if(document.hidden){vmg35Stop();}else if(vmgGame.active)vmg35Sound(vmg35State,'lava_ambient.mp3');});
 
   /* V38 – Sky Abyss. All assets fetched from Cloudinary; no embedded image/audio. */
+function sky16Mount(r){
+ const knownCrops={"player_25_248450_NUMERO26_ICON_ca32364493cb6c9a.png":[77,12,37,46],"player_25_231443_NUMERO26_LIVE_c0f14d8afe721449.png":[75,12,36,48],"player_25_71557_CHA26_ICON_593391e6cb24bea7.png":[75,14,36,48],"player_25_255477_NUMERO26_ICON_b9869cd3a640397c.png":[78,11,39,49],"player_25_239421_NUMERO26_ICON_35d3007f9c20a124.png":[81,6,48,57],"player_25_212198_NUMERO26_LIVE_073de06ff19efdb3.png":[77,10,41,50],"player_25_183277_NUMERO26_ICON_83ef2fdf530b9e98.png":[75,11,42,46],"player_25_256154_CHA26_ICON_e5f5d806aa14de11.png":[83,15,42,47],"player_25_247695_CHA26_ICON_825aa17c667287a5.png":[78,14,35,48],"player_25_201535_NUMERO26_ICON_600c5b79defb3f4e.png":[73,10,43,49],"player_25_232293_CHA26_LIVE_657c081a85b81425.png":[73,14,35,47],"player_25_238794_NUMERO26_LIVE_929bd07f8535b1ec.png":[76,13,47,47]};const LOCAL=false,URLS={
+  "cheer": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/tieng_het_keo_dai_khi_nhay_bungee-www_tiengdong_com.mp3",
+  "cry": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/tieng_het_lon_cua_mot_dua_tre-www_tiengdong_com.mp3",
+  "valley_bg": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_valley_bg.png",
+  "canyon_bg": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_canyon_bg.png",
+  "celestial_bg": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_celestial_bg.png",
+  "bank_start": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_bank_start.png",
+  "bank_finish": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_bank_finish.png",
+  "platform": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_platform.png",
+  "shadow": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_shadow.png",
+  "gate": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_gate.png",
+  "boulder": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_boulder.png",
+  "roots": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_roots.png",
+  "wings": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_wings.png?updatedAt=1796636600046",
+  "chest": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_chest.png",
+  "cloud_loop": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_cloud_loop.gif",
+  "charge": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_charge.gif",
+  "trail": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_trail.gif?updatedAt=1796636598120",
+  "landing": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_landing.gif",
+  "debris": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_debris.gif?updatedAt=1796636595238",
+  "eagle": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_eagle.gif?updatedAt=1796636604797",
+  "vortex": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_vortex.gif?updatedAt=1796636609018",
+  "guardian": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_guardian.gif?updatedAt=1796636618738",
+  "lightning": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_lightning.gif?updatedAt=1796636592645",
+  "burst": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_burst.gif",
+  "geyser": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_geyser.gif?updatedAt=1796636613876",
+  "portal": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_portal.gif?updatedAt=1796636625227",
+  "ambient_loop": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_ambient_loop.mp3",
+  "melody_loop": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_melody_loop.mp3",
+  "pulse_loop": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_pulse_loop.mp3",
+  "drums_loop": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_drums_loop.mp3",
+  "epic_loop": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_epic_loop.mp3",
+  "valley_theme": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_valley_theme.mp3",
+  "canyon_theme": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_canyon_theme.mp3",
+  "celestial_theme": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_celestial_theme.mp3",
+  "sfx_charge": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_sfx_charge.mp3",
+  "sfx_jump": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_sfx_jump.mp3",
+  "sfx_flight": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_sfx_flight.mp3",
+  "sfx_land": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_sfx_land.mp3",
+  "sfx_fall": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_sfx_fall.mp3",
+  "sfx_impact": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_sfx_impact.mp3",
+  "sfx_crack": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_sfx_crack.mp3",
+  "sfx_eagle": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_sfx_eagle.mp3",
+  "sfx_vortex": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_sfx_vortex.mp3",
+  "sfx_guardian": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_sfx_guardian.mp3",
+  "sfx_thunder": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_sfx_thunder.mp3",
+  "sfx_victory": "https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_sfx_victory.mp3"
+},ATLAS={"cloud_loop":[256,128,48,8],"charge":[256,256,6,3],"trail":[384,192,12,4],"landing":[256,256,9,3],"debris":[256,256,12,4],"eagle":[384,192,12,4],"vortex":[256,256,18,6],"guardian":[352,352,18,6],"lightning":[256,512,12,4],"burst":[256,256,12,4],"geyser":[256,512,18,6],"portal":[352,352,18,6]}
+ const world=document.createElement('canvas');world.width=1800;world.height=1020;world.hidden=true;world.className='sky16'
+ world.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:7'
+ r.stage.appendChild(world)
+const palette={kim:['Kim','#ffdc70',[254,205,54]],moc:['Mộc','#69f3a8',[30,203,109]],thuy:['Thủy','#69dcff',[38,164,252]],hoa:['Hỏa','#ff8179',[244,27,57]],tho:['Thổ','#f4ac70',[213,105,39]]}
+ const ctx=world.getContext('2d'),CFG={base:'https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/',photos:'https://ik.imagekit.io/dreamteams/dreamteam-players/',squad:vmgGame.themed.members.map((p,i)=>{
+ let e=String(p.battle?.element||p.element||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+ return {crop:knownCrops[String(p.image||'').split('?')[0].split('/').pop()],id:p.dbId||p.id,image:String(p.image||'').split('?')[0].split('/').pop(),element:Object.hasOwn(palette,e)?e:Object.keys(palette)[i%5]}
+ })}
+function avatar(i){
+ let c=document.createElement('canvas');c.width=166;c.height=190;let g=c.getContext('2d')
+ const skin=['#ffcb97','#a86239','#f2ab78','#713b2a','#e4a171'][i],hair=['#472426','#201627','#17223c','#251622','#864320'][i]
+ function oval(x,y,w,h,col,t=0){g.beginPath();g.ellipse(x,y,w,h,t,0,7);g.fillStyle=col;g.fill()}
+ oval(86,84,76,75,hair);oval(19,118,16,20,skin);oval(152,118,13,19,skin)
+ let grad=g.createRadialGradient(73,78,20,94,99,101);grad.addColorStop(0,skin);grad.addColorStop(1,'#6d3226')
+ oval(91,107,70,82,grad);oval(91,105,69,80,skin)
+ for(let j=0;j<9;j++){let a=j*.37;oval(84+60*Math.cos(a),67-41*Math.sin(a),i%2?21:19,21+(j+i)%3*4,hair,i%2?0:1)}
+ if(i%2===0)oval(53,52,53,25,hair,-.52)
+ for(let x of [72,132]){
+ oval(x,113,10,14,'#fff');oval(x+3,114,8,12,'#241729');oval(x+1,109,3,4,'white');oval(x,90,16,4,hair,(x<100?1:-1)*(.12+i*.04))
+ }
+ oval(105,134,6,3,'#7f342c88');g.strokeStyle='#48202a';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(88,148);g.quadraticCurveTo(105,158+3*i,121,146);g.stroke();return c
+}
+
+function faceCrop(img){
+ const c=document.createElement('canvas');c.width=c.height=320;const x=c.getContext('2d',{willReadFrequently:true});
+ const f=Math.min(320/img.naturalWidth,320/img.naturalHeight),w=Math.round(img.naturalWidth*f),h=Math.round(img.naturalHeight*f),ox=Math.floor((320-w)/2),oy=Math.floor((320-h)/2);x.drawImage(img,ox,oy,w,h);
+ const d=x.getImageData(0,0,320,320).data,rows=[];let clear=0,opaque=0;
+ const pix=(a,b)=>(b*320+a)*4;
+ const skin=(r,g,b)=>r>g*1.025&&r>b+9&&g>b-7&&r>48&&r<252&&g<242&&Math.max(r,g,b)-Math.min(r,g,b)>14;
+ for(let y=oy;y<oy+h;y++){let l=320,r=-1,n=0;for(let i=ox;i<ox+w;i++){const al=d[pix(i,y)+3];if(al<35)clear++;if(al>160){opaque++;l=Math.min(l,i);r=i;n++;}}if(n>=6)rows.push({y,l,r,n});}
+ // Count transparency within the source, not the letterbox. A full card is not a portrait.
+ if(clear<w*h*.10||opaque<w*h*.045||rows.length<40)return null;
+ let top=rows[0].y,bottom=rows.at(-1).y,body=bottom-top+1;
+ const heads=rows.filter(v=>v.y>=top+body*.07&&v.y<=top+body*.23);if(heads.length<6)return null;
+ const median=a=>a.sort((a,b)=>a-b)[Math.floor(a.length/2)];
+ const hw=median(heads.map(v=>v.r-v.l+1)),cx=median(heads.map(v=>(v.l+v.r)/2));
+ if(hw<17||hw>body*.78||heads.filter(v=>v.n/(v.r-v.l+1)>.68).length<heads.length*.7)return null;
+ const left=Math.max(ox,Math.floor(cx-hw*.46)),right=Math.min(ox+w-1,Math.ceil(cx+hw*.46)),y0=Math.floor(top+body*.09),y1=Math.min(bottom,Math.ceil(top+body*.31));
+ const skinSamples=[],hairSamples=[];let tested=0;
+ for(let y=y0;y<=y1;y++)for(let i=left;i<=right;i++){const k=pix(i,y);if(d[k+3]<190)continue;tested++;if(skin(d[k],d[k+1],d[k+2]))skinSamples.push([d[k],d[k+1],d[k+2]]);}
+ // Reject logos, busy headwear and most decorative cutouts; no claim of biometric detection.
+ if(skinSamples.length<Math.max(35,tested*.14))return null;
+ for(let y=top;y<top+body*.105;y++)for(let i=left;i<=right;i++){const k=pix(i,y);if(d[k+3]>190&&!skin(d[k],d[k+1],d[k+2])&&(d[k]+d[k+1]+d[k+2])/3<180)hairSamples.push([d[k],d[k+1],d[k+2]]);}
+ function color(a){if(a.length<12)return null;a.sort((u,v)=>(u[0]+u[1]+u[2])-(v[0]+v[1]+v[2]));return '#'+a[Math.floor(a.length*.55)].map(v=>v.toString(16).padStart(2,'0')).join('');}
+ const sw=Math.min(w,hw*1.17),sh=Math.min(body*.37,sw*1.48),sx=Math.max(ox,Math.min(ox+w-sw,cx-sw/2));if(sh<25)return null;
+ const out=document.createElement('canvas');out.width=96;out.height=120;const o=out.getContext('2d');const z=Math.min(96/sw,120/sh),dw=sw*z,dh=sh*z;
+ o.save();o.beginPath();o.ellipse(48,58,46,57,0,0,Math.PI*2);o.clip();o.drawImage(c,sx,top,sw,sh,(96-dw)/2,0,dw,dh);o.restore();
+ let povFace=null;
+ // A close-up can fill the entire source. Keep the chin when there are no shoulders.
+ const widest=Math.max(...rows.map(v=>v.r-v.l+1));
+ if(hw>body*.43&&widest<hw*1.65){
+  povFace=document.createElement('canvas');povFace.width=96;povFace.height=120;
+  const area=Math.min(w,body*.83),start=Math.max(ox,Math.min(ox+w-area,cx-area/2));
+  povFace.getContext('2d').drawImage(c,start,top,area,body,0,0,96,120);
+ }
+ return {face:out,povFace,skin:color(skinSamples),hair:color(hairSamples)};
+}
+
+// Directions describe the source pixels, independently of the target bank.
+const fileIds={"player_25_248450_NUMERO26_ICON_ca32364493cb6c9a.png":"p0002","player_25_231443_NUMERO26_LIVE_c0f14d8afe721449.png":"p0014","player_25_71557_CHA26_ICON_593391e6cb24bea7.png":"p0008","player_25_255477_NUMERO26_ICON_b9869cd3a640397c.png":"p0005","player_25_239421_NUMERO26_ICON_35d3007f9c20a124.png":"p0001","player_25_212198_NUMERO26_LIVE_073de06ff19efdb3.png":"p0013","player_25_183277_NUMERO26_ICON_83ef2fdf530b9e98.png":"p0020","player_25_256154_CHA26_ICON_e5f5d806aa14de11.png":"p0010","player_25_247695_CHA26_ICON_825aa17c667287a5.png":"p0012","player_25_201535_NUMERO26_ICON_600c5b79defb3f4e.png":"p0003","player_25_232293_CHA26_LIVE_657c081a85b81425.png":"p0017","player_25_238794_NUMERO26_LIVE_929bd07f8535b1ec.png":"p0015"}
+const directionMap = {
+ p0001:1,p0002:-1,p0003:-1,p0005:-1,p0008:-1,p0010:1,
+ p0012:-1,p0013:1,p0014:-1,p0015:-1,p0017:-1,p0020:-1
+}
+function directionKey(p){return 'parade-facing-v2/'+p.id+'/'+p.version}
+function facing(p){
+ if(!p.photo)return 1
+ return p.manual||p.autoDir||1
+}
+function reverseFace(p,leftBankTarget=false){return (facing(p)<0)!==leftBankTarget}
+function manualDirection(p,v){
+ p.manual=v
+ try{if(v)localStorage.setItem(directionKey(p),String(v));else localStorage.removeItem(directionKey(p))}catch{}
+}
+async function detectYaw(face){
+ // Only use local landmark detection where it is available.
+ if('FaceDetector' in window)try{
+ const [hit]=await new FaceDetector({maxDetectedFaces:1,fastMode:false}).detect(face)
+ const points=kind=>hit.landmarks.filter(l=>l.type===kind).flatMap(l=>l.locations)
+ let eyes=points('eye'),nose=points('nose')
+ if(eyes.length>=2&&nose.length){
+ let mean=a=>a.reduce((s,p)=>s+p.x,0)/a.length
+ let d=mean(nose)-mean(eyes)
+ if(Math.abs(d)>face.width*.03)return Math.sign(d)
+ }
+ }catch{}
+ // On a cutout the exposed chin and nose usually extend toward the viewing side.
+ try{
+ let c=canvas(64,72),g=c.getContext('2d');g.drawImage(face,0,0,64,72)
+ let d=g.getImageData(0,0,64,72).data
+ function center(from,to){
+ let sum=0,w=0
+ for(let y=from;y<to;y++)for(let x=1;x<63;x++){
+ let k=4*(y*64+x),r=d[k],v=d[k+1],b=d[k+2]
+ if(d[k+3]<150)continue
+ let weight=(r>v&&v>b&&r-b>15)?1:.13
+ sum+=x*weight;w+=weight
+ }
+ return w?sum/w:31.5
+ }
+ let delta=center(37,59)-center(14,31)
+ if(Math.abs(delta)>1.15)return Math.sign(delta)
+ // Compare the exposed skin on both sides when the crop is nearly symmetrical.
+ let sum=0,n=0
+ for(let y=23;y<50;y++)for(let x=3;x<61;x++){
+  const k=4*(64*y+x),r=d[k],g=d[k+1],b=d[k+2]
+  if(d[k+3]>160&&r>55&&r>g*1.045&&g>b-6&&r-b>17){sum+=x;n++}
+ }
+ if(n>55&&Math.abs(sum/n-31.5)>1.6)return Math.sign(sum/n-31.5)
+ }catch{}
+ return 1
+}
+async function orient(p,key,c){
+ const ref=fileIds[key]||fileIds[p.image]
+ const dir=directionMap[ref]||await detectYaw(c)
+ if(p.face!==c)return
+ p.autoDir=dir;p.manual=0
+ try{let a=Number(localStorage.getItem(directionKey(p)));if(a===-1||a===1)p.manual=a}catch{}
+}
+
+const art={},safePics=['valley_bg','canyon_bg','celestial_bg','bank_start','bank_finish','platform','shadow','gate','boulder','roots','wings','chest']
+const good=['wings','eagle','sky_step','portal','power','legendary']
+const bad=['vortex','guardian','geyser','lightning','debris','roots','boulder','false_step','collision']
+const labels={wings:'Đôi cánh vàng',eagle:'Đại bàng dẫn đường',sky_step:'Bậc đá trên mây',portal:'Cổng dịch chuyển',power:'Vệt sao băng',legendary:'Cổng huyền thoại',vortex:'Lốc xoáy',guardian:'Bàn tay khổng lồ',geyser:'Mạch nước phun',lightning:'Sét đánh',debris:'Đá vỡ',roots:'Rễ cây níu chân',boulder:'Đá lăn',false_step:'Bậc đá biến mất',collision:'Đại bàng chắn lối'}
+function pickScene(ok){
+ let deck=ok?'successDeck':'failureDeck'
+ if(!run[deck]?.length)run[deck]=shuffle(ok?good:bad)
+ return run[deck].pop()
+}
+function original(id){return LOCAL?'legacy/'+URLS[id].split('/').pop().split('?')[0]:URLS[id]}
+async function visuals(){
+ await Promise.all([...safePics,...Object.keys(ATLAS)].map(async id=>{
+ try{art[id]=await image(ATLAS[id]?asset('fx_'+id+'.webp'):original(id))}
+ catch{if(ATLAS[id])try{art[id]=await image(original(id));art[id].fallback=true}catch{}}
+ }))
+}
+function fx(id,x,y,w,h,age=0,opacity=1,rotation=0){
+ let im=art[id]
+ if(!im||opacity<=0||age<0)return
+ let a=ATLAS[id],g=ctx
+ g.save();g.translate(x,y);g.rotate(rotation);g.globalAlpha=clip(opacity);if(['burst','landing','charge','trail'].includes(id))g.globalCompositeOperation='screen'
+ if(a&&!im.fallback){
+ let [sw,sh,n,cols]=a,f=Math.min(n-1,Math.floor(age*n))
+ g.drawImage(im,(f%cols)*sw,Math.floor(f/cols)*sh,sw,sh,-w/2,-h/2,w,h)
+ }else g.drawImage(im,-w/2,-h/2,w,h)
+ g.restore()
+}
+function backdrop(H,y,ch){
+ let classic=run.classic??(ch>0),id=['valley_bg','canyon_bg','celestial_bg'][ch]
+ if(classic&&art[id]&&art.bank_start&&art.bank_finish){
+ let h=H*.98
+ ctx.drawImage(art[id],0,0,1800,H)
+ ctx.fillStyle='#192a5055';ctx.fillRect(0,0,1800,H)
+ ctx.drawImage(art.bank_start,-200,y-h*.308,880,h)
+ ctx.drawImage(art.bank_finish,1130,y-h*.459,880,h)
+ }else ctx.drawImage(sky,0,0,1800,H)
+ let phase=clock/4000
+ fx('cloud_loop',900+120*Math.sin(phase),H*.92,1350,H*.48,phase%1,.48)
+}
+const failureIds={vortex:8,geyser:8,lightning:8,guardian:9,boulder:9,collision:9,roots:10,debris:10,false_step:10}
+const hitAt={roots:.15,debris:.24,vortex:.43,guardian:.47,geyser:.47,lightning:.5,boulder:.42,false_step:.5,collision:.5}
+function jumpScene(a,t,p,L,R,y,k,H,small){
+ let id=a.scene,dt=t-takeoff,u=clip(dt/aerial),s=k/.57,amp=small?140:73
+ if(dt<0){
+ fx('charge',L,y-47*s,275*s,218*s,(t-215)/590,clip(t/300)*.9)
+ if(id==='roots')fx('roots',L+30,y-14*s,264*s,89*s,0,clip((t-260)/390))
+ knight(p,2,t,L,y,k)
+ return
+ }
+ if(a.ok){
+ let x=mix(L,R,u),yy=y-4*amp*u*(1-u),h=clip(u*7)*clip((1-u)*7)
+ if(id==='sky_step'){
+ yy=y-amp*.87*Math.abs(Math.sin(u*Math.PI*2))
+ fx('platform',900,y+63*s,219*s,175*s,u,clip(5*u)*clip(5*(1-u)))
+ if(u>.47)fx('burst',900,y,190*s,190*s,(u-.47)*3,clip((.81-u)*4))
+ }
+ if(id==='portal'||id==='legendary'){
+ let appear=clip(u*6)*clip((1.37-dt/aerial)*4)
+ fx('portal',R,y-127*s,363*s,363*s,clip((u-.12)*1.2),appear*.95)
+ if(id==='portal'){
+ fx('portal',L+183,y-144*s,310*s,310*s,u*1.55,clip(u*8)*clip((.68-u)*4))
+ if(u<.5)x=L+u*520;else x=R-(1-u)*280
+ h*=clip((Math.abs(u-.5)-.05)*10)
+ }}
+ if(t<ground){
+ let show=id==='portal'?clip((Math.abs(u-.5)-.05)*10):1
+ let width=(id==='power'?495:330)*s
+ fx('trail',x-width*.48,yy-105*s,width,126*s,u,h*.96,.28*(2*u-1))
+ if(id==='wings'||id==='legendary'){
+ let beat=Math.sin(u*Math.PI*6)
+ fx('wings',x-12*s,yy-145*s,435*s, (190+42*beat)*s,u,h)
+ }
+ if(id==='eagle')fx('eagle',x+210*s,yy-150*s,257*s,132*s,u,h)
+ if(id==='power')fx('burst',x,yy-110*s,350*s,350*s,u,h*.77)
+ knight(p,a.type,u*999,x,Math.max(yy,446*k+9),k,false,0,show)
+ }else{
+ let land=t-ground,v=clip((t-stand)/650)
+ fx('landing',R,y-80*s,326*s,255*s,land/750,clip((810-land)/230))
+ if(id==='legendary')fx('burst',R,y-120*s,395*s,395*s,land/900,clip((900-land)/350))
+ if(t<stand)knight(p,5,land,R,y,k)
+ else knight(p,13,(t-stand)*1.55,R,y,mix(k,small?.49:.32,v),false)
+ }
+ return
+ }
+ let at=hitAt[id]*aerial,v=clip((dt-at)/1450),r=clip(dt/at),fid=failureIds[id],entry=sheets[fid].m.entry
+ let point=id==='roots'?L+85:id==='debris'?L+155:901
+ let x=mix(L,point,r),yy=y-amp*(id==='roots'?.25:1)*Math.sin(r*1.57)
+ let z=dt-at,f=clip(dt/300)*clip((1550-z)/450)
+ let theta=0,opacity=1-clip((v-.78)/.22),size=k
+ if(z>=0){
+ let fall=clip((z-430)/1020),bounce=Math.sin(Math.PI*clip(z/750))
+ yy+=H*(1.13*fall*fall-.045*bounce)
+ x+=110*v
+ if(id==='vortex'){
+ let sweep=2*Math.PI*v*1.45
+ x=point+Math.sin(sweep)*107*(1-v)
+ yy=y-amp+v*v*(H*.91-y+amp)+Math.sin(2*sweep)*33*(1-v)
+ size=k*(1-v*v*.91);theta=.38*Math.sin(sweep)
+ }else if(id==='geyser'){yy-=H*.07*bounce;theta=.16*Math.sin(12*v)}
+ else if(fid===9){x=point-(id==='guardian'?130:190)*(1-Math.exp(-z/215));yy-=H*.035*bounce}
+ else if(id==='lightning')x+=Math.sin(v*54)*9*(1-v)
+ else if(fid===10){x=point+(id==='false_step'?85:196)*(1-Math.exp(-z/400));theta=-.07*bounce}
+ }
+ if(id==='gravity')fx('vortex',point,H*.73,550*s,392*s,clip((z+380)/1560),f,-z*.004)
+ if(id==='shield')fx('portal',point+145*s,y-amp-94*s,250*s,310*s,clip((z+430)/1240),f)
+ if(id==='vortex')fx('vortex',point,H*.76,465*s,333*s,clip((z+480)/1500),f,z*.002)
+ if(id==='guardian')fx('guardian',point+70*s,y+60*s-150*s*clip((z+420)/460),418*s,418*s,clip((z+540)/1500),f)
+ if(id==='geyser')fx('geyser',point,y+H*.27,307*s,H*1.14,clip((z+410)/1500),f)
+ if(id==='lightning'&&z<920)fx('lightning',point+123*s,y*.39,265*s,y*.81,(z+105)/1000,.83*clip((850-z)/230))
+ if(id==='roots')fx('roots',L+50,y-20*s,300*s,98*s,0,clip(1-z/950))
+ if(id==='collision')fx('eagle',point-z*.58,y-amp-113*s,279*s,140*s,clip((z+460)/1100),f)
+ if(id==='boulder')fx('boulder',point+78-z*.37,y-amp-109*s+z*.46,184*s,184*s,0,f,z*.004)
+ if(id==='false_step'&&z<50)fx('platform',point,y-amp+60*s,220*s,166*s,0,f)
+ if(id==='debris'||id==='false_step')fx('debris',point,y-amp+64*s+v*120,350*s,310*s,z/1000,clip((1050-z)/290))
+ if(z<600)fx('burst',point,y-amp-82*s,226*s,226*s,z/600,clip(1-z/600)*.7)
+ if(v<1)knight(p,z<0?(entry.id==="jump_success_a"?3:4):fid,z<0?(entry.frame-1)*1000*r/24:z,x,Math.max(yy,440*size+10),size,false,theta,opacity)
+}
+
+const names=['idle_queue','idle_focus','prepare_jump','jump_success_a','jump_success_b','land_success','idle_arrived','step_forward','fail_panic','fail_impact','fail_slip','cheer','clap','victory']
+const chapters=['Thung lũng thất lạc','Hẻm núi cuồng phong','Cổng trời huyền thoại']
+const sheets=[],cache=new Map(),squad=CFG.squad.map((p,i)=>({...p,face:avatar(i%5),phase:(i*317)%1000,rate:.90+(i*7%11)*.018}))
+let sky,ring,ready=false,online=false,cloudWords=false,clock=0,last=0,muted=false,audio,run,rosterView=false
+const image=src=>new Promise((ok,no)=>{let a=new Image();if(/^https:/i.test(src))a.crossOrigin='anonymous';a.onload=()=>ok(a);a.onerror=no;a.src=src})
+const asset=n=>CFG.base+n
+const canvas=(w,h)=>{let c=document.createElement('canvas');c.width=w;c.height=h;return c}
+async function portrait(p,row,local=false){
+ let src=row.image;if(typeof src!=='string'||!src)return
+ const key=src.split('?')[0].split('/').at(-1)
+ const url=/^https:\/\//i.test(src)?src:CFG.photos+encodeURIComponent(key)
+ try{
+ let im=await image(local?asset('players/'+p.id+'.png'):url),c=canvas(166,190),g=c.getContext('2d')
+ if(p.crop){
+ let [x,y,w,h]=p.crop,k=Math.min(166/w,190/h)
+ g.beginPath();g.ellipse(83,95,82,95,0,0,Math.PI*2);g.clip()
+ g.drawImage(im,x*im.width/180,y*im.height/180,w*im.width/180,h*im.height/180,(166-w*k)/2,190-h*k,w*k,h*k)
+ }else{
+ let test=new Image();test.crossOrigin='anonymous';test.src=url;await test.decode();let a=faceCrop(test)
+ if(!a)return;p.skin=a.skin;c=a.povFace||a.face
+ }
+ if(p.version!==src||(local&&p.live))return; if(!local)p.live=true
+ 
+ const raw=c.getContext('2d').getImageData(0,0,c.width,c.height).data
+ let bottom=c.height
+ while(bottom>c.height*.45){let n=0;for(let x=0;x<c.width;x++)if(raw[((bottom-1)*c.width+x)*4+3]>100)n++;if(n>c.width*.18)break;bottom--}
+ p.pad=(c.height-bottom)*Math.min(166/c.width,190/c.height)
+ p.face=c;await orient(p,key,c);p.photo=true
+ }catch{}
+}
+function sprite(id,f,e){
+ let key=id+'-'+f+e
+ if(cache.has(key)){let a=cache.get(key);cache.delete(key);cache.set(key,a);return a}
+ let {im,m,mask}=sheets[id],c=canvas(320,320),g=c.getContext('2d',{willReadFrequently:true})
+ g.drawImage(im,f%m.columns*512,Math.floor(f/m.columns)*512,512,512,0,0,320,320)
+ let rgb=palette[e][2]
+ if(e!=='hoa'&&mask){
+ let part=canvas(320,320),o=part.getContext('2d')
+ o.drawImage(mask,f%m.columns*320,Math.floor(f/m.columns)*320,320,320,0,0,320,320)
+ o.globalCompositeOperation='multiply';o.fillStyle=palette[e][1];o.fillRect(0,0,320,320)
+ o.globalCompositeOperation='destination-in';o.drawImage(mask,f%m.columns*320,Math.floor(f/m.columns)*320,320,320,0,0,320,320)
+ g.drawImage(part,0,0)
+ }else if(e!=='hoa'){
+ let a=g.getImageData(0,92,320,208),b=a.data
+ for(let i=0;i<b.length;i+=4){
+ if(!b[i+3])continue
+ let r=b[i],v=b[i+1],z=b[i+2],s=r-v
+ if(s<12||z<v*.86||r<z*1.24)continue
+ let q=Math.min(1,(s-12)/28,(z-v*.86)/13)
+ for(let j=0;j<3;j++)b[i+j]+=(v+s*rgb[j]/190-b[i+j])*q
+ }
+ g.putImageData(a,0,92)
+ }
+ if(cache.size>=60)cache.delete(cache.keys().next().value)
+ cache.set(key,c);return c
+}
+function knight(p,id,ms,x,y,k,flip=false,rotation=0,alpha=1){
+ let m=sheets[id].m,f=Math.floor(ms*m.fps/1000)
+ f=m.loop?f%m.frameCount:Math.min(m.frameCount-1,f)
+ let h=m.headKeyframes[f],n=m.neckKeyframes[f],g=ctx
+ g.save();g.translate(x,y);g.scale(k,k);g.globalAlpha=alpha
+ if(id===1||id===0||id===6||id===7||id===2||id===5){if(art.shadow)g.drawImage(art.shadow,-160,-32,320,64);g.fillStyle='#3e1b3540';g.beginPath();g.ellipse(0,0,108,18,0,0,7);g.fill()}
+ if(id===1){let d=512*(1+.05*Math.sin(clock*.00393));g.lineWidth=12;g.strokeStyle='#874c2055';g.beginPath();g.ellipse(0,0,d*210/512,d*75/512,0,0,7);g.stroke();g.drawImage(ring,-d/2,-d/2,d,d)}
+ g.rotate(rotation);g.translate(-256,-446)
+ function body(){g.save();if(flip){g.translate(512,0);g.scale(-1,1)}g.drawImage(sprite(id,f,p.element),0,0,512,512);g.restore()}
+ body()
+ g.save();g.translate(flip?512-h.x:h.x,h.y);g.rotate(h.rotation*Math.PI/180*(flip?-1:1))
+ let r=Math.min(166/p.face.width,190/p.face.height),w=p.face.width*r,l=p.face.height*r
+ if(reverseFace(p,flip||((id===5||id===13)&&x>900)))g.scale(-1,1)
+ 
+ let shade=g.createLinearGradient(0,53,0,99);shade.addColorStop(0,'#21131f');shade.addColorStop(.84,p.skin||'#995936');shade.addColorStop(1,'#442139')
+ g.fillStyle=shade;g.beginPath();g.roundRect(-25,41,50,57,10);g.fill()
+ g.drawImage(p.face,-w/2,84+(p.pad||0)-l,w,l);g.restore()
+ let u=flip?512-n.x:n.x
+ let turn=h.rotation*Math.PI/180*(flip?-1:1);g.translate(u,n.y);g.rotate(turn);g.translate(-u,-n.y)
+ g.beginPath();g.moveTo(u-27,n.y);g.quadraticCurveTo(u,n.y+11,u+27,n.y);g.lineTo(u+27,n.y+14);g.lineTo(u-27,n.y+14);g.clip();g.translate(u,n.y);g.rotate(-turn);g.translate(-u,-n.y);body()
+ g.restore()
+}
+const clip=t=>Math.max(0,Math.min(1,t)),mix=(x,y,t)=>x+(y-x)*t
+const takeoff=800
+const aerial=1550,ground=takeoff+aerial,stand=ground+500,actionEnd=stand+650
+function scene(){
+ let g=ctx,a=run.action,t=a?.age||0,i=run.i,chapter=Math.min(2,Math.floor(i/4)),small=true
+ let H=small?1020:600;if(g.canvas.height!==H)g.canvas.height=H
+ let y=H*.558,k=small?.89:.57,b=small?.49:.32,num=small?3:5
+ backdrop(H,y,chapter)
+ if(chapter){g.fillStyle=chapter===1?'#3772cc34':'#9142c642';g.fillRect(0,0,1800,H)}
+ for(let j=0;j<32;j++){let x=(j*177+clock*.012)%1800,v=(j*j*93+clock*.015)%H;g.fillStyle='rgba(255,253,202,'+(.5+.4*Math.sin(clock*.003+j))+')';g.beginPath();g.arc(x,v,1+j%3,0,7);g.fill()}
+ const L=small?464:505,R=1800-L,dx=small?148:96
+ function slot(j){return j===0?L:L-(small?219:150)-(j-1)*dx}
+ if(run.finale!=null){
+ const ms=run.finale,hero=run.wins.at(-1)
+ if(hero){
+ const fans=run.wins.slice(0,-1).slice(-3)
+ fans.forEach((p,j)=>knight(p,j%2?11:12,ms*p.rate+p.phase,90+j*141,y,.47))
+ fx('burst',585,y-192,650,650,ms/940,clip((1050-ms)/480))
+ knight(hero,13,ms,592,y,.93)
+ for(let j=0;j<55;j++){g.save();g.translate((j*113+ms*.07)%1760,(j*171+ms*.42)%980);g.rotate(ms*.006+j);g.fillStyle=['#ffcb39','#fff6d2','#43f5e6','#ff699d'][j%4];g.fillRect(-5,-9,10,18);g.restore()}
+ }
+ return
+ }
+ let ws=run.wins,idx=i+(a?1:0),advance=a?t-(ground-100):0
+ for(let j=num;j>=0;j--){
+ let pos=idx+j,p=squad[pos];if(!p||pos>=12||(!a&&!j))continue
+ let d=a?clip((advance-j*80)/500):1
+ if(a&&j===num&&d===0)continue
+ let x=mix(j===num?-85:slot(j+1),slot(j),d),s=j?b:mix(b,k,d)
+ let moving=a&&d>0&&d<1
+ knight(p,moving?7:a&&t>220&&t<ground?11:0,moving?500*d:clock*p.rate+p.phase,x,y,s)
+ }
+ if(!a&&i<12&&!run.end){let p=squad[i];knight(p,1,(clock-run.focus)%1000,L,y,k)}
+ const visible=ws.slice(-num)
+ visible.forEach((p,j)=>{
+ let d=a&&a.ok?clip((t-ground+30)/500):0
+ let x=R+(visible.length-1-j+d)*dx
+ if(x<1780)knight(p,a&&a.ok&&t>ground-400?12:6,clock*p.rate+p.phase,x,y,b,true)
+ })
+ if(a)jumpScene(a,t,squad[i],L,R,y,k,H,small)
+}
+
+const map={classic:'eagle',elemental:'portal',short_jump:'short',broken_edge:'debris',root_trap:'roots',boulder_strike:'boulder',sky_collision:'collision',wind_vortex:'vortex',abyss_guardian:'guardian',water_geyser:'geyser',false_platform:'false_step',thunder_strike:'lightning',gravity_curse:'gravity',final_betrayal:'shield'}
+Object.assign(failureIds,{short:10,gravity:8,shield:9})
+Object.assign(hitAt,{short:.34,gravity:.46,shield:.5})
+const members=vmgGame.themed.members
+for(const [i,p] of squad.entries()){
+ const row=members[i],src=cdnUrl(row.image)||row.image
+ p.version=src
+ if(src)portrait(p,{image:src})
+ const card=vmg30El('roster').children[i]
+ if(card){
+  const label='Lật hướng mặt · '+row.name
+  card.title=label;card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label',label);card.style.cursor='pointer'
+  const toggle=()=>{if(!p.photo||r.stopped)return;manualDirection(p,-facing(p));draw(performance.now())}
+  card.addEventListener('click',toggle)
+  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();toggle()}})
+ }
+}
+function draw(now){
+ if(!ready||r.stopped)return
+ try{
+ let a=r.action
+ clock=now
+ let i=r.idx,completed=r.finale?12:i
+ run={i,focus:0,wins:squad.filter((p,j)=>j<completed&&vmgGame.cells[j]?.isMatched),action:null}
+ if(a){
+ let age=Math.max(0,(a.audioClock?(r.ctx.currentTime-a.start)*1000:now-a.start)/AB382_ACTION_SLOW)
+ run.action={age,ok:a.ok,type:i%2?4:3,scene:map[a.sc.id]||a.sc.id}
+ }
+ if(r.finale){
+ const ms=Math.max(0,((r.finaleAudio?r.ctx.currentTime:now/1000)-r.finaleStart)*1000)
+ run.finale= r.reward?.phase==='opening'||r.reward?.phase==='pack'?1250:ms
+ }
+ scene()
+ world.hidden=false
+ }catch(e){world.hidden=true;ready=false;console.warn('Sky Abyss • chế độ thẻ',e)}
+}
+async function load(){
+ visuals()
+ const job=async(id,i)=>{
+ let res=await fetch(asset('skywar_'+id+'.json'),{signal:r.abort.signal})
+ if(!res.ok)throw Error(id)
+ let m=await res.json()
+ if(m.id!==id||m.file!=='skywar_'+id+'.webp'||!m.headKeyframes||!m.neckKeyframes)throw Error(id)
+ let im=await image(asset(m.file))
+ if(im.width!==m.columns*512||im.height!==m.rows*512)throw Error(id)
+ sheets[i]={im,m}
+ }
+ ;[sky,ring]=await Promise.all([image(asset('sky.webp')),image(asset('skywar_runner_highlight.png'))])
+ await Promise.all(names.map(job))
+ if(r.stopped)return
+ ready=true;draw(performance.now())
+}
+load().catch(e=>{if(!r.stopped)console.warn('Sky Abyss • tạm dùng thẻ',e)})
+return {draw,stop(){ready=false;cache.clear();sheets.length=0;world.remove()},voice(){
+ if(!r.ctx||r.voiceLoaded)return
+ r.voiceLoaded=true
+ for(let id of ['cheer','cry'])fetch(URLS[id],{signal:r.abort.signal}).then(x=>x.arrayBuffer()).then(b=>r.ctx.decodeAudioData(b)).then(b=>{if(!r.stopped)r.buffers['war_'+id]=b}).catch(()=>{})
+},sound(a){
+ const id=map[a.sc.id]||a.sc.id,when=a.start+(.8+(a.ok?0:(hitAt[id]||.45)*1.55))*AB382_ACTION_SLOW
+ ab38Play(r,a.ok?'war_cheer':'war_cry',when,a.start+3.5*AB382_ACTION_SLOW,1)
+}}
+
+}
   var AB38={"game":{"mode":"Find the Word","question_count":12,"team_size":12,"answer_time_s":180,"difficulty":"adaptive","quality":"cinematic","pause_timer_during_action":true,"win":"12 questions answered within 180 seconds of active answer time and at least 1 successful card","lose":"timeout before 12 answered, or all 12 failed","wrong":"eliminate only current card from this run; never remove permanent player inventory","question_source":"retain existing Find the Word vocabulary source and adaptive learning; no substitution with Find the Line sentence bank","timeout_during_action":"accepted answer before deadline resolves fully; no new answer after deadline","review_wrong_words":true,"reward_tiers":[{"survivors":[12,12],"tier":"Perfect Expedition","multiplier":1.5},{"survivors":[10,11],"tier":"Legendary","multiplier":1.3},{"survivors":[7,9],"tier":"Heroic","multiplier":1.15},{"survivors":[4,6],"tier":"Adventurer","multiplier":1},{"survivors":[1,3],"tier":"Survivor","multiplier":0.75},{"survivors":[0,0],"tier":"Failed","multiplier":0}],"timeout_reward_multiplier":0,"reward_base":"retain existing configured base reward; apply multiplier only to Sky Abyss, no duplicate grants"},"chapters":[{"id":"valley","name":"Lost Valley – Thung lũng thất lạc","rounds":[1,2,3,4],"background":"valley_bg","theme":"valley_theme","primary_traps":["broken_edge","root_trap","water_geyser","abyss_guardian"],"palette":["#42634b","#91b58b","#cbb47e"]},{"id":"canyon","name":"Wind Canyon – Hẻm núi cuồng phong","rounds":[5,6,7,8],"background":"canyon_bg","theme":"canyon_theme","primary_traps":["short_jump","boulder_strike","sky_collision","wind_vortex"],"palette":["#42657b","#a9cbd3","#d7d7bc"]},{"id":"celestial","name":"Celestial Gate – Cổng trời huyền thoại","rounds":[9,10,11,12],"background":"celestial_bg","theme":"celestial_theme","primary_traps":["false_platform","thunder_strike","gravity_curse","final_betrayal"],"palette":["#51445f","#718ab0","#efd18d"]}],"anchor_layout":{"stage_reference_px":[1536,864],"stage_layout":"contain 16:9 canvas; scale uniformly; letterbox outside stage as needed","launch_normalized":[0.23,0.7],"landing_normalized":[0.77,0.7],"bank_start":{"image_local_normalized":[0.8,0.32],"display_reference_px":[512,512],"stage_origin_reference_px":[-56.32,440.96],"anchor_alpha":253},"bank_finish":{"image_local_normalized":[0.18,0.46],"display_reference_px":[512,512],"stage_origin_reference_px":[1090.56,369.28],"anchor_alpha":252},"formula":"origin = normalized_stage_anchor * stage_size - local_anchor * displayed_sprite_size; scale all positions and sprites together","notes":"Card bottom-center anchor; source banks are reused with optional chapter tint; bank bottoms may crop outside stage."},"audio":{"sample_rate_hz":44100,"bitrate_kbps":192,"channels":2,"stem_bpm":96,"stem_duration_s":60,"stem_bars":24,"stem_samples_per_channel":2646000,"stem_loop":"decode trim encoder padding and align exact loops on shared Web Audio clock","stem_order":["ambient_loop","melody_loop","pulse_loop","drums_loop","epic_loop"],"chapter_gains":[[0.9,0.8,0.15,0,0],[0.7,0.9,0.5,0.35,0.15],[0.5,1,1,1,1]],"tension":"based on remaining time, chapter, and risk of no survivors; do not treat early low success count as imminent defeat","warning_at_remaining_percent":[30,10],"warning":"HUD cue; optional existing short soft UI sound","duck_music_gain":0.3,"duck_sfx_gain":0.25,"peak_target_dbtp":-1,"step":"use decoded preloaded audio; if missing skip rather than play late; resume on user gesture","victory":"portal + chest + victory SFX; perfect uses additional runtime particles, not new file","defeat":"dim/close gate using CSS and reuse soft fall cue; no extra asset"},"action_timeline":{"duration_s":3.5,"charge":[0,0.6],"flight":[0.6,2.2],"resolution":[2.2,3.2],"recovery":[3.2,3.5],"cue_note":"planned targets, verify actual GIF frame and audio transient in production; offsets are relative to event start; cues must not be independently timed with untracked setTimeout","failure_selection":"shuffle four chapter primary traps without replacement; if none available, use unused compatible trap; never change answer outcome","success_selection":"card rarity affects presentation only; no effect on correctness","success":[{"id":"classic","name":"Classic Jump","duration_s":3.5,"events":[{"t_s":0,"action":"charge","visual":["charge"],"sound":["sfx_charge"]},{"t_s":0.6,"action":"takeoff","sound":["sfx_jump"]},{"t_s":0.65,"action":"flight","visual":["trail"],"sound":["sfx_flight"]},{"t_s":2.2,"action":"land","visual":["landing"],"sound":["sfx_land"]},{"t_s":2.95,"action":"mark_survivor"},{"t_s":3.5,"action":"next_question"}]},{"id":"power","name":"Power Jump","duration_s":3.5,"events":[{"t_s":0,"action":"charge","visual":["charge"],"sound":["sfx_charge"]},{"t_s":0.6,"action":"takeoff","sound":["sfx_jump"]},{"t_s":0.6,"action":"boost","visual":["burst"]},{"t_s":0.65,"action":"flight","visual":["trail"],"sound":["sfx_flight"]},{"t_s":2.2,"action":"land","visual":["landing"],"sound":["sfx_land"]},{"t_s":2.95,"action":"mark_survivor"},{"t_s":3.5,"action":"next_question"}]},{"id":"sky_step","name":"Sky Step","duration_s":3.5,"events":[{"t_s":0,"action":"charge","visual":["charge"],"sound":["sfx_charge"]},{"t_s":0.6,"action":"takeoff","sound":["sfx_jump"]},{"t_s":0.65,"action":"flight","visual":["trail"],"sound":["sfx_flight"]},{"t_s":0.8,"action":"spawn_platform","visual":["platform"]},{"t_s":1.3,"action":"midair_bounce"},{"t_s":2.2,"action":"land","visual":["landing"],"sound":["sfx_land"]},{"t_s":2.95,"action":"mark_survivor"},{"t_s":3.5,"action":"next_question"}]},{"id":"wings","name":"Divine Wings","duration_s":3.5,"events":[{"t_s":0,"action":"charge","visual":["charge"],"sound":["sfx_charge"]},{"t_s":0.6,"action":"takeoff","sound":["sfx_jump"]},{"t_s":0.65,"action":"flight","visual":["trail"],"sound":["sfx_flight"]},{"t_s":0.65,"action":"attach_wings","visual":["wings"]},{"t_s":2.2,"action":"land","visual":["landing"],"sound":["sfx_land"]},{"t_s":2.95,"action":"mark_survivor"},{"t_s":3.5,"action":"next_question"}]},{"id":"elemental","name":"Elemental Rescue","duration_s":3.5,"events":[{"t_s":0,"action":"charge","visual":["charge"],"sound":["sfx_charge"]},{"t_s":0.6,"action":"takeoff","sound":["sfx_jump"]},{"t_s":0.65,"action":"flight","visual":["trail"],"sound":["sfx_flight"]},{"t_s":0.65,"action":"tint_trail_by_element"},{"t_s":1.2,"action":"lift","visual":["platform"]},{"t_s":2.2,"action":"land","visual":["landing"],"sound":["sfx_land"]},{"t_s":2.95,"action":"mark_survivor"},{"t_s":3.5,"action":"next_question"}]},{"id":"legendary","name":"Legendary Leap","duration_s":3.5,"events":[{"t_s":0,"action":"charge","visual":["charge"],"sound":["sfx_charge"]},{"t_s":0.6,"action":"takeoff","sound":["sfx_jump"]},{"t_s":0.65,"action":"flight","visual":["trail"],"sound":["sfx_flight"]},{"t_s":0.7,"action":"open_portal","visual":["portal"]},{"t_s":1.45,"action":"portal_transfer"},{"t_s":2.2,"action":"land","visual":["landing"],"sound":["sfx_land"]},{"t_s":2.95,"action":"mark_survivor"},{"t_s":3.5,"action":"next_question"}]}],"failure":[{"id":"short_jump","name":"Hụt bước","chapters":["valley","canyon","celestial"],"duration_s":3.5,"events":[{"t_s":0,"action":"charge","visual":["charge"],"sound":["sfx_charge"]},{"t_s":0.6,"action":"takeoff","sound":["sfx_jump"]},{"t_s":0.65,"action":"flight","visual":["trail"],"sound":["sfx_flight"]},{"t_s":1.7,"action":"short_arc_fall","sound":["sfx_fall"]},{"t_s":3.1,"action":"mark_failed"},{"t_s":3.5,"action":"next_question"}]},{"id":"broken_edge","name":"Sụp bờ đá","chapters":["valley","canyon"],"duration_s":3.5,"events":[{"t_s":0,"action":"charge","visual":["charge"],"sound":["sfx_charge"]},{"t_s":0.1,"action":"edge_crack","visual":["debris"],"sound":["sfx_crack"]},{"t_s":0.35,"action":"edge_collapse"},{"t_s":0.45,"action":"fall","sound":["sfx_fall"]},{"t_s":3.1,"action":"mark_failed"},{"t_s":3.5,"action":"next_question"}]},{"id":"root_trap","name":"Vấp dây leo","chapters":["valley"],"duration_s":3.5,"events":[{"t_s":0,"action":"charge","visual":["charge"],"sound":["sfx_charge"]},{"t_s":0.12,"action":"spawn_roots","visual":["roots"]},{"t_s":0.4,"action":"trip","sound":["sfx_impact"]},{"t_s":0.55,"action":"fall","sound":["sfx_fall"]},{"t_s":3.1,"action":"mark_failed"},{"t_s":3.5,"action":"next_question"}]},{"id":"boulder_strike","name":"Đá rơi","chapters":["valley","canyon"],"duration_s":3.5,"events":[{"t_s":0,"action":"charge","visual":["charge"],"sound":["sfx_charge"]},{"t_s":0.6,"action":"takeoff","sound":["sfx_jump"]},{"t_s":0.65,"action":"flight","visual":["trail"],"sound":["sfx_flight"]},{"t_s":0.8,"action":"boulder_cross","visual":["boulder"]},{"t_s":1.15,"action":"impact","visual":["debris"],"sound":["sfx_impact"],"visual_start_offset_s":-0.25},{"t_s":1.25,"action":"fall","sound":["sfx_fall"]},{"t_s":3.1,"action":"mark_failed"},{"t_s":3.5,"action":"next_question"}]},{"id":"sky_collision","name":"Đại bàng cản đường","chapters":["valley","canyon"],"duration_s":3.5,"events":[{"t_s":0,"action":"charge","visual":["charge"],"sound":["sfx_charge"]},{"t_s":0.6,"action":"takeoff","sound":["sfx_jump"]},{"t_s":0.65,"action":"flight","visual":["trail"],"sound":["sfx_flight"]},{"t_s":0.8,"action":"eagle_cross","visual":["eagle"],"sound":["sfx_eagle"]},{"t_s":1.35,"action":"wing_collision","sound":["sfx_impact"]},{"t_s":1.45,"action":"fall","sound":["sfx_fall"]},{"t_s":3.1,"action":"mark_failed"},{"t_s":3.5,"action":"next_question"}]},{"id":"wind_vortex","name":"Lốc xoáy","chapters":["canyon","celestial"],"duration_s":3.5,"events":[{"t_s":0,"action":"charge","visual":["charge"],"sound":["sfx_charge"]},{"t_s":0.6,"action":"takeoff","sound":["sfx_jump"]},{"t_s":0.65,"action":"flight","visual":["trail"],"sound":["sfx_flight"]},{"t_s":0.9,"action":"vortex","visual":["vortex"],"sound":["sfx_vortex"]},{"t_s":1.3,"action":"orbit"},{"t_s":1.9,"action":"fall","sound":["sfx_fall"]},{"t_s":3.1,"action":"mark_failed"},{"t_s":3.5,"action":"next_question"}]},{"id":"abyss_guardian","name":"Linh thú vực sâu","chapters":["valley","celestial"],"duration_s":3.5,"events":[{"t_s":0,"action":"charge","visual":["charge"],"sound":["sfx_charge"]},{"t_s":0.6,"action":"takeoff","sound":["sfx_jump"]},{"t_s":0.65,"action":"flight","visual":["trail"],"sound":["sfx_flight"]},{"t_s":0.8,"action":"guardian_reach","visual":["guardian"],"sound":["sfx_guardian"]},{"t_s":1.55,"action":"grab"},{"t_s":1.65,"action":"fall","sound":["sfx_fall"]},{"t_s":3.1,"action":"mark_failed"},{"t_s":3.5,"action":"next_question"}]},{"id":"water_geyser","name":"Cột nước bất ngờ","chapters":["valley"],"duration_s":3.5,"events":[{"t_s":0,"action":"charge","visual":["charge"],"sound":["sfx_charge"]},{"t_s":0.6,"action":"takeoff","sound":["sfx_jump"]},{"t_s":0.65,"action":"flight","visual":["trail"],"sound":["sfx_flight"]},{"t_s":0.8,"action":"geyser","visual":["geyser"],"sound":["sfx_vortex"]},{"t_s":1.3,"action":"water_hit","sound":["sfx_impact"]},{"t_s":1.5,"action":"fall","sound":["sfx_fall"]},{"t_s":3.1,"action":"mark_failed"},{"t_s":3.5,"action":"next_question"}]},{"id":"false_platform","name":"Bệ đá ảo ảnh","chapters":["canyon","celestial"],"duration_s":3.5,"events":[{"t_s":0,"action":"charge","visual":["charge"],"sound":["sfx_charge"]},{"t_s":0.6,"action":"takeoff","sound":["sfx_jump"]},{"t_s":0.65,"action":"flight","visual":["trail"],"sound":["sfx_flight"]},{"t_s":0.9,"action":"platform","visual":["platform"]},{"t_s":1.4,"action":"shatter","visual":["burst"],"sound":["sfx_crack"]},{"t_s":1.65,"action":"platform_disappear"},{"t_s":1.75,"action":"fall","sound":["sfx_fall"]},{"t_s":3.1,"action":"mark_failed"},{"t_s":3.5,"action":"next_question"}]},{"id":"thunder_strike","name":"Sấm sét","chapters":["canyon","celestial"],"duration_s":3.5,"events":[{"t_s":0,"action":"charge","visual":["charge"],"sound":["sfx_charge"]},{"t_s":0.6,"action":"takeoff","sound":["sfx_jump"]},{"t_s":0.65,"action":"flight","visual":["trail"],"sound":["sfx_flight"]},{"t_s":1.1,"action":"lightning","visual":["lightning"],"sound":["sfx_thunder"]},{"t_s":1.35,"action":"strike"},{"t_s":1.55,"action":"fall","sound":["sfx_fall"]},{"t_s":3.1,"action":"mark_failed"},{"t_s":3.5,"action":"next_question"}]},{"id":"gravity_curse","name":"Lời nguyền trọng lực","chapters":["celestial"],"duration_s":3.5,"events":[{"t_s":0,"action":"charge","visual":["charge"],"sound":["sfx_charge"]},{"t_s":0.6,"action":"takeoff","sound":["sfx_jump"]},{"t_s":0.65,"action":"flight","visual":["trail"],"sound":["sfx_flight"]},{"t_s":0.8,"action":"purple_vortex","visual":["vortex"],"sound":["sfx_vortex"]},{"t_s":1.25,"action":"gravity_pull"},{"t_s":1.6,"action":"fall","sound":["sfx_fall"]},{"t_s":3.1,"action":"mark_failed"},{"t_s":3.5,"action":"next_question"}]},{"id":"final_betrayal","name":"Phong ấn phản lực","chapters":["celestial"],"duration_s":3.5,"events":[{"t_s":0,"action":"charge","visual":["charge"],"sound":["sfx_charge"]},{"t_s":0.6,"action":"takeoff","sound":["sfx_jump"]},{"t_s":0.65,"action":"flight","visual":["trail"],"sound":["sfx_flight"]},{"t_s":1.55,"action":"gate_shock","visual":["burst"],"sound_start_offset_s":0.25},{"t_s":1.8,"action":"shield_break","sound":["sfx_impact"]},{"t_s":1.9,"action":"fall","sound":["sfx_fall"]},{"t_s":3.1,"action":"mark_failed"},{"t_s":3.5,"action":"next_question"}]}],"finale":{"win":[{"t_s":0,"action":"gate_open","visual":["portal"],"sound":["sfx_victory"]},{"t_s":0.75,"action":"reveal_chest","visual":["chest"]},{"t_s":1.5,"action":"reward_reveal"},{"t_s":5,"action":"summary"}],"lose":[{"t_s":0,"action":"fade_gate","sound":["sfx_fall"]},{"t_s":1,"action":"summary"}]}},"assets":[{"id":"valley_bg","filename":"abyss_valley_bg.png","format":"PNG","width":1536,"height":864,"cloudinary":{"resource_type":"image","public_id":"abyss_valley_bg","url":"https://res.cloudinary.com/tgvj8prc/image/upload/v1796347468/abyss_valley_bg.png","fallback_url":"https://res.cloudinary.com/tgvj8prc/image/upload/abyss_valley_bg.png","url_status":"derived_unverified"}},{"id":"canyon_bg","filename":"abyss_canyon_bg.png","format":"PNG","width":1536,"height":864,"cloudinary":{"resource_type":"image","public_id":"abyss_canyon_bg","url":"https://res.cloudinary.com/tgvj8prc/image/upload/v1796347468/abyss_canyon_bg.png","fallback_url":"https://res.cloudinary.com/tgvj8prc/image/upload/abyss_canyon_bg.png","url_status":"derived_unverified"}},{"id":"celestial_bg","filename":"abyss_celestial_bg.png","format":"PNG","width":1536,"height":864,"cloudinary":{"resource_type":"image","public_id":"abyss_celestial_bg","url":"https://res.cloudinary.com/tgvj8prc/image/upload/v1796347468/abyss_celestial_bg.png","fallback_url":"https://res.cloudinary.com/tgvj8prc/image/upload/abyss_celestial_bg.png","url_status":"derived_unverified"}},{"id":"bank_start","filename":"abyss_bank_start.png","format":"PNG","width":512,"height":512,"cloudinary":{"resource_type":"image","public_id":"abyss_bank_start","url":"https://res.cloudinary.com/tgvj8prc/image/upload/v1796347468/abyss_bank_start.png","fallback_url":"https://res.cloudinary.com/tgvj8prc/image/upload/abyss_bank_start.png","url_status":"derived_unverified"}},{"id":"bank_finish","filename":"abyss_bank_finish.png","format":"PNG","width":512,"height":512,"cloudinary":{"resource_type":"image","public_id":"abyss_bank_finish","url":"https://res.cloudinary.com/tgvj8prc/image/upload/v1796347468/abyss_bank_finish.png","fallback_url":"https://res.cloudinary.com/tgvj8prc/image/upload/abyss_bank_finish.png","url_status":"derived_unverified"}},{"id":"platform","filename":"abyss_platform.png","format":"PNG","width":256,"height":256,"cloudinary":{"resource_type":"image","public_id":"abyss_platform","url":"https://res.cloudinary.com/tgvj8prc/image/upload/v1796347468/abyss_platform.png","fallback_url":"https://res.cloudinary.com/tgvj8prc/image/upload/abyss_platform.png","url_status":"derived_unverified"}},{"id":"shadow","filename":"abyss_shadow.png","format":"PNG","width":256,"height":128,"cloudinary":{"resource_type":"image","public_id":"abyss_shadow","url":"https://res.cloudinary.com/tgvj8prc/image/upload/v1796347468/abyss_shadow.png","fallback_url":"https://res.cloudinary.com/tgvj8prc/image/upload/abyss_shadow.png","url_status":"derived_unverified"}},{"id":"gate","filename":"abyss_gate.png","format":"PNG","width":512,"height":512,"cloudinary":{"resource_type":"image","public_id":"abyss_gate","url":"https://res.cloudinary.com/tgvj8prc/image/upload/v1796347468/abyss_gate.png","fallback_url":"https://res.cloudinary.com/tgvj8prc/image/upload/abyss_gate.png","url_status":"derived_unverified"}},{"id":"boulder","filename":"abyss_boulder.png","format":"PNG","width":256,"height":256,"cloudinary":{"resource_type":"image","public_id":"abyss_boulder","url":"https://res.cloudinary.com/tgvj8prc/image/upload/v1796347468/abyss_boulder.png","fallback_url":"https://res.cloudinary.com/tgvj8prc/image/upload/abyss_boulder.png","url_status":"derived_unverified"}},{"id":"roots","filename":"abyss_roots.png","format":"PNG","width":512,"height":256,"cloudinary":{"resource_type":"image","public_id":"abyss_roots","url":"https://res.cloudinary.com/tgvj8prc/image/upload/v1796347468/abyss_roots.png","fallback_url":"https://res.cloudinary.com/tgvj8prc/image/upload/abyss_roots.png","url_status":"derived_unverified"}},{"id":"wings","filename":"abyss_wings.png","format":"PNG","width":512,"height":256,"cloudinary":{"resource_type":"image","public_id":"abyss_wings","url":"https://res.cloudinary.com/tgvj8prc/image/upload/v1796347468/abyss_wings.png","fallback_url":"https://res.cloudinary.com/tgvj8prc/image/upload/abyss_wings.png","url_status":"derived_unverified"}},{"id":"chest","filename":"abyss_chest.png","format":"PNG","width":512,"height":512,"cloudinary":{"resource_type":"image","public_id":"abyss_chest","url":"https://res.cloudinary.com/tgvj8prc/image/upload/v1796347468/abyss_chest.png","fallback_url":"https://res.cloudinary.com/tgvj8prc/image/upload/abyss_chest.png","url_status":"derived_unverified"}},{"id":"cloud_loop","filename":"abyss_cloud_loop.gif","format":"GIF","width":512,"height":256,"duration_s":4,"frames":48,"loop":true,"cloudinary":{"resource_type":"image","public_id":"abyss_cloud_loop","url":"https://res.cloudinary.com/tgvj8prc/image/upload/v1796347468/abyss_cloud_loop.gif","fallback_url":"https://res.cloudinary.com/tgvj8prc/image/upload/abyss_cloud_loop.gif","url_status":"derived_unverified"}},{"id":"charge","filename":"abyss_charge.gif","format":"GIF","width":256,"height":256,"duration_s":0.5,"frames":6,"loop":false,"cloudinary":{"resource_type":"image","public_id":"abyss_charge","url":"https://res.cloudinary.com/tgvj8prc/image/upload/v1796347468/abyss_charge.gif","fallback_url":"https://res.cloudinary.com/tgvj8prc/image/upload/abyss_charge.gif","url_status":"derived_unverified"}},{"id":"trail","filename":"abyss_trail.gif","format":"GIF","width":512,"height":256,"duration_s":1,"frames":12,"loop":true,"cloudinary":{"resource_type":"image","public_id":"abyss_trail","url":"https://res.cloudinary.com/tgvj8prc/image/upload/v1796347468/abyss_trail.gif","fallback_url":"https://res.cloudinary.com/tgvj8prc/image/upload/abyss_trail.gif","url_status":"user_sample_unverified"}},{"id":"landing","filename":"abyss_landing.gif","format":"GIF","width":256,"height":256,"duration_s":0.75,"frames":9,"loop":false,"cloudinary":{"resource_type":"image","public_id":"abyss_landing","url":"https://res.cloudinary.com/tgvj8prc/image/upload/v1796347468/abyss_landing.gif","fallback_url":"https://res.cloudinary.com/tgvj8prc/image/upload/abyss_landing.gif","url_status":"derived_unverified"}},{"id":"debris","filename":"abyss_debris.gif","format":"GIF","width":256,"height":256,"duration_s":1,"frames":12,"loop":false,"cloudinary":{"resource_type":"image","public_id":"abyss_debris","url":"https://res.cloudinary.com/tgvj8prc/image/upload/v1796347468/abyss_debris.gif","fallback_url":"https://res.cloudinary.com/tgvj8prc/image/upload/abyss_debris.gif","url_status":"derived_unverified"}},{"id":"eagle","filename":"abyss_eagle.gif","format":"GIF","width":512,"height":256,"duration_s":1,"frames":12,"loop":true,"cloudinary":{"resource_type":"image","public_id":"abyss_eagle","url":"https://res.cloudinary.com/tgvj8prc/image/upload/v1796347468/abyss_eagle.gif","fallback_url":"https://res.cloudinary.com/tgvj8prc/image/upload/abyss_eagle.gif","url_status":"derived_unverified"}},{"id":"vortex","filename":"abyss_vortex.gif","format":"GIF","width":256,"height":256,"duration_s":1.5,"frames":18,"loop":true,"cloudinary":{"resource_type":"image","public_id":"abyss_vortex","url":"https://res.cloudinary.com/tgvj8prc/image/upload/v1796347468/abyss_vortex.gif","fallback_url":"https://res.cloudinary.com/tgvj8prc/image/upload/abyss_vortex.gif","url_status":"derived_unverified"}},{"id":"guardian","filename":"abyss_guardian.gif","format":"GIF","width":512,"height":512,"duration_s":1.5,"frames":18,"loop":false,"cloudinary":{"resource_type":"image","public_id":"abyss_guardian","url":"https://res.cloudinary.com/tgvj8prc/image/upload/v1796347468/abyss_guardian.gif","fallback_url":"https://res.cloudinary.com/tgvj8prc/image/upload/abyss_guardian.gif","url_status":"derived_unverified"}},{"id":"lightning","filename":"abyss_lightning.gif","format":"GIF","width":256,"height":512,"duration_s":1,"frames":12,"loop":false,"cloudinary":{"resource_type":"image","public_id":"abyss_lightning","url":"https://res.cloudinary.com/tgvj8prc/image/upload/v1796347468/abyss_lightning.gif","fallback_url":"https://res.cloudinary.com/tgvj8prc/image/upload/abyss_lightning.gif","url_status":"derived_unverified"}},{"id":"burst","filename":"abyss_burst.gif","format":"GIF","width":256,"height":256,"duration_s":1,"frames":12,"loop":false,"cloudinary":{"resource_type":"image","public_id":"abyss_burst","url":"https://res.cloudinary.com/tgvj8prc/image/upload/v1796347468/abyss_burst.gif","fallback_url":"https://res.cloudinary.com/tgvj8prc/image/upload/abyss_burst.gif","url_status":"derived_unverified"}},{"id":"geyser","filename":"abyss_geyser.gif","format":"GIF","width":256,"height":512,"duration_s":1.5,"frames":18,"loop":false,"cloudinary":{"resource_type":"image","public_id":"abyss_geyser","url":"https://res.cloudinary.com/tgvj8prc/image/upload/v1796347468/abyss_geyser.gif","fallback_url":"https://res.cloudinary.com/tgvj8prc/image/upload/abyss_geyser.gif","url_status":"derived_unverified"}},{"id":"portal","filename":"abyss_portal.gif","format":"GIF","width":512,"height":512,"duration_s":1.5,"frames":18,"loop":false,"cloudinary":{"resource_type":"image","public_id":"abyss_portal","url":"https://res.cloudinary.com/tgvj8prc/image/upload/v1796347468/abyss_portal.gif","fallback_url":"https://res.cloudinary.com/tgvj8prc/image/upload/abyss_portal.gif","url_status":"derived_unverified"}},{"id":"ambient_loop","filename":"abyss_ambient_loop.mp3","format":"MP3","duration_s":60,"loop":true,"cloudinary":{"resource_type":"video","public_id":"abyss_ambient_loop","url":"https://res.cloudinary.com/tgvj8prc/video/upload/v1796347468/abyss_ambient_loop.mp3","fallback_url":"https://res.cloudinary.com/tgvj8prc/video/upload/abyss_ambient_loop.mp3","url_status":"derived_unverified"}},{"id":"melody_loop","filename":"abyss_melody_loop.mp3","format":"MP3","duration_s":60,"loop":true,"cloudinary":{"resource_type":"video","public_id":"abyss_melody_loop","url":"https://res.cloudinary.com/tgvj8prc/video/upload/v1796347468/abyss_melody_loop.mp3","fallback_url":"https://res.cloudinary.com/tgvj8prc/video/upload/abyss_melody_loop.mp3","url_status":"derived_unverified"}},{"id":"pulse_loop","filename":"abyss_pulse_loop.mp3","format":"MP3","duration_s":60,"loop":true,"cloudinary":{"resource_type":"video","public_id":"abyss_pulse_loop","url":"https://res.cloudinary.com/tgvj8prc/video/upload/v1796347468/abyss_pulse_loop.mp3","fallback_url":"https://res.cloudinary.com/tgvj8prc/video/upload/abyss_pulse_loop.mp3","url_status":"derived_unverified"}},{"id":"drums_loop","filename":"abyss_drums_loop.mp3","format":"MP3","duration_s":60,"loop":true,"cloudinary":{"resource_type":"video","public_id":"abyss_drums_loop","url":"https://res.cloudinary.com/tgvj8prc/video/upload/v1796347468/abyss_drums_loop.mp3","fallback_url":"https://res.cloudinary.com/tgvj8prc/video/upload/abyss_drums_loop.mp3","url_status":"derived_unverified"}},{"id":"epic_loop","filename":"abyss_epic_loop.mp3","format":"MP3","duration_s":60,"loop":true,"cloudinary":{"resource_type":"video","public_id":"abyss_epic_loop","url":"https://res.cloudinary.com/tgvj8prc/video/upload/v1796347468/abyss_epic_loop.mp3","fallback_url":"https://res.cloudinary.com/tgvj8prc/video/upload/abyss_epic_loop.mp3","url_status":"derived_unverified"}},{"id":"valley_theme","filename":"abyss_valley_theme.mp3","format":"MP3","duration_s":5,"loop":false,"cloudinary":{"resource_type":"video","public_id":"abyss_valley_theme","url":"https://res.cloudinary.com/tgvj8prc/video/upload/v1796347468/abyss_valley_theme.mp3","fallback_url":"https://res.cloudinary.com/tgvj8prc/video/upload/abyss_valley_theme.mp3","url_status":"derived_unverified"}},{"id":"canyon_theme","filename":"abyss_canyon_theme.mp3","format":"MP3","duration_s":5,"loop":false,"cloudinary":{"resource_type":"video","public_id":"abyss_canyon_theme","url":"https://res.cloudinary.com/tgvj8prc/video/upload/v1796347468/abyss_canyon_theme.mp3","fallback_url":"https://res.cloudinary.com/tgvj8prc/video/upload/abyss_canyon_theme.mp3","url_status":"derived_unverified"}},{"id":"celestial_theme","filename":"abyss_celestial_theme.mp3","format":"MP3","duration_s":5,"loop":false,"cloudinary":{"resource_type":"video","public_id":"abyss_celestial_theme","url":"https://res.cloudinary.com/tgvj8prc/video/upload/v1796347468/abyss_celestial_theme.mp3","fallback_url":"https://res.cloudinary.com/tgvj8prc/video/upload/abyss_celestial_theme.mp3","url_status":"derived_unverified"}},{"id":"sfx_charge","filename":"abyss_sfx_charge.mp3","format":"MP3","duration_s":0.6,"cloudinary":{"resource_type":"video","public_id":"abyss_sfx_charge","url":"https://res.cloudinary.com/tgvj8prc/video/upload/v1796347468/abyss_sfx_charge.mp3","fallback_url":"https://res.cloudinary.com/tgvj8prc/video/upload/abyss_sfx_charge.mp3","url_status":"derived_unverified"}},{"id":"sfx_jump","filename":"abyss_sfx_jump.mp3","format":"MP3","duration_s":0.35,"cloudinary":{"resource_type":"video","public_id":"abyss_sfx_jump","url":"https://res.cloudinary.com/tgvj8prc/video/upload/v1796347468/abyss_sfx_jump.mp3","fallback_url":"https://res.cloudinary.com/tgvj8prc/video/upload/abyss_sfx_jump.mp3","url_status":"derived_unverified"}},{"id":"sfx_flight","filename":"abyss_sfx_flight.mp3","format":"MP3","duration_s":1.6,"cloudinary":{"resource_type":"video","public_id":"abyss_sfx_flight","url":"https://res.cloudinary.com/tgvj8prc/video/upload/v1796347468/abyss_sfx_flight.mp3","fallback_url":"https://res.cloudinary.com/tgvj8prc/video/upload/abyss_sfx_flight.mp3","url_status":"derived_unverified"}},{"id":"sfx_land","filename":"abyss_sfx_land.mp3","format":"MP3","duration_s":0.75,"cloudinary":{"resource_type":"video","public_id":"abyss_sfx_land","url":"https://res.cloudinary.com/tgvj8prc/video/upload/v1796347468/abyss_sfx_land.mp3","fallback_url":"https://res.cloudinary.com/tgvj8prc/video/upload/abyss_sfx_land.mp3","url_status":"derived_unverified"}},{"id":"sfx_fall","filename":"abyss_sfx_fall.mp3","format":"MP3","duration_s":1,"cloudinary":{"resource_type":"video","public_id":"abyss_sfx_fall","url":"https://res.cloudinary.com/tgvj8prc/video/upload/v1796347468/abyss_sfx_fall.mp3","fallback_url":"https://res.cloudinary.com/tgvj8prc/video/upload/abyss_sfx_fall.mp3","url_status":"derived_unverified"}},{"id":"sfx_impact","filename":"abyss_sfx_impact.mp3","format":"MP3","duration_s":0.65,"cloudinary":{"resource_type":"video","public_id":"abyss_sfx_impact","url":"https://res.cloudinary.com/tgvj8prc/video/upload/v1796347468/abyss_sfx_impact.mp3","fallback_url":"https://res.cloudinary.com/tgvj8prc/video/upload/abyss_sfx_impact.mp3","url_status":"derived_unverified"}},{"id":"sfx_crack","filename":"abyss_sfx_crack.mp3","format":"MP3","duration_s":1,"cloudinary":{"resource_type":"video","public_id":"abyss_sfx_crack","url":"https://res.cloudinary.com/tgvj8prc/video/upload/v1796347468/abyss_sfx_crack.mp3","fallback_url":"https://res.cloudinary.com/tgvj8prc/video/upload/abyss_sfx_crack.mp3","url_status":"derived_unverified"}},{"id":"sfx_eagle","filename":"abyss_sfx_eagle.mp3","format":"MP3","duration_s":1,"cloudinary":{"resource_type":"video","public_id":"abyss_sfx_eagle","url":"https://res.cloudinary.com/tgvj8prc/video/upload/v1796347468/abyss_sfx_eagle.mp3","fallback_url":"https://res.cloudinary.com/tgvj8prc/video/upload/abyss_sfx_eagle.mp3","url_status":"derived_unverified"}},{"id":"sfx_vortex","filename":"abyss_sfx_vortex.mp3","format":"MP3","duration_s":1.5,"cloudinary":{"resource_type":"video","public_id":"abyss_sfx_vortex","url":"https://res.cloudinary.com/tgvj8prc/video/upload/v1796347468/abyss_sfx_vortex.mp3","fallback_url":"https://res.cloudinary.com/tgvj8prc/video/upload/abyss_sfx_vortex.mp3","url_status":"derived_unverified"}},{"id":"sfx_guardian","filename":"abyss_sfx_guardian.mp3","format":"MP3","duration_s":1.5,"cloudinary":{"resource_type":"video","public_id":"abyss_sfx_guardian","url":"https://res.cloudinary.com/tgvj8prc/video/upload/v1796347468/abyss_sfx_guardian.mp3","fallback_url":"https://res.cloudinary.com/tgvj8prc/video/upload/abyss_sfx_guardian.mp3","url_status":"derived_unverified"}},{"id":"sfx_thunder","filename":"abyss_sfx_thunder.mp3","format":"MP3","duration_s":1,"cloudinary":{"resource_type":"video","public_id":"abyss_sfx_thunder","url":"https://res.cloudinary.com/tgvj8prc/video/upload/v1796347468/abyss_sfx_thunder.mp3","fallback_url":"https://res.cloudinary.com/tgvj8prc/video/upload/abyss_sfx_thunder.mp3","url_status":"derived_unverified"}},{"id":"sfx_victory","filename":"abyss_sfx_victory.mp3","format":"MP3","duration_s":5,"cloudinary":{"resource_type":"video","public_id":"abyss_sfx_victory","url":"https://res.cloudinary.com/tgvj8prc/video/upload/v1796347468/abyss_sfx_victory.mp3","fallback_url":"https://res.cloudinary.com/tgvj8prc/video/upload/abyss_sfx_victory.mp3","url_status":"derived_unverified"}}]}, AB38_ASSETS=Object.fromEntries(AB38.assets.map(a=>[a.id,a])), AB38_SCENARIOS=[...AB38.action_timeline.success,...AB38.action_timeline.failure], AB38_TRAPS=AB38.action_timeline.failure.map(a=>a.id);
   var AB38_CATEGORIES={club:'Câu lạc bộ',nation:'Quốc gia',league:'Giải đấu',rarity:'Phẩm chất',element:'Ngũ hành',pos:'Vị trí'}, AB38_DEFAULT_WEIGHTS={club:30,nation:25,league:20,rarity:10,element:10,pos:5};
   const AB382_ACTION_SLOW=1.2, AB382_REWARD_SLOW=1.25, AB382_REWARD_ANCHOR={x:.81,y:.52};
@@ -30838,12 +31312,12 @@ function vmg35Build(words){vmg35Stop();['vmg-grid','vmg-ls-packslot','vmg28-pack
   async function ab38DecodeGif(r,id,buf){var d=ab38SplitGif(buf),a=AB38_ASSETS[id];if(d.frames.length!==a.frames||d.w!==a.width||d.h!==a.height||Math.abs(d.duration-a.duration_s*1000)>1)throw Error('GIF differs from manifest');var factor=Math.min(1,(r.ab.quality==='low'?192:384)/Math.max(d.w,d.h));var scale=[Math.max(1,Math.round(d.w*factor)),Math.max(1,Math.round(d.h*factor))];var frames=[];try{for(var f of d.frames){if(r.stopped)throw Error('Closed');frames.push({start:f.start,bitmap:await ab38DecodeFrame(f,scale)});}return {frames,duration:d.duration,w:scale[0],h:scale[1]};}catch(e){frames.forEach(f=>f.bitmap.close&&f.bitmap.close());throw e;}}
   function ab38Live(r){return r&&r===vmg30State&&!r.stopped&&vmgGame.mode==='find'&&vmgGame.active;}
   function ab38SetupAudio(r){if(r.ctx)return;var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{r.ctx=new AC({sampleRate:44100});var c=r.ctx;r.musicBus=c.createGain();r.sfxBus=c.createGain();r.out=c.createDynamicsCompressor();r.out.threshold.value=-4;r.out.knee.value=0;r.out.ratio.value=16;r.musicBus.connect(r.out);r.sfxBus.connect(r.out);r.out.connect(c.destination);r.musicBus.gain.value=.16;r.sfxBus.gain.value=r.ab.sfx/100*.8;c.resume().catch(()=>{});}catch(e){r.ctx=null;}}
-  async function ab38Prepare(r){if(r.preparing)return r.preparing;ab38SetupAudio(r);var jobs=AB38.assets.filter(a=>a.format!=='PNG'&&!AB38.audio.stem_order.includes(a.id)&&!AB38.chapters.some(ch=>ch.theme===a.id)).sort((a,b)=>(a.id.startsWith('sfx_')?0:a.format==='GIF'?1:2)-(b.id.startsWith('sfx_')?0:b.format==='GIF'?1:2));r.preparing=(async()=>{var cursor=0;async function worker(){while(cursor<jobs.length&&!r.stopped){var a=jobs[cursor++];try{var buf=await ab38Fetch(r.ab,a.id,r.abort.signal);if(r.stopped)return;if(a.format==='GIF'){var d=await ab38DecodeGif(r,a.id,buf);if(r.stopped){d.frames.forEach(f=>f.bitmap.close&&f.bitmap.close());return;}r.gifs[a.id]=d;}else if(r.ctx){var audio=await r.ctx.decodeAudioData(buf);if(!r.stopped)r.buffers[a.id]=audio;}}catch(e){if(!r.stopped)r.missing.add(a.id);}}}await Promise.all(Array.from({length:4},worker));r.preparingComplete=true;return !r.stopped;})();return r.preparing;}
+  async function ab38Prepare(r){if(r.preparing)return r.preparing;ab38SetupAudio(r);r.war?.voice();var jobs=AB38.assets.filter(a=>a.format!=='PNG'&&!AB38.audio.stem_order.includes(a.id)&&!AB38.chapters.some(ch=>ch.theme===a.id)).sort((a,b)=>(a.id.startsWith('sfx_')?0:a.format==='GIF'?1:2)-(b.id.startsWith('sfx_')?0:b.format==='GIF'?1:2));r.preparing=(async()=>{var cursor=0;async function worker(){while(cursor<jobs.length&&!r.stopped){var a=jobs[cursor++];try{var buf=await ab38Fetch(r.ab,a.id,r.abort.signal);if(r.stopped)return;if(a.format==='GIF'){var d=await ab38DecodeGif(r,a.id,buf);if(r.stopped){d.frames.forEach(f=>f.bitmap.close&&f.bitmap.close());return;}r.gifs[a.id]=d;}else if(r.ctx){var audio=await r.ctx.decodeAudioData(buf);if(!r.stopped)r.buffers[a.id]=audio;}}catch(e){if(!r.stopped)r.missing.add(a.id);}}}await Promise.all(Array.from({length:4},worker));r.preparingComplete=true;return !r.stopped;})();return r.preparing;}
   function ab38Levels(r){if(!r.ctx||!r.stems)return;var i=r.ab.adaptiveAudio?r.chapter:0,pct=Math.max(0,(vmgGame.deadline-performance.now())/vmgGame.durationMs),extra=r.ab.adaptiveAudio?(pct<.1?.25:pct<.3?.12:0)+(r.answered>=8&&r.survived===0?.15:0):0;var a=AB38.audio.chapter_gains[i];r.stems.forEach((s,j)=>{var g=Math.min(1,a[j]+(j>=2?extra:0));s.g.gain.setTargetAtTime(g*(j===0?r.ab.ambient:r.ab.music)/100,r.ctx.currentTime,.2);});}
   function ab38Music(r){if(dt434HasMusic('find'))return;if(!r.ctx||r.stems||!ab38Live(r))return;var ids=AB38.audio.stem_order;if(!ids.every(id=>r.buffers[id])){if(!r.preparingComplete||!r.buffers.ambient_loop)return;ids=['ambient_loop'];}var c=r.ctx,t=c.currentTime+.04;r.stems=ids.map(id=>{var s=c.createBufferSource(),g=c.createGain();s.buffer=r.buffers[id];s.loop=true;s.loopEnd=Math.min(60,s.buffer.duration);g.gain.value=0;s.connect(g);g.connect(r.musicBus);s.start(t);return {s,g};});ab38Levels(r);}
   function ab38Play(r,id,when,stopAt,rate){if(dt434HasMusic('find')&&AB38.chapters.some(ch=>ch.theme===id))return;if(!r.ctx||!r.buffers[id]||r.ctx.state==='closed'||r.stopped)return;try{var c=r.ctx,b=r.buffers[id],s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.playbackRate.value=rate||1;s.connect(g);g.connect(r.sfxBus);g.gain.value=1;var t=Math.max(c.currentTime,when==null?c.currentTime:when);if(stopAt!=null&&stopAt<t+b.duration/s.playbackRate.value){var end=Math.max(t+.005,stopAt);g.gain.setValueAtTime(1,Math.max(t,end-.04));g.gain.linearRampToValueAtTime(0,end);s.stop(end+.002);}r.playing.add(s);s.onended=()=>{r.playing.delete(s);try{s.disconnect();g.disconnect();}catch(e){}};s.start(t);return s;}catch(e){}}
   function ab38Duck(r,on){/* V45.2: speech does not alter either audio bus. */}
-  function ab38Stop(r){r=r||vmg30State;if(!r||!r.ab||r.stopped)return;r.stopped=true;r.abort.abort();cancelAnimationFrame(r.raf);if(r.resize)r.resize.disconnect();r.preloaded=[];if(r.ctx){r.playing.forEach(s=>{try{s.stop();}catch(e){}});(r.stems||[]).forEach(x=>{try{x.s.stop();}catch(e){}});r.ctx.close().catch(()=>{});}Object.values(r.gifs).forEach(d=>d.frames.forEach(f=>f.bitmap.close&&f.bitmap.close()));r.gifs={};r.buffers={};r.effects=[];if(r.world)r.world.querySelectorAll('.abyss-fx').forEach(e=>e.remove());}
+  function ab38Stop(r){r=r||vmg30State;if(!r||!r.ab||r.stopped)return;r.stopped=true;r.war?.stop();r.war=null;r.abort.abort();cancelAnimationFrame(r.raf);if(r.resize)r.resize.disconnect();r.preloaded=[];if(r.ctx){r.playing.forEach(s=>{try{s.stop();}catch(e){}});(r.stems||[]).forEach(x=>{try{x.s.stop();}catch(e){}});r.ctx.close().catch(()=>{});}Object.values(r.gifs).forEach(d=>d.frames.forEach(f=>f.bitmap.close&&f.bitmap.close()));r.gifs={};r.buffers={};r.effects=[];if(r.world)r.world.querySelectorAll('.abyss-fx').forEach(e=>e.remove());}
   function ab38Pause(r){if(!r||r.paused)return;r.paused=performance.now();if(r.ctx)r.ctx.suspend().catch(()=>{});}
   function ab38Resume(r){if(!r||!r.paused)return;var ms=performance.now()-r.paused;vmgGame.deadline+=ms;if(r.action&&!r.action.audioClock)r.action.start+=ms;if(r.finale&&!r.finaleAudio)r.finaleStart+=ms/1000;r.paused=0;if(r.ctx){r.audioResumeAt=performance.now();r.ctx.resume().catch(()=>{});}}
   document.addEventListener('visibilitychange',()=>{var r=vmg30State;if(!r||r.stopped||vmgGame.mode!=='find'||!vmgGame.active&&!r.finale)return;if(document.hidden){ab38Pause(r);vmgVoiceStop();}else ab38Resume(r);});
@@ -30854,7 +31328,7 @@ function vmg35Build(words){vmg35Stop();['vmg-grid','vmg-ls-packslot','vmg28-pack
   // Existing economy issues indivisible player packs. Apply multiplier to quality score, not card count; preserve eligibility and daily cap.
   function ab38RewardTier(used,duration,n){var base=vmg24Tier(used,duration,12-n),rank=ab38Rank(n);return Math.max(0,Math.min(3,Math.round(base*rank.multiplier)));}
   function ab38ShowChapter(r,index){r.chapter=Math.min(2,Math.floor(index/4));var ch=AB38.chapters[r.chapter],old=r.bg;r.bg=ab38Img(r,ch.background,'abyss-bg',r.world);r.bg.style.zIndex=0;if(old)old.remove();r.banner.textContent='CHƯƠNG '+(r.chapter+1)+' · '+ch.name;r.banks.forEach(e=>e.style.filter=r.chapter===1?'saturate(.76) hue-rotate(6deg)':r.chapter===2?'saturate(.8) sepia(.12)':'');if(r.gate)r.gate.remove();if(r.chapter===2){r.gate=ab38Img(r,'gate','abyss-sprite',r.world);Object.assign(r.gate.style,{left:'82%',top:'30%',width:'17%',zIndex:'1'});}if(r.ctx&&vmgGame.active){ab38Levels(r);ab38Play(r,ch.theme);}}
-  function ab38Build(words){var c=vmg30Config(),r=vmg30State={cfg:c,ab:ab38Config(),idx:0,chapter:0,survived:0,answered:0,st:null,round:words,stopped:false,abort:new AbortController(),gifs:{},buffers:{},missing:new Set(),playing:new Set(),effects:[],used:new Set(),paused:0,action:null};vmgGame.cells=words.map((w,i)=>({id:'find-'+i,wordKey:w.k,word:w,text:w.en,lang:'en',isMatched:false,attempted:false}));['vmg-grid','vmg-ls-packslot','vmg28-packslot','vmg31-packslot','vmg35-packslot'].forEach(id=>document.getElementById(id).replaceChildren());var side=vmg30El('side');side.querySelector('#abyss-stage')?.remove();side.querySelector('#abyss-rank')?.remove();var stage=document.createElement('div');stage.id='abyss-stage';stage.innerHTML='<div id="abyss-world"><div class="abyss-fallback-bank"></div><div class="abyss-fallback-bank right"></div><div class="abyss-survivors"></div></div><div class="abyss-banner"></div><div class="abyss-event" aria-live="polite">Sẵn sàng khám phá</div>';side.insertBefore(stage,vmg30El('packslot'));r.stage=stage;r.world=stage.firstChild;r.banner=stage.querySelector('.abyss-banner');r.message=stage.querySelector('.abyss-event');r.safe=stage.querySelector('.abyss-survivors');r.banks=['bank_start','bank_finish'].map((id,i)=>{var im=ab38Img(r,id,'abyss-sprite abyss-bank',r.world),a=AB38.anchor_layout[id];im.style.left=(a.stage_origin_reference_px[0]/1536*100)+'%';im.style.top=(a.stage_origin_reference_px[1]/864*100)+'%';im.onload=()=>{if(r.banks&&r.banks.every(x=>x.complete&&x.naturalWidth))stage.classList.add('abyss-bank-loaded');};return im;});r.shadow=ab38Img(r,'shadow','abyss-ground-shadow',r.world);r.card=document.createElement('div');r.card.className='abyss-card';r.world.appendChild(r.card);var slot=vmg30El('packslot');slot.replaceChildren();var host=document.getElementById('vmg30-find');host.classList.remove('abyss-reward-mode');host.querySelectorAll('.ab381-panel').forEach(e=>e.remove());var roster=vmg30El('roster');roster.replaceChildren();vmgGame.themed.members.forEach((p,i)=>{var d=document.createElement('div');d.className='abyss-roster-card';d.innerHTML=dbxCardHTML(Object.assign({},p,{ovr:vmg24Ovr(p),background:p.background||p.backgroup}))+'<span>'+(i+1)+'</span>';d.title=p.name;roster.appendChild(d);});vmg30El('clear').onclick=()=>{if(!ab38Live(r)||r.st.busy)return;r.st.slots.fill(null);vmg30Render();};vmg30El('checkbtn').onclick=vmg30Submit;vmg30El('hear').onclick=()=>{if(ab38Live(r)&&!r.st.busy)ab38Speak(r,words[r.idx]);};ab38ShowChapter(r,0);ab38Load(0);AB38.assets.filter(a=>a.format==='PNG'&&a.id!=='valley_bg').forEach(a=>{var im=ab38Img(r,a.id,'',null);(r.preloaded||(r.preloaded=[])).push(im);});}
+  function ab38Build(words){var c=vmg30Config(),r=vmg30State={cfg:c,ab:ab38Config(),idx:0,chapter:0,survived:0,answered:0,st:null,round:words,stopped:false,abort:new AbortController(),gifs:{},buffers:{},missing:new Set(),playing:new Set(),effects:[],used:new Set(),paused:0,action:null};vmgGame.cells=words.map((w,i)=>({id:'find-'+i,wordKey:w.k,word:w,text:w.en,lang:'en',isMatched:false,attempted:false}));['vmg-grid','vmg-ls-packslot','vmg28-packslot','vmg31-packslot','vmg35-packslot'].forEach(id=>document.getElementById(id).replaceChildren());var side=vmg30El('side');side.querySelector('#abyss-stage')?.remove();side.querySelector('#abyss-rank')?.remove();var stage=document.createElement('div');stage.id='abyss-stage';stage.innerHTML='<div id="abyss-world"><div class="abyss-fallback-bank"></div><div class="abyss-fallback-bank right"></div><div class="abyss-survivors"></div></div><div class="abyss-banner"></div><div class="abyss-event" aria-live="polite">Sẵn sàng khám phá</div>';side.insertBefore(stage,vmg30El('packslot'));r.stage=stage;r.world=stage.firstChild;r.banner=stage.querySelector('.abyss-banner');r.message=stage.querySelector('.abyss-event');r.safe=stage.querySelector('.abyss-survivors');r.banks=['bank_start','bank_finish'].map((id,i)=>{var im=ab38Img(r,id,'abyss-sprite abyss-bank',r.world),a=AB38.anchor_layout[id];im.style.left=(a.stage_origin_reference_px[0]/1536*100)+'%';im.style.top=(a.stage_origin_reference_px[1]/864*100)+'%';im.onload=()=>{if(r.banks&&r.banks.every(x=>x.complete&&x.naturalWidth))stage.classList.add('abyss-bank-loaded');};return im;});r.shadow=ab38Img(r,'shadow','abyss-ground-shadow',r.world);r.card=document.createElement('div');r.card.className='abyss-card';r.world.appendChild(r.card);var slot=vmg30El('packslot');slot.replaceChildren();var host=document.getElementById('vmg30-find');host.classList.remove('abyss-reward-mode');host.querySelectorAll('.ab381-panel').forEach(e=>e.remove());var roster=vmg30El('roster');roster.replaceChildren();vmgGame.themed.members.forEach((p,i)=>{var d=document.createElement('div');d.className='abyss-roster-card';d.innerHTML=dbxCardHTML(Object.assign({},p,{ovr:vmg24Ovr(p),background:p.background||p.backgroup}))+'<span>'+(i+1)+'</span>';d.title=p.name;roster.appendChild(d);});vmg30El('clear').onclick=()=>{if(!ab38Live(r)||r.st.busy)return;r.st.slots.fill(null);vmg30Render();};vmg30El('checkbtn').onclick=vmg30Submit;vmg30El('hear').onclick=()=>{if(ab38Live(r)&&!r.st.busy)ab38Speak(r,words[r.idx]);};ab38ShowChapter(r,0);ab38Load(0);r.war=sky16Mount(r);AB38.assets.filter(a=>a.format==='PNG'&&a.id!=='valley_bg').forEach(a=>{var im=ab38Img(r,a.id,'',null);(r.preloaded||(r.preloaded=[])).push(im);});}
   function ab38CardPose(r,x,y,angle,scale,opacity){var e=r.card;e.style.left=(x*100)+'%';e.style.top=(y*100)+'%';e.style.transform='translate3d(-50%,-100%,0) rotate('+angle+'deg) scale('+scale+')';e.style.opacity=opacity;r.shadow.style.left=(x*100)+'%';r.shadow.style.top='70%';r.shadow.style.transform='translate3d(-50%,-50%,0)';r.shadow.style.opacity=String(Math.max(0,.65-(.7-y)*1.7)*opacity);}
   function ab38Load(i){var r=vmg30State;if(i>0)vmgVoiceStop();if(Math.floor(i/4)!==r.chapter)ab38ShowChapter(r,i);r.idx=i;r.st=vmg30Make(String(r.round[i].en).trim(),r.cfg.extra);var p=vmgGame.themed.members[i];r.card.innerHTML=dbxCardHTML(Object.assign({},p,{ovr:vmg24Ovr(p),background:p.background||p.backgroup}));r.card.title=p.name;r.world.style.transform='';ab38CardPose(r,.23,.7,0,1,1);var w=r.round[i];vmg30El('qcount').textContent='Từ '+(i+1)+'/12 · '+p.name;vmg30El('clue').textContent=w.vi;vmg30El('feedback').textContent='';vmg30El('hear').hidden=true;r.message.textContent='Lượt '+(i+1)+' · '+p.name;[...vmg30El('roster').children].forEach((e,j)=>e.classList.toggle('current',i===j));vmg30El('score').textContent='SKY ABYSS · Vượt qua '+r.survived+'/12 · Đã trả lời '+r.answered+'/12';vmg30Render();}
   function ab38Speak(r,w){ab38Duck(r,true);vmgSpeakAsync(w.en,null,w,'word').finally(()=>ab38Duck(r,false));}
@@ -30878,12 +31352,12 @@ function vmg35Build(words){vmg35Stop();['vmg-grid','vmg-ls-packslot','vmg28-pack
     if(f.id==='eagle'||f.id==='boulder'){var u=Math.max(0,Math.min(1,(t-f.t)/Math.max(.05,r.action.collision-f.t))),target=ab38Pose(r.action,r.action.collision);x=1-(1-target[0])*u;y=target[1]-cardH*.48+(f.id==='boulder'?.12*(u-1):0);}
     f.e.style.left=(x*100)+'%';f.e.style.top=(y*100)+'%';if(f.d){if(active>=3){f.e.hidden=true;continue;}active++;var ms=(t-f.t)*1000,a=AB38_ASSETS[f.id];if(a.loop)ms%=f.d.duration;var i=f.d.frames.findIndex((v,j)=>j===f.d.frames.length-1||f.d.frames[j+1].start>ms);if(i!==f.frame&&i>=0){var c=f.e.getContext('2d');c.clearRect(0,0,f.e.width,f.e.height);var gy=f.id==='geyser'?(460-([452,452,452,426,426,426,401,401,401,401,401,375,375,375,375,375,350,350][i]||460))/512*f.d.h:0;c.drawImage(f.d.frames[i].bitmap,0,Math.round(gy));f.frame=i;}}f.e.hidden=false;}return active;}
   function ab38Cloud(r,now,active){var f=r.effects.find(x=>x.id==='cloud_loop');if(!f&&r.gifs.cloud_loop&&r.ab.quality!=='low'&&!reducedMotion()){f=ab38Effect(r,'cloud_loop',0,{},[.5,.83]);if(f){f.e.style.left='50%';f.e.style.top='84%';}}if(!f)return;f.e.hidden=active>=3;if(f.e.hidden)return;var ms=now%f.d.duration,i=f.d.frames.findIndex((v,j)=>j===f.d.frames.length-1||f.d.frames[j+1].start>ms);if(i!==f.frame){var c=f.e.getContext('2d');c.clearRect(0,0,f.e.width,f.e.height);c.drawImage(f.d.frames[i].bitmap,0,0);f.frame=i;}}
-  function ab38Schedule(r,a){if(!a.audioClock)return;for(var e of a.sc.events)for(var id of e.sound||[]){var end=id==='sfx_flight'?a.start+a.collision*AB382_ACTION_SLOW:undefined;ab38Play(r,id,a.start+e.t_s*AB382_ACTION_SLOW,end,1/AB382_ACTION_SLOW);}}
+  function ab38Schedule(r,a){if(!a.audioClock)return;r.war?.sound(a);for(var e of a.sc.events)for(var id of e.sound||[]){var end=id==='sfx_flight'?a.start+a.collision*AB382_ACTION_SLOW:undefined;ab38Play(r,id,a.start+e.t_s*AB382_ACTION_SLOW,end,1/AB382_ACTION_SLOW);}}
   function ab38Submit(){var r=vmg30State;if(!ab38Live(r)||r.action||r.st.busy||!vmg30Full(r.st)||r.paused)return;var now=performance.now();if(now>=vmgGame.deadline){vmgOnTimeOut();return;}var ok=vmg30Correct(r.st),w=r.round[r.idx],sc=ab38Choose(r,ok);a402Record(w,ok,r.st.wrong||0);r.st.dt435Result=ok;r.st.busy=true;vmg30El('hear').hidden=true;vmgVoiceStop();ab38Duck(r,false);r.answerRemaining=vmgGame.deadline-now;vmgGame.deadline=now+86400000;var a=r.action={ok,sc,collision:ab38Collision(sc),audioClock:!!(r.ctx&&r.ctx.state==='running'),start:0,processed:new Set(),answerAt:now};a.start=a.audioClock?r.ctx.currentTime+.035:now+35;vmgGame.cells[r.idx].attempted=true;if(!ok){vmg391CountWrong();vmgGame.wordsWithMistake[w.k]=true;}vmg30El('feedback').textContent=(ok?'Chính xác! ':'Chưa đúng: ')+w.en;r.message.textContent=sc.name;vmg30Render();ab38Schedule(r,a);}
   function ab38ActionTick(r,now){var a=r.action,t=(a.audioClock?r.ctx.currentTime-a.start:(now-a.start)/1000)/AB382_ACTION_SLOW;if(t<0)return;var pose=ab38Pose(a,t);if(t>=a.collision){ab38Drop(r,f=>['trail','wings','eagle','boulder'].includes(f.id));}if(t>=2.2)ab38Drop(r,f=>['vortex','roots','platform'].includes(f.id));if(t>=1.65&&a.sc.id==='false_platform')ab38Drop(r,f=>f.id==='platform');for(var i=0;i<a.sc.events.length;i++){var e=a.sc.events[i],at=e.t_s+(e.visual_start_offset_s||0);if(e.visual&&t>=at&&!a.processed.has('v'+i)){a.processed.add('v'+i);e.visual.forEach(id=>{var hit=!a.ok&&['debris','guardian','geyser','lightning','vortex','burst'].includes(id),pos=ab38Pose(a,hit?a.collision:e.t_s);if(t-at<.25||AB38_ASSETS[id].loop)ab38Effect(r,id,at,e,pos);});}if(t>=e.t_s&&!a.processed.has(i)){a.processed.add(i);if(e.action==='mark_survivor'||e.action==='mark_failed')ab38Mark(r,a);}}ab38CardPose(r,...pose);if(r.ab.camera&&r.ab.quality==='cinematic'&&!reducedMotion()){var z=1+.025*Math.sin(Math.PI*Math.min(1,t/3.5));r.world.style.transform='scale('+z+')';}var active=ab38DrawEffects(r,t,pose);ab38Cloud(r,now,active);if(t>=3.5){ab38Mark(r,a);ab38Drop(r,f=>f.id!=='cloud_loop');r.world.style.transform='';r.action=null;vmgGame.deadline=performance.now()+Math.max(0,r.answerRemaining);if(vmg391EndIfReached())return;if(r.answered===12){vmgGame.completedAt=performance.now();if(r.survived>0)ab38Victory(r);else vmgOnTimeOut('abyss_all_failed');}else ab38Load(r.idx+1);}}
   function ab38Mark(r,a){if(a.marked)return;a.marked=true;r.answered++;var cell=vmgGame.cells[r.idx];cell.isMatched=a.ok;if(a.ok){r.survived++;vmgGame.matchedPairs=r.survived;var d=document.createElement('span');d.textContent=r.idx+1;r.safe.appendChild(d);}var tile=vmg30El('roster').children[r.idx];tile.classList.remove('current');tile.classList.add(a.ok?'safe':'failed');tile.querySelector('span').textContent=a.ok?'OK':'×';vmg30El('score').textContent='SKY ABYSS · Vượt qua '+r.survived+'/12 · Đã trả lời '+r.answered+'/12';document.getElementById('vmg-pair-count').textContent=r.answered+'/12 từ';var rank=ab38Rank(r.survived);vmg30El('score').textContent+=' · '+rank.tier;}
   function ab38Victory(r){r.finale=true;r.action=null;clearInterval(vmgGame.timerIv);vmgGame.deadline=performance.now()+Math.max(0,r.answerRemaining);vmgGame.completedAt=performance.now();r.finaleStart=r.ctx&&r.ctx.state==='running'?r.ctx.currentTime:performance.now()/1000;r.finaleAudio=!!(r.ctx&&r.ctx.state==='running');r.message.textContent=ab38Rank(r.survived).tier+' · '+r.survived+'/12';r.stage.classList.add('abyss-victory');r.card.style.opacity=0;ab38Drop(r,f=>f.id!=='cloud_loop');ab38Effect(r,'portal',0,{},[AB382_REWARD_ANCHOR.x,AB382_REWARD_ANCHOR.y]);if(r.finaleAudio){r.musicBus.gain.setTargetAtTime(.24,r.ctx.currentTime,.05);ab38Play(r,'sfx_victory',r.finaleStart+.75*AB382_REWARD_SLOW);}else ab38Duck(r,true);vmgOnWin();}
-  function ab38Loop(r){if(!r||r.stopped||r.raf||(!ab38Live(r)&&!r.finale))return;r.raf=requestAnimationFrame(now=>{r.raf=0;if(r.stopped)return;if(!r.paused&&!document.hidden){if(r.ctx&&r.ctx.state!=='running'&&now-(r.audioResumeAt||0)>500){if(r.action&&r.action.audioClock){var elapsed=Math.max(0,r.ctx.currentTime-r.action.start);r.action.audioClock=false;r.action.start=now-elapsed*1000;r.playing.forEach(s=>{try{s.stop();}catch(e){}});}if(r.finale&&r.finaleAudio){var elapsed=Math.max(0,r.ctx.currentTime-r.finaleStart);r.finaleAudio=false;r.finaleStart=now/1000-elapsed;r.playing.forEach(s=>{try{s.stop();}catch(e){}});}}if(r.action)ab38ActionTick(r,now);else if(r.finale){var t=((r.finaleAudio?r.ctx.currentTime:now/1000)-r.finaleStart)/(r.reward&&r.reward.phase==='opening'?(r.reward.openSlow||AB382_REWARD_SLOW):AB382_REWARD_SLOW);if(!ab381RewardTick(r,t))return;}else{ab38Cloud(r,now,0);ab38Music(r);var pct=ab38Remaining()/vmgGame.durationMs,warning=pct<=.1?10:pct<=.3?30:0;if(warning&&warning!==(r.warning||0)){r.warning=warning;r.message.textContent=warning===10?'Sắp hết giờ – cố lên!':'Còn 30% thời gian';}if(r.themePending&&r.buffers[AB38.chapters[r.chapter].theme]){r.themePending=false;ab38Play(r,AB38.chapters[r.chapter].theme);}if(r.stems&&now-(r.levelAt||0)>500){r.levelAt=now;ab38Levels(r);}}}ab38Loop(r);});}
+  function ab38Loop(r){if(!r||r.stopped||r.raf||(!ab38Live(r)&&!r.finale))return;r.raf=requestAnimationFrame(now=>{r.raf=0;if(r.stopped)return;if(!r.paused&&!document.hidden){if(r.ctx&&r.ctx.state!=='running'&&now-(r.audioResumeAt||0)>500){if(r.action&&r.action.audioClock){var elapsed=Math.max(0,r.ctx.currentTime-r.action.start);r.action.audioClock=false;r.action.start=now-elapsed*1000;r.playing.forEach(s=>{try{s.stop();}catch(e){}});}if(r.finale&&r.finaleAudio){var elapsed=Math.max(0,r.ctx.currentTime-r.finaleStart);r.finaleAudio=false;r.finaleStart=now/1000-elapsed;r.playing.forEach(s=>{try{s.stop();}catch(e){}});}}r.war?.draw(now);if(r.action)ab38ActionTick(r,now);else if(r.finale){var t=((r.finaleAudio?r.ctx.currentTime:now/1000)-r.finaleStart)/(r.reward&&r.reward.phase==='opening'?(r.reward.openSlow||AB382_REWARD_SLOW):AB382_REWARD_SLOW);if(!ab381RewardTick(r,t))return;}else{ab38Cloud(r,now,0);ab38Music(r);var pct=ab38Remaining()/vmgGame.durationMs,warning=pct<=.1?10:pct<=.3?30:0;if(warning&&warning!==(r.warning||0)){r.warning=warning;r.message.textContent=warning===10?'Sắp hết giờ – cố lên!':'Còn 30% thời gian';}if(r.themePending&&r.buffers[AB38.chapters[r.chapter].theme]){r.themePending=false;ab38Play(r,AB38.chapters[r.chapter].theme);}if(r.stems&&now-(r.levelAt||0)>500){r.levelAt=now;ab38Levels(r);}}}ab38Loop(r);});}
   /* V38.1 — Sky Abyss reward chest. The existing reward queue is the sole grant authority. */
   const AB381_CHEST_TIERS=[
     {duration:1.35,color:'#b8c6d8',rgb:'184,198,216',fx:'landing',fxAt:.6,cue:.6,count:4,hue:0,sound:'sfx_land'},
@@ -30919,7 +31393,7 @@ function vmg35Build(words){vmg35Stop();['vmg-grid','vmg-ls-packslot','vmg28-pack
   }
   function ab381Summary(r){if(!ab381RewardValid(r)||!r.reward||r.reward.phase==='claiming'||r.reward.phase==='opening')return;r.reward.phase='done';document.getElementById('vmg-game-modal').classList.remove('ab381-hide-quality');if(r.reward.overlay)r.reward.overlay.hidden=true;ab38Stop(r);vmgShowWinResultScreen();}
   function ab381RewardTick(r,t){var q=r.reward;if(!q)return true;
-    if(q.phase==='arrival'){ab38DrawEffects(r,t,[.77,.7]);if(t<.65)return true;ab38Drop(r,f=>f.id!=='cloud_loop');r.message.textContent='Hành trình hoàn thành';if(!q.rec){q.phase='noReward';q.primary.disabled=false;q.primary.textContent='Xem kết quả';q.detail.textContent=q.noRewardText;return false;}
+    if(q.phase==='arrival'){ab38DrawEffects(r,t,[.77,.7]);if(t<.96)return true;ab38Drop(r,f=>f.id!=='cloud_loop');r.message.textContent='Hành trình hoàn thành';if(!q.rec){q.phase='noReward';q.primary.disabled=false;q.primary.textContent='Xem kết quả';q.detail.textContent=q.noRewardText;return false;}
       q.phase='ready';q.overlay.hidden=false;q.chest.disabled=false;q.primary.disabled=false;q.primary.textContent='Mở rương kho báu';q.detail.textContent='Chạm vào rương để khám phá Pack của con.';return false;
     }
     if(q.phase!=='opening')return false;
@@ -31047,10 +31521,6 @@ function resolveVisualColors(p,colors={},keeper=false){
   skin: explicitSkin || colors.skin || '#ac704d'
  };
 }
-function crestSource(p){
- try{ const info=typeof club374Resolve==='function'?club374Resolve(p||{}):null; const raw=info?.logo||p?.clubLogo||'';return raw&&typeof cdnUrl==='function'?cdnUrl(raw):raw; }
- catch(e){ return p?.clubLogo || ''; }
-}
 function fitPlayer(p={},colors={},uploaded=false){
  const limit=(x,min,max)=>Math.max(min,Math.min(max,x)),num=v=>parseFloat(String(v).replace(',','.'));
  let h=num(p.height),w=num(p.weight);if(h>1&&h<2.4)h*=100;
@@ -31062,9 +31532,7 @@ function fitPlayer(p={},colors={},uploaded=false){
  const kit=validHex(visual.kit)?visual.kit:'#a51b37';
  const rgb=kit.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);
  const ink=rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722>.22?'#101526':'#fffaf0';
- let clubName='';
- try{clubName=(typeof club374Resolve==='function'&&club374Resolve(p||{}).name)||String(p.club||'');}catch(e){clubName=String(p.club||'');}
- return {H,W,name,kit,ink,skin:validHex(visual.skin)?visual.skin:'#ac704d',hair:validHex(visual.hair)?visual.hair:'#291919',uploaded,clubLogo:crestSource(p),clubName,raw:p};
+ return {H,W,name,kit,ink,skin:validHex(visual.skin)?visual.skin:'#ac704d',hair:validHex(visual.hair)?visual.hair:'#291919',uploaded,raw:p};
 }
 function teamPalette(shoot){return shoot?{kit:'#a51b37',keeper:'#31a9a5'}:{kit:'#2455a3',keeper:'#e4d72f'};}
 
@@ -31082,7 +31550,7 @@ function blendKeys(keys,t){
 function shadow(c,x,y,w,h,alpha){
  c.save();c.globalAlpha*=alpha;c.translate(x,y);c.scale(w,h);const g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'#0e0905db');g.addColorStop(1,'#170d0600');c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore()
 }
-const GEOMETRY=Object.freeze({width:1280,height:720,center:640,left:255,right:1025,bar:241,ground:504,ballStartY:635,contactFrame:13,frameRate:24,runupMs:640,durationMs:2410});
+const GEOMETRY=Object.freeze({width:1280,height:720,center:640,left:300,right:980,bar:291,ground:504,ballStartY:635,contactFrame:13,frameRate:24,runupMs:640,durationMs:2410});
 const clamp01=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp01(x);return x*x*(3-2*x);};
 const lerp=(a,b,t)=>a+(b-a)*t;
 function goalTarget(j){return {x:j%3?418:862,y:j<5?330:462};}
@@ -31166,38 +31634,19 @@ function goalie(c,id,key,f,person,face,appearance,contact){
  c.restore();return hand;
 }
 const jerseys=new Map();
-const crestCache=new Map();
-function primeCrest(url){
- if(!url||crestCache.has(url))return crestCache.get(url);
- const im=new Image();im.decoding='async';im.crossOrigin='anonymous';
- const rec={img:im,state:'loading'};
- im.onload=()=>{rec.state='ok';};
- im.onerror=()=>{if(!rec.retried){rec.retried=true;im.removeAttribute('crossorigin');im.src=url;return;}rec.state='error';};
- im.src=url;crestCache.set(url,rec);if(crestCache.size>18)crestCache.delete(crestCache.keys().next().value);return rec;
-}
-function drawCrest(c,url,x,y,size){
- if(!url||size<8)return false;const rec=primeCrest(url),im=rec&&rec.img;
- if(!im||!im.complete||!im.naturalWidth)return false;
- c.save();
- c.beginPath();c.arc(x,y,size*.56,0,Math.PI*2);c.closePath();
- c.fillStyle='rgba(255,255,255,.92)';c.shadowColor='rgba(0,0,0,.28)';c.shadowBlur=size*.16;c.fill();
- c.clip();c.drawImage(im,x-size*.46,y-size*.46,size*.92,size*.92);c.restore();
- c.save();c.lineWidth=Math.max(.8,size*.09);c.strokeStyle='rgba(10,23,43,.25)';c.beginPath();c.arc(x,y,size*.56,0,Math.PI*2);c.stroke();c.restore();
- return true;
-}
 function jersey(p){
- const sig=p.kit+p.hair+p.skin;if(jerseys.has(sig))return jerseys.get(sig); if(p.colorFallback)return sprites.shooter;
+ const sig=p.kit+p.skin;if(jerseys.has(sig))return jerseys.get(sig); if(p.colorFallback)return sprites.shooter;
  const base=sprites.shooter;
  if(BASE.startsWith('./')&&location.protocol==='file:')return base;
  const painted=document.createElement('canvas');painted.width=base.width;painted.height=base.height;
  const c=painted.getContext('2d',{willReadFrequently:true});c.clearRect(0,0,painted.width,painted.height);c.drawImage(base,0,0);
- const rgb=hex=>hex.slice(1).match(/../g).map(v=>parseInt(v,16)),kit=rgb(p.kit),hair=rgb(p.hair),skin=rgb(p.skin);
+ const rgb=hex=>hex.slice(1).match(/../g).map(v=>parseInt(v,16)),kit=rgb(p.kit),skin=rgb(p.skin);
  const im=c.getImageData(0,0,painted.width,painted.height),a=im.data;
- for(const [l,t,w,h,cx] of cut.shooter)for(let y=0;y<h*.8;y++)for(let x=0;x<w;x++){
+ // Keep the source head pixels intact for every rear-view pose.
+ for(const [l,t,w,h] of cut.shooter)for(let y=Math.ceil(h*.132);y<h*.8;y++)for(let x=0;x<w;x++){
   let i=4*((t+y)*painted.width+l+x);if(!a[i+3])continue;
   let r=a[i],g=a[i+1],b=a[i+2],lum=(r+g+b)/3,k,q;
-  if(y<h*.102&&Math.abs(x-cx)<49&&lum<135){k=hair;q=.48+lum/80}
-  else if(r>1.5*g&&b>g*.89&&r>1.4*b&&y<h*.55&&r>45){k=kit;q=(r+.65*g)/218}
+  if(r>1.5*g&&b>g*.89&&r>1.4*b&&y<h*.55&&r>45){k=kit;q=(r+.65*g)/218}
   else if(r>g*1.12&&g>b&&r-b>24&&y<h*.76){k=skin;q=lum/146}
   else continue;
   for(let d=0;d<3;d++)a[i+d]=k[d]*q+Math.max(0,q-1)*45;
@@ -31245,8 +31694,6 @@ function striker(c,ms,left=false,p=profile,still=false){
  c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.miterLimit=2;
  c.fillStyle=p.ink;c.strokeStyle=p.ink==='#101526'?'rgba(255,255,255,.55)':'rgba(5,16,35,.78)';
  function text(s,y,sz,width){c.font='900 '+sz+'px Arial, sans-serif';c.lineWidth=Math.max(.95,sz*.09);c.strokeText(s,0,y,width);c.fillText(s,0,y,width)}
- const crestSize=Math.max(12,Math.min(17,w*.07));
- drawCrest(c,p.clubLogo,-27,-20,crestSize);
  if(p.name)text(p.name,-4,12,82);
  text(String(p.number||9),38,40,58);
  c.restore();
@@ -31261,14 +31708,14 @@ const POV=(()=>{
 const poses=[[0,0,622.5,261.39,171,171,451.69,127.09],[1,0,643.88,261.39,128.25,171,192.96,72.3],[1,1,643.88,261.39,128.25,171,190.99,79.67],[1,2,643.87,261.39,128.25,171,190.99,79.67],[1,3,643.68,261.37,128.35,171.13,190.99,79.67],[1,4,643.22,261.34,128.58,171.44,190.99,79.67],[1,5,642.52,261.28,128.93,171.9,190.99,79.67],[1,6,641.59,261.21,129.39,172.52,190.99,79.67],[1,7,640.44,261.12,129.97,173.29,194.02,80.68],[1,8,639.08,261.01,130.65,174.2,194.02,80.68],[1,9,637.53,260.89,131.42,175.23,194.02,80.68],[1,10,635.81,260.75,132.28,176.38,194.02,80.68],[1,11,633.92,260.6,133.23,177.63,194.02,80.68],[1,12,631.89,260.44,134.24,178.99,194.02,80.68],[1,13,629.72,257.27,135.33,180.44,199.54,80.44],[1,14,627.43,257.09,136.47,181.96,199.54,80.44],[1,15,625.04,256.9,137.67,183.56,199.54,80.44],[1,16,622.55,256.71,138.91,185.21,199.54,80.44],[1,17,619.99,256.51,140.19,186.92,199.54,80.44],[1,18,617.36,256.3,141.51,188.67,199.54,80.44],[1,19,614.69,256.09,142.84,190.46,178.87,83.85],[1,20,611.98,255.87,144.2,192.27,178.87,83.85],[1,21,609.24,255.66,145.57,194.09,178.87,83.85],[1,22,606.51,255.44,146.93,195.91,178.87,83.85],[1,23,603.77,255.23,148.3,197.73,178.87,83.85],[2,0,601.06,255.01,149.66,199.54,199.54,80.44],[2,1,598.39,254.8,150.99,201.33,199.54,80.44],[2,2,595.76,254.59,152.31,203.08,199.54,80.44],[2,3,593.2,254.39,153.59,204.79,199.54,80.44],[2,4,590.71,254.2,154.83,206.44,199.54,80.44],[2,5,588.32,254.01,156.03,208.04,178.87,83.85],[2,6,586.03,253.83,157.17,209.56,178.87,83.85],[2,7,583.86,253.66,158.26,211.01,178.87,83.85],[2,8,581.83,253.5,159.27,212.37,178.87,83.85],[2,9,579.94,253.35,160.22,213.62,178.87,83.85],[2,10,578.22,256.21,161.08,214.77,207.18,77.76],[2,11,576.67,256.09,161.85,215.8,207.18,77.76],[2,12,575.31,255.98,162.53,216.71,207.18,77.76],[2,13,574.16,255.89,163.11,217.48,207.18,77.76],[2,14,573.23,255.82,163.57,218.1,187.5,82.2],[2,15,572.53,255.76,163.92,218.56,187.5,82.2],[2,16,572.07,255.73,164.15,218.87,187.5,82.2],[2,17,581.88,255.71,164.25,219,172.68,70.16],[2,18,581.88,255.71,164.25,219,172.68,70.16],[2,19,584.94,255.71,164.25,219,165.12,70.16],[2,20,581.87,255.71,164.26,219.02,161.76,70.16],[2,21,571.98,255.69,164.46,219.28,185.86,83.46],[2,22,572.18,255.65,164.86,219.81,185.86,83.46],[2,23,572.46,255.59,165.43,220.57,191.51,76.99],[3,0,572.81,255.52,166.13,221.5,191.51,76.99],[3,1,573.22,255.44,166.93,222.58,191.51,76.99],[3,2,573.65,255.35,167.8,223.74,190.03,78.3],[3,3,574.11,255.25,168.71,224.95,190.03,78.3],[3,4,574.56,255.16,169.62,226.16,190.03,78.3],[3,5,575,255.07,170.5,227.33,190.03,78.3],[3,6,575.4,254.99,171.31,228.41,190.03,78.3],[3,7,575.76,254.92,172.02,229.36,190.03,78.3],[3,8,576.05,254.86,172.6,230.13,191.04,79.13],[3,9,576.26,254.81,173.01,230.68,191.04,79.13],[3,10,576.36,254.79,173.23,230.97,191.04,79.13],[3,11,576.38,254.79,173.25,231,191.04,79.13],[3,12,576.38,254.79,173.25,231,191.04,79.13],[3,13,576.38,254.79,173.25,231,191.04,79.13],[3,14,576.38,254.79,173.25,231,191.04,79.13],[3,15,576.38,254.79,173.25,231,189.15,73.82],[3,16,576.38,254.79,173.25,231,189.15,73.82],[3,17,576.38,254.79,173.25,231,189.15,73.82],[3,18,576.38,254.79,173.25,231,189.15,73.82],[3,19,576.38,254.79,173.25,231,189.15,73.82],[3,20,576.38,254.79,173.25,231,189.15,73.82],[3,21,576.38,254.79,173.25,231,189.15,73.82],[3,22,576.38,254.79,173.25,231,189.15,73.82],[3,23,576.38,254.79,173.25,231,189.15,73.82]],anchors=[["ready",146,126,0,238,243,147,21,0.87,288,463],["set",157,129,0,280,234,158,20,0.87,312,434],["wide",203,120,0,380,190,203,22,0.87,411,403],["shift_left",132,127,-8,276,222,121,22,0.87,365,445],["shift_right",229,126,8,347,225,237,21,0.87,365,442],["load",298,108,31,486,223,346,19,0.84,515,368],["push",288,105,32,454,174,320,23,0.81,487,308],["rise",341,109,37,485,50,376,30,0.8,537,341],["reach",323,128,50,474,33,352,51,0.8,517,372],["flight",369,91,63,564,65,414,19,0.8,591,220],["low",371,107,65,551,119,411,22,0.8,584,184],["land",377,75,83,602,89.5,461,27,0.75,618,124],["lunge",367,133,36,603,194,425,25,0.686,639,393],["descend",442,82,77,606,262,519,24,0.682,676,296],["hold",369,77,70,496,79.5,462,28,0.75,502,141],["recover",361,98,64,577,151,450,31,0.75,613,171]];
 function init(g){
  const s=g.pov={img:[],dressed:new Map(),kits:new Map(),ready:false,on:false,reduce:matchMedia('(prefers-reduced-motion: reduce)').matches};
- const names=['stadium','ball','shooter_idle','shooter_runup','shooter_kick','shooter_followthrough',...anchors.map(row=>row[0])];
+ const names=['stadium','ball','shooter_idle','shooter_runup','shooter_kick','shooter_followthrough',...anchors.map(row=>row[0]),'goal'];
  // GK51: remote POV sprites, in the same ImageKit folder as p1f-*. 
  const GK51_BASE=BASE, GK51_REVISION='';
  const imgs=names.map((name,i)=>new Promise(resolve=>{
    const im=new Image(), key='gk51_'+name;
-   const file='gk51-'+name+'.webp';
+   const file=name==='stadium'?'gk51_stadium.webp?updatedAt=1797330795187':name==='goal'?'gk51_goal.webp?updatedAt=1797330794855':'gk51-'+name+'.webp';
    const url=GK51_BASE+file+(GK51_REVISION?'?v='+encodeURIComponent(GK51_REVISION):'');
-   const [width,height]=i<6?[[1280,720],[576,432],[900,900],[2304,2048],[2304,2048],[2304,2048]][i]:anchors[i-6].slice(-2);
+   const [width,height]=name==='goal'?[2720,1530]:i<6?[[2752,1501],[576,432],[900,900],[2304,2048],[2304,2048],[2304,2048]][i]:anchors[i-6].slice(-2);
    let done=false;
    const finish=status=>{
     if(done)return;
@@ -31282,7 +31729,7 @@ function init(g){
    g.cancel.push(()=>finish('cancelled'));
    im.crossOrigin='anonymous';
    im.decoding='async';
-   im.fetchPriority='low';
+   im.fetchPriority=(name==='goal'||name==='stadium')?'auto':'low';
    im.onload=()=>finish(im.naturalWidth===width&&im.naturalHeight===height?'ok':'size');
    im.onerror=()=>finish('error');
    im.src=url;
@@ -31364,7 +31811,7 @@ function shooter(c,g,t){
  c.rotate(g.left?-roll:roll);
  c.textAlign='center';c.textBaseline='middle';c.font='900 '+(h*.092)+'px Arial,sans-serif';
  c.lineJoin='round';c.lineWidth=Math.max(.9,h*.0085);c.strokeStyle='rgba(5,16,35,.74)';c.fillStyle=p.ink;
- drawCrest(c,p.clubLogo,-h*.082,-h*.062,h*.12);
+
  c.strokeText(String(g.number),0,0,H*p.W*.12);c.fillText(String(g.number),0,0,H*p.W*.12);c.restore();
  if(s.face){
   const size=H*Math.sqrt(p.W*p.H);
@@ -31416,13 +31863,13 @@ function move(s,p,t,now){
  const [name,ax,ay,r,gx,gy,hx,hy,k,w,h]=anchors[id];
  const H=Math.max(.9,Math.min(1.07,s.taker.H*.95)),W=Math.max(.91,Math.min(1.08,s.taker.W*.96));
  const sx=k*(id>=6?H:W),sy=k*(id>=6?W:H);
- const x0=640+sign*x,y0=(id===11||id>=14)?633-(h-ay)*sy:Math.min(631-(h-ay)*sy,y+(1-H)*(id<6?260:40));
+ const x0=640+sign*x,y0=(id===11||id>=14)?606-(h-ay)*sy:Math.min(608-(h-ay)*sy,y-23+(1-H)*(id<6?260:40));
  return {id,x:x0,y:y0,sx,sy,sign,ax,ay,rot:r,w,h,handX:x0+sign*(gx-ax)*sx,handY:y0+(gy-ay)*sy,feet:y0+(h-ay)*sy};
 }
 function keeper(c,s,v){
  const {id,x,y,sx,sy,sign,ax,ay,rot,w,h,feet}=v;
  const k=s.taker;
- shadow(c,x+sign*(w/2-ax)*sx,627,id<6?157:204,12,Math.max(.08,.65-(625-feet)*.002));
+ shadow(c,x+sign*(w/2-ax)*sx,604,id<6?157:204,12,Math.max(.08,.65-(602-feet)*.002));
  c.save();c.translate(x,y);c.scale(sign*sx,sy);c.drawImage(uniform(s,id),-ax,-ay,w,h);
  c.rotate(rot*Math.PI/180);c.scale(sign,1);
  const size=id<5?62:id<7?50:id<12?45:55;
@@ -31439,13 +31886,44 @@ function draw(g,now){
  const t=replay?1460+(ms-2750)*.68:ms;
  const v=move(s,p,t,now),low=p?.ball>5,side=p?.ball%3?-1:1;
  const saved=p&&p.ball===p.keeper&&['catch','save'].includes(p.mode);
- const hit=move(s,p,1773,now),X=saved?hit.handX:640+side*451,Y=saved?hit.handY:low?564:214;
+ // Coordinates measured in the 1280 x 720 keeper view. Goal line y=624.
+ const hit=move(s,p,1773,now),bar=p?.mode==='post'&&p.woodwork==='bar',post=p?.mode==='post'&&!bar,wide=p?.mode==='wide';
+ const goal=!!p?.goal&&!saved&&!bar&&!post&&!wide;
+ const X=saved?hit.handX:640+side*(wide?606:post?(low?539:506):bar?417:430);
+ const Y=saved?hit.handY:bar?164:low?559:212;
  const u=clamp01((t-960)/813),f=u/(1.78-.78*u),z=(t-1773)/1000;
- let bx=640+(X-640)*f+(p?.style==='curl'?side*54*Math.sin(f*Math.PI):0),by=565+(Y-565)*f-(low?38:62)*Math.sin(f*Math.PI),radius=16+f*11,show=true;
+ let bx=640+(X-640)*f+(p?.style==='curl'?side*46*Math.sin(f*Math.PI):0),by=493+(Y-493)*f-(low?32:55)*Math.sin(f*Math.PI),radius=16+f*11,show=true,groundY=509+97*f;
  if(z>=0){
-  if(saved&&p.mode==='catch'){bx=v.handX;by=v.handY;radius=26}
-  else if(saved){bx=X+side*(p.style==='power'?235:525)*z;by=Y-(low?500:795)*z+645*z*z;radius=27-8*z;show=bx>-30&&bx<1310&&by>-30&&z<.78}
-  else{bx=X+side*480*z;by=Y+(low?155:-264)*z;radius=27+96*z;show=z<.55}
+  if(saved&&p.mode==='catch'){bx=v.handX;by=v.handY;radius=26;groundY=608}
+  else if(saved){
+   // A parry stays on the field side of the line, including the replay.
+   const rim=p.ricochet;
+   const dt=.29,q=clamp01(z/dt),d=Math.max(0,z-dt);
+   if(rim==='bar'&&!low){
+    bx=X+side*(63*q-236*d);by=Y+(158-Y)*q+340*d+490*d*d
+   }else if(rim==='post'){
+    const dest=640+side*(low?541:505);
+    bx=X+(dest-X)*q-side*382*d;by=Y-(low?60:24)*q-24*Math.sin(q*Math.PI)-124*d+510*d*d
+   }else{
+    bx=X+side*505*z;by=Y-(low?443:689)*z+522*z*z
+   }
+   radius=Math.max(12,27-12*z);groundY=607-58*z;
+   by=Math.min(groundY-radius,by);show=bx>-30&&bx<1310&&by>-32&&z<1.45
+  }else if(goal){
+   // The near goal is behind the keeper. Carry momentum through the line, then settle.
+   const q=clamp01(z/1.46),roll=1-(1-q)**2;
+   radius=27+10*roll;groundY=606+95*roll;
+   bx=X+side*(54*roll-15*roll*roll);
+   const flight=low?.19:.78,air=Math.min(1,z/flight),bounce=z-flight;
+   by=groundY-radius-(606-27-Y)*(1-air*air)-(low?0:90)*air*(1-air);
+   if(bounce>0)by-=Math.max(0,(low?11:66)*Math.abs(Math.sin(bounce*9.6))*Math.exp(-4.8*bounce))
+  }else if(bar||post){
+   bx=X-side*(bar?148:438)*z;
+   groundY=604-68*z;radius=Math.max(11,27-11*z);
+   by=Math.min(groundY-radius,Y+(bar?362:-155)*z+520*z*z)
+  }else{
+   bx=X+side*412*z;by=Y+(low?30:-155)*z;radius=27+12*z;show=bx>-32&&bx<1312
+  }
  }
  c.clearRect(0,0,1280,720);c.save();
  const zoom=replay?1.16:1;
@@ -31455,24 +31933,28 @@ function draw(g,now){
   for(let i=0;i<44;i++){
    let q=Math.max(0,Math.sin(i*348.2+now*.0033)-.957)*16;
    if(q<.05)continue;
-   const a=112+(i*383)%1052,b=474+(i*73)%54;
+   const a=112+(i*383)%1052,b=324+(i*73)%54;
    c.fillStyle='rgba(202,234,255,'+q+')';c.fillRect(a,b,2,2);c.fillRect(a-1,b+.5,4,1)
   }
  }
  c.save();
  const lead=1-clamp01((t-120)/840);
- c.translate(640+(g.left?-1:1)*123*lead,581-3*lead);c.scale(.76,.76);c.translate(-640,-455);shooter(c,g,t);c.restore();
+ c.translate(640+(g.left?-1:1)*123*lead,509-3*lead);c.scale(.76,.76);c.translate(-640,-455);shooter(c,g,t);c.restore();
  function football(){
   if(!show)return;
-  const spin=Math.floor(34*f+Math.max(0,z)*(p?.mode==='catch'?0:24))%48;
-  if(t<1040)shadow(c,bx,581,21,4,.62);
+  const spin=Math.floor(34*f+(goal?30*(1-(1-clamp01(z/1.46))**2):Math.max(0,z)*(p?.mode==='catch'?0:24)))%48;
+  if(!saved||z<0)shadow(c,bx,groundY,radius*1.18,radius*.2,.50/(1+Math.max(0,groundY-by-radius)/76));
   c.save();c.translate(bx,by);c.rotate(side*f*4);
   c.drawImage(s.img[1],spin%8*72,Math.floor(spin/8)*72,72,72,-radius,-radius,2*radius,2*radius);c.restore()
  }
- const tucked=z>=0&&p.mode==="catch"&&saved&&(v.id===11||v.id===14);
+ const tucked=z>=0&&saved&&p.mode==='catch'&&(v.id===11||v.id===14);
+ const inside=goal&&z>=0;
  if(z<0||tucked)football();
  keeper(c,s,v);
- if(z>=0&&!tucked)football();
+ if(z>=0&&!inside&&!tucked)football();
+ // The posts and net occlude every non-goal. Only goals cross to the near layer.
+ c.drawImage(s.img[6+anchors.length],2,0,1276,720);
+ if(inside)football();
  if(!s.reduce&&z>=0&&z<.38&&saved){
   c.save();c.globalAlpha=.64*(1-z/.38);c.fillStyle='#f4ffff';
   for(let i=0;i<21;i++){const a=i*2.4,L=(25+z*(91+i*14));c.fillRect(X+L*Math.cos(a),Y+L*Math.sin(a)+z*z*132,2,2)}
@@ -31498,7 +31980,8 @@ function resolvePlan(shoot,correct,selected,variation){
  else{keeper=ok?ball:(selected<0?(ball+1)%4:selected);mode=ok?(variation<.5?'save':'catch'):'wrong';}
  const v=clamp01(Number(variation)||0),styleRoll=(v*7.137+.173)%1;
  const style=styleRoll<.34?'normal':styleRoll<.68?'curl':'power';
- return {ball:targets[ball],keeper:targets[keeper],mode,goal:shoot?ok:!ok,style,woodwork:mode==='post'?(targets[ball]<5&&v<.625?'bar':'post'):null};
+ const ricochet=!shoot&&mode==='save'?(v<.18?'post':v<.32&&targets[ball]<5?'bar':'wide'):null;
+ return {ball:targets[ball],keeper:targets[keeper],mode,goal:shoot?ok:!ok,style,ricochet,woodwork:mode==='post'?(targets[ball]<5&&v<.625?'bar':'post'):null};
 }
 // Sample a player cutout once, independently of the face crop. Use the
 // shoulder transition to distinguish a headshot from a full-length photo.
@@ -31616,7 +32099,7 @@ function selectedFace(g){
  const photo=portraitData(g,g.keeper);return photo?.povFace||photo?.face||prototypeKeeperFace(g)||null;
 }
 function appearance(g){const shot=portraitData(g,g.kicker),keeper=portraitData(g,g.keeper),pal=teamPalette(g.r.shoot),kp=teamPalette(!g.r.shoot),sampleFace=prototypeKeeperFace(g);
- const p=fitPlayer(g.kicker,{kit:shot?.kit,fallbackKit:pal.kit,skin:shot?.skin,hair:shot?.hair});p.number=g.number;p.sheet=sprites.shooter;
+ const p=fitPlayer(g.kicker,{kit:shot?.kit,fallbackKit:pal.kit,skin:shot?.skin});p.number=g.number;p.sheet=sprites.shooter;
  try{p.sheet=jersey(p);}catch(e){p.colorFallback=true;}
  const k=fitPlayer(g.keeper,{kit:keeper?.kit,fallbackKit:kp.keeper,skin:keeper?.skin,hair:keeper?.hair});
  k.sheets={idle:sprites.idle,keeper:sprites.keeper};try{k.sheets=keeperSheets(k);}catch(e){k.colorFallback=true;}
@@ -31675,23 +32158,6 @@ function netRipple(c,p,frame){
   c.beginPath();c.moveTo(hit.x-70,hit.y+off);c.quadraticCurveTo(hit.x,hit.y+off+shift,hit.x+70,hit.y+off);c.stroke();
  }c.restore();
 }
-function drawGoalFrame(c,p,frame){
- const left=GEOMETRY.left,right=GEOMETRY.right,top=GEOMETRY.bar,bottom=GEOMETRY.ground;
- c.save();
- c.lineJoin='round';c.lineCap='round';
- c.strokeStyle='rgba(14,20,28,.22)';c.lineWidth=10;
- c.beginPath();c.moveTo(left,top);c.lineTo(right,top);c.moveTo(left,top);c.lineTo(left,bottom+2);c.moveTo(right,top);c.lineTo(right,bottom+2);c.stroke();
- c.strokeStyle='rgba(250,252,255,.96)';c.lineWidth=6;
- c.beginPath();c.moveTo(left,top);c.lineTo(right,top);c.moveTo(left,top);c.lineTo(left,bottom+2);c.moveTo(right,top);c.lineTo(right,bottom+2);c.stroke();
- c.strokeStyle='rgba(234,242,250,.4)';c.lineWidth=2.4;
- c.beginPath();
- c.moveTo(left,top);c.lineTo(left+84,top+58);c.lineTo(left+84,bottom+12);c.lineTo(left,bottom+2);
- c.moveTo(right,top);c.lineTo(right-84,top+58);c.lineTo(right-84,bottom+12);c.lineTo(right,bottom+2);
- c.stroke();
- c.strokeStyle='rgba(255,255,255,.74)';c.lineWidth=4;
- c.beginPath();c.moveTo(left-16,bottom+6);c.lineTo(right+16,bottom+6);c.stroke();
- c.restore();
-}
 function impactAccent(c,p,frame){
  if(!p||frame<13||frame>19||!['post','save','catch'].includes(p.mode))return;
  const hit=impactPoint(p),u=(frame-13)/6,alpha=(1-u)*.65;if(alpha<=0)return;
@@ -31721,9 +32187,10 @@ function load(g,k){return new Promise(resolve=>{
  img.onload=()=>finish(true);let retried=false;if(['shooter','idle','keeper'].includes(k))img.crossOrigin='anonymous';img.onerror=()=>{if(['shooter','idle','keeper'].includes(k)&&!retried){retried=true;img.removeAttribute('crossorigin');img.src=url;return;}finish(false,'load');};img.src=url;
  if(img.complete&&img.naturalWidth)finish(true);
  });}
-function stop(r){const g=session;if(!g||r&&g.r!==r)return;session=null;g.disposed=true;cancelAnimationFrame(g.raf||0);g.observer?.disconnect();document.removeEventListener('visibilitychange',g.visibility);g.cancel.forEach(f=>f());g.cancel=[];g.bg?.removeAttribute('src');g.host?.classList.remove('pc45-gold-active','pc46-pov');g.host?.classList.remove('pc45-gold-animating');g.ctx?.clearRect(0,0,1280,720);Object.keys(sprites).forEach(k=>delete sprites[k]);g.images={};g.queue.length=0;for(const cancel of [...g.faceCancels])cancel();g.faces.clear();jerseys.clear();keeperCache.clear();gloveMarks.clear();if(g.stage){g.canvas.width=1;g.canvas.height=1;}}
+function stop(r){const g=session;if(!g||r&&g.r!==r)return;session=null;g.disposed=true;cancelAnimationFrame(g.raf||0);g.observer?.disconnect();document.removeEventListener('visibilitychange',g.visibility);g.cancel.forEach(f=>f());g.cancel=[];g.bg?.removeAttribute('src');g.host?.classList.remove('pc45-gold-active','pc46-pov');g.host?.classList.remove('pc45-gold-animating');g.ctx?.clearRect(0,0,1280,720);Object.keys(sprites).forEach(k=>delete sprites[k]);g.images={};g.queue.length=0;for(const cancel of [...g.faceCancels])cancel();g.faces.clear();jerseys.clear();keeperCache.clear();gloveMarks.clear();if(g.stage){g.stage.remove();g.canvas.width=1;g.canvas.height=1;}}
 function mount(r,previewHost){stop();const host=previewHost||document.getElementById('pc44'),goal=host?.querySelector('.pc44-goal');if(!goal)return;
- const stage=document.createElement('div');stage.className='pc45-stage';stage.setAttribute('aria-hidden','true');
+ goal.querySelectorAll(':scope > .pc45-stage').forEach(el=>el.remove());
+ const stage=document.createElement('div');stage.className='pc45-stage';stage.dataset.penaltyBuild='Fix03';stage.setAttribute('aria-hidden','true');
  const bg=document.createElement('img');bg.alt='';bg.decoding='async';const canvas=document.createElement('canvas');canvas.width=1280;canvas.height=720;stage.append(bg,canvas);['A','B','C','D'].forEach((v,i)=>{const n=document.createElement('span');n.className='pc45-target';n.textContent=v;n.style.left=(i%2?67.34375:32.65625)+'%';n.style.top=(i<2?45.83333:64.16667)+'%';stage.append(n);});goal.prepend(stage);
  const g=session={r,host,goal,stage,bg,canvas,ctx:canvas.getContext('2d'),images:{},faces:new Map(),queue:[],loadingFaces:0,faceCancels:new Set(),results:{},cancel:[],raf:0,loaded:false,active:false,disposed:false,plan:null,kicker:null,keeper:null};
  if(!g.ctx){stop();return;}
@@ -31749,7 +32216,7 @@ function activate(g){if(!valid(g)||document.hidden)return;
 function next(r,kicker,keeper){const g=session;if(!g||g.r!==r)return;g.started=true;g.plan=null;g.host.classList.remove('pc45-gold-animating');g.kicker=kicker?.p||{};g.keeper=keeper?.p||{};g.id=matched(g.keeper);g.turn=(g.turn||0)+1;g.appearanceKey='';g.appearance=null;POV.reset(g);
  const list=r.shoot?r.roster.map(x=>x.p):r.opp;g.number=(r.studioLive&&shirtNumber(g.kicker))||rosterNumbers(list).get(identity(g.kicker))||shirtNumber(g.kicker)||9;g.left=footOf(g.kicker)==='left';
  // Current portraits first, then the next shooter and other keeper; bounded queue and no writes.
- loadFace(g,g.keeper,true);loadFace(g,g.kicker);primeCrest(crestSource(g.kicker));const nextList=r.shoot?r.opp:r.roster.map(x=>x.p),index=r.shoot?r.b.length:r.a.length;loadFace(g,nextList.find(p=>String(p.pos).toUpperCase()==='GK'),true);loadFace(g,nextList[index%nextList.length]);activate(g);
+ loadFace(g,g.keeper,true);loadFace(g,g.kicker);const nextList=r.shoot?r.opp:r.roster.map(x=>x.p),index=r.shoot?r.b.length:r.a.length;loadFace(g,nextList.find(p=>String(p.pos).toUpperCase()==='GK'),true);loadFace(g,nextList[index%nextList.length]);activate(g);
 }
 function play(r,i){const g=session;if(!g||g.r!==r||!g.active)return PC45H_TIMING.fallback;
  if(!g.pov.on)refreshAppearance(g);g.plan=r.visualPlan||resolvePlan(r.shoot,r.q.correct,i,Math.random());g.shotAppearance=g.appearance;g.start=performance.now();g.host.classList.add('pc45-gold-animating');return PC45H_TIMING.full;}
@@ -31763,7 +32230,7 @@ function draw(g,now){g.raf=0;if(!valid(g)||!(g.r.studioLive?g.r.studioLive():pc4
  if(!p){for(let i=0;i<6;i++)if(g.images[i])sprites['face'+i]=g.images[i];refreshAppearance(g);}const ap=p?g.shotAppearance:g.appearance;
  c.clearRect(0,0,1280,720);netRipple(c,p,age*.024);const moving=!!p&&elapsed>=0;c.save();c.translate(640,0);c.scale(moving&&p.keeper%3?-1:1,1);
  const hand=goalie(c,g.id,moving?(p.keeper<5?'high':'low')+(p.mode==='save'||p.mode==='catch'?'':'_'+(p.mode==='miss'?'miss':'wrong')):'idle',f,g.keeper,ap?.face,ap?.k,moving&&(p.mode==='save'||p.mode==='catch'));c.restore();
- striker(c,elapsed,g.left,ap?.p||profile,!p);drawBall(c,g.images.ball,p,age*.024,{x:640+(moving&&p.keeper%3?-1:1)*hand.x,y:hand.y});impactAccent(c,p,age*.024);drawGoalFrame(c,p,age*.024);
+ striker(c,elapsed,g.left,ap?.p||profile,!p);drawBall(c,g.images.ball,p,age*.024,{x:640+(moving&&p.keeper%3?-1:1)*hand.x,y:hand.y});impactAccent(c,p,age*.024);
  }catch(e){console.warn('Penalty Gold: fallback to Core',e);g.host.dataset.pc45Status='render-fallback';stop();return;}
  g.raf=requestAnimationFrame(t=>draw(g,t));}
 
@@ -31832,7 +32299,7 @@ function draw(g,now){g.raf=0;if(!valid(g)||!(g.r.studioLive?g.r.studioLive():pc4
     function start(r,live,cfg){stop();trace=[];let o=owner={r,live,cfg:config(cfg),final:false,pressure:false};if(!o.cfg.enabled||!seSfxOn())return;unlock();keys.forEach(k=>preload(k,o.cfg));['contact','catch','save','post','bar','net','fulltime','cheer','pressure'].forEach((k,i)=>later(o,60+i*85,()=>{if(ctx&&!source(k,o.cfg))synth(k);}));tryBed();if(!sound('whistle',o))later(o,180,()=>sound('whistle',o));}
     function turn(r){let o=owner;if(o?.r!==r)return;tryBed();if(r.attempts?.length>0)sound('whistle',o);if(r.attempts?.length>=10&&!o.pressure){o.pressure=true;sound('pressure',o);}}
     function kick(r,delay,plan){let o=owner;if(o?.r!==r)return;tryBed();later(o,pc45hContact(delay),()=>sound('contact',o));}
-    function impact(r,p){let o=owner;if(o?.r!==r||!p)return;if(p.goal)sound('net',o);else if(p.mode==='catch'||p.mode==='save')sound(p.mode,o);else if(p.mode==='post')sound(p.woodwork==='bar'?'bar':'post',o);if((r.shoot&&p.goal)||(!r.shoot&&!p.goal&&(p.mode==='catch'||p.mode==='save')))sound('cheer',o);}
+    function impact(r,p){let o=owner;if(o?.r!==r||!p)return;if(p.goal)sound('net',o);else if(p.mode==='catch'||p.mode==='save')sound(p.mode,o);else if(p.mode==='post')sound(p.woodwork==='bar'?'bar':'post',o);if(!r.shoot&&p.mode==='save'&&(p.ricochet==='bar'||p.ricochet==='post'))later(o,290,()=>sound(p.ricochet,o));if((r.shoot&&p.goal)||(!r.shoot&&!p.goal&&(p.mode==='catch'||p.mode==='save')))sound('cheer',o);}
     function finish(r,aborted,win){let o=owner;if(o?.r!==r)return;if(aborted||!o.cfg.enabled||!seSfxOn()||document.hidden){stop(r);return;}clearEvents();stopBed();o.final=true;sound('fulltime',o);if(win)later(o,180,()=>sound('cheer',o));let id=setTimeout(()=>{timers.delete(id);stop(r);},6000);timers.add(id);}
     function setDuck(v){/* Kept for compatibility; steady ambient volume. */}
     document.addEventListener('visibilitychange',()=>{if(document.hidden){if(owner?.final||owner?.sampleKey){stop();return;}clearEvents();stopBed();}else tryBed();});window.addEventListener('pagehide',()=>stop());
