@@ -3,7 +3,7 @@
 <html lang="vi"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0F172A">
-<title>Dream Team · Fix03</title>
+<title>Dream Team · Fix08</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Lexend:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -10947,7 +10947,30 @@ body #season-modal .mt-opt:disabled:not(.selected):not(.ok):not(.bad){opacity:.3
 
 @keyframes vkgrow{from{scale:.25}}
 @media(prefers-reduced-motion:reduce){.vk *{animation:none!important}}
-</style></head>
+</style><style>
+#shoot-stage{container-type:inline-size}
+#dc-film[hidden],#dc-status[hidden],#dc-back[hidden]{display:none!important}
+#dc-film{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:#090917;overflow:hidden;border-radius:inherit}
+#dc-film img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
+#dc-status,#dc-back{position:absolute;z-index:31;bottom:6%;left:50%;transform:translateX(-50%);max-width:95%;width:max-content;padding:8px 16px;border:1px solid #ffcf69;background:#111629ed;color:#ffebad;border-radius:24px;font:bold clamp(12px,2.5cqw,18px)/1.35 system-ui}
+#dc-next{min-height:46px;padding:9px 20px;border-radius:24px;border:2px solid #fff2bc;color:#482207;background:linear-gradient(#ffea88,#ffb331);font:900 17px/1.2 system-ui;cursor:pointer;box-shadow:0 3px 0 #ae5f13,0 5px 14px #0004}
+#dc-next:active{transform:translateY(2px)}
+#dc-back{cursor:pointer}
+#shoot-stage .dc-host,#shoot-stage .dc-host :is(.pc44-goal,.pc45-stage,img,canvas){position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;padding:0!important;pointer-events:none;border:none!important;box-shadow:none!important;background:none!important;overflow:hidden;border-radius:inherit}
+#shoot-stage .dc-host{z-index:0}
+#shoot-stage .dc-host canvas{z-index:1}
+#shoot-stage .dc-host:not(.pc45-gold-active),#shoot-stage .pc45-target,#shoot-stage.dc-kick :is(.pump-btn,.month-pct-label,.shoot-fx,.shooter-card){visibility:hidden}
+#shoot-stage .month-pct-label,#shoot-stage .dc-replay{position:absolute;left:59%;right:auto;bottom:6%;padding:.22em .45em;background:#171321db;color:#ffeb99;border:1px solid #efca74;border-radius:.55em;font:bold 4.3cqw/1.1 system-ui}
+#shoot-stage .dc-replay{left:auto;right:3%;font-size:2.4cqw;z-index:5}
+#shoot-stage .shooter-card{top:55%;width:15%;right:60%}
+#shoot-stage .shooter-card.side-right{left:60%;right:auto}
+#shoot-stage .shot-gif-layer{background:transparent;box-shadow:none}
+#shoot-stage .sv-banner{top:3%;bottom:auto;left:27%;right:27%;padding:1% 0;background:#130b16cf;border-radius:1.5cqw}
+#shoot-stage .sv-crown{display:none}
+#shoot-stage .sv-title{font:900 4.1cqw/1.35 system-ui;padding:.05em 0;letter-spacing:.04em;animation:sv-shine 2.4s linear infinite}
+#shoot-stage .sv-sub{font-size:1.95cqw;line-height:1.25;margin:.4em 0 0}
+</style>
+</head>
 <body>
 <!-- ===== MÀN TẢI TRƯỚC (preload): chỉ hiện ở lần đầu / khi có phiên bản tài nguyên mới ===== -->
 <style>
@@ -12002,6 +12025,8 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
       <div class="month-ball-scene">
         <div class="shot-board" id="shot-board" aria-live="polite"></div>
         <div class="shoot-stage" id="shoot-stage" data-ar="1.6" style="--ar:1.6">
+          <div id="dc-film" hidden><button id="dc-back" type="button" hidden>Trở lại sân</button></div>
+          <div id="dc-status" role="status" hidden></div>
           <canvas id="shoot-fx" class="shoot-fx" aria-hidden="true"></canvas>
           <button id="month-ball-btn" class="pump-btn" type="button" aria-label="Ấn vào bóng để sút" style="--pump:0; --eager-speed:1.2s;">
             <div id="month-ball-img" class="pump-ball-img" role="img" aria-label="Quả bóng đang được bơm"></div>
@@ -14763,7 +14788,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     var _prevU = window.__teamUserLabel || ''; window.__teamUserLabel = nm;
     if(_prevU !== nm && typeof window.__teamChipRender === 'function') try{ window.__teamChipRender(); }catch(e){}
     var _tm = safeGet('kidchart_team'); if(_tm && typeof _tm.name === 'string' && _tm.name.trim()) team = _tm.name.trim().slice(0, 24);
-    document.title = team + ' ⚽ Nhật Ký Đội Hình Trong Mơ · Fix03';
+    document.title = team + ' ⚽ Nhật Ký Đội Hình Trong Mơ · Fix08';
     var els = document.querySelectorAll('.brand-team-name');
     for(var i=0;i<els.length;i++) els[i].textContent = team;
   }
@@ -26296,14 +26321,7 @@ function roadmapIcon(def, locked){
   }
 
 
-  /* ===== SÚT QUYẾT ĐỊNH: ẢNH NỀN ĐỨNG IM + QUẢ BÓNG RIÊNG + GIF KẾT QUẢ LẶP LẠI =====
-     • Ảnh Cloudinary .../v1791287953/1.jpg (sân penalty) làm ảnh nền, luôn đứng im.
-     • Quả bóng là 1 phần tử riêng nằm phía trên ảnh, đặt trùng đúng quả bóng trong ảnh (SHOOT_BALL_SPOT). Mọi hiệu ứng áp lên quả bóng này:
-       bơm to dần (1× → 1+SHOOT_PUMP_GAIN×), quầng sáng, tia sét, lửa, giật điện, bộc phá, và cú ĐÁ bay vào cầu môn / lệch ra ngoài.
-     • Mỗi kỳ có 5 lượt sút, luôn sút đủ 5 lượt; ghi từ 3 bàn trở lên là thắng. Vào → GIF pen01…pen33; trượt → GIF MISSPEN01…MISSPEN31 (chọn theo "túi xáo trộn" nên các ảnh xuất hiện đều nhau).
-       Cú chưa quyết định: GIF chạy hết 1 vòng rồi trả lại sân cho lượt sau. Hết kỳ sút (đủ 3 bàn hoặc hết 5 lượt): GIF của tất cả các cú đã sút
-       LUÂN PHIÊN lặp lại mãi (lưu theo kỳ) kèm chữ WINNER + pháo hoa/pháo giấy (thắng) hoặc KEEP TRYING + hiệu ứng động viên (thua).
-       Thắng → thông báo CHIẾN THẮNG rồi mới tới vòng quay thưởng; chạm GIF/bóng để xem lại phần thưởng. */
+  /* Sút quyết định: bóng bơm theo tiến độ, sân Penalty, xem lại từ kết quả đã lưu. */
   var SHOOT_BALL = {base:'https://res.cloudinary.com/tgvj8prc/image/upload/', ver:'v1791287953', file:'1.jpg'};
   var SHOT_GIFS = {
     goal:{url:'https://res.cloudinary.com/tgvj8prc/image/upload/v1793158056/pen', n:33},      // pen01.gif … pen33.gif
@@ -26323,118 +26341,27 @@ function roadmapIcon(def, locked){
     try{ localStorage.setItem(key, JSON.stringify({bag:bag, last:pick})); }catch(e){}
     return ik4042ShotUrl(kind,pick);
   }
-  var SHOOT_BALL_SPOT = {x:0.4972, y:0.7587, d:0.059};   // tâm quả bóng trong ảnh nền (tỉ lệ theo chiều rộng/cao ảnh) và đường kính phần tử bóng (theo chiều rộng)
-  var SHOOT_PUMP_GAIN = 1.2;                              // bơm 100% → bóng to 1 + 1.2 = 2.2 lần (0% = đúng bằng bóng trong ảnh)
-  var shootBusy = false;
+  var SHOOT_BALL_SPOT={x:.5,y:635/720,d:.05},SHOOT_PUMP_GAIN=1.2,shootBusy=false;
   (function initShootBallImg(){
-    var st = document.getElementById('shoot-stage'); if(!st) return;
-    var urls = window.DT2.candidates('penalty_stadium').concat([SHOOT_BALL.base + 'f_auto,q_auto,w_1400,c_limit/' + SHOOT_BALL.ver + '/' + SHOOT_BALL.file, SHOOT_BALL.base + SHOOT_BALL.ver + '/' + SHOOT_BALL.file]), k = 0;
-    var im = new Image();
-    im.onload = function(){
-      if(!im.naturalWidth || !im.naturalHeight) return;
-      var rr = im.naturalWidth / im.naturalHeight, ar = Math.max(0.6, Math.min(1.8, rr)).toFixed(3), f = SHOOT_BALL_SPOT;
-      st.dataset.ar = ar;
-      if(!st.classList.contains('showing-gif')) st.style.setProperty('--ar', ar);
-      st.style.setProperty('--shot-bg', 'url("' + im.src + '")');
-      st.style.setProperty('--gain', SHOOT_PUMP_GAIN);
-      st.style.setProperty('--bx', (f.x * 100).toFixed(2) + '%');
-      st.style.setProperty('--by', (f.y * 100).toFixed(2) + '%');
-      st.style.setProperty('--bd', (f.d * 100).toFixed(2) + '%');
-      // quả bóng = đúng vùng ảnh nền quanh bóng, cắt tròn (phóng ảnh nền lên 1/d lần rồi căn tâm vào giữa phần tử)
-      st.style.setProperty('--bgw', (100 / f.d).toFixed(1) + '%');
-      st.style.setProperty('--bgpx', (((f.x - f.d / 2) / (1 - f.d)) * 100).toFixed(2) + '%');
-      st.style.setProperty('--bgpy', (((f.y - f.d * rr / 2) / (1 - f.d * rr)) * 100).toFixed(2) + '%');
-    };
-    im.onerror = function(){ k++; if(k < urls.length) im.src = urls[k]; };   // bản tối ưu lỗi → dùng ảnh gốc
-    im.src = urls[0];
+    var st=document.getElementById('shoot-stage'),f=SHOOT_BALL_SPOT;
+    st.dataset.ar=String(16/9);
+    st.style.setProperty('--ar',st.dataset.ar);
+    st.style.setProperty('--gain',SHOOT_PUMP_GAIN);
+    st.style.setProperty('--bx',f.x*100+'%');
+    st.style.setProperty('--by',f.y*100+'%');
+    st.style.setProperty('--bd',f.d*100+'%');
+    st.style.setProperty('--shot-bg','url("https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam-penalty/p1f-stadium.gif?updatedAt=1797224359794")');
   })();
-
-  /* --- đọc tổng thời gian phát của 1 file GIF (cộng độ trễ các khung hình) --- */
-  function gifDurationMs(buf){
-    try{
-      var b = new Uint8Array(buf), p = 13, total = 0, frames = 0;
-      if(b.length < 14 || b[0] !== 0x47 || b[1] !== 0x49 || b[2] !== 0x46) return 0;
-      if(b[10] & 0x80) p += 3 * (1 << ((b[10] & 7) + 1));
-      while(p < b.length){
-        var t = b[p++];
-        if(t === 0x3B) break;
-        if(t === 0x21){
-          var label = b[p++];
-          if(label === 0xF9){ var d = b[p+2] | (b[p+3] << 8); total += (d <= 1 ? 10 : d) * 10; frames++; }
-          while(p < b.length){ var sz = b[p++]; if(!sz) break; p += sz; }
-        } else if(t === 0x2C){
-          var lf = b[p+8]; p += 9; if(lf & 0x80) p += 3 * (1 << ((lf & 7) + 1));
-          p++;
-          while(p < b.length){ var sz2 = b[p++]; if(!sz2) break; p += sz2; }
-        } else break;
-      }
-      return frames ? total : 0;
-    }catch(e){ return 0; }
-  }
-  var shotGifCache = {goal:null, miss:null};
-  function shotGifPrepare(kind){
-    var url = shotGifPick(kind);
-    return fetch(url).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
-      .then(function(buf){ return {src:url, url:url, buf:buf, durMs:gifDurationMs(buf), blob:true}; })
-      .catch(function(){   // không đọc được byte (CORS/mạng) → vẫn phát bằng đường dẫn thường, thời gian mặc định
-        return new Promise(function(res){ var im = new Image(); im.onload = function(){ res({src:url, url:url, buf:null, durMs:0, blob:false}); }; im.onerror = function(){ res(null); }; im.src = url; });
-      });
-  }
-  function shotGifWarm(){ ['goal','miss'].forEach(function(k){ if(!shotGifCache[k]) shotGifCache[k] = shotGifPrepare(k); }); }
-  function shotGifTake(kind){
-    var p = shotGifCache[kind] || shotGifPrepare(kind);
-    shotGifCache[kind] = null;
-    return Promise.race([p, new Promise(function(res){ setTimeout(function(){ res(null); }, 7000); })]);
-  }
-  /* --- GIF kết quả: hiện đè lên sân, LẶP LẠI mãi, nhớ theo kỳ --- */
-  var shotResult = {url:null, tok:0, timer:0, blobUrl:null, bufs:{}, pick:{}};
+  var shotResult={url:null,tok:0,timer:0};
   function shotResultHide(){
     var layer = document.getElementById('shot-gif-layer'), stage = document.getElementById('shoot-stage');
     shotResult.tok++; shotResult.url = null;
     if(shotResult.timer){ clearInterval(shotResult.timer); shotResult.timer = 0; }
-    if(shotResult.blobUrl){ try{ URL.revokeObjectURL(shotResult.blobUrl); }catch(e){} shotResult.blobUrl = null; }
+
     if(layer){ layer.hidden = true; layer.innerHTML = ''; layer.classList.remove('goal'); }
     if(stage){ stage.classList.remove('showing-gif'); stage.style.setProperty('--ar', stage.dataset.ar || '1'); }
   }
-  function shotGifBuf(url){   // tải byte 1 lần, nhớ lại để phát lại từ khung đầu mỗi vòng
-    if(!shotResult.bufs[url]) shotResult.bufs[url] = fetch(url).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); }).catch(function(){ return null; });
-    return shotResult.bufs[url];
-  }
-  function showShotResult(url, goal, durHint, onFirst){
-    var layer = document.getElementById('shot-gif-layer'), stage = document.getElementById('shoot-stage');
-    if(!layer || !stage){ if(onFirst) onFirst(false); return; }
-    shotResultHide();
-    var tok = shotResult.tok; shotResult.url = url;
-    layer.classList.toggle('goal', !!goal);
-    layer.innerHTML = '<span class="shot-gif-wait">⚽</span>'; layer.hidden = false; stage.classList.add('showing-gif');
-    function put(src, first){
-      var im = new Image(); im.className = 'shot-gif'; im.alt = '';
-      im.onload = function(){
-        if(tok !== shotResult.tok) return;
-        var w = layer.querySelector('.shot-gif-wait'); if(w) w.remove();
-        var old = layer.querySelector('.shot-gif'); layer.appendChild(im); if(old) old.remove();
-        if(first){
-          if(im.naturalWidth && im.naturalHeight) stage.style.setProperty('--ar', Math.max(0.6, Math.min(1.8, im.naturalWidth / im.naturalHeight)).toFixed(3));
-          if(onFirst) onFirst(true);
-        }
-      };
-      im.onerror = function(){ if(tok !== shotResult.tok || !first) return; shotResultHide(); if(onFirst) onFirst(false); };
-      im.src = src;
-    }
-    shotGifBuf(url).then(function(buf){
-      if(tok !== shotResult.tok) return;
-      if(!buf){ put(url, true); return; }   // không đọc được byte → dùng đường dẫn thường (GIF tự lặp theo file)
-      var dur = durHint > 0 ? durHint : gifDurationMs(buf);
-      function fresh(){
-        var u = URL.createObjectURL(new Blob([buf], {type:'image/gif'})), prev = shotResult.blobUrl; shotResult.blobUrl = u;
-        if(prev) setTimeout(function(){ try{ URL.revokeObjectURL(prev); }catch(e){} }, 1500);
-        return u;
-      }
-      put(fresh(), true);
-      if(dur > 0) shotResult.timer = setInterval(function(){ if(tok !== shotResult.tok || document.hidden) return; put(fresh(), false); }, Math.min(20000, Math.max(800, dur)));
-    });
-  }
-  /* --- Kết quả cuối kỳ: GIF của các cú đã sút luân phiên lặp mãi + chữ WINNER (hiệu ứng vinh danh) / KEEP TRYING (hiệu ứng động viên) --- */
+
   function svRand(a, b){ return a + Math.random() * (b - a); }
   function winFxHTML(){
     var h = '<div class="sv-rays"></div>', cols = ['#FDE047','#F59E0B','#34D399','#60A5FA','#F472B6','#FFFFFF'], i, j;
@@ -26458,70 +26385,237 @@ function roadmapIcon(def, locked){
     return '<div class="sv-fx">' + loseFxHTML() + '</div>'
       + '<div class="sv-banner lose"><div class="sv-title">KEEP TRYING</div><div class="sv-sub">Ghi ' + goals + ' bàn (cần từ ' + SHOOT_WIN_GOALS + ' bàn) — kỳ sau con sẽ làm được! 💪</div></div>';
   }
-  function showShotPlaylist(items, won, goals, key){
-    var layer = document.getElementById('shot-gif-layer'), stage = document.getElementById('shoot-stage');
-    if(!layer || !stage) return;
+  // A separate renderer for the monthly event. No quiz, score or reward mutations.
+  var dcEngine,dcRound,dcHost,dcView,dcStage;
+  function dcVisible(){return dcView && dcView.classList.contains('active') && !document.hidden;}
+  function dcStop(){
+    if(dcRound)dcEngine.stop(dcRound);
+    dcRound=null;dcLoads.clear();
     shotResultHide();
-    var tok = shotResult.tok, idx = 0, first = true;
-    shotResult.url = key;
-    layer.classList.toggle('goal', !!won); layer.classList.toggle('nogif', !items.length);
-    layer.innerHTML = (items.length ? '<span class="shot-gif-wait">⚽</span>' : '') + shotVerdictHTML(won, goals);
-    layer.hidden = false; stage.classList.add('showing-gif');
-    function next(){   // phát lần lượt từng GIF (mỗi cái trọn 1 vòng) rồi quay lại cái đầu
-      if(tok !== shotResult.tok || !items.length) return;
-      var it = items[idx % items.length]; idx++;
-      shotGifBuf(it.url).then(function(buf){
-        if(tok !== shotResult.tok) return;
-        var src = it.url, dur = it.dur;
-        if(buf){
-          if(!(dur > 0)) dur = gifDurationMs(buf);
-          src = URL.createObjectURL(new Blob([buf], {type:'image/gif'}));   // blob mới → GIF luôn chạy từ khung đầu
-          var prev = shotResult.blobUrl; shotResult.blobUrl = src;
-          if(prev) setTimeout(function(){ try{ URL.revokeObjectURL(prev); }catch(e){} }, 1500);
-        }
-        var im = new Image(); im.className = 'shot-gif'; im.alt = '';
-        im.onload = function(){
-          if(tok !== shotResult.tok) return;
-          var w = layer.querySelector('.shot-gif-wait'); if(w) w.remove();
-          var old = layer.querySelector('.shot-gif'); layer.insertBefore(im, layer.querySelector('.sv-fx')); if(old) old.remove();
-          if(first){ first = false; if(im.naturalWidth && im.naturalHeight) stage.style.setProperty('--ar', Math.max(0.6, Math.min(1.8, im.naturalWidth / im.naturalHeight)).toFixed(3)); }
-          shotResult.timer = setTimeout(next, Math.min(9000, Math.max(1800, dur > 0 ? dur : 3500)) + 150);
-        };
-        im.onerror = function(){ if(tok === shotResult.tok) shotResult.timer = setTimeout(next, 1500); };
-        im.src = src;
-      });
-    }
-    next();
   }
-  function syncShotResult(monthKey, st){   // gọi mỗi lần vẽ lại: kỳ đã có kết quả cuối (thắng/thua) → hiện GIF các cú sút luân phiên + chữ kết quả; còn lượt sút → trả lại sân
-    var layer = document.getElementById('shot-gif-layer'); if(!layer) return;
-    if(st.status === 'open'){ if(shotResult.url || !layer.hidden) shotResultHide(); return; }
-    var m = loadMonth(monthKey), won = st.status === 'won', items = [];
-    if(!reducedMotion()){
-      st.shots.forEach(function(x){ if(x.gifUrl) items.push({url:ik4042ReplayUrl(x.gifUrl), dur:x.gifDur || 0}); });
-      if(!items.length){   // dữ liệu cũ chưa lưu GIF: chọn 1 GIF hợp kết quả
-        var url = m.final && m.final.url;
-        if(!url){
-          url = shotGifPick(won ? 'goal' : 'miss');
-          m.final = {url:url, dur:0}; saveMonth(monthKey);
+  // Two independent shuffle bags for the live monthly shots. Warmup never spends a clip.
+  const dcBags=new Map(),dcLoads=new Map();
+  function dcBag(goal){
+    const size=goal?36:40,prefix=goal?'pen':'MISSPEN';
+    const key='dreamteam:decisive:v7:'+encodeURIComponent(typeof syncId==='string'?syncId:'local')+':'+prefix;
+    let b=dcBags.get(key);
+    try{const raw=localStorage.getItem(key);if(raw)b=JSON.parse(raw);}catch(e){}
+    if(!b||!Array.isArray(b.ids)||new Set(b.ids).size!==b.ids.length||b.ids.some(n=>!Number.isInteger(n)||n<1||n>size))b={ids:[],last:0};
+    if(!b.ids.length){
+      b.ids=Array.from({length:size},(_,i)=>i+1);
+      for(let i=size-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b.ids[i],b.ids[j]]=[b.ids[j],b.ids[i]];}
+      if(b.ids[0]===b.last)[b.ids[0],b.ids[1]]=[b.ids[1],b.ids[0]];
+      dcStoreBag(key,b);
+    }
+    dcBags.set(key,b);
+    const id=b.ids[0];
+    return {key,id,url:'https://ik.imagekit.io/dreamteams/sut%20pen/'+prefix+String(id).padStart(2,'0')+'.gif'};
+  }
+  function dcStoreBag(key,b){
+    dcBags.set(key,b);
+    try{localStorage.setItem(key,JSON.stringify(b));}catch(e){}
+  }
+  function dcAdvance(pick,played){
+    const b=dcBags.get(pick.key);
+    if(!b||b.ids[0]!==pick.id)return;
+    b.ids.shift();
+    if(played)b.last=pick.id;else b.ids.push(pick.id);
+    dcStoreBag(pick.key,b);dcLoads.delete(pick.url);
+  }
+  // Read GIF block durations without keeping a full set of decoded RGBA frames.
+  function dcParseGif(buf){
+    const a=new Uint8Array(buf);
+    if(a.length<14||String.fromCharCode(...a.subarray(0,3))!=='GIF')throw Error('GIF');
+    let p=13,delay=100,ms=0;
+    function palette(flags){if(flags&128)p+=3*(2<<(flags&7));}
+    function blocks(){while(p<a.length){const n=a[p++];if(!n)return;p+=n;}throw Error('GIF truncated');}
+    palette(a[10]);
+    while(p<a.length){
+      const tag=a[p++];
+      if(tag===59)break;
+      if(tag===33){
+        const label=a[p++];
+        if(label===249&&a[p]===4){
+          const d=a[p+2]+256*a[p+3];delay=d<2?100:d*10;
         }
-        items.push({url:ik4042ReplayUrl(url), dur:(m.final && m.final.dur) || 0});
+        if(label===255&&a[p]===11){
+          const app=String.fromCharCode(...a.subarray(p+1,p+12));
+          if(app==='NETSCAPE2.0'||app==='ANIMEXTS1.0')a[p+1]=88;
+        }
+        blocks();
+      }else if(tag===44){
+        const flags=a[p+8];p+=9;palette(flags);p++;blocks();ms+=delay;delay=100;
+      }else throw Error('GIF tag');
+    }
+    if(!ms)throw Error('Empty GIF');
+    return {blob:new Blob([a],{type:'image/gif'}),ms};
+  }
+  function dcLoad(pick){
+    if(dcLoads.has(pick.url))return dcLoads.get(pick.url);
+    const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),30000);
+    const job=fetch(pick.url,{signal:ac.signal}).then(res=>{
+      if(!res.ok)throw Error('GIF '+res.status);return res.arrayBuffer();
+    }).then(dcParseGif).catch(()=>null).finally(()=>clearTimeout(timer));
+    dcLoads.set(pick.url,job);
+    while(dcLoads.size>2)dcLoads.delete(dcLoads.keys().next().value);
+    return job;
+  }
+  function dcWarm(){
+    if(!dcVisible())return;
+    for(const goal of [true,false])dcLoad(dcBag(goal));
+  }
+  function dcPrepare(player,i){
+    if(!dcEngine)dcEngine=createPenaltyGold();
+    if(!dcRound){
+      dcRound={decisive:true,shoot:true,studioLive:()=>true,roster:[],opp:[],a:[],b:[],locked:false};
+      dcEngine.mount(dcRound,dcHost);
+    }
+    const r=dcRound,p=player||{name:'Dream Team',shirtNumber:9},k=dcEngine.samples()[i%6];
+    r.roster=[{p}];r.opp=[k];r.visualPlan=null;r.holdAt=0;r.resumeAt=0;
+    dcEngine.next(r,{p},{p:k});
+    return r;
+  }
+  const dcWait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  function dcStatus(text){
+    const el=document.getElementById('dc-status');
+    el.hidden=!text;el.textContent=text;
+  }
+  function dcTransition(el,frames,ms){
+    if(!reducedMotion()&&el.animate)el.animate(frames,{duration:ms,easing:'ease-out'});
+  }
+  async function dcClipSequence(goal,valid){
+    const cover=document.getElementById('dc-film'),back=document.getElementById('dc-back');
+    const start=performance.now();
+    for(let attempt=0;attempt<3&&valid()&&performance.now()-start<45000;attempt++){
+      const pick=dcBag(goal);
+      dcStatus(attempt?'Đang thử đoạn phim khác…':'Đang tải pha bóng…');
+      const clip=await dcLoad(pick);
+      if(!valid())return;
+      let objectURL=null,shown=false;
+      try{
+        if(clip)try{objectURL=URL.createObjectURL(clip.blob);}catch(e){}
+        // Direct CDN also works where fetch or blob: images are restricted.
+        for(const src of objectURL?[objectURL,pick.url]:[pick.url]){
+          const img=new Image();img.alt='Pha bóng';img.loading='eager';
+          const loaded=new Promise(resolve=>{
+            const timer=setTimeout(()=>resolve(false),objectURL===src?4500:14000);
+            const done=ok=>{clearTimeout(timer);resolve(ok);};
+            img.onload=()=>done(img.naturalWidth>0);img.onerror=()=>done(false);
+          });
+          cover.replaceChildren(img,back);img.src=src;
+          if(!await loaded){img.remove();continue;}
+          if(!valid())return;
+          cover.hidden=false;dcStatus('');
+          shown=true;dcAdvance(pick,true);
+          dcTransition(cover,[{opacity:0,transform:'scale(.92)'},{opacity:1,transform:'scale(1)'}],210);
+          const ms=clip?.ms;
+          back.hidden=!!ms;
+          const stop=performance.now()+(ms||30000);
+          let next=false;back.onclick=()=>{next=true;};
+          while(!next&&valid()&&performance.now()<stop)await dcWait(Math.min(60,stop-performance.now()));
+          back.onclick=null;
+          if(valid()&&!reducedMotion()){
+            dcTransition(cover,[{opacity:1},{opacity:0,transform:'scale(1.06)'}],180);
+            await dcWait(170);
+          }
+          return;
+        }
+      }finally{
+        cover.hidden=true;cover.replaceChildren(back);back.hidden=true;back.onclick=null;
+        if(objectURL)URL.revokeObjectURL(objectURL);
+        if(!shown&&valid())dcAdvance(pick,false);
       }
     }
-    var key = 'pl:' + (won ? 'w' : 'l') + ':' + st.goals + ':' + items.map(function(x){ return x.url; }).join('|');
-    if(shotResult.url === key && !layer.hidden) return;
-    showShotPlaylist(items, won, st.goals, key);
+    if(valid()){dcStatus('Chưa tải được GIF · Trở lại sân');await dcWait(1300);}
   }
-  function playShotGif(g, done, goal){
-    var fin = false;
-    function end(){ if(fin) return; fin = true; renderMonthly(); done(); }
-    shootFxSet(0, 'gif');
-    if(g.buf) shotResult.bufs[g.url] = Promise.resolve(g.buf);
-    showShotResult(g.url, goal, g.durMs, function(ok){
-      if(!ok){ end(); return; }
-      setTimeout(end, g.durMs > 0 ? Math.min(9000, Math.max(1500, g.durMs)) + 300 : 3800);   // GIF vẫn tiếp tục lặp; hết 1 vòng thì hiện chúc mừng/thông báo
-    });
+  async function dcPlay(player,i,goal,key,token){
+    const live=shootBusy;
+    const valid=()=>dcVisible()&&currentPeriod.key===key&&token===shotResult.tok;
+    if(!valid())return false;
+    let r;
+    try{
+      r=dcPrepare(player,i);
+      for(let n=0;n<80&&!dcHost.classList.contains('pc45-gold-active');n++){
+        if(!valid()||dcHost.dataset.pc45Status?.includes('fallback'))break;
+        await dcWait(50);
+      }
+      if(!valid())return false;
+      if(dcRound!==r||!dcHost.classList.contains('pc45-gold-active'))r=null;
+      if(r){
+        const corner=[0,3,1,2,0][i%5],v=[.24,.69,.84,.37,.56][i%5];
+        r.visualPlan=dcEngine.resolvePlan(true,goal?corner:(corner+1)%4,corner,v);
+        if(!live){await dcWait(dcEngine.play(r,corner));return valid();}
+        if(!reducedMotion()){
+          dcStage.classList.add('dc-kick');
+          r.holdAt=PC45H_TIMING.contact+42;
+          dcEngine.play(r,corner);
+          await dcWait(r.holdAt);
+        }
+      }
+    }catch(e){console.warn('Decisive stadium',e);r=null;}
+    if(!live||!valid())return false;
+    try{
+      await dcClipSequence(goal,valid);
+    }finally{
+      dcStatus('');
+      if(r?.holdAt){
+        const at=r.holdAt;
+        r.holdAt=0;
+        if(valid()&&dcRound===r){
+          r.resumeAt=performance.now()-at;
+          dcTransition(dcHost,[{filter:'brightness(1.55)'},{filter:'brightness(1)'}],300);
+          await dcWait(PC45H_TIMING.full-at);
+        }
+      }
+    }
+    return valid();
   }
+  function syncShotResult(key,st){
+    if(!dcView||shootBusy)return;
+    if(!dcVisible()){dcStop();return;}
+    const layer=document.getElementById('shot-gif-layer');
+    if(st.status==='open'){
+      if(shotResult.url||!layer.hidden)shotResultHide();
+      dcWarm();dcPrepare(shooterChosen(),st.shots.length);
+      return;
+    }
+    const signature=JSON.stringify([key,st.status,st.goals,st.shots,reducedMotion()]);
+    if(shotResult.url===signature&&!layer.hidden)return;
+    shotResultHide();
+    const token=shotResult.tok,won=st.status==='won';
+    shotResult.url=signature;
+    layer.hidden=false;layer.classList.toggle('goal',won);
+    layer.innerHTML=shotVerdictHTML(won,st.goals);
+    dcStage.classList.add('showing-gif');
+    if(!st.shots.length||reducedMotion()){dcPrepare(null,0);return;}
+    const label=document.createElement('div');label.className='dc-replay';layer.append(label);
+    const players=shooterCandidates();
+    let i=0;
+    async function replay(){
+      if(token!==shotResult.tok||key!==currentPeriod.key||!dcVisible())return;
+      const rec=st.shots[i],player=players.find(p=>rec.shooterId&&p.id===rec.shooterId)||(rec.shooterName?{name:rec.shooterName}:null);
+      label.textContent='Xem lại · '+(i+1)+'/'+st.shots.length;
+      if(!await dcPlay(player,i,rec.goal,key,token)){label.remove();return;}
+      i=(i+1)%st.shots.length;
+      shotResult.timer=setTimeout(run,400);
+    }
+    function run(){replay().catch(()=>label.remove());}
+    run();
+  }
+  function dcInit(){
+    dcView=document.getElementById('view-shoot');dcStage=document.getElementById('shoot-stage');
+    dcHost=document.createElement('div');dcHost.className='dc-host';dcHost.setAttribute('aria-hidden','true');
+    dcHost.innerHTML='<div class="pc44-goal"></div>';dcStage.prepend(dcHost);
+    function update(){
+      if(shootBusy)return;
+      if(!dcVisible())dcStop();
+      else if(currentPeriod)syncShotResult(currentPeriod.key,shootState(loadMonth(currentPeriod.key),0));
+    }
+    new MutationObserver(update).observe(dcView,{attributes:true,attributeFilter:['class']});
+    document.addEventListener('visibilitychange',update);
+    update();
+  }
+
 
   /* --- hiệu ứng năng lượng vẽ trên canvas (lửa + sét + quầng sáng + bộc phá) --- */
   var shootFx = {I:0, state:'idle', run:false, last:0, t:0, parts:[], bolts:[], rings:[], acc:0, nextBolt:0, nextBurst:0, flash:0, W:0, H:0, dpr:1};
@@ -26844,7 +26938,7 @@ function roadmapIcon(def, locked){
     renderShotBoard(st);
     if(!shootBusy) syncShotResult(currentPeriod.key, st);
     if(!shootBusy) shootFxSet(pct/100, (!isOpen && !reducedMotion()) ? 'gif' : (spentNow ? 'spent' : (readyNow ? 'ready' : (pct>0 ? 'pump' : 'idle'))));
-    if(isOpen && examOk && pct>0) shotGifWarm();
+
     var prog = st.shots.length && isOpen ? ' Đã ghi ' + st.goals + ' bàn, còn ' + st.left + ' lượt.' : '';
     var hintTxt;
     if(isWon){
@@ -26864,10 +26958,17 @@ function roadmapIcon(def, locked){
     var psDec = getShootDecisionPlaystyleBonus();
     var canPickShooter = isOpen && examOk && pct > 0 && !shootBusy;
     renderShooterRow(canPickShooter);
+    if(canPickShooter){
+      const action=document.createElement('button');
+      action.type='button';action.id='dc-next';
+      action.textContent=(st.shots.length?'Sút tiếp':'Sút bóng')+' · '+(st.shots.length+1)+'/'+SHOOT_SHOTS;
+      action.onclick=()=>ballBtn.click();
+      document.getElementById('shooter-row').prepend(action);
+    }
     // DT2: chọn hình bóng, không tham gia tính điểm/xác suất.
     var dtShooter = shooterChosen(), dtEl = dtShooter && dtShooter.battle && dtShooter.battle.element;
     ballBtn.dataset.dtBall = pct >= 100 ? 'gold' : (pct >= 50 ? 'charge' : 'classic');
-    if(pct>=100&&!reducedMotion()&&document.getElementById('view-shoot').classList.contains('active'))v10Get('shoot_energy');
+
 
     if(!shootBusy) shooterCardHide();
     var oldBanner = document.getElementById('shoot-ps-banner');
@@ -31417,7 +31518,7 @@ return {draw,stop(){ready=false;cache.clear();sheets.length=0;world.remove()},vo
   const PC45H_TIMING=Object.freeze({scale:1.5,intro:1700,full:3615,fallback:1650,contact:960,impact:1773});
   function pc45hContact(delay){return delay===PC45H_TIMING.full?PC45H_TIMING.contact:300;}
   function pc45hImpact(delay){return delay===PC45H_TIMING.full?PC45H_TIMING.impact:675;}
-  const PC45Gold=(()=>{
+  function createPenaltyGold(){
 const P1D=(()=>{
 function pose(code,frame){
  const [key,mode]=code.split('_'), idle=code==='idle',j=+key,hi=j<5,d=idle?1:j%3?-1:1;
@@ -31471,7 +31572,7 @@ const FILES={
   "3": "p1f-neuer.webp",
   "4": "p1f-courtois.webp",
   "5": "p1f-kahn.webp",
-  "bg": "p1f-stadium.gif",
+  "bg": "p1f-stadium.gif?updatedAt=1797224359794",
   "idle": "p1f-idle.webp",
   "keeper": "p1f-dive.webp",
   "shooter": "p1f-shooter.webp",
@@ -31704,6 +31805,57 @@ const targets=[1,3,7,9],keeperNames=['donnarumma','schmeichel','casillas','neuer
 let session=null;
 // V45.0 · First-person keeper. Shared clock and outcome with PC45Gold.
 // V45.1 · Camera inside the net. Ground line y=624; all landmarks in 1280×720.
+// Artwork coordinates in the 1280 × 720 penalty stage.
+function penaltyFlags(g){
+ const team=typeof teamGet==='function'?teamGet():{}
+ const name=String(team.name||'Dream Team').trim().toLocaleUpperCase('vi').normalize('NFC')
+ const icon=team.icon||'⚽',key=JSON.stringify([name,icon])
+ if(g.flags?.key===key)return
+ const plate=(keeper,left)=>{
+  const cv=document.createElement('canvas'),scale=3
+  cv.width=112*scale;cv.height=120*scale
+  const c=cv.getContext('2d');c.scale(scale,scale);c.translate(56,0)
+  const size=keeper?39:55
+  c.font=size+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'
+  c.textAlign='left';c.textBaseline='alphabetic'
+  const m=c.measureText(icon),w=m.actualBoundingBoxLeft+m.actualBoundingBoxRight||m.width,h=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent||size
+  c.save();c.translate(left?1:-1,keeper?27:46)
+  const k=size/Math.max(w,h,1);c.scale(k,k)
+  c.shadowColor='#431d0ba8';c.shadowBlur=5;c.shadowOffsetY=3;c.fillStyle='#6b0f1a'
+  c.fillText(icon,(m.actualBoundingBoxLeft-m.actualBoundingBoxRight)/2,(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2)
+  c.restore()
+  const chars=typeof Intl.Segmenter==='function'?Array.from(new Intl.Segmenter('vi',{granularity:'grapheme'}).segment(name),v=>v.segment):Array.from(name)
+  c.font='900 13px Arial,sans-serif';c.textAlign='center'
+  const widths=chars.map(ch=>c.measureText(ch).width+.18),width=widths.reduce((a,b)=>a+b,0)
+  const sx=Math.min(1,85/Math.max(1,width)),sy=Math.max(.75,sx)
+  c.fillStyle='#63121a';c.strokeStyle='#fff1b0';c.lineWidth=.65;c.lineJoin='round'
+  let start=-width*sx/2
+  chars.forEach((ch,i)=>{
+    let step=widths[i]*sx,x=start+step/2,dx=x+(left?8:-8)
+    c.save();c.translate(x,(keeper?88:95)+dx*dx*.00255-4*(1-sy));c.rotate(Math.atan(.0051*dx));c.scale(sx,sy)
+    c.strokeText(ch,0,0);c.fillText(ch,0,0);c.restore();start+=step
+  })
+  return cv
+ }
+ g.flags={key,name,shoot:[plate(false,true),plate(false,false)],keep:[plate(true,true),plate(true,false)]}
+}
+function paintPenaltyFlags(c,g,keeper){
+ if(!g.flags)return
+ const pair=keeper?g.flags.keep:g.flags.shoot
+ c.save();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high'
+ c.drawImage(pair[0],(keeper?242:246)-56,70,112,120)
+ c.drawImage(pair[1],(keeper?1041:1037)-56,70,112,120)
+ c.restore()
+}
+// Restore the emblem through the fine net while leaving the crossbar in front.
+function keeperFlagDetail(c,g){
+ if(!g.flags)return
+ c.save();c.globalAlpha=.85
+ c.beginPath();c.rect(0,70,1280,46);c.clip()
+ paintPenaltyFlags(c,g,true)
+ c.restore()
+}
+
 const POV=(()=>{
 const poses=[[0,0,622.5,261.39,171,171,451.69,127.09],[1,0,643.88,261.39,128.25,171,192.96,72.3],[1,1,643.88,261.39,128.25,171,190.99,79.67],[1,2,643.87,261.39,128.25,171,190.99,79.67],[1,3,643.68,261.37,128.35,171.13,190.99,79.67],[1,4,643.22,261.34,128.58,171.44,190.99,79.67],[1,5,642.52,261.28,128.93,171.9,190.99,79.67],[1,6,641.59,261.21,129.39,172.52,190.99,79.67],[1,7,640.44,261.12,129.97,173.29,194.02,80.68],[1,8,639.08,261.01,130.65,174.2,194.02,80.68],[1,9,637.53,260.89,131.42,175.23,194.02,80.68],[1,10,635.81,260.75,132.28,176.38,194.02,80.68],[1,11,633.92,260.6,133.23,177.63,194.02,80.68],[1,12,631.89,260.44,134.24,178.99,194.02,80.68],[1,13,629.72,257.27,135.33,180.44,199.54,80.44],[1,14,627.43,257.09,136.47,181.96,199.54,80.44],[1,15,625.04,256.9,137.67,183.56,199.54,80.44],[1,16,622.55,256.71,138.91,185.21,199.54,80.44],[1,17,619.99,256.51,140.19,186.92,199.54,80.44],[1,18,617.36,256.3,141.51,188.67,199.54,80.44],[1,19,614.69,256.09,142.84,190.46,178.87,83.85],[1,20,611.98,255.87,144.2,192.27,178.87,83.85],[1,21,609.24,255.66,145.57,194.09,178.87,83.85],[1,22,606.51,255.44,146.93,195.91,178.87,83.85],[1,23,603.77,255.23,148.3,197.73,178.87,83.85],[2,0,601.06,255.01,149.66,199.54,199.54,80.44],[2,1,598.39,254.8,150.99,201.33,199.54,80.44],[2,2,595.76,254.59,152.31,203.08,199.54,80.44],[2,3,593.2,254.39,153.59,204.79,199.54,80.44],[2,4,590.71,254.2,154.83,206.44,199.54,80.44],[2,5,588.32,254.01,156.03,208.04,178.87,83.85],[2,6,586.03,253.83,157.17,209.56,178.87,83.85],[2,7,583.86,253.66,158.26,211.01,178.87,83.85],[2,8,581.83,253.5,159.27,212.37,178.87,83.85],[2,9,579.94,253.35,160.22,213.62,178.87,83.85],[2,10,578.22,256.21,161.08,214.77,207.18,77.76],[2,11,576.67,256.09,161.85,215.8,207.18,77.76],[2,12,575.31,255.98,162.53,216.71,207.18,77.76],[2,13,574.16,255.89,163.11,217.48,207.18,77.76],[2,14,573.23,255.82,163.57,218.1,187.5,82.2],[2,15,572.53,255.76,163.92,218.56,187.5,82.2],[2,16,572.07,255.73,164.15,218.87,187.5,82.2],[2,17,581.88,255.71,164.25,219,172.68,70.16],[2,18,581.88,255.71,164.25,219,172.68,70.16],[2,19,584.94,255.71,164.25,219,165.12,70.16],[2,20,581.87,255.71,164.26,219.02,161.76,70.16],[2,21,571.98,255.69,164.46,219.28,185.86,83.46],[2,22,572.18,255.65,164.86,219.81,185.86,83.46],[2,23,572.46,255.59,165.43,220.57,191.51,76.99],[3,0,572.81,255.52,166.13,221.5,191.51,76.99],[3,1,573.22,255.44,166.93,222.58,191.51,76.99],[3,2,573.65,255.35,167.8,223.74,190.03,78.3],[3,3,574.11,255.25,168.71,224.95,190.03,78.3],[3,4,574.56,255.16,169.62,226.16,190.03,78.3],[3,5,575,255.07,170.5,227.33,190.03,78.3],[3,6,575.4,254.99,171.31,228.41,190.03,78.3],[3,7,575.76,254.92,172.02,229.36,190.03,78.3],[3,8,576.05,254.86,172.6,230.13,191.04,79.13],[3,9,576.26,254.81,173.01,230.68,191.04,79.13],[3,10,576.36,254.79,173.23,230.97,191.04,79.13],[3,11,576.38,254.79,173.25,231,191.04,79.13],[3,12,576.38,254.79,173.25,231,191.04,79.13],[3,13,576.38,254.79,173.25,231,191.04,79.13],[3,14,576.38,254.79,173.25,231,191.04,79.13],[3,15,576.38,254.79,173.25,231,189.15,73.82],[3,16,576.38,254.79,173.25,231,189.15,73.82],[3,17,576.38,254.79,173.25,231,189.15,73.82],[3,18,576.38,254.79,173.25,231,189.15,73.82],[3,19,576.38,254.79,173.25,231,189.15,73.82],[3,20,576.38,254.79,173.25,231,189.15,73.82],[3,21,576.38,254.79,173.25,231,189.15,73.82],[3,22,576.38,254.79,173.25,231,189.15,73.82],[3,23,576.38,254.79,173.25,231,189.15,73.82]],anchors=[["ready",146,126,0,238,243,147,21,0.87,288,463],["set",157,129,0,280,234,158,20,0.87,312,434],["wide",203,120,0,380,190,203,22,0.87,411,403],["shift_left",132,127,-8,276,222,121,22,0.87,365,445],["shift_right",229,126,8,347,225,237,21,0.87,365,442],["load",298,108,31,486,223,346,19,0.84,515,368],["push",288,105,32,454,174,320,23,0.81,487,308],["rise",341,109,37,485,50,376,30,0.8,537,341],["reach",323,128,50,474,33,352,51,0.8,517,372],["flight",369,91,63,564,65,414,19,0.8,591,220],["low",371,107,65,551,119,411,22,0.8,584,184],["land",377,75,83,602,89.5,461,27,0.75,618,124],["lunge",367,133,36,603,194,425,25,0.686,639,393],["descend",442,82,77,606,262,519,24,0.682,676,296],["hold",369,77,70,496,79.5,462,28,0.75,502,141],["recover",361,98,64,577,151,450,31,0.75,613,171]];
 function init(g){
@@ -31713,7 +31865,7 @@ function init(g){
  const GK51_BASE=BASE, GK51_REVISION='';
  const imgs=names.map((name,i)=>new Promise(resolve=>{
    const im=new Image(), key='gk51_'+name;
-   const file=name==='stadium'?'gk51_stadium.webp?updatedAt=1797330795187':name==='goal'?'gk51_goal.webp?updatedAt=1797330794855':'gk51-'+name+'.webp';
+   const file=name==='stadium'?'gk51_stadium.webp?updatedAt=1797331139584':name==='goal'?'gk51_goal.webp?updatedAt=1797330794855':'gk51-'+name+'.webp';
    const url=GK51_BASE+file+(GK51_REVISION?'?v='+encodeURIComponent(GK51_REVISION):'');
    const [width,height]=name==='goal'?[2720,1530]:i<6?[[2752,1501],[576,432],[900,900],[2304,2048],[2304,2048],[2304,2048]][i]:anchors[i-6].slice(-2);
    let done=false;
@@ -31928,7 +32080,7 @@ function draw(g,now){
  c.clearRect(0,0,1280,720);c.save();
  const zoom=replay?1.16:1;
  c.translate(640,360);c.scale(zoom,zoom);c.translate(-640-(replay?side*62:0),-360);
- c.drawImage(s.img[0],0,0,1280,720);
+ c.drawImage(s.img[0],0,0,1280,720);paintPenaltyFlags(c,g,true);
  if(!s.reduce){
   for(let i=0;i<44;i++){
    let q=Math.max(0,Math.sin(i*348.2+now*.0033)-.957)*16;
@@ -31953,7 +32105,7 @@ function draw(g,now){
  keeper(c,s,v);
  if(z>=0&&!inside&&!tucked)football();
  // The posts and net occlude every non-goal. Only goals cross to the near layer.
- c.drawImage(s.img[6+anchors.length],2,0,1276,720);
+ c.drawImage(s.img[6+anchors.length],2,0,1276,720);keeperFlagDetail(c,g);
  if(inside)football();
  if(!s.reduce&&z>=0&&z<.38&&saved){
   c.save();c.globalAlpha=.64*(1-z/.38);c.fillStyle='#f4ffff';
@@ -32190,11 +32342,11 @@ function load(g,k){return new Promise(resolve=>{
 function stop(r){const g=session;if(!g||r&&g.r!==r)return;session=null;g.disposed=true;cancelAnimationFrame(g.raf||0);g.observer?.disconnect();document.removeEventListener('visibilitychange',g.visibility);g.cancel.forEach(f=>f());g.cancel=[];g.bg?.removeAttribute('src');g.host?.classList.remove('pc45-gold-active','pc46-pov');g.host?.classList.remove('pc45-gold-animating');g.ctx?.clearRect(0,0,1280,720);Object.keys(sprites).forEach(k=>delete sprites[k]);g.images={};g.queue.length=0;for(const cancel of [...g.faceCancels])cancel();g.faces.clear();jerseys.clear();keeperCache.clear();gloveMarks.clear();if(g.stage){g.stage.remove();g.canvas.width=1;g.canvas.height=1;}}
 function mount(r,previewHost){stop();const host=previewHost||document.getElementById('pc44'),goal=host?.querySelector('.pc44-goal');if(!goal)return;
  goal.querySelectorAll(':scope > .pc45-stage').forEach(el=>el.remove());
- const stage=document.createElement('div');stage.className='pc45-stage';stage.dataset.penaltyBuild='Fix03';stage.setAttribute('aria-hidden','true');
+ const stage=document.createElement('div');stage.className='pc45-stage';stage.dataset.penaltyBuild='Fix08';stage.setAttribute('aria-hidden','true');
  const bg=document.createElement('img');bg.alt='';bg.decoding='async';const canvas=document.createElement('canvas');canvas.width=1280;canvas.height=720;stage.append(bg,canvas);['A','B','C','D'].forEach((v,i)=>{const n=document.createElement('span');n.className='pc45-target';n.textContent=v;n.style.left=(i%2?67.34375:32.65625)+'%';n.style.top=(i<2?45.83333:64.16667)+'%';stage.append(n);});goal.prepend(stage);
  const g=session={r,host,goal,stage,bg,canvas,ctx:canvas.getContext('2d'),images:{},faces:new Map(),queue:[],loadingFaces:0,faceCancels:new Set(),results:{},cancel:[],raf:0,loaded:false,active:false,disposed:false,plan:null,kicker:null,keeper:null};
  if(!g.ctx){stop();return;}
- POV.init(g);
+ if(r.decisive)g.pov={on:false,ready:false};else POV.init(g);
  const modal=document.getElementById('vmg-game-modal');if(!previewHost){g.observer=new MutationObserver(()=>{if(valid(g)&&g.started&&(!modal.classList.contains('open')||!host.isConnected)){clearTimeout(g.r.pending);clearTimeout(g.r.impact);stop();}});g.observer.observe(modal,{attributes:true,attributeFilter:['class']});}
  g.visibility=()=>{if(!valid(g))return;if(document.hidden){cancelAnimationFrame(g.raf);g.raf=0;}else if(g.r.studioLive?g.r.studioLive():pc44Live(g.r)){if(g.active&&!g.raf)g.raf=requestAnimationFrame(t=>draw(g,t));else if(g.r.studioLive&&!g.r.locked&&g.loaded&&g.kicker)activate(g);}};document.addEventListener('visibilitychange',g.visibility);
  // Optional keeper portraits cannot prevent the core scene from loading.
@@ -32213,7 +32365,7 @@ function activate(g){if(!valid(g)||document.hidden)return;
  if(!g.active){calibrateGloves(sprites.keeper);g.bg.src=g.images.bg.src;g.host.classList.add('pc45-gold-active');g.active=true;}
  if(!g.raf)g.raf=requestAnimationFrame(t=>draw(g,t));
 }
-function next(r,kicker,keeper){const g=session;if(!g||g.r!==r)return;g.started=true;g.plan=null;g.host.classList.remove('pc45-gold-animating');g.kicker=kicker?.p||{};g.keeper=keeper?.p||{};g.id=matched(g.keeper);g.turn=(g.turn||0)+1;g.appearanceKey='';g.appearance=null;POV.reset(g);
+function next(r,kicker,keeper){const g=session;if(!g||g.r!==r)return;penaltyFlags(g);g.started=true;g.plan=null;g.host.classList.remove('pc45-gold-animating');g.kicker=kicker?.p||{};g.keeper=keeper?.p||{};g.id=matched(g.keeper);g.turn=(g.turn||0)+1;g.appearanceKey='';g.appearance=null;if(!r.decisive)POV.reset(g);
  const list=r.shoot?r.roster.map(x=>x.p):r.opp;g.number=(r.studioLive&&shirtNumber(g.kicker))||rosterNumbers(list).get(identity(g.kicker))||shirtNumber(g.kicker)||9;g.left=footOf(g.kicker)==='left';
  // Current portraits first, then the next shooter and other keeper; bounded queue and no writes.
  loadFace(g,g.keeper,true);loadFace(g,g.kicker);const nextList=r.shoot?r.opp:r.roster.map(x=>x.p),index=r.shoot?r.b.length:r.a.length;loadFace(g,nextList.find(p=>String(p.pos).toUpperCase()==='GK'),true);loadFace(g,nextList[index%nextList.length]);activate(g);
@@ -32226,16 +32378,23 @@ function draw(g,now){g.raf=0;if(!valid(g)||!(g.r.studioLive?g.r.studioLive():pc4
  try{
  if(!g.r.shoot&&!g.plan&&g.pov.ready&&!g.pov.on&&!g.r.visualPlan){activate(g);return}
  if(g.pov.on){POV.draw(g,now);g.raf=requestAnimationFrame(t=>draw(g,t));return;}
- const c=g.ctx,p=g.plan,elapsed=p?(now-g.start)/PC45H_TIMING.scale-640:-640,age=Math.max(0,elapsed),f=p&&elapsed>=0?Math.min(23,age*.024):now*.012;
+ const c=g.ctx,p=g.plan;
+ let clock=now-g.start;
+ if(p&&g.r.decisive){
+   if(g.r.holdAt)clock=Math.min(clock,g.r.holdAt);
+   if(g.r.resumeAt)clock=now-g.r.resumeAt;
+ }
+ const elapsed=p?clock/PC45H_TIMING.scale-640:-640,age=Math.max(0,elapsed),f=p&&elapsed>=0?Math.min(23,age*.024):now*.012;
  if(!p){for(let i=0;i<6;i++)if(g.images[i])sprites['face'+i]=g.images[i];refreshAppearance(g);}const ap=p?g.shotAppearance:g.appearance;
- c.clearRect(0,0,1280,720);netRipple(c,p,age*.024);const moving=!!p&&elapsed>=0;c.save();c.translate(640,0);c.scale(moving&&p.keeper%3?-1:1,1);
+ c.clearRect(0,0,1280,720);paintPenaltyFlags(c,g,false);netRipple(c,p,age*.024);const moving=!!p&&elapsed>=0;c.save();c.translate(640,0);c.scale(moving&&p.keeper%3?-1:1,1);
  const hand=goalie(c,g.id,moving?(p.keeper<5?'high':'low')+(p.mode==='save'||p.mode==='catch'?'':'_'+(p.mode==='miss'?'miss':'wrong')):'idle',f,g.keeper,ap?.face,ap?.k,moving&&(p.mode==='save'||p.mode==='catch'));c.restore();
- striker(c,elapsed,g.left,ap?.p||profile,!p);drawBall(c,g.images.ball,p,age*.024,{x:640+(moving&&p.keeper%3?-1:1)*hand.x,y:hand.y});impactAccent(c,p,age*.024);
+ striker(c,elapsed,g.left,ap?.p||profile,!p);if(p||!g.r.decisive)drawBall(c,g.images.ball,p,age*.024,{x:640+(moving&&p.keeper%3?-1:1)*hand.x,y:hand.y});impactAccent(c,p,age*.024);
  }catch(e){console.warn('Penalty Gold: fallback to Core',e);g.host.dataset.pc45Status='render-fallback';stop();return;}
  g.raf=requestAnimationFrame(t=>draw(g,t));}
 
  return {mount,next,play,stop,resolvePlan,pose:P1D.pose,ballPose,impactPoint,keeperGeometry,geometry:GEOMETRY,assets:FILES,samples,sampleInfo,diagnostics(){const g=session;return g?{face:g.appearance?.source,shooter:g.pov?.on?(g.pov.face?'image':'default'):g.appearance?.shooterSource,number:g.number,shirtName:g.pov?.on?g.pov.player.name:g.appearance?.p.name,customFace:faceState(g,g.keeper),left:g.left,kit:g.pov?.on?g.pov.player.kit:g.appearance?.p.kit,pov:!!g.pov?.on,hair:g.pov?.on?g.pov.player.hair:g.appearance?.p.hair,keeperHair:portraitData(g,g.keeper)?.hair,keeperKit:g.pov?.on?g.pov.tint||'#e4d72f':g.appearance?.k.kit,skin:g.appearance?.p.skin,cache:g.faces.size,pending:g.loadingFaces,shotFrozen:!!g.plan&&g.shotAppearance===g.appearance,faces:[...g.faces.values()].map(v=>v.state),assets:{...g.results}}:null;},faceCrop,fitPlayer,rosterNumbers,footOf,numberOf:shirtNumber};
- })();
+  }
+  const PC45Gold=createPenaltyGold();
 
   /* V44.5E: Penalty-only audio bus, independently owned by each match/studio. */
   const PC45I_AUDIO_URLS=Object.freeze({"cheer": "https://ik.imagekit.io/dreamteams/dreamteam-asset/%C3%A2m%20thanh%20thi%20%C4%91%E1%BA%A5u/Am_thanh_tieng_co_vu_tran_bong_da-www_tiengdong_com.mp3", "contact": "https://ik.imagekit.io/dreamteams/dreamteam-asset/%C3%A2m%20thanh%20thi%20%C4%91%E1%BA%A5u/sut%20vao%20bong.m4a", "whistle": "https://ik.imagekit.io/dreamteams/dreamteam-asset/%C3%A2m%20thanh%20thi%20%C4%91%E1%BA%A5u/tieng_thoi_coi_nhac_nho-www_tiengdong_com.mp3", "post": "https://ik.imagekit.io/dreamteams/dreamteam-asset/%C3%A2m%20thanh%20thi%20%C4%91%E1%BA%A5u/dap%20cot%20dap%20xa.m4a", "stadium": "https://ik.imagekit.io/dreamteams/dreamteam-asset/%C3%A2m%20thanh%20thi%20%C4%91%E1%BA%A5u/tieng_on_san_van_dong_da_bong-www_tiengdong_com.mp3", "bar": "https://ik.imagekit.io/dreamteams/dreamteam-asset/%C3%A2m%20thanh%20thi%20%C4%91%E1%BA%A5u/dap%20cot%20dap%20xa.m4a", "net": "https://ik.imagekit.io/dreamteams/dreamteam-asset/%C3%A2m%20thanh%20thi%20%C4%91%E1%BA%A5u/tung%20luoi.m4a", "fulltime": "https://ik.imagekit.io/dreamteams/dreamteam-asset/%C3%A2m%20thanh%20thi%20%C4%91%E1%BA%A5u/trong%20tai%20thoi%20het%20gioi.m4a"});
@@ -32311,6 +32470,7 @@ function draw(g,now){g.raf=0;if(!valid(g)||!(g.r.studioLive?g.r.studioLive():pc4
   })();
 
   /* Admin preview runs the same renderer with an isolated state object; never calls pc44Answer/Finish. */
+  dcInit();
   const PC45Studio=(()=>{
     let run=null,watch=0,auditToken=0;const el=k=>document.getElementById('pc45e-'+k);
     const labels={stadium:'Khán giả nền',whistle:'Còi bắt đầu',contact:'Chạm bóng',catch:'Bắt dính',save:'Đẩy bóng',post:'Cột dọc',bar:'Xà ngang',net:'Lưới rung',cheer:'Tiếng reo',pressure:'Sudden Death',fulltime:'Còi kết thúc'};
@@ -35034,13 +35194,16 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
     }
     var shotRec = {pct: Math.min(100, rawPct), chance: chance, goal: isGoal, date: ymd(new Date())};
     if(shooter){ shotRec.shooterId = shooter.id; shotRec.shooterName = shooter.name || ''; }
+    var attemptIndex=st.shots.length;
     await v392CommitShot(key,month,shotRec);
+    if(currentPeriod.key!==key){renderMonthly();return;}
     shooterSetPick(null);
     shootBusy = true;   // khóa bấm lặp & chưa lộ kết quả cú vừa sút trong lúc thẻ người sút xuất hiện
-    var waitMs = shooter ? shooterCardShow(shooter) : 0;
-    renderMonthly();
-    if(waitMs > 0) setTimeout(function(){ shootMonthBall(isGoal); }, waitMs);
-    else shootMonthBall(isGoal);
+    var waitMs=0;
+    try{waitMs=shooter?shooterCardShow(shooter):0;renderMonthly();}
+    catch(err){console.warn('Decisive presentation',err);}
+    if(waitMs > 0) setTimeout(function(){ shootMonthBall(isGoal,shooter,key,attemptIndex); }, waitMs);
+    else shootMonthBall(isGoal,shooter,key,attemptIndex);
     }catch(e){triggerToast('low','Chưa xác nhận được cú sút: '+e.message);}
     finally{v392ShotRequest=false;}
   });
@@ -35062,77 +35225,14 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
   document.getElementById('shooter-close').addEventListener('click', closeShooterModal);
   document.getElementById('shooter-backdrop').addEventListener('click', closeShooterModal);
 
-  /* Cú ĐÁ bóng: ngay khi bấm sút thì dừng rung/giật điện, quả bóng (ảnh 1.jpg) lùi nhẹ lấy đà rồi bị đá bay vào xa
-     (vệt mờ phía sau + vòng xung kích lúc chạm). Vào: bay thẳng lên góc cầu môn; trượt: bay lệch ra ngoài cột dọc / xà ngang.
-     Trả về {done: Promise (hết cú đá), cancel()}. Bóng giữ trạng thái "đã bay đi" cho tới khi cancel() (sau khi GIF kết quả đã phủ lên). */
-  function kickBall(isGoal){
-    var btn = document.getElementById('month-ball-btn'), img = document.getElementById('month-ball-img'), stage = document.getElementById('shoot-stage');
-    var kick = {done:Promise.resolve(), cancel:function(){}};
-    if(!btn || !img || !stage || typeof img.animate !== 'function') return kick;
-    var sp = SHOOT_BALL_SPOT, W = stage.clientWidth, H = stage.clientHeight, D = img.offsetWidth || W * sp.d;
-    var P = parseFloat(btn.style.getPropertyValue('--pump')); if(!(P >= 0)) P = 0;
-    var S = 1 + SHOOT_PUMP_GAIN * Math.min(1, P);
-    /* Đường bay KHÔNG phụ thuộc kết quả (isGoal) để không lộ trước khi xem GIF: cùng một vùng đích hướng về khung thành,
-       bóng nhỏ dần, mờ đi và biến mất khi gần tới khung thành. */
-    var dir = Math.random() < 0.5 ? -1 : 1, T = 1000, tx, ty;
-    tx = .5 + dir * (.06 + Math.random() * .22); ty = .26 + Math.random() * .10;
-    var dx = (tx - sp.x) * W, dy = (ty - sp.y) * H, se = .42, sm = Math.max(.6, (S + se) / 2.2);
-    function tf(x, y, rot, sx, sy){ return 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + Math.round(rot) + 'deg) scale(' + sx.toFixed(3) + ',' + sy.toFixed(3) + ')'; }
-    var F0 = 'blur(0px) drop-shadow(0 0 0px rgba(253,224,71,0)) brightness(1)';
-    var FG = 'blur(0px) drop-shadow(0 0 26px rgba(253,224,71,.95)) brightness(1.25)';
-    var FB = 'blur(2px) drop-shadow(0 0 22px rgba(251,146,60,.9)) brightness(1.3)';
-    function frames(m){   // m = 0: quả bóng thật; m > 0: bóng mờ làm vệt phía sau
-      return [
-        {offset:0,   transform:tf(0, 0, 0, S, S),                               filter:F0, opacity:m ? 0 : 1, easing:'ease-out'},
-        {offset:.2,  transform:tf(0, D * .2, -10 * dir, S * .9, S * .88),       filter:F0, opacity:m ? 0 : 1, easing:'cubic-bezier(.2,0,.2,1)'},   // lùi lấy đà
-        {offset:.27, transform:tf(dx * .03, dy * .04 - D * .1, 0, S * 1.1, S * .92), filter:FG, opacity:m ? 0 : 1, easing:'cubic-bezier(.12,.55,.3,1)'}, // chạm chân
-        {offset:.55, transform:tf(dx * .5, dy * .62, dir * 560, sm, sm),        filter:FB, opacity:m ? m : 1, easing:'ease-out'},
-        {offset:.78, transform:tf(dx * .8, dy * .86, dir * 860, se * 1.1, se * 1.1), filter:FB, opacity:m ? m * .7 : .85, easing:'linear'},
-        {offset:1,   transform:tf(dx * .92, dy * .95, dir * 1000, se * .8, se * .8), filter:FB, opacity:0}
-      ];
-    }
-    btn.classList.add('kicking'); stage.classList.add('kicking');
-    var goldFx = btn.dataset.dtBall==='gold' && v10Cfg().enabled && v10Cache.get('shoot_energy');
-    var shotCanvas=null, shotRaf=0;
-    if(goldFx){shotCanvas=document.createElement('canvas');shotCanvas.width=goldFx.w;shotCanvas.height=goldFx.h;shotCanvas.className='v10-shot-canvas';img.appendChild(shotCanvas);img.classList.add('v10-shot-playing');var shotCtx=shotCanvas.getContext('2d'),shotStart=performance.now();
-      (function draw(t){if(!shotCanvas.isConnected)return;var ms=(t-shotStart)/T*goldFx.total,f=0;while(f+1<goldFx.frames.length&&goldFx.frames[f+1].start<=ms)f++;shotCtx.putImageData(new ImageData(goldFx.frames[f].rgba,goldFx.w,goldFx.h),0,0);if(ms<goldFx.total)shotRaf=requestAnimationFrame(draw);})(shotStart);
-    }
-    var anim = img.animate(frames(0), {duration:T, fill:'forwards', easing:'linear'});
-    var ghosts = [];
-    (goldFx?[]:[[55, .38], [110, .24], [165, .13]]).forEach(function(g){
-      var c = img.cloneNode(false); c.removeAttribute('id'); c.className += ' kick-ghost'; c.setAttribute('aria-hidden', 'true');
-      btn.insertBefore(c, img);
-      c.animate(frames(g[1]), {duration:T, delay:g[0], fill:'both', easing:'linear'});
-      ghosts.push(c);
-    });
-    var impTimer = setTimeout(function(){
-      var r = document.createElement('div'); r.className = 'kick-impact'; stage.appendChild(r);
-      setTimeout(function(){ if(r.parentNode) r.parentNode.removeChild(r); }, 650);
-    }, T * 0.24);
-    kick.done = new Promise(function(res){
-      var fin = false; function end(){ if(!fin){ fin = true; res(); } }
-      anim.onfinish = end; setTimeout(end, T + 400);
-    });
-    kick.cancel = function(){
-      clearTimeout(impTimer); cancelAnimationFrame(shotRaf); if(shotCanvas)shotCanvas.remove(); img.classList.remove('v10-shot-playing');
-      try{ anim.cancel(); }catch(e){}
-      ghosts.forEach(function(c){ if(c.parentNode) c.parentNode.removeChild(c); });
-      btn.classList.remove('kicking'); stage.classList.remove('kicking');
-    };
-    return kick;
-  }
-
-  /* Cú sút: random GIF theo kết quả (vào: pen1–15, trượt: MISSPEN1–18), phát hết GIF rồi mới chúc mừng / báo trượt.
-     replay=true: bấm lại bóng đã sút vào để xem lại phần thưởng (không phát GIF nữa). */
-  function shootMonthBall(isGoal, replay){
-    var key = currentPeriod.key;
-    if(replay){ openPrizeModal(key); return; }
+  function shootMonthBall(isGoal,shooter,key,index){
     var celebrate = function(){   // sút đủ lượt và ghi từ 3 bàn: thông báo CHIẾN THẮNG (pháo giấy) rồi mới tới vòng quay thưởng
       triggerCelebration('perfect', '🏆 CHIẾN THẮNG! Con đã ghi ' + shootState(loadMonth(key), 0).goals + ' bàn thắng!', 3);
-      if(!reducedMotion()) setTimeout(function(){ openPrizeModal(key); }, 1800);
+      if(!reducedMotion()) setTimeout(function(){ if(currentPeriod.key===key && shootState(loadMonth(key),0).status==="won")openPrizeModal(key); },1800);
     };
     var finish = function(){
-      shootBusy = false;
+    shootBusy=false;dcStatus('');dcStage.classList.remove('dc-kick');shooterCardHide();
+      if(currentPeriod.key!==key){renderMonthly();return;}
       var m = loadMonth(key), st = shootState(m, 0), last = st.shots[st.shots.length - 1];
       if(st.status === 'won'){
         renderMonthly();
@@ -35147,20 +35247,10 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
         else triggerToast('low', 'Trượt rồi! 😢 Đã ghi ' + st.goals + ' bàn — còn ' + st.left + ' lượt!');
       }
     };
-    if(reducedMotion()){ finish(); return; }
     shootBusy = true;
     shootFxSet(0, 'kick');                    // dừng rung/giật điện: từ giờ quả bóng được ĐÁ đi
-    var kick = kickBall(isGoal);
-    var gifP = shotGifTake(isGoal ? 'goal' : 'miss');   // tải GIF song song với cú đá
-    Promise.all([kick.done, gifP]).then(function(r){
-      var g = r[1];
-      if(!g){ kick.cancel(); finish(); return; }   // không tải được GIF → bỏ qua phần hoạt hình
-      var mm = loadMonth(key), ls = mm.shots[mm.shots.length - 1];
-      if(ls){ ls.gifUrl = g.url; ls.gifDur = g.durMs || 0; }
-      saveMonth(key);
-      playShotGif(g, finish, false);   // GIF phủ lên (ẩn bóng) rồi mới hủy hoạt ảnh nên không bị nháy lại
-      kick.cancel();
-    }).catch(function(){ kick.cancel(); finish(); });
+    shooterCardHide();
+    dcPlay(shooter,index,isGoal,key,shotResult.tok).catch(e=>console.warn('Decisive clip',e)).finally(finish);
   }
 
   document.getElementById('shot-gif-layer').addEventListener('click', function(){   // đã thắng: chạm GIF để quay/xem lại phần thưởng
@@ -46622,6 +46712,13 @@ html.dt429-ready-kim_badge body .fc-card .fc-element[data-dt-el][data-dt-el="kim
  #pc44.pc46-pov.pc45-gold-active #pc44-choices button{width:22%;background:#0b1b2bd9}
 }
 @container(max-width:660px){#pc44.pc46-pov.pc45-gold-active #pc44-question{font-size:clamp(12px,3.5cqw,17px);width:90%;padding:3px}}
+/* Leave the two club pennants uncovered. */
+#pc44.pc45-gold-active .pc44-goal #pc44-question,
+#pc44.pc46-pov.pc45-gold-active .pc44-goal #pc44-question{width:49.5%;padding-inline:1cqw;text-wrap:pretty}
+@container(max-width:660px){
+ #pc44.pc45-gold-active .pc44-goal #pc44-question,
+ #pc44.pc46-pov.pc45-gold-active .pc44-goal #pc44-question{font-size:clamp(12px,3.25cqw,18px);line-height:1.17;padding:3px 4px;height:calc(56.25cqw * .30);top:calc(56.25cqw * .02)}
+}
 </style>
 <style id="dt452-stability-css">
 #vmg-game-modal #vmg28-gap .vmg28-question{display:flex;flex-direction:column;gap:5px;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px;box-sizing:border-box;scrollbar-width:thin}
