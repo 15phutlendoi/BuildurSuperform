@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<!-- Dream Team V46.5.18 :: Native HD + iPad Cinematic Overscan · 72 pools / 183 variants (Eteru + legacy attacks) -->
+<!-- Dream Team V46.5.19 :: Directional VFX + Shield >4 + Elimination Overtime · 72 pools / 183 variants (Eteru + legacy attacks) -->
 <html lang="vi"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0F172A">
-<title>Dream Team V46.5.18 – Celestial Elemental Duel</title>
+<title>Dream Team V46.5.19 – Celestial Elemental Duel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Lexend:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -12752,7 +12752,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
         <button type="button" class="btn-gold" id="v10-save">Lưu cấu hình VFX</button>
       </div>
       <div class="ap-card" id="dt429-admin">
-        <h4>Cinematic Battle · Asset Center V46.5.18</h4>
+        <h4>Cinematic Battle · Asset Center V46.5.19</h4>
         <p class="hint-text">72 nhóm kỹ năng · 183 biến thể: 145 Eteru + 38 lượt chọn đòn cũ đồng cấp (32 GIF cũ; Celestial lấy nguồn đòn cũ theo hệ và chuyển tím). Không đưa khiên GIF cũ trở lại. Cắt pixel gốc, toàn bộ VFX ở phía trước thẻ. Căn tâm nổ theo thẻ nhận đòn, hiệu chỉnh 86 GIF tấn công (15 Ultimate) đến đúng khung hình va chạm; Ultimate có vùng hiển thị mở rộng đến mép vùng nhìn trên iPad, giữ tâm thẻ và số sát thương vẫn ở lớp trên cùng. Random Shuffle không phân chính/phụ. Luật và kết quả trận giữ nguyên.</p>
         <label>Thư mục HTTPS đòn đánh cũ, huy hiệu và âm thanh (ImageKit)<input id="dt429-base" type="url" autocomplete="off" spellcheck="false"></label>
         <div class="quiz-mix-grid"><label><span>Bộ huy hiệu mới</span><select id="dt429-badges"><option value="0">Giữ bộ cũ</option><option value="1">Bật bộ mới</option></select></label><label><span>GIF Mystery Action</span><select id="dt429-gifs"><option value="0">Giữ VFX cũ</option><option value="1">Bật Eteru + đòn đánh cũ</option></select></label><label><span>Âm thanh Mystery</span><select id="dt429-audio"><option value="0">Tắt</option><option value="1">Bật khi GIF mới chạy</option></select></label><label>Âm lượng (%)<input id="dt429-volume" type="number" min="0" max="100" value="40"></label></div>
@@ -15114,7 +15114,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     var _prevU = window.__teamUserLabel || ''; window.__teamUserLabel = nm;
     if(_prevU !== nm && typeof window.__teamChipRender === 'function') try{ window.__teamChipRender(); }catch(e){}
     var _tm = safeGet('kidchart_team'); if(_tm && typeof _tm.name === 'string' && _tm.name.trim()) team = _tm.name.trim().slice(0, 24);
-    document.title = team + ' ⚽ Nhật Ký Đội Hình Trong Mơ · V46.5.18';
+    document.title = team + ' ⚽ Nhật Ký Đội Hình Trong Mơ · V46.5.19';
     var els = document.querySelectorAll('.brand-team-name');
     for(var i=0;i<els.length;i++) els[i].textContent = team;
   }
@@ -17380,8 +17380,8 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
   function dt426Action(unit,score,def,random){random=random||Math.random;var bt=unit&&unit.battle||{},a=def?DT426_DEF:DT426_ATTACK.filter(x=>x[0]!=='signature'||bt.rarity==='SIG'&&score>=8&&!!(unit.card&&(unit.card.signatureSkill||unit.card.signature)));if(!score)return {id:def?'guard':'normal',factor:1};if(!def&&score<7)a=a.filter(x=>x[0]!=='critical'&&x[0]!=='power');var x=dt426Draw(a,random);return {id:x[0],factor:def?1-x[2]*Math.min(10,score)/10:x[2]};}
   function dt426Options(a,d,as,ds,random){var atk=dt426Action(a,as,false,random),df=dt426Action(d,ds,true,random);return {mult:atk.factor*df.factor,action:atk.id,defAction:df.id,defScore:ds,defFactor:df.factor,attackFactor:atk.factor};}
   function dt426AI(b){return Math.max(1,Math.min(10,battleMachineRoll(b.machineHigh||.25)));}
-  function dt426ShowAction(st,evt,to,attackEl,defEl){var z=evt&&evt.calc&&evt.calc.dt426;if(st.dt432Arena&&!z&&st.dt432Presentation&&st.dt432Presentation.turn===evt?.turn){var m=st.dt432Presentation;z={action:m.action,defAction:m.defAction,defScore:m.score,defFactor:m.mitigation};}if(!z||!to)return;dt429WarmAction(st,evt,attackEl,defEl);var note=btEl('bt-dnote');if(!note)return;if(st.dt432Arena){var p=dt432DefPlan({defScore:z.defScore});note.innerHTML+='<br><b>'+dt429BadgeHtml(attackEl,'attack_badge','⚔️')+' '+escHtml(DT426_LABEL[z.action]||'Attack')+'</b> · '+dt429BadgeHtml(defEl,'shield_badge','🛡️')+' '+(p?(p.failed?'Khiên không ổn định':escHtml(DT432_DEF_NAMES[p.action]))+' ('+p.score+'/10)':'Guard')+'<br><small>Hệ số phòng thủ gốc: −'+Math.round((1-z.defFactor)*100)+'% · tên chiêu phòng thủ là minh họa.</small>';return;}note.innerHTML+='<br><b>'+(dt429Cfg().badges?dt429BadgeHtml(attackEl,'attack_badge','⚔️'):'')+escHtml(DT426_LABEL[z.action]||'Attack')+'</b> · '+(dt429Cfg().badges?dt429BadgeHtml(defEl,'shield_badge','🛡️'):'')+escHtml(DT426_LABEL[z.defAction]||'Guard')+' −'+Math.round((1-z.defFactor)*100)+'%';}
-  function dt426Label(evt){var z=evt&&evt.calc&&evt.calc.dt426;if(!z)return '';return ' · '+(DT426_LABEL[z.action]||'Attack')+' / '+(DT426_LABEL[z.defAction]||'Guard')+(z.defScore?' −'+Math.round((1-z.defFactor)*100)+'%':'');}
+  function dt426ShowAction(st,evt,to,attackEl,defEl){var z=evt&&evt.calc&&evt.calc.dt426;if(st.dt432Arena&&!z&&st.dt432Presentation&&st.dt432Presentation.turn===evt?.turn){var m=st.dt432Presentation;z={action:m.action,defAction:m.defAction,defScore:m.score,defFactor:m.mitigation};}if(!z||!to)return;dt429WarmAction(st,evt,attackEl,defEl);var note=btEl('bt-dnote');if(!note)return;var active=dt519ShieldAllowed(z),p=st.dt432Arena?dt432DefPlan(z):null,score=Number(z.defScore),label=active?(p?DT432_DEF_NAMES[p.action]:DT426_LABEL[z.defAction]||'Guard'):'Không bật khiên';note.innerHTML+='<br><b>'+((st.dt432Arena||dt429Cfg().badges)?dt429BadgeHtml(attackEl,'attack_badge','⚔️'):'')+' '+escHtml(DT426_LABEL[z.action]||'Attack')+'</b> · '+(active&&(st.dt432Arena||dt429Cfg().badges)?dt429BadgeHtml(defEl,'shield_badge','🛡️')+' ':'')+escHtml(label)+(Number.isFinite(score)?' ('+score+'/10)':'')+'<br><small>Hệ số phòng thủ gốc: −'+Math.round((1-z.defFactor)*100)+'%'+(active?'':' · Cần trên 4 điểm để bật VFX khiên.')+'</small>';}
+  function dt426Label(evt){var z=evt&&evt.calc&&evt.calc.dt426;if(!z)return '';return ' · '+(DT426_LABEL[z.action]||'Attack')+' / '+(dt519ShieldAllowed(z)?DT426_LABEL[z.defAction]||'Guard':'Không bật khiên')+(z.defScore?' −'+Math.round((1-z.defFactor)*100)+'%':'');}
   function dt426Mode(st){return st&&st.road?'journey':'arena';}
   function dt426Profile(){var p=settings.dt426Learning||{},clamp=(v,d,a,b)=>v==null||!Number.isFinite(Number(v))?d:Math.max(a,Math.min(b,Math.round(Number(v)))),caps={};QUIZ_MIX_KEYS.forEach(k=>caps[k]=clamp(p.levelCaps?.[k],3,1,3));return {englishMath:clamp(p.englishMath,70,0,100),englishOther:clamp(p.englishOther,70,0,100),cefr:['A1','A2','B1','B2','all'].includes(p.cefr)?p.cefr:'A2',dailyTarget:clamp(p.dailyTarget,40,10,80),levelCaps:caps,reviewShare:clamp(p.reviewShare,40,0,100)};}
   function dt428Eligible(q,p){if(q.level>(p.levelCaps[q.subject]||3))return false;var l=q.cefr||(q.family==='fill_gap'?'A2':null),levels=['A1','A2','B1','B2'];return q.subject!=='anh'||p.cefr==='all'||!levels.includes(l)||levels.indexOf(l)<=levels.indexOf(p.cefr);}
@@ -17411,7 +17411,11 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     if([0,2,5,7].includes(step)){var kw=String(th.short||'').split(/[,&]/).map(x=>x.trim().toLowerCase()).filter(x=>x.length>2),pool=quizCuratedPool().filter(p=>mix[p.subject]>0&&dt428Eligible(p,dt426Profile())&&kw.some(k=>(p.question+' '+p.answers[0]).toLowerCase().includes(k)));if(pool.length)q=qzTakeBalanced(pool);}
     if(!q&&[0,1,2,4,5,7,8].includes(step)&&mix.toan>0&&dt426Profile().levelCaps.toan>=2&&name.length<55){var a=qzRnd(10,25),b=qzRnd(10,25),n=a*b;var en=Math.random()*100<dt426Profile().englishMath; q={subject:'toan',level:2,question:en?'At a '+name+' match, '+a+' rows have '+b+' seats each. Total?':'Trận '+name+': '+a+' hàng ghế, mỗi hàng '+b+' chỗ. Tổng số chỗ?',answers:qzNum(n,[n+a,n-b,n+10]),explain:a+' × '+b+' = '+n};}
     if(!q)return quizPick(.35,{streak:st.b.quizStreak||0});qzMarkSeen(q);q=dt428Localize(q,dt426Profile());var opts=qzShuffle(q.answers.slice());return {...q,options:opts,correct:opts.indexOf(q.answers[0])};}
-  function dt426Finish(b,cap){if(b.finished||b.turn<cap)return;var hp=[0,0],max=[0,0];b.sides.forEach((u,i)=>{var t=b.is3?u.team:i;hp[t]+=u.hp;max[t]+=u.hpMax;});b.finished=true;var a=hp[0]/Math.max(1,max[0]),d=hp[1]/Math.max(1,max[1]);b.winner=a>d?0:a<d?1:b.wt?1:1-b.firstSide;}
+  function dt426Finish(b,cap,legacyRule=false){if(b.finished||!cap||b.turn<cap)return;var hp=[0,0],max=[0,0],live=[0,0];b.sides.forEach((u,i)=>{var t=b.is3?u.team:i;hp[t]+=u.hp;max[t]+=u.hpMax;if(u.hp>0)live[t]++;});
+    // Preserve established Journey/old World Tour replay rules; new Arena ties enter irreversible KO overtime.
+    if(!legacyRule){if(!live[0]||!live[1]){b.finished=true;b.winner=live[0]>0?0:1;return;}if(b.dt519SuddenDeath||live[0]===live[1]){b.dt519SuddenDeath=true;return;}b.finished=true;b.winner=live[0]>live[1]?0:1;return;}
+    b.finished=true;var a=hp[0]/Math.max(1,max[0]),d=hp[1]/Math.max(1,max[1]);b.winner=a>d?0:a<d?1:b.wt?1:1-b.firstSide;}
+  function dt519Overtime(b){return b?.dt519SuddenDeath?'Hiệp phụ · ':'';}
 
   /* opt.streak = số câu đúng liên tiếp của người chơi (chỉ đấu trường truyền vào). Không truyền → hành vi như cũ. */
   function quizPick(t, opt){
@@ -24561,7 +24565,7 @@ function roadmapIcon(def, locked){
   function dt429WarmAction(st,evt,fromEl,defEl){dt43Warm(evt,fromEl,defEl,st);}
   function dt429Sound(action,rate){var c=dt429Cfg();if(!c.audio||document.hidden||!action||c.volume===0)return null;var u=dt429URL('v42_'+action+'.mp3',c.base);if(!u)return null;try{var a=new Audio(u);a.volume=c.volume/100*.65;a.playbackRate=Math.max(.5,Math.min(4,rate));a.play().catch(()=>{});return a;}catch(e){return null;}}
   function dt429StopAudio(a){if(a)try{a.pause();a.removeAttribute('src');a.load();}catch(e){}}
-  function dt429AdminFill(){var c=dt429Cfg();var host=document.getElementById('dt429-admin');if(host&&!document.getElementById('sa465-visual-info')){var info=document.createElement('div');info.id='sa465-visual-info';info.className='hint-text';info.style.cssText='margin:10px 0;padding:10px;border:1px solid #af935d;border-radius:10px';host.appendChild(info);}var info=document.getElementById('sa465-visual-info');if(info){var names={moc:'Mộc',hoa:'Hỏa',thuy:'Thủy',tho:'Thổ',kim:'Kim',celestial:'Thiên Giới'};info.innerHTML='<b>'+elementIconInline('celestial')+' CELESTIAL · V46.5.18</b><br>Hệ Celestial hiển thị VFX tím độc lập ở cả 12 nhóm. Tính tương khắc Firebase elements.khac và kết quả trận giữ nguyên.<br>GIF: '+DT512_BASE+'<br><span style="font-size:28px">'+['attack_badge','shield_badge','energy_badge'].map(k=>dt429BadgeHtml('celestial',k,'✦')).join(' ')+'</span>'; }['base','badges','gifs','audio','volume'].forEach(k=>{var e=btEl('dt429-'+k);if(e)e.value=typeof c[k]==='boolean'?(c[k]?'1':'0'):String(c[k]);});dt429RefreshBadges();}
+  function dt429AdminFill(){var c=dt429Cfg();var host=document.getElementById('dt429-admin');if(host&&!document.getElementById('sa465-visual-info')){var info=document.createElement('div');info.id='sa465-visual-info';info.className='hint-text';info.style.cssText='margin:10px 0;padding:10px;border:1px solid #af935d;border-radius:10px';host.appendChild(info);}var info=document.getElementById('sa465-visual-info');if(info){var names={moc:'Mộc',hoa:'Hỏa',thuy:'Thủy',tho:'Thổ',kim:'Kim',celestial:'Thiên Giới'};info.innerHTML='<b>'+elementIconInline('celestial')+' CELESTIAL · V46.5.19</b><br>Hệ Celestial hiển thị VFX tím độc lập ở cả 12 nhóm. Tính tương khắc Firebase elements.khac và kết quả trận giữ nguyên.<br>GIF: '+DT512_BASE+'<br><span style="font-size:28px">'+['attack_badge','shield_badge','energy_badge'].map(k=>dt429BadgeHtml('celestial',k,'✦')).join(' ')+'</span>'; }['base','badges','gifs','audio','volume'].forEach(k=>{var e=btEl('dt429-'+k);if(e)e.value=typeof c[k]==='boolean'?(c[k]?'1':'0'):String(c[k]);});dt429RefreshBadges();}
   function dt429AdminSave(){if(authRole!=='admin'&&!isAdmin)return;var base=dt429Base(btEl('dt429-base').value);if(!base){btEl('dt429-status').textContent='Đường dẫn HTTPS hợp lệ, không kèm query hoặc fragment.';return;}settings.dt429Assets={version:43,base:base,badges:btEl('dt429-badges').value==='1',gifs:btEl('dt429-gifs').value==='1',audio:btEl('dt429-audio').value==='1',volume:Math.max(0,Math.min(100,Number(btEl('dt429-volume').value)||0))};saveSettings();if(!dt432AudioOn()){dt432Pause(dt432ArenaAudio.music,false);dt432Pause(dt432ArenaAudio.crowd,true);}else dt432TryMusic(dt432ArenaAudio.owner);dt429BadgeState='';dt429AdminFill();btEl('dt429-status').textContent='Đã lưu cho hồ sơ hiện tại. Asset chưa có sẽ dùng hiệu ứng cũ.';}
   function dt429Probe(file,base){if(file.endsWith('.gif')){var u=dt429URL(file,base);dt43Failures.delete(u);dt43Cache.delete(u);return dt43Get(u).then(g=>({file,status:g?(g.adapted432?'compatible · '+g.w+'×'+g.h+' / '+g.sourceCount+' frame / '+g.sourceTotal+' ms · va chạm nguồn '+g.sourceImpact+' → 1250 ms'+(g.matched433?'':' · file khác ZIP đã đo'):'ready'):(dt43Failures.get(u)?.reason||'busy/timeout')}));}if(file.endsWith('.mp3')){var u=dt429URL(file,base),c=dt43Context();if(c)return dt43Fetch(u,1500000,5000).then(b=>new Promise((res,rej)=>{try{var p=c.decodeAudioData(b,res,rej);if(p&&p.then)p.then(res,rej);}catch(e){rej(e);}})).then(b=>({file,status:Math.abs(b.duration-2)<=.15?'ready':'duration mismatch'})).catch(e=>({file,status:String(e.message||e)}));}return new Promise(resolve=>{var u=dt429URL(file,base),done=false,a=file.endsWith('.mp3')?new Audio():new Image(),audio=file.endsWith('.mp3'),t=setTimeout(()=>finish('timeout'),8000);function finish(status){if(done)return;done=true;clearTimeout(t);a.onload=a.onerror=a.onloadedmetadata=null;if(audio){a.removeAttribute('src');a.load();}resolve({file,status});}a.onerror=()=>finish('missing/error');if(audio){a.preload='metadata';a.onloadedmetadata=()=>finish(Number.isFinite(a.duration)&&Math.abs(a.duration-2)<=.25?'ready':'duration mismatch');}else a.onload=()=>finish(a.naturalWidth===512&&a.naturalHeight===512?'ready':'size mismatch');a.src=u;});}
   async function dt429AdminCheck(){
@@ -24654,14 +24658,15 @@ function roadmapIcon(def, locked){
   ['pointerdown','touchend','keydown'].forEach(e=>document.addEventListener(e,dt43Unlock,{passive:true,capture:true}));
   function dt43Audio(action){var cfg=dt429Cfg(),u=cfg.audio&&cfg.volume>0&&action?dt429URL('v42_'+action+'.mp3',cfg.base):'';if(!u)return Promise.resolve(null);if(dt43AudioCache.has(u))return Promise.resolve(dt43AudioCache.get(u));if(dt43AudioJobs.has(u))return dt43AudioJobs.get(u);if(Date.now()-(dt43AudioFailures.get(u)||0)<30000)return Promise.resolve(null);var c=dt43Context();if(!c)return Promise.resolve(null);var p=(async()=>{try{var b=await dt43Fetch(u,1500000,5000),decoded=await new Promise((res,rej)=>{try{var d=c.decodeAudioData(b,res,rej);if(d&&d.then)d.then(res,rej);}catch(e){rej(e);}});if(!decoded||Math.abs(decoded.duration-2)>.15)throw Error('duration');dt43AudioCache.set(u,decoded);while(dt43AudioCache.size>12)dt43AudioCache.delete(dt43AudioCache.keys().next().value);return decoded;}catch(e){dt43AudioFailures.set(u,Date.now());return null;}})();dt43AudioJobs.set(u,p);p.finally(()=>dt43AudioJobs.delete(u));return p;}
   function dt43Attack(v){return v.ultimate?'ultimate':DT429_ATTACK.includes(v.mystery)?v.mystery:v.crit?'critical':v.special?'power':Number(v.level)>=2?'technical':'normal';}
+  function dt519ShieldAllowed(v){const n=Number(v?.defScore);return v?.defScore!=null&&Number.isFinite(n)&&n>4;}
   function dt432DefPlan(v){
-    var n=Number(v.defScore);if(v.defScore==null||!Number.isFinite(n))return null;
+    if(!dt519ShieldAllowed(v))return null;var n=Number(v.defScore);
     n=Math.max(0,Math.min(10,Math.floor(n)));
     // Display only; never modify dt426Options, the roll, mitigation or HP.
-    var a=n<=2?'guard':n<=4?'power_block':n<=6?'element_shield':n<=8?(n===7?'quick_dodge':'interception'):n===9?'interception':'counter_guard';
-    return {score:n,action:a,failed:n===0};
+    var a=n<=6?'element_shield':n<=8?(n===7?'quick_dodge':'interception'):n===9?'interception':'counter_guard';
+    return {score:n,action:a,failed:false};
   }
-  function dt43Def(v){if(v.arena432){var p=dt432DefPlan(v);return p&&p.action;}return Number(v.defScore)>0?DT429_DEF_MAP[v.defAction]||null:null;}
+  function dt43Def(v){if(!dt519ShieldAllowed(v))return null;if(v.arena432){var p=dt432DefPlan(v);return p&&p.action;}return DT429_DEF_MAP[v.defAction]||null;}
   function dt432Remember(st,evt,opt){st.dt432Presentation={turn:evt.turn,score:opt.defScore,action:opt.action,defAction:opt.defAction,mitigation:opt.defFactor};}
   function dt432Visual(st,v,evt){
     if(!st||!st.dt432Arena)return v;
@@ -24737,7 +24742,7 @@ function roadmapIcon(def, locked){
   function dt43Rate(st,cfg,advanced){return Math.max(.5,Math.min(4,(advanced?cfg.advancedSpeed:cfg.normalSpeed)*(Number(st.speed)||1)));}
   function dt43Stop(){if(dt43Active)dt43Active();}
   document.addEventListener('visibilitychange',()=>{if(document.hidden)dt43Stop();});
-  /* V46.5.18 — Native VFX full foreground + exact target-locked impact compositor; Eteru + legacy attacks share equal-priority shuffle. */
+  /* V46.5.19 — Native VFX full foreground + exact target-locked impact compositor; Eteru + legacy attacks share equal-priority shuffle. */
   const DT512_BASE='https://ik.imagekit.io/dreamteams/dreamteam-vfx/eteru-threejs/';
   const DT512_POOLS={"hoa":{"normal":["1261","1271","L:v42_hoa_normal.gif","L:v42_hoa_normal1.gif"],"technical":["1016","L:v42_hoa_technical.gif"],"power":["4837","L:v42_hoa_power.gif"],"critical":["373","411","L:v42_hoa_critical.gif"],"signature":["4703","1525","L:v42_hoa_signature.gif"],"ultimate":["4592","4563","L:v42_hoa_ultimate.gif"],"guard":["4502"],"power_block":["4502+308","4502+411"],"element_shield":["4502+4659","4502+4647"],"quick_dodge":["OLD+1261","OLD+1271"],"interception":["4502+373","4502+411"],"counter_guard":["4502+4703","4502+1525"]},"moc":{"normal":["1181","1241","L:v42_moc_normal.gif"],"technical":["1191","L:v42_moc_technical.gif"],"power":["1251+305","L:v42_moc_power.gif"],"critical":["4707","L:v42_moc_critical.gif"],"signature":["4650","4658","L:v42_moc_signature.gif"],"ultimate":["4584","L:v42_moc_ultimate.gif"],"guard":["4521"],"power_block":["4521+305","4521+4707"],"element_shield":["4505","4521+4658"],"quick_dodge":["OLD+1181","OLD+1241"],"interception":["4505+4707"],"counter_guard":["4505+4650","4505+4658"]},"tho":{"normal":["1131","1281","1061","L:v42_tho_normal.gif"],"technical":["269","380","1211","L:v42_tho_technical.gif"],"power":["4791","4844","1209","L:v42_tho_power.gif"],"critical":["4920","4917","2221","L:v42_tho_critical.gif"],"signature":["4401","68+372","1657","L:v42_tho_signature.gif"],"ultimate":["4586","4562","L:v42_tho_ultimate.gif"],"guard":["4501"],"power_block":["4501+322","4501+372"],"element_shield":["4506","4501+4657"],"quick_dodge":["OLD+306"],"interception":["4506+269","4506+4917"],"counter_guard":["4506+4920","4506+4401"]},"kim":{"normal":["511","1041","1051","L:v42_kim_normal.gif"],"technical":["291","4843","L:v42_kim_technical.gif"],"power":["4799","383+318","L:v42_kim_power.gif"],"critical":["4803","4691","L:v42_kim_critical.gif"],"signature":["4301","4648","4922","L:v42_kim_signature.gif"],"ultimate":["4561","L:v42_kim_ultimate.gif","L:v42_kim_ultimate2.gif"],"guard":["4508"],"power_block":["4508+318","4508+74"],"element_shield":["4510","4508+4648"],"quick_dodge":["OLD+503"],"interception":["4510+4799","4510+4803"],"counter_guard":["4510+4301","4508+4922"]},"thuy":{"normal":["1021","1031","1081","1111","L:v42_thuy_normal.gif"],"technical":["4854","L:v42_thuy_technical.gif"],"power":["4838","4839","4845","L:v42_thuy_power.gif"],"critical":["4805","4696","4919","L:v42_thuy_critical.gif"],"signature":["4811","3501","L:v42_thuy_signature.gif"],"ultimate":["4566","4568","4569","4574","4598","L:v42_thuy_ultimate.gif"],"guard":["4504"],"power_block":["4504+4841","4504+4838"],"element_shield":["4509","4504+4656"],"quick_dodge":["OLD+307"],"interception":["4509+4838","4509+4845"],"counter_guard":["4504+4811","4509+3501"]},"celestial":{"normal":["1141","1151","1221","1231","L:celestial_normal"],"technical":["4840","L:celestial_technical"],"power":["4842","4846","L:celestial_power"],"critical":["4717","4921","4923","L:celestial_critical"],"signature":["3703","4663","4667+4923","L:celestial_signature"],"ultimate":["4578","4570","4567","4564","L:celestial_ultimate"],"guard":["4507"],"power_block":["4507+4840","4507+4842"],"element_shield":["4507+4667","4507+4649"],"quick_dodge":["OLD+1141","OLD+1151"],"interception":["4507+4921","4507+4717"],"counter_guard":["4507+3703","4507+4842"]}};
   const DT512_FILES={"68":["Eteru-ThreeJS-VFX-68.gif",115,4.8,2621738],"74":["Eteru-ThreeJS-VFX-74.gif",18,0.76,71677],"269":["Eteru-ThreeJS-VFX-269.gif",26,1.09,235659],"291":["Eteru-ThreeJS-VFX-291.gif",53,2.2,374067],"305":["Eteru-ThreeJS-VFX-305.gif",69,2.86,913394],"306":["Eteru-ThreeJS-VFX-306.gif",30,1.25,248074],"307":["Eteru-ThreeJS-VFX-307.gif",33,1.39,169071],"308":["Eteru-ThreeJS-VFX-308.gif",55,2.29,745023],"318":["Eteru-ThreeJS-VFX-318.gif",50,2.08,675650],"322":["Eteru-ThreeJS-VFX-322.gif",55,2.29,591241],"372":["Eteru-ThreeJS-VFX-372.gif",30,1.27,565361],"373":["Eteru-ThreeJS-VFX-373.gif",41,1.69,932713],"380":["Eteru-ThreeJS-VFX-380.gif",58,2.43,341798],"383":["Eteru-ThreeJS-VFX-383.gif",37,1.55,147747],"411":["Eteru-ThreeJS-VFX-411.gif",35,1.46,902051],"503":["Eteru-ThreeJS-VFX-503.gif",20,0.83,51151],"511":["Eteru-ThreeJS-VFX-511.gif",40,1.98,136577],"1016":["Eteru-ThreeJS-VFX-1016.gif",73,3.03,758128],"1021":["Eteru-ThreeJS-VFX-1021.gif",85,2.84,189929],"1031":["Eteru-ThreeJS-VFX-1031.gif",89,2.96,217843],"1041":["Eteru-ThreeJS-VFX-1041.gif",92,3.08,160259],"1051":["Eteru-ThreeJS-VFX-1051.gif",96,3.2,163730],"1061":["Eteru-ThreeJS-VFX-1061.gif",78,2.6,228877],"1081":["Eteru-ThreeJS-VFX-1081.gif",85,2.84,156529],"1111":["Eteru-ThreeJS-VFX-1111.gif",96,3.2,190016],"1131":["Eteru-ThreeJS-VFX-1131.gif",82,2.72,157152],"1141":["Eteru-ThreeJS-VFX-1141.gif",85,2.84,271707],"1151":["Eteru-ThreeJS-VFX-1151.gif",89,2.96,244019],"1181":["Eteru-ThreeJS-VFX-1181.gif",78,2.6,190167],"1191":["Eteru-ThreeJS-VFX-1191.gif",82,2.72,176779],"1209":["Eteru-ThreeJS-VFX-1209.gif",77,3.2,1178313],"1211":["Eteru-ThreeJS-VFX-1211.gif",89,2.96,194601],"1221":["Eteru-ThreeJS-VFX-1221.gif",92,3.08,251033],"1231":["Eteru-ThreeJS-VFX-1231.gif",96,3.2,213061],"1241":["Eteru-ThreeJS-VFX-1241.gif",78,2.6,168479],"1251":["Eteru-ThreeJS-VFX-1251.gif",82,2.72,223884],"1261":["Eteru-ThreeJS-VFX-1261.gif",85,2.84,242292],"1271":["Eteru-ThreeJS-VFX-1271.gif",89,2.96,208312],"1281":["Eteru-ThreeJS-VFX-1281.gif",92,3.08,192932],"1525":["Eteru-ThreeJS-VFX-1525.gif",180,6,2589246],"1657":["Eteru-ThreeJS-VFX-1657.gif",174,5.8,1727146],"2221":["Eteru-ThreeJS-VFX-2221.gif",80,2.68,960214],"3501":["Eteru-ThreeJS-VFX-3501.gif",91,3.8,2077177],"3703":["Eteru-ThreeJS-VFX-3703.gif",70,2.9,1261919],"4301":["Eteru-ThreeJS-VFX-4301.gif",99,4.12,1327925],"4401":["Eteru-ThreeJS-VFX-4401.gif",161,6.7,2538338],"4501":["Eteru-ThreeJS-VFX-4501.gif",180,6,1563861],"4502":["Eteru-ThreeJS-VFX-4502.gif",180,6,1581023],"4504":["Eteru-ThreeJS-VFX-4504.gif",180,6,2751107],"4505":["Eteru-ThreeJS-VFX-4505.gif",180,6,4861639],"4506":["Eteru-ThreeJS-VFX-4506.gif",180,6,4416693],"4507":["Eteru-ThreeJS-VFX-4507.gif",180,6,2347435],"4508":["Eteru-ThreeJS-VFX-4508.gif",180,6,2510370],"4509":["Eteru-ThreeJS-VFX-4509.gif",156,5.2,2869181],"4510":["Eteru-ThreeJS-VFX-4510.gif",156,5.2,3917446],"4521":["Eteru-ThreeJS-VFX-4521.gif",180,6,2885581],"4561":["Eteru-ThreeJS-VFX-4561.gif",192,8,10849008],"4562":["Eteru-ThreeJS-VFX-4562.gif",245,8.15,14295456],"4563":["Eteru-ThreeJS-VFX-4563.gif",253,8.45,13815444],"4564":["Eteru-ThreeJS-VFX-4564.gif",263,8.75,14904289],"4566":["Eteru-ThreeJS-VFX-4566.gif",252,8.4,14417660],"4567":["Eteru-ThreeJS-VFX-4567.gif",257,8.55,15883479],"4568":["Eteru-ThreeJS-VFX-4568.gif",266,8.85,15626613],"4569":["Eteru-ThreeJS-VFX-4569.gif",275,9.15,16710283],"4570":["Eteru-ThreeJS-VFX-4570.gif",259,8.62,14565546],"4574":["Eteru-ThreeJS-VFX-4574.gif",227,7.55,12236168],"4578":["Eteru-ThreeJS-VFX-4578.gif",290,9.65,15167686],"4584":["Eteru-ThreeJS-VFX-4584.gif",284,9.45,15133346],"4586":["Eteru-ThreeJS-VFX-4586.gif",246,8.2,15449903],"4592":["Eteru-ThreeJS-VFX-4592.gif",227,7.55,13240269],"4598":["Eteru-ThreeJS-VFX-4598.gif",252,8.4,13282816],"4647":["Eteru-ThreeJS-VFX-4647.gif",174,5.8,2752599],"4648":["Eteru-ThreeJS-VFX-4648.gif",198,6.6,3694330],"4649":["Eteru-ThreeJS-VFX-4649.gif",195,6.5,2570164],"4650":["Eteru-ThreeJS-VFX-4650.gif",207,6.9,2969962],"4656":["Eteru-ThreeJS-VFX-4656.gif",166,6.9,1835630],"4657":["Eteru-ThreeJS-VFX-4657.gif",161,6.7,1570383],"4658":["Eteru-ThreeJS-VFX-4658.gif",151,6.3,2151660],"4659":["Eteru-ThreeJS-VFX-4659.gif",146,6.1,1430072],"4663":["Eteru-ThreeJS-VFX-4663.gif",161,6.7,3202600],"4667":["Eteru-ThreeJS-VFX-4667.gif",213,7.1,2347764],"4691":["Eteru-ThreeJS-VFX-4691.gif",135,4.5,1045345],"4696":["Eteru-ThreeJS-VFX-4696.gif",198,6.6,2010401],"4703":["Eteru-ThreeJS-VFX-4703.gif",162,5.4,1789942],"4707":["Eteru-ThreeJS-VFX-4707.gif",186,6.2,1454622],"4717":["Eteru-ThreeJS-VFX-4717.gif",177,5.9,1685079],"4791":["Eteru-ThreeJS-VFX-4791.gif",70,2.9,243530],"4799":["Eteru-ThreeJS-VFX-4799.gif",68,2.82,220382],"4803":["Eteru-ThreeJS-VFX-4803.gif",106,4.4,463073],"4805":["Eteru-ThreeJS-VFX-4805.gif",174,5.8,3208333],"4811":["Eteru-ThreeJS-VFX-4811.gif",177,5.9,2695767],"4837":["Eteru-ThreeJS-VFX-4837.gif",80,2.65,683433],"4838":["Eteru-ThreeJS-VFX-4838.gif",80,2.65,355454],"4839":["Eteru-ThreeJS-VFX-4839.gif",80,2.65,287786],"4840":["Eteru-ThreeJS-VFX-4840.gif",80,2.65,368872],"4841":["Eteru-ThreeJS-VFX-4841.gif",80,2.65,444147],"4842":["Eteru-ThreeJS-VFX-4842.gif",80,2.65,803216],"4843":["Eteru-ThreeJS-VFX-4843.gif",80,2.65,460004],"4844":["Eteru-ThreeJS-VFX-4844.gif",80,2.65,367006],"4845":["Eteru-ThreeJS-VFX-4845.gif",80,2.65,516949],"4846":["Eteru-ThreeJS-VFX-4846.gif",80,2.65,581714],"4854":["Eteru-ThreeJS-VFX-4854.gif",80,2.65,958831],"4917":["Eteru-ThreeJS-VFX-4917.gif",108,3.6,1553431],"4919":["Eteru-ThreeJS-VFX-4919.gif",108,3.6,837269],"4920":["Eteru-ThreeJS-VFX-4920.gif",108,3.6,1211985],"4921":["Eteru-ThreeJS-VFX-4921.gif",108,3.6,1737255],"4922":["Eteru-ThreeJS-VFX-4922.gif",108,3.6,1563288],"4923":["Eteru-ThreeJS-VFX-4923.gif",108,3.6,1203395]};
@@ -24746,7 +24751,7 @@ function roadmapIcon(def, locked){
   const DT512_ROLES={normal:[1600,1.05,'Đòn thường'],technical:[1950,1.25,'Kỹ thuật'],power:[2200,1.42,'Cường công'],critical:[2550,1.62,'Chí mạng'],signature:[3150,1.85,'Kỹ năng chữ ký'],ultimate:[4500,2.30,'Tuyệt chiêu'],guard:[1000,1.65,'Đỡ thường'],power_block:[1250,1.75,'Chặn mạnh'],element_shield:[1550,1.95,'Khiên nguyên tố'],quick_dodge:[850,1.35,'Né nhanh'],interception:[1750,1.85,'Đánh chặn'],counter_guard:[2300,1.95,'Đỡ phản công']};
   const DT512_NAMES={hoa:'Hỏa',moc:'Mộc',tho:'Thổ',kim:'Kim',thuy:'Thủy',celestial:'Celestial'};
   const DT512_COLORS={hoa:'#ff3939',moc:'#71f256',tho:'#ffce49',kim:'#f3f7ff',thuy:'#42bafa',celestial:'#b371ff'};
-  const DT512_MOVING=new Set('511 1016 1021 1031 1041 1051 1061 1081 1111 1131 1141 1151 1181 1191 1209 1211 1221 1231 1241 1251 1261 1271 1281 269 291 380 383 4837 4838 4839 4840 4843 4844 4845 4846 4854'.split(' '));
+  const DT512_MOVING=new Set('511 1016 1021 1031 1041 1051 1061 1081 1111 1131 1141 1151 1181 1191 1209 1211 1221 1231 1241 1251 1261 1271 1281 269 291 380 383 4837 4838 4839 4840 4842 4843 4844 4845 4846 4854'.split(' '));
   const DT512_BEAMS=new Set(['4791','4799']);
   function dt516AppleTouch(){return typeof navigator!=='undefined'&&(/iPad|iPhone|iPod/i.test(navigator.userAgent||'')||(/Mac/i.test(navigator.platform||'')&&(navigator.maxTouchPoints||0)>1));}
   function dt513LowMemory(){return typeof navigator!=='undefined'&&(dt516AppleTouch()||(Number(navigator.deviceMemory)>0&&Number(navigator.deviceMemory)<=4)||(Number(navigator.hardwareConcurrency)>0&&Number(navigator.hardwareConcurrency)<=4)||(!navigator.deviceMemory&&typeof window!=='undefined'&&window.innerWidth<680));}
@@ -24836,13 +24841,13 @@ function roadmapIcon(def, locked){
   }
 
   function dt512Decode(buffer,id,expected){if(typeof Worker==='undefined'||typeof URL.createObjectURL!=='function')return Promise.reject(Error('Worker unavailable'));return new Promise((resolve,reject)=>{let worker,timer;const finish=(error,result)=>{clearTimeout(timer);if(worker)worker.terminate();error?reject(error):resolve(result);};try{if(!dt512WorkerURL)dt512WorkerURL=URL.createObjectURL(new Blob([dt512DecodeSample.toString()+'\nself.onmessage=e=>{try{const g=dt512DecodeSample(e.data.buffer,e.data.n,e.data.options);self.postMessage({g},g.frames.map(f=>f.rgba.buffer));}catch(err){self.postMessage({error:String(err.message||err)});}}'],{type:'text/javascript'}));worker=new Worker(dt512WorkerURL);worker.onmessage=e=>e.data.error?finish(Error(e.data.error)):finish(null,e.data.g);worker.onerror=()=>finish(Error('GIF worker failed'));const low=dt513LowMemory();timer=setTimeout(()=>finish(Error('GIF decode timeout')),18000);worker.postMessage({buffer,n:expected,options:{samples:low?66:90,budgetMiB:low?26:40,hitIndex:DT515_HIT_CAL[id]?.index}},[buffer]);}catch(e){finish(e);}});}
-  function dt512Drain(){while(dt512Running<(dt513LowMemory()?1:2)&&dt512Queue.length){const job=dt512Queue.shift();dt512Running++;(async()=>{try{const b=await dt43Fetch(job.url,20*1024*1024,18000),g=await dt512Decode(b,job.id,job.n);g.id=job.id;const measured=DT515_HIT_CAL[job.id],native=measured&&g.w===640&&g.h===360&&g.sourceCount===job.n?g.frames.find(f=>f.index===measured.index&&f.b):null;if(native){g.impact=native.start;g.hitCal=measured;}if(String(job.id).startsWith('L:')){const cal=DT433_CAL[job.id.slice(2)];if(cal&&cal.n===g.sourceCount&&Math.abs(g.total-cal.total)<220)g.impact=dt512Clamp(cal.impactSourceMs,g.firstActive,g.lastActive);}g.bytes=g.frames.reduce((n,f)=>n+f.rgba.byteLength,0);while(dt512Cache.size&&dt512Bytes+g.bytes>DT512_CACHE_LIMIT){const k=dt512Cache.keys().next().value;dt512Bytes-=dt512Cache.get(k).bytes;dt512Cache.delete(k);}dt512Cache.set(job.key,g);dt512Bytes+=g.bytes;dt512Failed.delete(job.key);job.resolve(g);}catch(e){dt512Failed.set(job.key,{at:Date.now(),reason:String(e.message||e)});job.resolve(null);}finally{dt512Jobs.delete(job.key);dt512Running--;dt512Drain();}})();}}
+  function dt512Drain(){while(dt512Running<(dt513LowMemory()?1:2)&&dt512Queue.length){const job=dt512Queue.shift();dt512Running++;(async()=>{try{const b=await dt43Fetch(job.url,20*1024*1024,18000),g=await dt512Decode(b,job.id,job.n);g.id=job.id;g.direction=dt519NativeDir(job.id,g.direction);const measured=DT515_HIT_CAL[job.id],native=measured&&g.w===640&&g.h===360&&g.sourceCount===job.n?g.frames.find(f=>f.index===measured.index&&f.b):null;if(native){g.impact=native.start;g.hitCal=measured;}if(String(job.id).startsWith('L:')){const cal=DT433_CAL[job.id.slice(2)];if(cal&&cal.n===g.sourceCount&&Math.abs(g.total-cal.total)<220)g.impact=dt512Clamp(cal.impactSourceMs,g.firstActive,g.lastActive);}g.bytes=g.frames.reduce((n,f)=>n+f.rgba.byteLength,0);while(dt512Cache.size&&dt512Bytes+g.bytes>DT512_CACHE_LIMIT){const k=dt512Cache.keys().next().value;dt512Bytes-=dt512Cache.get(k).bytes;dt512Cache.delete(k);}dt512Cache.set(job.key,g);dt512Bytes+=g.bytes;dt512Failed.delete(job.key);job.resolve(g);}catch(e){dt512Failed.set(job.key,{at:Date.now(),reason:String(e.message||e)});job.resolve(null);}finally{dt512Jobs.delete(job.key);dt512Running--;dt512Drain();}})();}}
   function dt512Get(id){const asset=dt513Asset(id);if(!asset?.url)return Promise.resolve(null);const key=String(id).startsWith('L:')?id+'|'+asset.url:id;if(dt512Cache.has(key)){const g=dt512Cache.get(key);dt512Cache.delete(key);dt512Cache.set(key,g);return Promise.resolve(g);}if(dt512Jobs.has(key))return dt512Jobs.get(key);if(Date.now()-(dt512Failed.get(key)?.at||0)<30000)return Promise.resolve(null);let resolve;const p=new Promise(r=>resolve=r);dt512Jobs.set(key,p);dt512Queue.push({id,key,url:asset.url,n:asset.n,resolve});dt512Drain();return p;}
   function dt512Load(st,el,role,consume,wait=0,opponent,pair){const item=dt512Pick(st,el,role,consume);if(!item)return Promise.resolve(null);const ids=item.split('+').map(id=>dt513Resolve(id,el,role,opponent,pair,st));return Promise.all(ids.map(id=>{const p=id==='OLD'?dt429Gif(el,'quick_dodge'):dt512Get(id);return wait?v10Wait(p,wait):p;})).then(gs=>({item,ids,gs}));}
-  function dt43Warm(evt,el,defEl,st){if(!evt||!st||reducedMotion()||!v10Cfg().enabled||!dt429Cfg().gifs)return;const s=dt512Match(st);if(s.event!==evt){s.event=evt;s.pending.clear();}const v=dt432Visual(st,dt43Visual(evt,defEl),evt);let a=dt43Attack(v),d=dt43Def(v);if(!v10Cfg().advanced&&['power','critical','signature','ultimate'].includes(a)){if(!v.arena432)return;a='normal';}dt512Load(st,el,a,false,0,defEl,v.sa466);dt43Audio(a);if(d&&(!v.arena432||v.defScore==null||Number(v.defScore)>0)){dt512Load(st,defEl,d,false);dt43Audio(d);}}
+  function dt43Warm(evt,el,defEl,st){if(!evt||!st||reducedMotion()||!v10Cfg().enabled||!dt429Cfg().gifs)return;const s=dt512Match(st);if(s.event!==evt){s.event=evt;s.pending.clear();}const v=dt432Visual(st,dt43Visual(evt,defEl),evt);let a=dt43Attack(v),d=dt43Def(v);if(!v10Cfg().advanced&&['power','critical','signature','ultimate'].includes(a)){if(!v.arena432)return;a='normal';}dt512Load(st,el,a,false,0,defEl,v.sa466);dt43Audio(a);if(d){dt512Load(st,defEl,d,false);dt43Audio(d);}}
   function dt512Frame(g,t){let lo=0,hi=g.frames.length-1;while(lo<hi){const m=Math.ceil((lo+hi)/2);if(g.frames[m].start<=t)lo=m;else hi=m-1;}return g.frames[lo];}
   function dt512Time(g,u,contact,phase){const start=g.firstActive,end=g.lastActive,span=Math.max(1,end-start),peak=phase==='attack'?g.impact:g.firstActive+span*.43;let x;if(contact!=null&&Math.abs(u-contact)<1e-7)return dt512Clamp(peak,0,g.total-1);if(contact==null)x=start+span*u;else x=u<=contact?start+(peak-start)*u/Math.max(.001,contact):peak+(end-peak)*(u-contact)/Math.max(.001,1-contact);return dt512Clamp(x,0,g.total-1);}
-  /* V46.5.18: crop at original resolution and composite in real arena coordinates. */
+  /* V46.5.19: crop at original resolution and composite in real arena coordinates. */
   const DT513_ATK_SIZE={normal:[.98,.56],technical:[1.28,.82],power:[1.62,1.08],critical:[2.00,1.42],signature:[2.48,1.80],ultimate:[3.85,2.68]};
   const DT513_DEF_SIZE={guard:[1.28,1.15],power_block:[1.42,1.24],element_shield:[1.62,1.33],quick_dodge:[1.18,.94],interception:[1.52,1.25],counter_guard:[1.62,1.32]};
   function dt513Canvas(parent,cls){const c=document.createElement('canvas');c.className='dt513-stage '+cls;c.setAttribute('aria-hidden','true');parent.appendChild(c);const ctx=c.getContext('2d',{alpha:true});if(!ctx){c.remove();throw Error('No VFX canvas');}return {canvas:c,ctx};}
@@ -24948,24 +24953,28 @@ function roadmapIcon(def, locked){
     const k=def?Math.max(card.w*1.40,card.h*1.20)/512:Math.min(card.w*DT513_ATK_SIZE[role][0],card.h*DT513_ATK_SIZE[role][1])/200;
     dt513Blit(s,v.canvas,[0,0,512,512],[256,256],k,x,y,false,0,oldGif?dt512Clamp(u/.09)*dt512Clamp((1-u)/.10):1,oldGif?dt513Filter(el,'OLD'):'none',def?.48:.72);}
   function dt513Moving(id){if(DT512_MOVING.has(id))return true;if(!String(id).startsWith('L:'))return false;const cal=DT433_CAL[String(id).slice(2)];if(cal?.mode)return cal.mode==='projectile';const key=String(id).slice(6,-4).replace(/\d+$/,'');return !Object.prototype.hasOwnProperty.call(DT43_TARGET,key);}
+  // Eteru moving effects and horizontal beam were reviewed on native frames: heads face right.
+  function dt519NativeDir(id,decoded){return DT512_MOVING.has(String(id))||String(id)==='4791'?1:(decoded<0?-1:1);}
+  // Canvas uses translate → rotate → mirror. A leftward diagonal needs the OPPOSITE signed rotation.
+  function dt519Facing(sourceDir,dx,dy){const travel=dx<0?-1:1;return {flip:(sourceDir<0?-1:1)!==travel,angle:Math.atan2(dy*travel,Math.abs(dx))};}
   function dt513Beam(id){return id==='4791';} // 4799 is a vertical lightning strike, not a horizontal beam.
   function dt515ImpactPulse(s,el,a,t,hit,to,miss){if(miss||t<hit)return;const [duration,mult]=DT515_CONTACT[a]||DT515_CONTACT.normal,p=(t-hit)/duration;if(p<0||p>=1)return;const c=s.front.ctx,r=Math.max(12,Math.min(to.w*mult,(s.renderW||s.w)*.47,(s.renderH||s.h)*.47)),fade=1-p,core=r*(.29+.35*Math.sqrt(p));
     c.save();c.translate(to.x,to.y);const glow=c.createRadialGradient(0,0,0,0,0,core);glow.addColorStop(0,'#ffffff');glow.addColorStop(.25,DT512_COLORS[el]);glow.addColorStop(1,'transparent');c.fillStyle=glow;c.globalAlpha=.52*fade*fade;c.fillRect(-core,-core,2*core,2*core);
     if(['power','critical','signature','ultimate'].includes(a)){c.globalAlpha=.54*fade;c.strokeStyle=DT512_COLORS[el];c.shadowColor=DT512_COLORS[el];c.shadowBlur=Math.min(14,to.w*.12);c.lineWidth=Math.max(1.5,to.w*(a==='ultimate'?.038:.024)*fade);c.beginPath();c.arc(0,0,r*(.14+.86*Math.sqrt(p)),0,Math.PI*2);c.stroke();if(a==='ultimate'&&p>.08){const v=dt512Clamp((p-.08)/.92);c.globalAlpha=.30*(1-v);c.lineWidth=Math.max(1,to.w*.018*(1-v));c.beginPath();c.arc(0,0,r*(.12+.63*Math.sqrt(v)),0,Math.PI*2);c.stroke();}}c.restore();}
   function dt513DrawAttack(s,track,el,a,t,total,hit,from,to,v,cfg){const u=t/total,contact=hit/total,ga=track?.gs[0],gb=track?.gs[1],id=ga?.id||track?.ids[0],legacy=String(id).startsWith('L:'),moving=!dt513Beam(id)&&(legacy?dt513Moving(id):a!=='ultimate'&&(dt513Moving(id)||!ga)),beam=dt513Beam(id),dx=to.x-from.x,dy=to.y-from.y,len=Math.max(1,Math.hypot(dx,dy)),nx=dx/len,ny=dy/len,miss=!!v.miss;
     const tx=to.x+(miss?nx*to.w*.65:0),ty=to.y-(miss?to.h*.82:0),tp=dt512Clamp((t-hit*.10)/(hit*.90)),p=tp*tp*(3-2*tp),two=!!track&&track.ids.length>1,overlap=Math.min(155,total*.07),firstU=two?t/(hit+overlap):u,card={w:from.w+(to.w-from.w)*p,h:from.h+(to.h-from.h)*p};
-    let x=tx,y=ty,ang=0,flip=false,anchorMix=1,scale=1;
-    if(moving){x=from.x+(tx-from.x)*p;y=from.y+(ty-from.y)*p-Math.sin(Math.PI*p)*card.h*.085;flip=ga?((ga.direction>=0)!=(dx>=0)):dx<0;anchorMix=dt512Clamp((t-hit*.83)/(hit*.17));ang=Math.atan2(ty-from.y,Math.abs(tx-from.x)||1)*(1-anchorMix);}
-    else if(beam){x=tx;y=ty;flip=dx<0;ang=Math.atan2(ty-from.y,Math.abs(tx-from.x)||1);}
+    let x=tx,y=ty,ang=0,flip=false,anchorMix=1,scale=1;const facing=dt519Facing(dt519NativeDir(id,ga?.direction),tx-from.x,ty-from.y);
+    if(moving){x=from.x+(tx-from.x)*p;y=from.y+(ty-from.y)*p-Math.sin(Math.PI*p)*card.h*.085;flip=facing.flip;anchorMix=dt512Clamp((t-hit*.83)/(hit*.17));ang=facing.angle;}
+    else if(beam){x=tx;y=ty;flip=facing.flip;ang=facing.angle;}
     else if(a==='ultimate'&&!legacy){const q=dt512Clamp((t-hit*.44)/(hit*.56)),ease=q*q*(3-2*q);x=from.x+(tx-from.x)*ease;y=from.y+(ty-from.y)*ease;anchorMix=dt512Clamp((t-hit*.50)/(hit*.43));scale=.88+.12*ease;dt513Glow(s,x,y,to.w*1.33,to.h*.68,el,.13*Math.sin(Math.PI*dt512Clamp(u)));}
     else{if(['critical','signature','ultimate'].includes(a))dt513Glow(s,tx,ty,to.w*.90,to.h*.55,el,.08*Math.sin(Math.PI*dt512Clamp(u)));}
     // At the exact damage tick, source's calibrated explosion origin coincides with the receiver centre.
-    if(t>=hit){x=tx;y=ty;anchorMix=1;if(!beam)ang=0;scale=1;}
+    if(t>=hit){x=tx;y=ty;anchorMix=1;scale=1;}
     if(!two||t<=hit+overlap){if(ga)dt513Paint(s,'a0',ga,firstU,el,a,moving?'moving':beam?'beam':'target',two?hit/(hit+overlap):contact,moving?card:to,x,y,cfg,{flip,angle:ang,beamLength:Math.hypot(tx-from.x,ty-from.y),impactLocked:true,anchorMix,scale});else dt513Fallback(s,'a0',el,a,u,card,x,y,cfg,false);}
     if(two){const span=total-hit+overlap,p2=(t-hit+overlap)/span,contact2=overlap/span;if(gb)dt513Paint(s,'a1',gb,p2,el,a,'burst',contact2,to,tx,ty,cfg,{phase:'attack',scale:1,impactLocked:true,anchorMix:1});else dt513Fallback(s,'a1',el,a,p2,to,tx,ty,cfg,false);}
     dt515ImpactPulse(s,el,a,t,hit,to,miss);
   }
-  function dt513DrawDef(s,track,el,d,t,hit,total,from,to,plan,cfg){const span=DT512_ROLES[d][0],start=Math.max(0,hit-span*.43),end=Math.min(total,start+span),u=(t-start)/Math.max(1,end-start);if(u<0||u>1)return;const ga=track?.gs[0],gb=track?.gs[1],dx=from.x-to.x,dy=from.y-to.y,len=Math.max(1,Math.hypot(dx,dy)),nx=dx/len,ny=dy/len,flip=dx>0;
+  function dt513DrawDef(s,track,el,d,t,hit,total,from,to,plan,cfg){if(!dt519ShieldAllowed({defScore:plan?.score}))return;const span=DT512_ROLES[d][0],start=Math.max(0,hit-span*.43),end=Math.min(total,start+span),u=(t-start)/Math.max(1,end-start);if(u<0||u>1)return;const ga=track?.gs[0],gb=track?.gs[1],dx=from.x-to.x,dy=from.y-to.y,len=Math.max(1,Math.hypot(dx,dy)),nx=dx/len,ny=dy/len,flip=dx>0;
     if(d==='quick_dodge'){dt513Fallback(s,'d0',el,d,u,to,to.x,to.y,cfg,true,plan,ga);if(gb)dt513Paint(s,'d1',gb,u,el,d,'trail',null,to,to.x-nx*to.w*.46,to.y-ny*to.h*.18,cfg,{phase:'defence',flip,scale:.75,fore:.74});return;}
     const sx=to.x,sy=to.y;
     if(ga&&!plan?.failed){dt513Glow(s,sx,sy,to.w*.80,to.h*.50,el,.12*Math.sin(Math.PI*u));dt513Paint(s,'d0',ga,u,el,d,'shield',.43,to,sx,sy,cfg,{phase:'defence',flip,alpha:.97,fore:.62});}
@@ -24976,7 +24985,7 @@ function roadmapIcon(def, locked){
   async function dt43Play(st,from,to,el,v,cfg){
     if(!btAlive(st)||document.hidden||reducedMotion()||!dt429Cfg().gifs||!cfg.enabled||!DT512_POOLS[el])return null;
     let a=dt43Attack(v),d=dt43Def(v),plan=v.arena432?dt432DefPlan(v):null,advanced=['power','critical','signature','ultimate'].includes(a);
-    if(advanced&&!cfg.advanced){if(!plan)return null;a='normal';advanced=false;}
+    if(advanced&&!cfg.advanced){if(!v.arena432)return null;a='normal';advanced=false;}
     const defEl=DT512_POOLS[v.defElement]?v.defElement:'kim';if(!DT512_ROLES[d])d=null;
     const layer=btEl('bt-fx');if(!layer)return null;
     // Preload on the dice/quiz result. Never substitute another approved variant if one fails.
@@ -25023,7 +25032,7 @@ function roadmapIcon(def, locked){
     surface.width=gif.w;surface.height=gif.h;var ctx=surface.getContext('2d');if(!ctx){node.remove();return legacy();}
     var box=layer.getBoundingClientRect(),size=Math.min(box.width*.65,Math.max(78,Math.min(210,from.w*1.14))*(advanced?cfg.advancedScale:cfg.normalScale));
     node.style.width=size+'px';node.style.height=size+'px';var dx=dest.x-from.x,dy=dest.y-from.y,flip=dx<0;
-    var angle=Math.atan2(dy,Math.abs(dx)||1)*180/Math.PI;angle=Math.max(-50,Math.min(50,angle));
+    var angle=dt519Facing(1,dx,dy).angle*180/Math.PI;
     var curve=/FINESSE|TRIVELA|CURVE|LONG_BALL|AERIAL|LOB/i.test(visual.code||'')?Math.min(24,Math.abs(dx)*.12):0;
     if(/TRIVELA/i.test(visual.code||''))curve=-curve;
     var launch=gif.frames[phase[0]].start,impact=gif.frames[phase[1]].start,rate=advanced?cfg.advancedSpeed:cfg.normalSpeed;
@@ -25048,7 +25057,6 @@ function roadmapIcon(def, locked){
       var x=from.x+dx*t,y=from.y+dy*t+Math.sin(t*Math.PI)*curve;
       // Sprite projectile tip is on the right; align it to the travel line and reset to center at impact.
       if(elapsed>=launch&&elapsed<impact)x+=(flip?1:-1)*size*.18*Math.sin(t*Math.PI/2);
-      if(!custom&&advanced&&key==='kim'&&elapsed>=impact)x+=(flip?1:-1)*size*.28;
       node.style.left=x+'px';node.style.top=y+'px';surface.style.transform='rotate('+(elapsed>=launch&&elapsed<impact?angle:0)+'deg) scaleX('+(flip?-1:1)+')';
       if(!hit&&elapsed>=impact){hit=true;hitResolve(result);if(cfg.shake&&advanced&&!visual.miss){var ar=btEl('bt-arena');if(ar){ar.classList.remove('bt-shake');void ar.offsetWidth;ar.classList.add('bt-shake');}}}
       if(elapsed>=gif.total){cleanup();return;}raf=requestAnimationFrame(tick);
@@ -25220,7 +25228,7 @@ function roadmapIcon(def, locked){
 
     // 1) báo lượt
     con.setAttribute('data-side', A);
-    turnEl.innerHTML = 'Lượt <b>'+(b.turn + 1)+'</b> · '+(A === 0 ? '🟦' : '🟪')+' <b>'+escHtml(names[A])+'</b> ra đòn!';
+    turnEl.innerHTML = dt519Overtime(b)+'Lượt <b>'+(b.turn + 1)+'</b> · '+(A === 0 ? '🟦' : '🟪')+' <b>'+escHtml(names[A])+'</b> ra đòn!';
     btMarkSides(A);
     calc.innerHTML = ''; die.className = 'bt-die'; die.removeAttribute('data-v'); die.textContent = '?'; btSlotHide(true);
     dnote.textContent = quizTurn ? 'Trả lời đúng và nhanh để đánh mạnh!' : 'Chuẩn bị đổ xúc xắc…';
@@ -25388,7 +25396,7 @@ function roadmapIcon(def, locked){
     btEl('bt-turn').innerHTML = '⚔️ Vào trận! <b>'+escHtml(names[st.b.firstSide])+'</b> được đánh trước' + (st.b.quizMode ? '<br><small>🧠 Đến lượt con: trả lời nhanh để đánh mạnh!</small>' : '');
     btEl('bt-console').setAttribute('data-side', st.b.firstSide);
     await bwait(st, 1300);
-    while(btAlive(st) && !st.b.finished){ await battlePlayTurn(st); if(btAlive(st)&&st.b.dt426Cap)dt426Finish(st.b,st.b.dt426Cap); }
+    while(btAlive(st) && !st.b.finished){ await battlePlayTurn(st); if(btAlive(st)&&st.b.dt426Cap)dt426Finish(st.b,st.b.dt426Cap,!!st.road); }
     if(!btAlive(st)) return;
     dt432ArenaEnd(st);
     // kết thúc: người thắng sáng lên, mưa bóng nếu mình thắng
@@ -25407,7 +25415,7 @@ function roadmapIcon(def, locked){
     if(!btAlive(st)) return;
     renderBattleArena();
   }
-  function battleSkipToEnd(){
+  async function battleSkipToEnd(){
     var st = battleState;
     if(!st || st.skipping) return;
     if(st.is3){ battleSkipToEnd3(); return; }
@@ -25418,13 +25426,15 @@ function roadmapIcon(def, locked){
       if(!okSkip || battleState !== st || st.skipping) return;
     }
     st.skipping = true; btWake(st);
-    while(!st.b.finished){
+    var skipBatch=0;while(!st.b.finished&&battleState===st&&!st.dead){
+      if(++skipBatch%60===0){await new Promise(r=>setTimeout(r,0));if(battleState!==st||st.dead)return;}
       if(st.b.quizMode && st.b.side === 0){
         var ev = battleStep(st.b, 1);
         if(ev) ev.quiz = {ok:false, secLeft:0, timeout:false, skipped:true};
       } else battleStep(st.b);
-      if(st.b.dt426Cap)dt426Finish(st.b,st.b.dt426Cap);
+      if(st.b.dt426Cap)dt426Finish(st.b,st.b.dt426Cap,!!st.road);
     }
+    if(battleState!==st||st.dead)return;
     var fx = btEl('bt-fx'); if(fx) fx.innerHTML = '';
     var logEl = btEl('battle-log');
     if(logEl){ var names = [st.cardA.name, st.cardB.name]; logEl.innerHTML = st.b.log.map(function(e){ return battleLogRowHTML(e, names); }).join(''); }
@@ -26242,7 +26252,7 @@ function roadmapIcon(def, locked){
   }
   function renderOrder3(st){
     var b = st.b, el = document.getElementById('bt3-order'), rd = document.getElementById('bt3-round');
-    if(rd) rd.innerHTML = b.finished ? '🏁 Hết trận' : 'Vòng <b>'+(b.round + 1)+'</b>';
+    if(rd) rd.innerHTML = b.finished ? '🏁 Hết trận' : dt519Overtime(b)+'Vòng <b>'+(b.round + 1)+'</b>';
     if(!el) return;
     if(b.finished){ el.innerHTML = ''; return; }
     el.innerHTML = '<span class="bt3-oc-lbl">Thứ tự đánh</span>' + order3(b, 6).map(function(i, k){
@@ -26583,7 +26593,7 @@ function roadmapIcon(def, locked){
     var quizTurn = !!(b.quizMode && team === 0);
     con.setAttribute('data-side', team);
     refresh3(st);
-    turnEl.innerHTML = 'Vòng <b>'+(b.round + 1)+'</b> · '+(team === 0 ? '🟦' : '🟪')+' <b>'+escHtml(A.card.name)+'</b> '+ORD3[A.slot]+' ra đòn!';
+    turnEl.innerHTML = dt519Overtime(b)+'Vòng <b>'+(b.round + 1)+'</b> · '+(team === 0 ? '🟦' : '🟪')+' <b>'+escHtml(A.card.name)+'</b> '+ORD3[A.slot]+' ra đòn!';
     mark3(ai, -1);
     calc.innerHTML = ''; die.className = 'bt-die'; die.removeAttribute('data-v'); die.textContent = '?'; btSlotHide(true);
     var target;
@@ -26598,7 +26608,7 @@ function roadmapIcon(def, locked){
     }
     mark3(ai, target);
     var D = b.sides[target];
-    turnEl.innerHTML = 'Vòng <b>'+(b.round + 1)+'</b> · <b>'+escHtml(sn3(A.card))+'</b> ➜ <b>'+escHtml(sn3(D.card))+'</b>';
+    turnEl.innerHTML = dt519Overtime(b)+'Vòng <b>'+(b.round + 1)+'</b> · <b>'+escHtml(sn3(A.card))+'</b> ➜ <b>'+escHtml(sn3(D.card))+'</b>';
     var evt, c, qres = null;
     if(quizTurn){
       dnote.textContent = 'Trả lời đúng và nhanh để đánh mạnh!';
@@ -26742,7 +26752,7 @@ function roadmapIcon(def, locked){
       + (b.quizMode ? '<br><small>🧠 Đến lượt con: chọn mục tiêu rồi trả lời nhanh để đánh mạnh!</small>' : '');
     btEl('bt-console').setAttribute('data-side', b.firstSide);
     await bwait(st, 1300);
-    while(btAlive(st) && !b.finished){ await battleTurn3(st); if(btAlive(st)&&b.dt426Cap)dt426Finish(b,b.dt426Cap); }
+    while(btAlive(st) && !b.finished){ await battleTurn3(st); if(btAlive(st)&&b.dt426Cap)dt426Finish(b,b.dt426Cap,!!st.road); }
     if(!btAlive(st)) return;
     dt432ArenaEnd(st);
     var win = b.winner;
@@ -26761,7 +26771,7 @@ function roadmapIcon(def, locked){
     if(!btAlive(st)) return;
     renderArena3();
   }
-  function battleSkipToEnd3(){
+  async function battleSkipToEnd3(){
     var st = battleState;
     if(!st || st.skipping) return;
     var b = st.b;
@@ -26774,12 +26784,14 @@ function roadmapIcon(def, locked){
     st.skipping = true; btWake(st);
     if(st.entranceAbort){ try{ st.entranceAbort(); }catch(e){} }
     var guard = 0;
-    while(!b.finished && guard++ < 400){
+    while(!b.finished&&battleState===st&&!st.dead){
+      if(++guard%60===0){await new Promise(r=>setTimeout(r,0));if(battleState!==st||st.dead)return;}
       var team = b.side, tg = aiPickTarget3(b, team, team === 0 ? 0.5 : st.aiSkill);
       if(b.quizMode && team === 0){ var ev = battleStep3(b, tg, 1); if(ev) ev.quiz = {ok:false, secLeft:0, timeout:false, skipped:true}; }
       else battleStep3(b, tg);
-      if(b.dt426Cap)dt426Finish(b,b.dt426Cap);
+      if(b.dt426Cap)dt426Finish(b,b.dt426Cap,!!st.road);
     }
+    if(battleState!==st||st.dead)return;
     var fx = btEl('bt-fx'); if(fx) fx.innerHTML = '';
     renderArena3();
   }
@@ -39095,7 +39107,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
     var boss = room.boss, weeks = (wtLive && wtLive.weeks) || [], wi = 0;
     weeks.forEach(function(w, i){ if(w.ws === room.ws) wi = i; });
     var qt = Math.min(1, 0.4 + 0.6 * (weeks.length > 1 ? wi / (weeks.length - 1) : 0.5));
-    var init = { sa466Seed:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2), v: wt422Is(room)?3:2, cap:wtStarOf(room)>=4?15:12, n: wtMembers(room).length, at: { '.sv': 'timestamp' }, qt: qt, hi: quizMachineHighChance(qt), sk: qt, mine: {}, boss: {} };
+    var init = { rule519:'survivor-ko', sa466Seed:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2), v: wt422Is(room)?3:2, cap:wtStarOf(room)>=4?15:12, n: wtMembers(room).length, at: { '.sv': 'timestamp' }, qt: qt, hi: quizMachineHighChance(qt), sk: qt, mine: {}, boss: {} };
     wtMembers(room).forEach(function(i){ var m = room.slots[i], c = m.card; init.mine['m' + i] = { id: c.id, name:c.name||'', pos:c.pos||'', ovr: c.ovr | 0, bt: wtbSlotSnap(m),meta:c.meta||dt517WTMeta(sa462Lookup(c.id)) }; });
     wtList(boss.boss).forEach(function(o, i){ if(i > 2) return; var bt = wtbBossSnap(o, boss.mult, boss.pct); if(bt) init.boss['b' + i] = { id: o.id, ovr: o.ovr | 0, bt: bt,meta:dt517WTMeta(sa462Lookup(o.id)) }; });
     if(!Object.keys(init.boss).length) throw new Error('Thiếu dữ liệu thẻ Boss của chặng này');
@@ -39108,7 +39120,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
     var boss = [0, 1, 2].map(function(i){ var m = init.boss && init.boss['b' + i]; return m ? wtbCard(m) : null; });
     var b = createBattle3(mine, boss, init.v>=3?(parseInt(qzHash(String(W.code)+":"+W.att),36)%2===0?0:1):0);
     b.quizMode = true; b.quizT = init.qt || 0.5; b.machineHigh = init.hi || 0.1;
-    b.wt = { sa466Seed:init.sa466Seed||null, ph: 'h', q: alive3(b, 0), version:init.v||2, cap:init.cap||15 };
+    b.wt = { sa466Seed:init.sa466Seed||null, ph: 'h', q: alive3(b, 0), version:init.v||2, cap:init.cap||15, rule519:init.rule519||'' };
     W.dt426Used=new Set(); W.b = b; W.init = init; W.duo = duo; W.n = init.n || 0; W.applied = 0; W.queue = []; W.hp = b.sides.map(function(s){ return s.hp; });
     W.lastAt = (typeof init.at === 'number') ? init.at : wtbNow();
     W.cards = b.sides.map(function(s){ return s.card; });
@@ -39142,7 +39154,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
     var rr = ev.s ? Math.max(1, Math.min(10, ev.r | 0)) : (S > 0 ? Math.min(10, Math.ceil(S / 3)) : 1);   // rr chỉ dùng cho ngưỡng chí mạng / hiệu ứng
     if(b.wt.version>=3){delete fx.duo;delete fx.combo;S=ev.s?0:Math.max(0,Math.min(30,ev.r|0));rr=ev.s?Math.max(1,Math.min(10,ev.r|0)):Math.max(1,Math.ceil(S/3));mult=ev.s?T.bossDmg:1;if(ev.s&&fx.enrage)mult*=T.enrage;}
     var opts={miss:!!ev.m,team:ev.s?null:S,mult:mult};if(b.wt.version>=3&&ev.act){opts={...opts,...ev.act,mult:mult*ev.act.mult};}
-    var evt = battleStep3(b, ev.t | 0, rr, opts); if(b.wt.version>=3)dt426Finish(b,b.wt.cap);   // sát thương dùng thang 0–30
+    var evt = battleStep3(b, ev.t | 0, rr, opts); if(b.wt.version>=3)dt426Finish(b,b.wt.cap,b.wt.rule519!=='survivor-ko');   // sát thương dùng thang 0–30
     if(ev.s){ b.wt.ph = 'h'; b.wt.q = alive3(b, 0); }
     else { b.wt.q = b.wt.q.filter(function(x){ return x !== (ev.k | 0); }); }
     if(evt){ evt.ev = ev; evt.fx = fx; evt.S2 = S; }
@@ -39449,7 +39461,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
       var duo = mem.length === 2, T = WTB_TUNE;
       wtbaSay('⚔️ Sân đấu World Tour · lần ' + W.att + '/' + tries,
         mem.map(function(i){ return (wt422Is(room)?(i?'🤝 ':'🎮 '):(wtbFresh(W, i) ? '🟢 ' : '⚪ ')) + escHtml(wtbWho(W, i)); }).join(' &nbsp;·&nbsp; ') + '<br><small>'
-        + (W.b&&W.b.wt.version>=3?'Mỗi lượt một cầu thủ ra đòn. Đội có thể thất bại nếu hết HP hoặc hết tình huống mà tỷ lệ HP thấp hơn Boss.':duo ? '🤝 Đội 2 bạn đấu 3 Boss nhận <b>Thế đồng đội</b>: Thể lực +' + Math.round((T.duo.hp - 1) * 100) + '%, điểm đòn ×' + T.duo.score + ', Boss yếu bớt ' + Math.round((1 - T.duo.bossDmg) * 100) + '% sát thương. Cả hai cùng đúng = COMBO!'
+        + (W.b&&W.b.wt.version>=3?(W.b.wt.rule519==='survivor-ko'?'Mỗi lượt một cầu thủ ra đòn. Hết tình huống chuẩn: đội còn nhiều thẻ hơn thắng; nếu số thẻ bằng nhau, đấu tiếp đến khi một đội hết thẻ.':'Mỗi lượt một cầu thủ ra đòn. Đội có thể thất bại nếu hết HP hoặc hết tình huống mà tỷ lệ HP thấp hơn Boss.'):duo ? '🤝 Đội 2 bạn đấu 3 Boss nhận <b>Thế đồng đội</b>: Thể lực +' + Math.round((T.duo.hp - 1) * 100) + '%, điểm đòn ×' + T.duo.score + ', Boss yếu bớt ' + Math.round((1 - T.duo.bossDmg) * 100) + '% sát thương. Cả hai cùng đúng = COMBO!'
           : '🔥 Cả đội cùng trả lời đúng = <b>COMBO ĐỒNG ĐỘI</b>. Boss dưới nửa Thể lực sẽ NỔI GIẬN!')
         + (wt422Is(room)?'<br>Con điều khiển cả đội. Trận mới: một câu mỗi tình huống, tấn công và phòng thủ luân phiên.':(can ? '' : '<br>Đợi đủ ' + mem.length + ' bạn vào sân (hoặc vài giây nếu có bạn chưa vào được)…')) + '</small>');
       wtbaControls(W, '<button type="button" class="btn-primary" id="wtba-start"' + (can ? '' : ' disabled') + '>⚔️ Bắt đầu trận</button>' + wtbaLeaveBtn(), function(c){
@@ -39599,7 +39611,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
     var gone=()=>wtb!==W||W.applied!==seq||W.dead,committed=false;W.flowing=true;
     try{var b=W.b,att=b.side,ai=peekAttacker3(b,att),target=aiPickTarget3(b,att,W.init.sk||.5),secs=settings.quizSeconds||15;
       if(att===0&&alive3(b,1).length>1){target=await wtbPickTarget(W,nx.seat,gone);if(gone()||target<0)return;}
-      if(target<0||ai<0)return;mark3(ai,target);wtbaSay('Tình huống <b>'+(seq+1)+'/'+b.wt.cap+'</b> · '+(att?'🛡️ PHÒNG THỦ':'⚔️ TẤN CÔNG'), '');
+      if(target<0||ai<0)return;mark3(ai,target);wtbaSay(dt519Overtime(b)+'Tình huống <b>'+(seq+1)+(b.dt519SuddenDeath?'':'/'+b.wt.cap)+'</b> · '+(att?'🛡️ PHÒNG THỦ':'⚔️ TẤN CÔNG'), '');
       var q=dt426CountryQ(W,seq),r=await wtbAsk(W,q,secs,gone);if(gone()||r.gone)return;dt426Record(q,r,'worldTour',W.code+':'+W.att+':'+seq+':'+syncId);
       var sc=r.ok?Math.min(10,Math.max(1,r.secLeft|0)):0,ar=att?dt426AI(b):sc,dr=att?sc:dt426AI(b),act=dt426Options(b.sides[ai],b.sides[target],ar,dr),ev={s:att,k:ai%3,t:target,r:att?ar:ar*3,m:!att&&!ar&&Math.random()<battleMissChance(b,ai,target)?1:0,o:r.ok?1:0,l:r.secLeft||0,p:[0,0,0],S:att?0:ar*3,cb:0,act:act,at:{'.sv':'timestamp'}};if(!att)ev.p[ai%3]=sc;
       await wtbSleep(r.ok?850:1800);if(gone())return;W.hold=true;for(var n=0;n<4;n++){var x=await wtbCas(wtbEvPath(W,seq),ev);if(x!==null){committed=true;break;}await wtbSleep(600);if(gone())return;}
@@ -47627,7 +47639,7 @@ html:not(.dt-ready-check) .chk input:checked + .chk-box::after{content:"✓"!imp
 .dt43-vfx canvas{display:block;width:100%;height:100%;transform-origin:center;}
 .dt43-defence{z-index:36}.dt43-vfx canvas{object-fit:contain}.dt43-title{position:absolute;transform:translateX(-50%);pointer-events:none;z-index:38;}
 @media(prefers-reduced-motion:reduce){.dt43-vfx,.dt43-title{display:none!important;}}
-/* V46.5.18 arena compositing: background → cards → full foreground VFX → damage/title. */
+/* V46.5.19 arena compositing: background → cards → full foreground VFX → damage/title. */
 .dt513-stage{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block;image-rendering:auto;}
 .dt513-stage-front{z-index:35;}
 /* Cinematic overscan is temporary, clipped to the viewport in JS, and never captures touch input. */
