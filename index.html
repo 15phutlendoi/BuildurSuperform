@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<!-- Dream Team V46.5.16 :: Native HD + iPad Cinematic Overscan · 72 pools / 183 variants (Eteru + legacy attacks) -->
+<!-- Dream Team V46.5.18 :: Native HD + iPad Cinematic Overscan · 72 pools / 183 variants (Eteru + legacy attacks) -->
 <html lang="vi"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0F172A">
-<title>Dream Team V46.5.16 – Celestial Elemental Duel</title>
+<title>Dream Team V46.5.18 – Celestial Elemental Duel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Lexend:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -11129,7 +11129,72 @@ html:not(.dt429-ready-celestial_badge) body .sa462-frame .sa462-element .dt-elem
 #season-match .s9-film span{position:absolute;right:3%;bottom:4%;padding:6px 11px;background:#101729e8;color:#fff;border-radius:14px;font-weight:700}
 #season-match .s9-call{text-align:center;line-height:1.4;font-weight:800;padding:6px;color:#ffdd89}
 #season-match .s9-goal{color:#80f7bb}#season-match .s9-save{color:#95d6ff}
-</style><style>.batch11{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.batch11 button{margin-top:14px;min-height:42px}.batch11 button[hidden]{display:none!important}#collection-day,#market-day{max-width:100%;min-width:0}</style></head>
+</style><style>.batch11{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.batch11 button{margin-top:14px;min-height:42px}.batch11 button[hidden]{display:none!important}#collection-day,#market-day{max-width:100%;min-width:0}</style>
+<style id="dt517-inventory-css">
+/* A dedicated scrolling inventory viewport keeps every card and action outside the fixed navigation dock. */
+body.dt517-inventory{height:100vh;height:100dvh;min-height:0!important;overflow:hidden!important}
+body.dt517-inventory>.app-header{flex:0 0 auto}
+body.dt517-inventory>.app-main{flex:1 1 0%;min-height:0;overflow:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-padding:12px;box-sizing:border-box;margin-top:0!important}
+body.dt517-inventory>.app-footer{display:none!important}
+body.dt517-inventory #view-squad{min-width:0;margin:0!important}
+body.dt517-inventory #view-squad>.panel,body.dt517-inventory #tab-collection,body.dt517-inventory #tab-market{min-width:0;max-width:100%}
+body.dt517-inventory #view-squad .card-grid{grid-template-columns:repeat(auto-fill,minmax(108px,1fr))!important;justify-items:center;align-items:start;gap:12px!important;min-width:0}
+body.dt517-inventory #view-squad .card-grid>.player-card,body.dt517-inventory #view-squad .card-grid>.mkt-card-wrap{max-width:148px;width:100%}
+body.dt517-inventory #view-squad .empty-collection,body.dt517-inventory #view-squad .empty-market{grid-column:1/-1;justify-self:stretch;text-align:center}
+body.dt517-inventory .dt517-filters{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:10px;margin:0 0 12px;padding:12px;border:1px solid #a78bfa44;border-radius:15px;background:#101b32d9;align-items:end}
+body.dt517-inventory .dt517-filters .dt517-search{grid-column:1/-1!important}
+body.dt517-inventory .dt517-filters .market-filter-group{min-width:0;margin:0;display:flex;flex-direction:column;gap:5px}
+body.dt517-inventory .dt517-filters label{font-size:12px;font-weight:800;color:#cbd5e1}
+body.dt517-inventory .dt517-filters input,body.dt517-inventory .dt517-filters select{width:100%;min-width:0;max-width:100%;min-height:42px;background:#18243b;color:#f8fafc;padding:8px 10px;border:1px solid #475569;border-radius:9px;font-size:14px}
+body.dt517-inventory .dt517-filters input{padding-right:32px}
+body.dt517-inventory .dt517-filters button{min-height:42px;width:100%;white-space:normal}
+body.dt517-inventory .dt517-count{margin:0 0 12px;font-size:13px;font-weight:800;color:#cbd5e1}
+body.dt517-inventory .batch11{padding:4px 0 20px;gap:10px}
+body.dt517-inventory .batch11 button{min-height:46px;flex:0 1 auto;touch-action:manipulation}
+@media (orientation:portrait){
+ body.dt517-inventory>.app-main{margin-bottom:calc(var(--dt517-dock,86px) + max(10px,env(safe-area-inset-bottom)) + 8px)!important;padding-bottom:12px!important}
+}
+@media (orientation:landscape){
+ body.dt517-inventory>.app-main{padding-left:max(12px,calc(var(--dt517-rail,112px) - (100vw - min(100vw,1680px))/2))!important;padding-right:max(12px,env(safe-area-inset-right))!important;padding-bottom:16px!important}
+}
+@media(max-width:520px){
+ body.dt517-inventory .dt517-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:9px}
+ body.dt517-inventory #view-squad .card-grid{grid-template-columns:repeat(auto-fill,minmax(94px,1fr))!important;gap:8px!important}
+}
+</style>
+
+<style id="dt518-background-css">
+body.dt517-inventory .dt517-filters .dt518-bg-trigger{display:flex;align-items:center;gap:8px;min-height:42px;padding:4px 9px;text-align:left;border:1px solid #475569;border-radius:9px;background:#18243b;color:#f8fafc;font-size:14px;line-height:1.15;cursor:pointer}
+.dt518-bg-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dt518-mini{display:grid;place-items:center;flex:0 0 25px;width:25px;height:34px;border:1px solid #64748b77;border-radius:4px;background:linear-gradient(135deg,#334155,#172033);overflow:hidden}
+.dt518-mini:empty:before{content:'▧';color:#cbd5e1;font-size:20px}
+.dt518-mini img{width:100%;height:100%;object-fit:contain;display:block}
+#dt518-bg-dialog{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(850px,calc(100% - 28px));max-width:calc(100% - 28px);max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);padding:0;overflow:auto;overscroll-behavior:contain;color:#f1f5f9;background:#101b32;border:1px solid #8b5cf680;border-radius:20px;box-shadow:0 22px 70px #0009;z-index:99999}
+#dt518-bg-dialog::backdrop{background:rgba(3,7,18,.77);backdrop-filter:blur(5px)}
+#dt518-bg-dialog:not([open]){display:none!important}
+.dt518-bg-shell{display:flex;flex-direction:column;gap:12px;padding:16px}
+.dt518-bg-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.dt518-bg-head h3{font-size:20px;margin:0;color:#f8fafc}
+.dt518-bg-head p{font-size:13px;margin:4px 0 0;color:#cbd5e1}
+#dt518-bg-close{min-width:42px;min-height:42px;padding:4px;background:#202d46;color:#fff;border:1px solid #475569;border-radius:10px;font-size:18px;cursor:pointer}
+.dt518-bg-tools{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:-16px;background:#101b32;padding:5px 0;z-index:2}
+#dt518-bg-search{min-height:44px;min-width:120px;flex:1 1 180px;border:1px solid #475569;border-radius:10px;background:#19263e;color:#fff;padding:8px 12px;font-size:16px}
+#dt518-bg-all,.dt518-bg-more{min-height:44px;padding:8px 13px;background:#243450;border:1px solid #536887;border-radius:10px;color:#f8fafc;font-size:14px;font-weight:700;cursor:pointer}
+#dt518-bg-all[aria-pressed=true]{border-color:#c4b5fd;background:#4c317c}
+.dt518-bg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:10px}
+.dt518-bg-option{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:7px;border:1px solid #475569;border-radius:12px;background:#18253d;color:#f8fafc;cursor:pointer;text-align:left}
+.dt518-bg-option[aria-pressed=true]{border:2px solid #d8b4fe;padding:6px;background:#302052;box-shadow:0 0 0 2px #8b5cf64d}
+.dt518-bg-option:focus-visible,#dt518-bg-close:focus-visible,#dt518-bg-all:focus-visible{outline:3px solid #c4b5fd;outline-offset:2px}
+.dt518-bg-photo{display:grid;place-items:center;position:relative;width:100%;aspect-ratio: .735;overflow:hidden;border-radius:7px;background:linear-gradient(150deg,#2b3c59,#151e30)}
+.dt518-bg-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.dt518-bg-photo small{font-size:12px;color:#cbd5e1;text-align:center;padding:6px}
+.dt518-bg-name{font-weight:750;font-size:12px;line-height:1.25;color:#f8fafc;overflow-wrap:anywhere}
+.dt518-bg-num{font-size:11px;color:#cbd5e1;line-height:1.2}
+.dt518-bg-status{margin:0;color:#bac8df;font-size:13px}
+.dt518-bg-more[hidden]{display:none!important}
+@media(max-width:480px){.dt518-bg-shell{padding:12px}.dt518-bg-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.dt518-bg-option{padding:5px}.dt518-bg-name{font-size:11px}.dt518-bg-tools{top:-12px}}
+@media(max-height:470px) and (orientation:landscape){#dt518-bg-dialog{max-height:calc(100dvh - 16px)}.dt518-bg-shell{padding:10px}.dt518-bg-grid{grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px}}
+</style></head>
 <body>
 <!-- ===== MÀN TẢI TRƯỚC (preload): chỉ hiện ở lần đầu / khi có phiên bản tài nguyên mới ===== -->
 <style>
@@ -12229,19 +12294,8 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
         <div class="pitch-layout"><div class="pitch-scroll"><div class="pitch-wrap" id="pitch-wrap"></div></div><div class="pitch-side"><div class="bench-row" id="bench-row"></div><aside class="cp" id="coach-panel" aria-label="Huấn luyện viên và phong cách thi đấu"></aside></div></div>
       </div>
       <div id="tab-collection" style="display:none">
-        <div class="collection-element-filter" id="collection-element-filter" style="display:none"></div>
-        <div class="collection-sort" id="collection-sort">
-          <label for="collection-day">Đợt cập nhật</label><select id="collection-day"><option value="latest">Mới nhất</option></select><label for="collection-sort-key">Sắp xếp theo</label>
-          <select id="collection-sort-key">
-            <option value="recent">🕒 Mới nhận</option>
-            <option value="ovr" selected>⭐ OVR</option>
-            <option value="name">🔤 Họ tên</option>
-            <option value="pos">📍 Vị trí</option>
-            <option value="element">⚔️ Hệ</option>
-          </select>
-          <button type="button" id="collection-sort-dir" class="btn-secondary"></button>
-          <span class="collection-count" id="collection-count"></span>
-        </div>
+        <div class="market-filters dt517-filters" id="collection-sort"><div class="market-filter-group dt517-search"><label for="collection-search">Tìm cầu thủ</label><input id="collection-search" type="search" placeholder="Nhập tên cầu thủ…" autocomplete="off"></div><div class="market-filter-group"><label for="collection-filter-type">Loại thẻ</label><select id="collection-filter-type"><option value="">Tất cả loại thẻ</option><option value="LIVE">Phổ thông (LIVE)</option><option value="RARE">Đặc biệt hiếm (RARE)</option><option value="ICON">Huyền thoại (ICON)</option><option value="SIG">Chữ ký siêu hiếm (SIG)</option><option value="SA">Super Autograph (SA)</option></select></div><div class="market-filter-group dt518-bg-group"><label for="collection-bg-open">Nền thẻ</label><input type="hidden" id="collection-filter-bg" value=""><button type="button" class="dt518-bg-trigger" id="collection-bg-open" aria-haspopup="dialog" aria-controls="dt518-bg-dialog"><span class="dt518-mini" aria-hidden="true"></span><span class="dt518-bg-label">Tất cả mẫu nền</span><span aria-hidden="true">▾</span></button></div><div class="market-filter-group"><label for="collection-filter-element">Hệ</label><select id="collection-filter-element"><option value="">Tất cả hệ</option><option value="hoa">Hỏa</option><option value="moc">Mộc</option><option value="tho">Thổ</option><option value="kim">Kim</option><option value="thuy">Thủy</option><option value="celestial">Celestial</option><option value="none">Chưa có hệ</option></select></div><div class="market-filter-group"><label for="collection-filter-pos">Vị trí</label><select id="collection-filter-pos"><option value="">Tất cả vị trí</option><option value="FW">Tiền đạo</option><option value="MF">Tiền vệ</option><option value="DF">Hậu vệ</option><option value="GK">Thủ môn</option></select></div><div class="market-filter-group"><label for="collection-filter-nation">Quốc gia</label><select id="collection-filter-nation"><option value="">Tất cả quốc gia</option></select></div><div class="market-filter-group"><label for="collection-filter-club">Câu lạc bộ</label><select id="collection-filter-club"><option value="">Tất cả CLB</option></select></div><div class="market-filter-group"><label for="collection-day">Đợt cập nhật</label><select id="collection-day"><option value="latest">Mới nhất</option></select></div><div class="market-filter-group"><label for="collection-sort-key">Sắp xếp theo</label><select id="collection-sort-key"><option value="recent">Mới nhận</option><option value="ovr" selected>OVR</option><option value="name">Họ tên</option><option value="pos">Vị trí</option><option value="element">Hệ</option></select></div><div class="market-filter-group dt517-action"><button type="button" id="collection-sort-dir" class="btn-secondary"></button></div><div class="market-filter-group dt517-action"><button type="button" id="collection-filter-reset" class="btn-secondary">Xóa lọc</button></div></div>
+        <p class="collection-count dt517-count" id="collection-count" aria-live="polite"></p>
         <div class="collection-grid card-grid" id="collection-grid"></div><div class="batch11"><button type="button" class="btn-secondary" id="collection-more" hidden></button><button type="button" class="btn-secondary" id="collection-all" hidden></button></div>
       </div>
       <div id="tab-market" style="display:none">
@@ -12254,13 +12308,13 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
             <button type="button" id="market-refresh-btn" class="btn-secondary" title="Xáo trộn tất cả các đợt">
               🔄 Xáo trộn
             </button>
-            <span class="market-count" id="market-count"></span>
+            <span class="market-count" id="market-count" aria-live="polite"></span>
           </div>
         </div>
 
-        <div class="market-filters">
-          <div class="market-filter-group search-group" style="grid-column: 1 / -1">
-            <label for="market-search">🔍 Tìm kiếm chính xác tên cầu thủ hoặc Huấn luyện viên</label>
+        <div class="market-filters dt517-filters">
+          <div class="market-filter-group search-group dt517-search">
+            <label for="market-search">Tìm cầu thủ hoặc HLV</label>
             <div class="market-search-wrap">
               <input type="text" id="market-search" placeholder="Nhập tên cầu thủ hoặc HLV cần tìm (ví dụ: Messi, Ronaldo, Ancelotti, Sebes...)" autocomplete="off">
               <button type="button" id="market-search-clear" class="market-search-clear" style="display:none" title="Xóa tìm kiếm">✕</button>
@@ -12293,8 +12347,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
             </select>
           </div>
 
-          <div class="market-filter-group">
-            <label for="market-day">Đợt cập nhật</label><select id="market-day"><option value="latest">Mới nhất</option></select></div><div class="market-filter-group"><label for="market-sort">↕️ Sắp xếp</label>
+          <div class="market-filter-group"><label for="market-filter-type">Loại thẻ</label><select id="market-filter-type"><option value="">Tất cả loại thẻ</option><option value="LIVE">Phổ thông (LIVE)</option><option value="RARE">Đặc biệt hiếm (RARE)</option><option value="ICON">Huyền thoại (ICON)</option><option value="SIG">Chữ ký siêu hiếm (SIG)</option><option value="HLV">Huấn luyện viên</option></select></div><div class="market-filter-group dt518-bg-group"><label for="market-bg-open">Nền thẻ</label><input type="hidden" id="market-filter-bg" value=""><button type="button" class="dt518-bg-trigger" id="market-bg-open" aria-haspopup="dialog" aria-controls="dt518-bg-dialog"><span class="dt518-mini" aria-hidden="true"></span><span class="dt518-bg-label">Tất cả mẫu nền</span><span aria-hidden="true">▾</span></button></div><div class="market-filter-group"><label for="market-filter-element">Hệ</label><select id="market-filter-element"><option value="">Tất cả hệ</option><option value="hoa">Hỏa</option><option value="moc">Mộc</option><option value="tho">Thổ</option><option value="kim">Kim</option><option value="thuy">Thủy</option><option value="celestial">Celestial</option><option value="none">Chưa có hệ</option></select></div><div class="market-filter-group"><label for="market-filter-owned">Sở hữu</label><select id="market-filter-owned"><option value="">Tất cả</option><option value="yes">Đã có / mở khóa</option><option value="no">Chưa có / mở khóa</option></select></div><div class="market-filter-group"><label for="market-day">Đợt cập nhật</label><select id="market-day"><option value="latest">Mới nhất</option></select></div><div class="market-filter-group"><label for="market-sort">↕️ Sắp xếp</label>
             <select id="market-sort"><option value="">OVR cao → thấp</option><option value="low">OVR thấp → cao</option><option value="shuffle">Ngẫu nhiên</option>
               <option value="desc">Mảnh nhiều nhất → ít nhất</option>
               <option value="asc">Mảnh ít nhất → nhiều nhất</option>
@@ -12314,6 +12367,17 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
       </div>
     </div>
   </section>
+
+
+<dialog id="dt518-bg-dialog" aria-labelledby="dt518-bg-title">
+  <div class="dt518-bg-shell">
+    <header class="dt518-bg-head"><div><h3 id="dt518-bg-title">Chọn nền thẻ</h3><p id="dt518-bg-sub">Xem trước từng mẫu nền.</p></div><button type="button" id="dt518-bg-close" aria-label="Đóng bộ lọc nền">✕</button></header>
+    <div class="dt518-bg-tools"><input type="search" id="dt518-bg-search" autocomplete="off" placeholder="Tìm theo tên file nền…" aria-label="Tìm mẫu nền"><button type="button" id="dt518-bg-all">Tất cả mẫu nền</button></div>
+    <div id="dt518-bg-grid" class="dt518-bg-grid" aria-label="Danh sách các mẫu nền"></div>
+    <p id="dt518-bg-status" class="dt518-bg-status" aria-live="polite"></p>
+    <button type="button" id="dt518-bg-more" class="dt518-bg-more" hidden>Xem thêm mẫu nền</button>
+  </div>
+</dialog>
 
   <!-- ========== ĐẤU TRƯỜNG — 1v1 Luyện Tập + 3v3 Đội 3 thẻ ========== -->
   <section id="view-battle" class="tab-content" role="tabpanel" aria-labelledby="tabBtn-battle">
@@ -12688,7 +12752,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
         <button type="button" class="btn-gold" id="v10-save">Lưu cấu hình VFX</button>
       </div>
       <div class="ap-card" id="dt429-admin">
-        <h4>Cinematic Battle · Asset Center V46.5.16</h4>
+        <h4>Cinematic Battle · Asset Center V46.5.18</h4>
         <p class="hint-text">72 nhóm kỹ năng · 183 biến thể: 145 Eteru + 38 lượt chọn đòn cũ đồng cấp (32 GIF cũ; Celestial lấy nguồn đòn cũ theo hệ và chuyển tím). Không đưa khiên GIF cũ trở lại. Cắt pixel gốc, toàn bộ VFX ở phía trước thẻ. Căn tâm nổ theo thẻ nhận đòn, hiệu chỉnh 86 GIF tấn công (15 Ultimate) đến đúng khung hình va chạm; Ultimate có vùng hiển thị mở rộng đến mép vùng nhìn trên iPad, giữ tâm thẻ và số sát thương vẫn ở lớp trên cùng. Random Shuffle không phân chính/phụ. Luật và kết quả trận giữ nguyên.</p>
         <label>Thư mục HTTPS đòn đánh cũ, huy hiệu và âm thanh (ImageKit)<input id="dt429-base" type="url" autocomplete="off" spellcheck="false"></label>
         <div class="quiz-mix-grid"><label><span>Bộ huy hiệu mới</span><select id="dt429-badges"><option value="0">Giữ bộ cũ</option><option value="1">Bật bộ mới</option></select></label><label><span>GIF Mystery Action</span><select id="dt429-gifs"><option value="0">Giữ VFX cũ</option><option value="1">Bật Eteru + đòn đánh cũ</option></select></label><label><span>Âm thanh Mystery</span><select id="dt429-audio"><option value="0">Tắt</option><option value="1">Bật khi GIF mới chạy</option></select></label><label>Âm lượng (%)<input id="dt429-volume" type="number" min="0" max="100" value="40"></label></div>
@@ -15050,7 +15114,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     var _prevU = window.__teamUserLabel || ''; window.__teamUserLabel = nm;
     if(_prevU !== nm && typeof window.__teamChipRender === 'function') try{ window.__teamChipRender(); }catch(e){}
     var _tm = safeGet('kidchart_team'); if(_tm && typeof _tm.name === 'string' && _tm.name.trim()) team = _tm.name.trim().slice(0, 24);
-    document.title = team + ' ⚽ Nhật Ký Đội Hình Trong Mơ · V46.5.16';
+    document.title = team + ' ⚽ Nhật Ký Đội Hình Trong Mơ · V46.5.18';
     var els = document.querySelectorAll('.brand-team-name');
     for(var i=0;i<els.length;i++) els[i].textContent = team;
   }
@@ -17945,7 +18009,8 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
   }
 
   function wirePlayerDetailClicks(container, findFn){
-    container.querySelectorAll('.player-card[data-player-id]').forEach(function(card){
+    var cards=Array.from(container.querySelectorAll('.player-card[data-player-id]'));if(container.matches?.('.player-card[data-player-id]'))cards.unshift(container);
+    cards.forEach(function(card){
       card.addEventListener('click', function(e){
         if(e.target && e.target.closest('[data-remove-player],[data-add-player]')) return;
         var pl = findFn(card.getAttribute('data-player-id'));
@@ -21872,47 +21937,199 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     }
     return 'unknown';
   }
-  function cardBatch11(scope,list,sort){
-    const el=id=>document.getElementById(id),sel=el(scope+'-day'),grid=el(scope+'-grid'),more=el(scope+'-more');
-    const days=new Map(),label=d=>d==='unknown'?'Chưa rõ ngày':d.split('-').reverse().join('/');
-    for(const item of list){
-      const day=cardDay11(item);
-      if(!days.has(day))days.set(day,[]);
-      days.get(day).push(item);
+  function dt517Type(item){
+    var p=item.raw||item;
+    if(item.isCoach)return 'HLV';
+    if(sa462Is(p))return 'SA';
+    return String(p.battle?.rarity||p.rarity||'LIVE').toUpperCase();
+  }
+  function dt517Element(item){return String((item.raw||item).battle?.element||'none').toLowerCase();}
+  function dt517Club(item){return item.isCoach?String(item.club||''):String(club374Resolve(item.raw||item).name||'');}
+  var dt518Inventory={collection:[],market:[]},dt518Chosen={collection:null,market:null},dt518Picker=null;
+  function dt518Bg(item){
+    var p=item.raw||item;
+    // A coach's full-card image isn't an independent card-background layer.
+    var raw=item.isCoach?'':String((sa462Is(p)&&p.sa?.layers?.background)||p.background||p.backgroup||'').trim();
+    if(!raw)return {key:'none',label:'Không có nền riêng',url:'',file:''};
+    var url='';
+    try{url=String(cdnUrl(raw)||'');}catch(e){}
+    var key='file:'+raw, file=raw;
+    try{
+      var u=new URL(url||raw);
+      if(!['https:','http:'].includes(u.protocol)||u.username||u.password)throw Error('invalid source');
+      var path=u.pathname;
+      if(u.hostname==='ik.imagekit.io'){
+        // ImageKit transformation paths/query parameters are presentation, not a different design.
+        path=path.split('/').filter(part=>!/^tr:/i.test(part)).join('/');
+        for(const k of ['tr','updatedAt'])u.searchParams.delete(k);
+        file=decodeURIComponent(path.split('/').pop());
+      }else if(u.hostname==='res.cloudinary.com'){
+        file=decodeURIComponent(path.split('/').pop());
+      }else file=decodeURIComponent(path.split('/').pop());
+      key='url:'+u.origin+path+(u.searchParams.toString()?'?'+u.searchParams.toString():'');
+      if(!url)url=u.href;
+    }catch(e){
+      file=raw.split('/').pop()||raw;
+      url='';
     }
-    const keys=Array.from(days.keys()).filter(k=>k!=='unknown').sort().reverse();
-    const latest=keys[0],choice=sel.value||'latest';
-    if(days.has('unknown'))keys.push('unknown');
-    sel.replaceChildren(new Option(latest?'Mới nhất · '+label(latest):'Tất cả · chưa có ngày','latest'),new Option('Tất cả ('+list.length+')','all'));
-    if(!['latest','all'].includes(choice)&&!days.has(choice))keys.push(choice);
+    if(!file)file='Nền thẻ';
+    var label=file.replace(/[.](png|webp|jpe?g|gif|avif)$/i,'').replace(/^bg_23_/i,'').replace(/[_-]+/g,' ').trim()||file;
+    return {key:key,label:label,url:url,file:file};
+  }
+  function dt518BgCatalog(items,filter){
+    var out=new Map();filter=Object.assign({},filter,{bg:''});
+    for(const item of items){
+      const bg=dt518Bg(item);
+      if(!out.has(bg.key))out.set(bg.key,{...bg,total:0,count:0});
+      const r=out.get(bg.key);r.total++;if(dt517Match(item,filter))r.count++;
+    }
+    return [...out.values()].sort((a,b)=>b.count-a.count||b.total-a.total||a.label.localeCompare(b.label,'vi',{numeric:true,sensitivity:'base'}));
+  }
+  function dt518Img(url){
+    const im=document.createElement('img');im.alt='';im.loading='lazy';im.decoding='async';im.draggable=false;im.addEventListener('error',()=>im.remove(),{once:true});
+    im.src=url;return im;
+  }
+  function dt518Trigger(scope){
+    const box=document.getElementById(scope+'-bg-open'),input=document.getElementById(scope+'-filter-bg');
+    if(!box||!input)return;
+    const r=input.value&&dt518Chosen[scope],label=box.querySelector('.dt518-bg-label'),mini=box.querySelector('.dt518-mini');
+    const value=input.value||'';
+    const title=r?.label||(value?'Mẫu nền đã chọn':'Tất cả mẫu nền');
+    if(box.dataset.bgKey===value&&box.dataset.bgTitle===title)return;
+    box.dataset.bgKey=value;box.dataset.bgTitle=title;label.textContent=title;box.title=r?.file||title;
+    box.setAttribute('aria-label','Nền thẻ: '+title);mini.replaceChildren();
+    if(r?.url)mini.append(dt518Img(r.url));
+  }
+  function dt518Remember(scope,items){dt518Inventory[scope]=items;dt518Trigger(scope);}
+  function dt518Choose(scope,bg){
+    const input=document.getElementById(scope+'-filter-bg');
+    input.value=bg?.key||'';dt518Chosen[scope]=bg||null;
+    dt518Trigger(scope);dt518Close();
+    (scope==='collection'?renderCollection:renderMarket)();
+  }
+  function dt518Close(){
+    const d=document.getElementById('dt518-bg-dialog');if(!d?.open)return;
+    if(typeof d.close==='function')d.close();else{d.removeAttribute('open');dt518Picker=null;}
+  }
+  function dt518Paint(reset){
+    const p=dt518Picker;if(!p)return;
+    const grid=document.getElementById('dt518-bg-grid'),more=document.getElementById('dt518-bg-more'),q=removeVietnameseTones(document.getElementById('dt518-bg-search').value);
+    const rows=p.rows.filter(r=>!q||removeVietnameseTones(r.label+' '+r.file).includes(q));
+    if(reset){p.shown=0;grid.replaceChildren();}
+    const end=Math.min(rows.length,p.shown+48);
+    for(const r of rows.slice(p.shown,end)){
+      const b=document.createElement('button');b.type='button';b.className='dt518-bg-option';b.setAttribute('aria-pressed',String(p.selected===r.key));b.title=r.file||r.label;
+      const photo=document.createElement('span');photo.className='dt518-bg-photo';const fall=document.createElement('small');fall.textContent=r.key==='none'?'Không có lớp nền riêng':'Chưa tải được ảnh';photo.append(fall);
+      if(r.url){const im=dt518Img(r.url);im.addEventListener('load',()=>{fall.hidden=true;},{once:true});photo.append(im);}
+      const label=document.createElement('span');label.className='dt518-bg-name';label.textContent=r.label;
+      const num=document.createElement('span');num.className='dt518-bg-num';num.textContent=r.count+' thẻ phù hợp'+(r.count!==r.total?' / '+r.total:'');
+      b.append(photo,label,num);b.setAttribute('aria-label',r.label+', '+num.textContent);b.onclick=()=>dt518Choose(p.scope,r);grid.append(b);
+    }
+    p.shown=end;more.hidden=end>=rows.length;more.textContent='Xem thêm '+Math.min(48,rows.length-end)+' mẫu nền';
+    document.getElementById('dt518-bg-status').textContent=rows.length?'Hiển thị '+end+'/'+rows.length+' mẫu nền':'Không tìm thấy mẫu nền phù hợp.';
+  }
+  function dt518Open(scope){
+    const d=document.getElementById('dt518-bg-dialog'),input=document.getElementById(scope+'-filter-bg'),f=dt517Read(scope);
+    const rows=dt518BgCatalog(dt518Inventory[scope]||[],f);
+    if(input.value&&!rows.some(x=>x.key===input.value)&&dt518Chosen[scope])rows.push({...dt518Chosen[scope],total:0,count:0});
+    dt518Picker={scope:scope,rows:rows,shown:0,selected:input.value};
+    document.getElementById('dt518-bg-title').textContent='Chọn nền thẻ · '+(scope==='collection'?'Kho cầu thủ':'Sàn giao dịch');
+    document.getElementById('dt518-bg-sub').textContent='Số thẻ phù hợp với các bộ lọc khác, tính trên tất cả đợt cập nhật.';
+    document.getElementById('dt518-bg-search').value='';
+    document.getElementById('dt518-bg-all').setAttribute('aria-pressed',String(!input.value));
+    dt518Paint(true);
+    if(!d.open){if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');}
+    d.scrollTop=0;
+  }
+  function dt518Init(){
+    for(const scope of ['collection','market']){
+      document.getElementById(scope+'-bg-open').addEventListener('click',()=>dt518Open(scope));dt518Trigger(scope);
+    }
+    const d=document.getElementById('dt518-bg-dialog');
+    document.getElementById('dt518-bg-close').onclick=dt518Close;
+    document.getElementById('dt518-bg-all').onclick=()=>{if(dt518Picker)dt518Choose(dt518Picker.scope,null);};
+    document.getElementById('dt518-bg-search').addEventListener('input',()=>dt518Paint(true));
+    document.getElementById('dt518-bg-more').onclick=()=>dt518Paint(false);
+    d.addEventListener('close',()=>{const scope=dt518Picker?.scope;dt518Picker=null;if(scope)document.getElementById(scope+'-bg-open')?.focus({preventScroll:true});});
+    d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dt518Close();}});
+  }
+  function dt517Read(scope){
+    var val=k=>document.getElementById(scope+'-'+k)?.value||'';
+    return {search:val('search'),type:val('filter-type'),element:val('filter-element'),pos:val('filter-pos'),nation:val('filter-nation'),club:val('filter-club'),owned:val('filter-owned'),bg:val('filter-bg')};
+  }
+  function dt517Match(item,f){
+    var p=item.raw||item,pos=String(item.pos||p.pos||'').toUpperCase(),type=dt517Type(item);
+    var groups={FW:['ST','CF','LW','RW','LF','RF'],MF:['CM','CAM','CDM','LM','RM'],DF:['CB','LB','RB','LWB','RWB'],GK:['GK'],HLV:['HLV']};
+    if(f.pos&&!(groups[f.pos]||[f.pos]).includes(pos))return false;
+    if(f.type&&type!==f.type)return false;
+    if(f.bg&&dt518Bg(item).key!==f.bg)return false;
+    if(f.element&&(item.isCoach||dt517Element(item)!==f.element))return false;
+    if(f.nation&&removeVietnameseTones(item.nation||p.nation)!==removeVietnameseTones(f.nation))return false;
+    if(f.club&&!marketClubMatches(dt517Club(item),f.club))return false;
+    if(f.owned&&((item.isCoach?item.unlocked:item.owned)!==(f.owned==='yes')))return false;
+    return !f.search||removeVietnameseTones(item.name||p.name).includes(removeVietnameseTones(f.search));
+  }
+  function dt517Options(scope,items){
+    dt518Remember(scope,items);
+    for(const [key,label,values] of [
+      ['nation','Tất cả quốc gia',items.map(x=>x.nation||(x.raw||x).nation)],
+      ['club','Tất cả CLB',items.flatMap(x=>marketClubList(dt517Club(x)))]]){
+      const sel=document.getElementById(scope+'-filter-'+key);if(!sel)continue;
+      const cur=sel.value, opts=[...new Set(values.map(v=>String(v||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'vi',{sensitivity:'base'}));
+      if(cur&&!opts.includes(cur))opts.push(cur);
+      const key0=JSON.stringify(opts);if(sel.dataset.options===key0)continue;
+      sel.replaceChildren(new Option(label,''),...opts.map(v=>new Option(v,v)));sel.value=cur;sel.dataset.options=key0;
+    }
+  }
+  function dt517Reset(scope){
+    for(const id of ['search','filter-type','filter-element','filter-pos','filter-nation','filter-club','filter-owned','filter-bg']){const el=document.getElementById(scope+'-'+id);if(el)el.value='';}
+    dt518Chosen[scope]=null;dt518Trigger(scope);
+    document.getElementById(scope+'-day').value='latest';
+    delete document.getElementById(scope+'-more').dataset.key;
+    if(scope==='collection'){collectionSort.key='ovr';collectionSort.desc=true;document.getElementById('collection-sort-key').value='ovr';}
+    else document.getElementById('market-sort').value='';
+  }
+  function cardBatch11(scope,list,sort,universe){
+    const el=id=>document.getElementById(id),sel=el(scope+'-day'),grid=el(scope+'-grid'),more=el(scope+'-more'),cnt=el(scope+'-count'),allBtn=el(scope+'-all');
+    const days=new Map(),counts=new Map(),label=d=>d==='unknown'?'Chưa rõ ngày':d.split('-').reverse().join('/');
+    for(const item of universe||list){const d=cardDay11(item);counts.set(d,(counts.get(d)||0)+1);}
+    for(const item of list){const d=cardDay11(item);if(!days.has(d))days.set(d,[]);days.get(d).push(item);}
+    const keys=[...counts.keys()].filter(k=>k!=='unknown').sort().reverse(),latest=keys[0],choice=sel.value||'latest';
+    if(counts.has('unknown'))keys.push('unknown');
+    if(!['latest','all'].includes(choice)&&!counts.has(choice))keys.push(choice);
+    sel.replaceChildren(new Option(latest?'Mới nhất · '+label(latest):'Mới nhất · chưa rõ ngày','latest'),new Option('Tất cả các đợt ('+list.length+')','all'));
     for(const d of keys)sel.add(new Option(label(d)+' ('+(days.get(d)?.length||0)+')',d));
     sel.value=choice;
     const rows=choice==='all'||(choice==='latest'&&!latest)?list:days.get(choice==='latest'?latest:choice)||[];
     const key=JSON.stringify([choice,choice==='latest'?latest:'',sort]);
-    if(more.dataset.key!==key)more.dataset.limit=24;
+    if(more.dataset.key!==key)more.dataset.limit='24';
     more.dataset.key=key;more.hidden=true;more.onclick=null;
-    const allBtn=el(scope+'-all');
-    allBtn.hidden=rows.length===list.length;
+    allBtn.hidden=choice==='all'||rows.length===list.length;
     allBtn.textContent='Xem tất cả các đợt ('+list.length+')';
-    allBtn.onclick=()=>{sel.value='all';sel.onchange()};
+    allBtn.onclick=()=>{sel.value='all';sel.dispatchEvent(new Event('change',{bubbles:true}));};
+    function count(shown){if(cnt)cnt.textContent='Hiển thị '+shown+'/'+rows.length+' thẻ phù hợp'+(rows.length!==list.length?' · '+list.length+' qua tất cả các đợt':'');}
+    count(0);
     return {rows,paint(sorted,html,wire){
       grid.replaceChildren();
       let shown=0;
-      function append(limit){
+      function append(requested){
+        const limit=Math.min(sorted.length,Math.max(shown,requested));
         const tpl=document.createElement('template');
         tpl.innerHTML=sorted.slice(shown,limit).map(html).join('');
-        if(wire)wire(tpl.content);
+        const nodes=Array.from(tpl.content.children);
         grid.append(tpl.content);
-        shown=Math.min(limit,sorted.length);
-        more.dataset.limit=limit;
+        if(wire)nodes.forEach(node=>wire(node));
+        shown=limit;more.dataset.limit=String(Math.max(24,shown));
         more.hidden=shown>=sorted.length;
-        more.textContent='Xem thêm '+Math.min(24,sorted.length-shown)+' thẻ · '+shown+'/'+sorted.length;
+        more.textContent='Xem thêm '+Math.min(24,sorted.length-shown)+' thẻ';
+        count(shown);
       }
-      more.onclick=()=>append(shown+24);
+      more.onclick=e=>{e.preventDefault();append(shown+24);};
       append(Number(more.dataset.limit)||24);
     }};
   }
   var collectionSort={key:'ovr',desc:true};
+  dt518Init();
   document.getElementById('collection-day').onchange=renderCollection;
   document.getElementById('market-day').onchange=renderMarket;
   function posRank(pos){
@@ -21967,31 +22184,22 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     });
   }
   function renderCollection(){
-    var allPlayers = hydratePlayers(loadPlayers()).filter(Boolean);
-    var grid = document.getElementById('collection-grid');
-    var bar = document.getElementById('collection-sort');
-    var cnt = document.getElementById('collection-count');
-    if(bar) bar.style.display = allPlayers.length ? '' : 'none';
-    renderElementFilterRow(allPlayers);
-    if(!allPlayers.length)cardBatch11("collection",[],null);
-    if(!allPlayers.length){
-      grid.innerHTML = loadPlayers().some(sa462Unresolved)?'<p class="empty-collection">SA chưa tải hoặc chưa chuẩn hóa Power Lab. Kho sở hữu vẫn được giữ nguyên; tải lại khi có mạng.</p>':'<p class="empty-collection">Chưa có cầu thủ nào — hoàn thành nhiệm vụ mỗi ngày và vượt mốc điểm tháng để nhận thẻ cầu thủ nhé! 🎴</p>';
-      return;
-    }
-    var players = collectionElementFilter
-      ? allPlayers.filter(function(p){ return p.battle && p.battle.element === collectionElementFilter; })
-      : allPlayers;
-    var batch=cardBatch11('collection',players,[collectionElementFilter,collectionSort.key,collectionSort.desc]);
-    players=batch.rows;
+    var owned=loadPlayers(),allPlayers=hydratePlayers(owned).filter(Boolean),grid=document.getElementById('collection-grid');
+    dt517Options('collection',allPlayers);
+    var f=dt517Read('collection'),players=allPlayers.filter(p=>dt517Match(p,f));
+    var batch=cardBatch11('collection',players,[f,collectionSort.key,collectionSort.desc],allPlayers);
     syncCollectionSortUI();
-    if(cnt) cnt.textContent = players.length + ' cầu thủ' + (collectionElementFilter ? ' (đã lọc / ' + allPlayers.length + ')' : '')+(loadPlayers().some(sa462Unresolved)?' · Có SA chưa tải/chuẩn hóa, dữ liệu sở hữu vẫn giữ nguyên.':'');
-    if(!players.length){
-      grid.innerHTML = '<p class="empty-collection">Không có thẻ phù hợp với đợt cập nhật và hệ đã chọn.</p>';
+    if(!batch.rows.length){
+      grid.innerHTML='<p class="empty-collection">'+(!allPlayers.length?(owned.some(sa462Unresolved)?'SA chưa tải hoặc chưa chuẩn hóa Power Lab. Kho sở hữu vẫn được giữ nguyên.':'Chưa có cầu thủ nào — hoàn thành nhiệm vụ để nhận thẻ!'):'Không có thẻ phù hợp. Thử đổi đợt cập nhật hoặc xóa lọc.')+'</p>';
       return;
     }
-    batch.paint(sortCollection(players,collectionSort.key,collectionSort.desc),p=>playerCardHTML(p,false),
-      root=>wirePlayerDetailClicks(root,id=>hydratePlayer(loadPlayers().find(x=>x.id===id))));
+    batch.paint(sortCollection(batch.rows,collectionSort.key,collectionSort.desc),p=>playerCardHTML(p,false),
+      root=>wirePlayerDetailClicks(root,id=>hydratePlayer(loadPlayers().find(x=>String(x.id)===String(id)))));
+    if(owned.some(sa462Unresolved))document.getElementById('collection-count').textContent+=' · Có SA đang chờ tải dữ liệu';
   }
+  document.getElementById('collection-search').addEventListener('input',renderCollection);
+  ['type','element','pos','nation','club'].forEach(k=>document.getElementById('collection-filter-'+k).addEventListener('change',renderCollection));
+  document.getElementById('collection-filter-reset').addEventListener('click',()=>{dt517Reset('collection');renderCollection();});
   document.getElementById('collection-sort-key').addEventListener('change', function(e){
     collectionSort.key = e.target.value;
     collectionSort.desc = true; // mỗi tiêu chí bắt đầu theo chiều mặc định
@@ -24353,7 +24561,7 @@ function roadmapIcon(def, locked){
   function dt429WarmAction(st,evt,fromEl,defEl){dt43Warm(evt,fromEl,defEl,st);}
   function dt429Sound(action,rate){var c=dt429Cfg();if(!c.audio||document.hidden||!action||c.volume===0)return null;var u=dt429URL('v42_'+action+'.mp3',c.base);if(!u)return null;try{var a=new Audio(u);a.volume=c.volume/100*.65;a.playbackRate=Math.max(.5,Math.min(4,rate));a.play().catch(()=>{});return a;}catch(e){return null;}}
   function dt429StopAudio(a){if(a)try{a.pause();a.removeAttribute('src');a.load();}catch(e){}}
-  function dt429AdminFill(){var c=dt429Cfg();var host=document.getElementById('dt429-admin');if(host&&!document.getElementById('sa465-visual-info')){var info=document.createElement('div');info.id='sa465-visual-info';info.className='hint-text';info.style.cssText='margin:10px 0;padding:10px;border:1px solid #af935d;border-radius:10px';host.appendChild(info);}var info=document.getElementById('sa465-visual-info');if(info){var names={moc:'Mộc',hoa:'Hỏa',thuy:'Thủy',tho:'Thổ',kim:'Kim',celestial:'Thiên Giới'};info.innerHTML='<b>'+elementIconInline('celestial')+' CELESTIAL · V46.5.16</b><br>Hệ Celestial hiển thị VFX tím độc lập ở cả 12 nhóm. Tính tương khắc Firebase elements.khac và kết quả trận giữ nguyên.<br>GIF: '+DT512_BASE+'<br><span style="font-size:28px">'+['attack_badge','shield_badge','energy_badge'].map(k=>dt429BadgeHtml('celestial',k,'✦')).join(' ')+'</span>'; }['base','badges','gifs','audio','volume'].forEach(k=>{var e=btEl('dt429-'+k);if(e)e.value=typeof c[k]==='boolean'?(c[k]?'1':'0'):String(c[k]);});dt429RefreshBadges();}
+  function dt429AdminFill(){var c=dt429Cfg();var host=document.getElementById('dt429-admin');if(host&&!document.getElementById('sa465-visual-info')){var info=document.createElement('div');info.id='sa465-visual-info';info.className='hint-text';info.style.cssText='margin:10px 0;padding:10px;border:1px solid #af935d;border-radius:10px';host.appendChild(info);}var info=document.getElementById('sa465-visual-info');if(info){var names={moc:'Mộc',hoa:'Hỏa',thuy:'Thủy',tho:'Thổ',kim:'Kim',celestial:'Thiên Giới'};info.innerHTML='<b>'+elementIconInline('celestial')+' CELESTIAL · V46.5.18</b><br>Hệ Celestial hiển thị VFX tím độc lập ở cả 12 nhóm. Tính tương khắc Firebase elements.khac và kết quả trận giữ nguyên.<br>GIF: '+DT512_BASE+'<br><span style="font-size:28px">'+['attack_badge','shield_badge','energy_badge'].map(k=>dt429BadgeHtml('celestial',k,'✦')).join(' ')+'</span>'; }['base','badges','gifs','audio','volume'].forEach(k=>{var e=btEl('dt429-'+k);if(e)e.value=typeof c[k]==='boolean'?(c[k]?'1':'0'):String(c[k]);});dt429RefreshBadges();}
   function dt429AdminSave(){if(authRole!=='admin'&&!isAdmin)return;var base=dt429Base(btEl('dt429-base').value);if(!base){btEl('dt429-status').textContent='Đường dẫn HTTPS hợp lệ, không kèm query hoặc fragment.';return;}settings.dt429Assets={version:43,base:base,badges:btEl('dt429-badges').value==='1',gifs:btEl('dt429-gifs').value==='1',audio:btEl('dt429-audio').value==='1',volume:Math.max(0,Math.min(100,Number(btEl('dt429-volume').value)||0))};saveSettings();if(!dt432AudioOn()){dt432Pause(dt432ArenaAudio.music,false);dt432Pause(dt432ArenaAudio.crowd,true);}else dt432TryMusic(dt432ArenaAudio.owner);dt429BadgeState='';dt429AdminFill();btEl('dt429-status').textContent='Đã lưu cho hồ sơ hiện tại. Asset chưa có sẽ dùng hiệu ứng cũ.';}
   function dt429Probe(file,base){if(file.endsWith('.gif')){var u=dt429URL(file,base);dt43Failures.delete(u);dt43Cache.delete(u);return dt43Get(u).then(g=>({file,status:g?(g.adapted432?'compatible · '+g.w+'×'+g.h+' / '+g.sourceCount+' frame / '+g.sourceTotal+' ms · va chạm nguồn '+g.sourceImpact+' → 1250 ms'+(g.matched433?'':' · file khác ZIP đã đo'):'ready'):(dt43Failures.get(u)?.reason||'busy/timeout')}));}if(file.endsWith('.mp3')){var u=dt429URL(file,base),c=dt43Context();if(c)return dt43Fetch(u,1500000,5000).then(b=>new Promise((res,rej)=>{try{var p=c.decodeAudioData(b,res,rej);if(p&&p.then)p.then(res,rej);}catch(e){rej(e);}})).then(b=>({file,status:Math.abs(b.duration-2)<=.15?'ready':'duration mismatch'})).catch(e=>({file,status:String(e.message||e)}));}return new Promise(resolve=>{var u=dt429URL(file,base),done=false,a=file.endsWith('.mp3')?new Audio():new Image(),audio=file.endsWith('.mp3'),t=setTimeout(()=>finish('timeout'),8000);function finish(status){if(done)return;done=true;clearTimeout(t);a.onload=a.onerror=a.onloadedmetadata=null;if(audio){a.removeAttribute('src');a.load();}resolve({file,status});}a.onerror=()=>finish('missing/error');if(audio){a.preload='metadata';a.onloadedmetadata=()=>finish(Number.isFinite(a.duration)&&Math.abs(a.duration-2)<=.25?'ready':'duration mismatch');}else a.onload=()=>finish(a.naturalWidth===512&&a.naturalHeight===512?'ready':'size mismatch');a.src=u;});}
   async function dt429AdminCheck(){
@@ -24529,7 +24737,7 @@ function roadmapIcon(def, locked){
   function dt43Rate(st,cfg,advanced){return Math.max(.5,Math.min(4,(advanced?cfg.advancedSpeed:cfg.normalSpeed)*(Number(st.speed)||1)));}
   function dt43Stop(){if(dt43Active)dt43Active();}
   document.addEventListener('visibilitychange',()=>{if(document.hidden)dt43Stop();});
-  /* V46.5.16 — Native VFX full foreground + exact target-locked impact compositor; Eteru + legacy attacks share equal-priority shuffle. */
+  /* V46.5.18 — Native VFX full foreground + exact target-locked impact compositor; Eteru + legacy attacks share equal-priority shuffle. */
   const DT512_BASE='https://ik.imagekit.io/dreamteams/dreamteam-vfx/eteru-threejs/';
   const DT512_POOLS={"hoa":{"normal":["1261","1271","L:v42_hoa_normal.gif","L:v42_hoa_normal1.gif"],"technical":["1016","L:v42_hoa_technical.gif"],"power":["4837","L:v42_hoa_power.gif"],"critical":["373","411","L:v42_hoa_critical.gif"],"signature":["4703","1525","L:v42_hoa_signature.gif"],"ultimate":["4592","4563","L:v42_hoa_ultimate.gif"],"guard":["4502"],"power_block":["4502+308","4502+411"],"element_shield":["4502+4659","4502+4647"],"quick_dodge":["OLD+1261","OLD+1271"],"interception":["4502+373","4502+411"],"counter_guard":["4502+4703","4502+1525"]},"moc":{"normal":["1181","1241","L:v42_moc_normal.gif"],"technical":["1191","L:v42_moc_technical.gif"],"power":["1251+305","L:v42_moc_power.gif"],"critical":["4707","L:v42_moc_critical.gif"],"signature":["4650","4658","L:v42_moc_signature.gif"],"ultimate":["4584","L:v42_moc_ultimate.gif"],"guard":["4521"],"power_block":["4521+305","4521+4707"],"element_shield":["4505","4521+4658"],"quick_dodge":["OLD+1181","OLD+1241"],"interception":["4505+4707"],"counter_guard":["4505+4650","4505+4658"]},"tho":{"normal":["1131","1281","1061","L:v42_tho_normal.gif"],"technical":["269","380","1211","L:v42_tho_technical.gif"],"power":["4791","4844","1209","L:v42_tho_power.gif"],"critical":["4920","4917","2221","L:v42_tho_critical.gif"],"signature":["4401","68+372","1657","L:v42_tho_signature.gif"],"ultimate":["4586","4562","L:v42_tho_ultimate.gif"],"guard":["4501"],"power_block":["4501+322","4501+372"],"element_shield":["4506","4501+4657"],"quick_dodge":["OLD+306"],"interception":["4506+269","4506+4917"],"counter_guard":["4506+4920","4506+4401"]},"kim":{"normal":["511","1041","1051","L:v42_kim_normal.gif"],"technical":["291","4843","L:v42_kim_technical.gif"],"power":["4799","383+318","L:v42_kim_power.gif"],"critical":["4803","4691","L:v42_kim_critical.gif"],"signature":["4301","4648","4922","L:v42_kim_signature.gif"],"ultimate":["4561","L:v42_kim_ultimate.gif","L:v42_kim_ultimate2.gif"],"guard":["4508"],"power_block":["4508+318","4508+74"],"element_shield":["4510","4508+4648"],"quick_dodge":["OLD+503"],"interception":["4510+4799","4510+4803"],"counter_guard":["4510+4301","4508+4922"]},"thuy":{"normal":["1021","1031","1081","1111","L:v42_thuy_normal.gif"],"technical":["4854","L:v42_thuy_technical.gif"],"power":["4838","4839","4845","L:v42_thuy_power.gif"],"critical":["4805","4696","4919","L:v42_thuy_critical.gif"],"signature":["4811","3501","L:v42_thuy_signature.gif"],"ultimate":["4566","4568","4569","4574","4598","L:v42_thuy_ultimate.gif"],"guard":["4504"],"power_block":["4504+4841","4504+4838"],"element_shield":["4509","4504+4656"],"quick_dodge":["OLD+307"],"interception":["4509+4838","4509+4845"],"counter_guard":["4504+4811","4509+3501"]},"celestial":{"normal":["1141","1151","1221","1231","L:celestial_normal"],"technical":["4840","L:celestial_technical"],"power":["4842","4846","L:celestial_power"],"critical":["4717","4921","4923","L:celestial_critical"],"signature":["3703","4663","4667+4923","L:celestial_signature"],"ultimate":["4578","4570","4567","4564","L:celestial_ultimate"],"guard":["4507"],"power_block":["4507+4840","4507+4842"],"element_shield":["4507+4667","4507+4649"],"quick_dodge":["OLD+1141","OLD+1151"],"interception":["4507+4921","4507+4717"],"counter_guard":["4507+3703","4507+4842"]}};
   const DT512_FILES={"68":["Eteru-ThreeJS-VFX-68.gif",115,4.8,2621738],"74":["Eteru-ThreeJS-VFX-74.gif",18,0.76,71677],"269":["Eteru-ThreeJS-VFX-269.gif",26,1.09,235659],"291":["Eteru-ThreeJS-VFX-291.gif",53,2.2,374067],"305":["Eteru-ThreeJS-VFX-305.gif",69,2.86,913394],"306":["Eteru-ThreeJS-VFX-306.gif",30,1.25,248074],"307":["Eteru-ThreeJS-VFX-307.gif",33,1.39,169071],"308":["Eteru-ThreeJS-VFX-308.gif",55,2.29,745023],"318":["Eteru-ThreeJS-VFX-318.gif",50,2.08,675650],"322":["Eteru-ThreeJS-VFX-322.gif",55,2.29,591241],"372":["Eteru-ThreeJS-VFX-372.gif",30,1.27,565361],"373":["Eteru-ThreeJS-VFX-373.gif",41,1.69,932713],"380":["Eteru-ThreeJS-VFX-380.gif",58,2.43,341798],"383":["Eteru-ThreeJS-VFX-383.gif",37,1.55,147747],"411":["Eteru-ThreeJS-VFX-411.gif",35,1.46,902051],"503":["Eteru-ThreeJS-VFX-503.gif",20,0.83,51151],"511":["Eteru-ThreeJS-VFX-511.gif",40,1.98,136577],"1016":["Eteru-ThreeJS-VFX-1016.gif",73,3.03,758128],"1021":["Eteru-ThreeJS-VFX-1021.gif",85,2.84,189929],"1031":["Eteru-ThreeJS-VFX-1031.gif",89,2.96,217843],"1041":["Eteru-ThreeJS-VFX-1041.gif",92,3.08,160259],"1051":["Eteru-ThreeJS-VFX-1051.gif",96,3.2,163730],"1061":["Eteru-ThreeJS-VFX-1061.gif",78,2.6,228877],"1081":["Eteru-ThreeJS-VFX-1081.gif",85,2.84,156529],"1111":["Eteru-ThreeJS-VFX-1111.gif",96,3.2,190016],"1131":["Eteru-ThreeJS-VFX-1131.gif",82,2.72,157152],"1141":["Eteru-ThreeJS-VFX-1141.gif",85,2.84,271707],"1151":["Eteru-ThreeJS-VFX-1151.gif",89,2.96,244019],"1181":["Eteru-ThreeJS-VFX-1181.gif",78,2.6,190167],"1191":["Eteru-ThreeJS-VFX-1191.gif",82,2.72,176779],"1209":["Eteru-ThreeJS-VFX-1209.gif",77,3.2,1178313],"1211":["Eteru-ThreeJS-VFX-1211.gif",89,2.96,194601],"1221":["Eteru-ThreeJS-VFX-1221.gif",92,3.08,251033],"1231":["Eteru-ThreeJS-VFX-1231.gif",96,3.2,213061],"1241":["Eteru-ThreeJS-VFX-1241.gif",78,2.6,168479],"1251":["Eteru-ThreeJS-VFX-1251.gif",82,2.72,223884],"1261":["Eteru-ThreeJS-VFX-1261.gif",85,2.84,242292],"1271":["Eteru-ThreeJS-VFX-1271.gif",89,2.96,208312],"1281":["Eteru-ThreeJS-VFX-1281.gif",92,3.08,192932],"1525":["Eteru-ThreeJS-VFX-1525.gif",180,6,2589246],"1657":["Eteru-ThreeJS-VFX-1657.gif",174,5.8,1727146],"2221":["Eteru-ThreeJS-VFX-2221.gif",80,2.68,960214],"3501":["Eteru-ThreeJS-VFX-3501.gif",91,3.8,2077177],"3703":["Eteru-ThreeJS-VFX-3703.gif",70,2.9,1261919],"4301":["Eteru-ThreeJS-VFX-4301.gif",99,4.12,1327925],"4401":["Eteru-ThreeJS-VFX-4401.gif",161,6.7,2538338],"4501":["Eteru-ThreeJS-VFX-4501.gif",180,6,1563861],"4502":["Eteru-ThreeJS-VFX-4502.gif",180,6,1581023],"4504":["Eteru-ThreeJS-VFX-4504.gif",180,6,2751107],"4505":["Eteru-ThreeJS-VFX-4505.gif",180,6,4861639],"4506":["Eteru-ThreeJS-VFX-4506.gif",180,6,4416693],"4507":["Eteru-ThreeJS-VFX-4507.gif",180,6,2347435],"4508":["Eteru-ThreeJS-VFX-4508.gif",180,6,2510370],"4509":["Eteru-ThreeJS-VFX-4509.gif",156,5.2,2869181],"4510":["Eteru-ThreeJS-VFX-4510.gif",156,5.2,3917446],"4521":["Eteru-ThreeJS-VFX-4521.gif",180,6,2885581],"4561":["Eteru-ThreeJS-VFX-4561.gif",192,8,10849008],"4562":["Eteru-ThreeJS-VFX-4562.gif",245,8.15,14295456],"4563":["Eteru-ThreeJS-VFX-4563.gif",253,8.45,13815444],"4564":["Eteru-ThreeJS-VFX-4564.gif",263,8.75,14904289],"4566":["Eteru-ThreeJS-VFX-4566.gif",252,8.4,14417660],"4567":["Eteru-ThreeJS-VFX-4567.gif",257,8.55,15883479],"4568":["Eteru-ThreeJS-VFX-4568.gif",266,8.85,15626613],"4569":["Eteru-ThreeJS-VFX-4569.gif",275,9.15,16710283],"4570":["Eteru-ThreeJS-VFX-4570.gif",259,8.62,14565546],"4574":["Eteru-ThreeJS-VFX-4574.gif",227,7.55,12236168],"4578":["Eteru-ThreeJS-VFX-4578.gif",290,9.65,15167686],"4584":["Eteru-ThreeJS-VFX-4584.gif",284,9.45,15133346],"4586":["Eteru-ThreeJS-VFX-4586.gif",246,8.2,15449903],"4592":["Eteru-ThreeJS-VFX-4592.gif",227,7.55,13240269],"4598":["Eteru-ThreeJS-VFX-4598.gif",252,8.4,13282816],"4647":["Eteru-ThreeJS-VFX-4647.gif",174,5.8,2752599],"4648":["Eteru-ThreeJS-VFX-4648.gif",198,6.6,3694330],"4649":["Eteru-ThreeJS-VFX-4649.gif",195,6.5,2570164],"4650":["Eteru-ThreeJS-VFX-4650.gif",207,6.9,2969962],"4656":["Eteru-ThreeJS-VFX-4656.gif",166,6.9,1835630],"4657":["Eteru-ThreeJS-VFX-4657.gif",161,6.7,1570383],"4658":["Eteru-ThreeJS-VFX-4658.gif",151,6.3,2151660],"4659":["Eteru-ThreeJS-VFX-4659.gif",146,6.1,1430072],"4663":["Eteru-ThreeJS-VFX-4663.gif",161,6.7,3202600],"4667":["Eteru-ThreeJS-VFX-4667.gif",213,7.1,2347764],"4691":["Eteru-ThreeJS-VFX-4691.gif",135,4.5,1045345],"4696":["Eteru-ThreeJS-VFX-4696.gif",198,6.6,2010401],"4703":["Eteru-ThreeJS-VFX-4703.gif",162,5.4,1789942],"4707":["Eteru-ThreeJS-VFX-4707.gif",186,6.2,1454622],"4717":["Eteru-ThreeJS-VFX-4717.gif",177,5.9,1685079],"4791":["Eteru-ThreeJS-VFX-4791.gif",70,2.9,243530],"4799":["Eteru-ThreeJS-VFX-4799.gif",68,2.82,220382],"4803":["Eteru-ThreeJS-VFX-4803.gif",106,4.4,463073],"4805":["Eteru-ThreeJS-VFX-4805.gif",174,5.8,3208333],"4811":["Eteru-ThreeJS-VFX-4811.gif",177,5.9,2695767],"4837":["Eteru-ThreeJS-VFX-4837.gif",80,2.65,683433],"4838":["Eteru-ThreeJS-VFX-4838.gif",80,2.65,355454],"4839":["Eteru-ThreeJS-VFX-4839.gif",80,2.65,287786],"4840":["Eteru-ThreeJS-VFX-4840.gif",80,2.65,368872],"4841":["Eteru-ThreeJS-VFX-4841.gif",80,2.65,444147],"4842":["Eteru-ThreeJS-VFX-4842.gif",80,2.65,803216],"4843":["Eteru-ThreeJS-VFX-4843.gif",80,2.65,460004],"4844":["Eteru-ThreeJS-VFX-4844.gif",80,2.65,367006],"4845":["Eteru-ThreeJS-VFX-4845.gif",80,2.65,516949],"4846":["Eteru-ThreeJS-VFX-4846.gif",80,2.65,581714],"4854":["Eteru-ThreeJS-VFX-4854.gif",80,2.65,958831],"4917":["Eteru-ThreeJS-VFX-4917.gif",108,3.6,1553431],"4919":["Eteru-ThreeJS-VFX-4919.gif",108,3.6,837269],"4920":["Eteru-ThreeJS-VFX-4920.gif",108,3.6,1211985],"4921":["Eteru-ThreeJS-VFX-4921.gif",108,3.6,1737255],"4922":["Eteru-ThreeJS-VFX-4922.gif",108,3.6,1563288],"4923":["Eteru-ThreeJS-VFX-4923.gif",108,3.6,1203395]};
@@ -24634,7 +24842,7 @@ function roadmapIcon(def, locked){
   function dt43Warm(evt,el,defEl,st){if(!evt||!st||reducedMotion()||!v10Cfg().enabled||!dt429Cfg().gifs)return;const s=dt512Match(st);if(s.event!==evt){s.event=evt;s.pending.clear();}const v=dt432Visual(st,dt43Visual(evt,defEl),evt);let a=dt43Attack(v),d=dt43Def(v);if(!v10Cfg().advanced&&['power','critical','signature','ultimate'].includes(a)){if(!v.arena432)return;a='normal';}dt512Load(st,el,a,false,0,defEl,v.sa466);dt43Audio(a);if(d&&(!v.arena432||v.defScore==null||Number(v.defScore)>0)){dt512Load(st,defEl,d,false);dt43Audio(d);}}
   function dt512Frame(g,t){let lo=0,hi=g.frames.length-1;while(lo<hi){const m=Math.ceil((lo+hi)/2);if(g.frames[m].start<=t)lo=m;else hi=m-1;}return g.frames[lo];}
   function dt512Time(g,u,contact,phase){const start=g.firstActive,end=g.lastActive,span=Math.max(1,end-start),peak=phase==='attack'?g.impact:g.firstActive+span*.43;let x;if(contact!=null&&Math.abs(u-contact)<1e-7)return dt512Clamp(peak,0,g.total-1);if(contact==null)x=start+span*u;else x=u<=contact?start+(peak-start)*u/Math.max(.001,contact):peak+(end-peak)*(u-contact)/Math.max(.001,1-contact);return dt512Clamp(x,0,g.total-1);}
-  /* V46.5.16: crop at original resolution and composite in real arena coordinates. */
+  /* V46.5.18: crop at original resolution and composite in real arena coordinates. */
   const DT513_ATK_SIZE={normal:[.98,.56],technical:[1.28,.82],power:[1.62,1.08],critical:[2.00,1.42],signature:[2.48,1.80],ultimate:[3.85,2.68]};
   const DT513_DEF_SIZE={guard:[1.28,1.15],power_block:[1.42,1.24],element_shield:[1.62,1.33],quick_dodge:[1.18,.94],interception:[1.52,1.25],counter_guard:[1.62,1.32]};
   function dt513Canvas(parent,cls){const c=document.createElement('canvas');c.className='dt513-stage '+cls;c.setAttribute('aria-hidden','true');parent.appendChild(c);const ctx=c.getContext('2d',{alpha:true});if(!ctx){c.remove();throw Error('No VFX canvas');}return {canvas:c,ctx};}
@@ -26852,7 +27060,16 @@ function roadmapIcon(def, locked){
   }
   /* Mục "Đội Hình Trong Mơ" là một tab: mỗi lần mở tab sẽ vẽ lại sân đấu + kho cầu thủ */
   window.appRenderSquad = function(){ renderPitch(); renderCollection(); if(typeof renderMarket === 'function') renderMarket(); };
+  var dt517SquadTab='pitch';
+  function dt517Layout(){
+    const view=document.getElementById('view-squad'),nav=document.querySelector('.tab-bar'),active=view?.classList.contains('active')&&dt517SquadTab!=='pitch';
+    document.body.classList.toggle('dt517-inventory',!!active);
+    if(active&&nav){const r=nav.getBoundingClientRect();document.body.style.setProperty('--dt517-dock',Math.max(62,Math.ceil(r.height))+'px');document.body.style.setProperty('--dt517-rail',Math.max(82,Math.ceil(r.right+12))+'px');}
+  }
+  new MutationObserver(dt517Layout).observe(document.getElementById('view-squad'),{attributes:true,attributeFilter:['class']});
+  window.addEventListener('resize',()=>requestAnimationFrame(dt517Layout));
   function switchSquadTab(tab){
+    dt517SquadTab=tab;
     var p = document.getElementById('tab-pitch');
     var c = document.getElementById('tab-collection');
     var m = document.getElementById('tab-market');
@@ -26865,6 +27082,7 @@ function roadmapIcon(def, locked){
     if(pb) pb.classList.toggle('active', tab==='pitch');
     if(cb) cb.classList.toggle('active', tab==='collection');
     if(mb) mb.classList.toggle('active', tab==='market');
+    dt517Layout();const main=document.querySelector('.app-main');if(main)main.scrollTop=0;
   }
 
   /* ============ HIỂN THỊ PHÒNG KỸ NĂNG ============ */
@@ -36902,131 +37120,28 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
   }
 
   function populateMarketFilterDropdowns(){
-    var natSel = document.getElementById('market-filter-nation');
-    var clubSel = document.getElementById('market-filter-club');
-    if(!natSel || !clubSel) return;
-    var opts = getMarketFilterOptions();
-    if(opts.clubs.length < 5 && marketFilterOptionsLoaded) return;
-    if(opts.nations.length){
-      var curNat = natSel.value;
-      natSel.innerHTML = '<option value="">Tất cả quốc gia (' + opts.nations.length + ')</option>'
-        + opts.nations.map(function(n){ return '<option value="' + escHtml(n) + '"' + (n === curNat ? ' selected' : '') + '>' + escHtml(n) + '</option>'; }).join('');
-    }
-    if(opts.clubs.length){
-      var curClub = clubSel.value;
-      clubSel.innerHTML = '<option value="">Tất cả CLB (' + opts.clubs.length + ')</option>'
-        + opts.clubs.map(function(cl){ return '<option value="' + escHtml(cl) + '"' + (cl === curClub ? ' selected' : '') + '>' + escHtml(cl) + '</option>'; }).join('');
-    }
-    if(opts.clubs.length >= 20) marketFilterOptionsLoaded = true;
+    // Options are generated from the full market universe in renderMarket.
   }
 
   function getMarketItemsToDisplay(){
-    var searchEl = document.getElementById('market-search');
-    var posEl = document.getElementById('market-filter-pos');
-    var natEl = document.getElementById('market-filter-nation');
-    var clubEl = document.getElementById('market-filter-club');
-
-    var searchVal = (searchEl ? searchEl.value : '').trim();
-    var posVal = posEl ? posEl.value : '';
-    var nationVal = natEl ? natEl.value : '';
-    var clubVal = clubEl ? clubEl.value : '';
-
-    
-
-    var clearBtn = document.getElementById('market-search-clear');
-    if(clearBtn) clearBtn.style.display = searchVal ? 'block' : 'none';
-
-    var results = [];
-    var searchNorm = removeVietnameseTones(searchVal);
-
-    // 1. Quét HLV
-    if((!posVal && !clubVal) || posVal === 'HLV'){
-      for(var cid in COACHES_DB){
-        var c = COACHES_DB[cid];
-        if(!c || c.active === false) continue;
-        var mv = c.mainVersion || (c.versions ? Object.keys(c.versions)[0] : '');
-        var cVer = (c.versions && c.versions[mv]) || {};
-        var cNation = c.country || (c.born && c.born.indexOf('·') !== -1 ? c.born.split('·')[1].trim() : '') || '';
-        var cClub = c.clubs || '';
-
-        if(nationVal && cNation.toLowerCase().indexOf(nationVal.toLowerCase()) === -1) continue;
-        if(clubVal && !marketClubMatches(cClub, clubVal)) continue;
-        if(searchVal){
-          var cNameNorm = removeVietnameseTones(c.name);
-          if(cNameNorm.indexOf(searchNorm) === -1) continue;
-        }
-
-        results.push({
-          isCoach: true,
-          cid: cid,
-          vid: mv,
-          dbId: 'coach_' + cid,
-          name: c.name,
-          pos: 'HLV',
-          ovr: 120,
-          realOvr: 120,
-          price: coachShardPrice(cVer, 400, cid === 'default'),
-          nation: cNation,
-          club: cClub,
-          image: cVer.image || '',
-          desc: cVer.desc || c.bio || '',
-          label: cVer.label || '',
-          unlocked: isCoachUnlocked(cid, mv)
-        });
-      }
+    var results=[],owned11=new Set();
+    for(const x of loadPlayers())if(x){if(x.dbId)owned11.add(String(x.dbId));if(x.id)owned11.add(String(x.id));}
+    for(var cid in COACHES_DB){
+      var c=COACHES_DB[cid];if(!c||c.active===false)continue;
+      var mv=c.mainVersion||(c.versions?Object.keys(c.versions)[0]:''),cv=c.versions?.[mv]||{};
+      results.push({isCoach:true,cid:cid,vid:mv,dbId:'coach_'+cid,name:c.name,pos:'HLV',ovr:120,realOvr:120,
+        price:coachShardPrice(cv,400,cid==='default'),nation:c.country||(c.born?.includes('·')?c.born.split('·')[1].trim():''),club:c.clubs||'',image:cv.image||'',desc:cv.desc||c.bio||'',label:cv.label||'',unlocked:isCoachUnlocked(cid,mv),
+        updatedAt:cv.updatedAt||c.updatedAt,added:c.added,createdAt:c.createdAt});
     }
-
-    // 2. Quét Cầu thủ
-    if(posVal !== 'HLV'){
-      var allP = (PLAYER_DB && PLAYER_DB.length) ? PLAYER_DB : Object.values(PLAYER_DB_BY_ID || {});
-      var owned11 = new Set();
-      for(const x of loadPlayers())if(x){if(x.dbId)owned11.add(x.dbId);if(x.id)owned11.add(x.id);}
-      for(var i = 0; i < allP.length; i++){
-        var p = allP[i];
-        if(!p || !p.name || sa462Is(p)) continue;
-
-        // Lọc vị trí
-        if(posVal){
-          if(posVal === 'FW' && !['ST','CF','LW','RW'].includes(p.pos)) continue;
-          if(posVal === 'MF' && !['CM','CAM','CDM','LM','RM'].includes(p.pos)) continue;
-          if(posVal === 'DF' && !['CB','LB','RB','LWB','RWB'].includes(p.pos)) continue;
-          if(posVal === 'GK' && p.pos !== 'GK') continue;
-          if(!['FW','MF','DF','GK'].includes(posVal) && p.pos !== posVal) continue;
-        }
-
-        // Lọc quốc gia
-        if(nationVal && (p.nation || '').toLowerCase().indexOf(nationVal.toLowerCase()) === -1) continue;
-
-        // Lọc CLB
-        var pClub = club374Resolve(p).name;
-        if(clubVal && (!club374Key(p)||!marketClubMatches(pClub, clubVal))) continue;
-
-        // Tìm kiếm tên
-        if(searchVal){
-          var pNameNorm = removeVietnameseTones(p.name);
-          if(pNameNorm.indexOf(searchNorm) === -1) continue;
-        }
-
-        var id = p.dbId || p.id;
-        results.push({
-          isCoach: false,
-          dbId: id,
-          name: p.name,
-          pos: p.pos || 'ST',
-          ovr: p.realOvr || p.ovr || 118,
-          realOvr: p.realOvr || p.ovr || 118,
-          price: fragBuyPrice(p),
-          nation: p.nation || '',
-          club: pClub,
-          image: p.image || '',
-          rarity: (p.battle && p.battle.rarity) || p.rarity || 'LIVE',
-          owned: owned11.has(id),
-          raw: p
-        });
-      }
+    var allP=PLAYER_DB?.length?PLAYER_DB:Object.values(PLAYER_DB_BY_ID||{});
+    for(const p of allP){
+      if(!p||!p.name||sa462Is(p))continue; // SA remains a quest-only item.
+      var id=p.dbId||p.id;
+      results.push({isCoach:false,dbId:id,name:p.name,pos:p.pos||'ST',ovr:p.realOvr||p.ovr||118,realOvr:p.realOvr||p.ovr||118,price:fragBuyPrice(p),nation:p.nation||'',club:club374Resolve(p).name,image:p.image||'',rarity:dt517Type(p),owned:owned11.has(String(id)),raw:p});
     }
-
-    return { items: results, isFiltering: true };
+    dt517Options('market',results);
+    var f=dt517Read('market'),clear=document.getElementById('market-search-clear');if(clear)clear.style.display=f.search?'block':'none';
+    return {items:results.filter(x=>dt517Match(x,f)),all:results,filters:f,isFiltering:true};
   }
 
   function renderMarketCardItem(item){
@@ -37068,14 +37183,11 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
     var balEl = document.getElementById('market-user-frags');
     if(balEl) balEl.textContent = prog.frags;
 
-    populateMarketFilterDropdowns();
-
     var res = getMarketItemsToDisplay();
-    var filters=['market-search','market-filter-pos','market-filter-nation','market-filter-club','market-sort'].map(id=>document.getElementById(id).value);
-    var batch=cardBatch11('market',res.items||[],filters);
+    var batch=cardBatch11('market',res.items,[res.filters,document.getElementById('market-sort').value],res.all);
     var items=batch.rows.slice();
     var countEl = document.getElementById('market-count');
-    if(countEl) countEl.textContent=items.length+' thẻ phù hợp';
+    // cardBatch11 updates count after every append, including zero results.
     if(!items.length && !COACHES_STATE.ok && Object.keys(COACHES_DB || {}).length <= 1 && document.getElementById('market-filter-pos') && document.getElementById('market-filter-pos').value === 'HLV'){
       grid.innerHTML = '<div class="empty-market">🧭 ' + (COACHES_STATE.loading ? 'Đang tải dữ liệu HLV từ Firebase…' : 'Chưa tải được dữ liệu HLV từ Firebase (' + escHtml(COACHES_STATE.err || 'chưa rõ lỗi') + ').') + '<br><small style="color:#64748B;margin-top:6px;display:inline-block">Kiểm tra quyền đọc (.read) của nhánh kidchart_coaches trong Firebase Rules.</small><br><button type="button" class="btn-secondary" style="margin-top:8px" onclick="COACHES_STATE.at=0;fetchCoaches();renderMarket();">↻ Thử tải lại</button></div>';
       return;
@@ -37439,34 +37551,15 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
       renderMarket();
     });
   }
-  ['market-filter-pos', 'market-filter-nation', 'market-filter-club', 'market-sort'].forEach(function(fid){
+  ['market-filter-pos', 'market-filter-nation', 'market-filter-club', 'market-filter-type','market-filter-element','market-filter-owned','market-sort'].forEach(function(fid){
     var el = document.getElementById(fid);
     if(el) el.addEventListener('change', function(){ renderMarket(); });
   });
-  var mReset = document.getElementById('market-filter-reset');
-  if(mReset){
-    mReset.addEventListener('click', function(){
-      document.getElementById('market-day').value='latest';document.getElementById('market-more').dataset.limit=24;
-      if(mSearch) mSearch.value = '';
-      var pEl = document.getElementById('market-filter-pos'); if(pEl) pEl.value = '';
-      var nEl = document.getElementById('market-filter-nation'); if(nEl) nEl.value = '';
-      var cEl = document.getElementById('market-filter-club'); if(cEl) cEl.value = '';
-      var sEl2 = document.getElementById('market-sort'); if(sEl2) sEl2.value = '';
-      renderMarket();
-    });
-  }
-  var mRefresh = document.getElementById('market-refresh-btn');
-  if(mRefresh){
-    mRefresh.addEventListener('click', function(){
-      if(mSearch) mSearch.value = '';
-      var pEl = document.getElementById('market-filter-pos'); if(pEl) pEl.value = '';
-      var nEl = document.getElementById('market-filter-nation'); if(nEl) nEl.value = '';
-      var cEl = document.getElementById('market-filter-club'); if(cEl) cEl.value = '';
-      var sEl2 = document.getElementById('market-sort'); if(sEl2) sEl2.value = '';
-      shuffle11.clear();sEl2.value='shuffle';document.getElementById('market-day').value='all';document.getElementById('market-more').dataset.limit=24;
-      renderMarket();
-    });
-  }
+  var mReset=document.getElementById('market-filter-reset');
+  mReset.addEventListener('click',()=>{dt517Reset('market');renderMarket();});
+  document.getElementById('market-refresh-btn').addEventListener('click',()=>{
+    dt517Reset('market');shuffle11.clear();document.getElementById('market-sort').value='shuffle';document.getElementById('market-day').value='all';renderMarket();
+  });
 
   // Click card trong Sàn giao dịch
   var mGrid = document.getElementById('market-grid');
@@ -38312,7 +38405,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
     }catch(e){if(token!==wt422LoadToken||owner!==syncId)return;wt422LoadState='error';}
     wtPaintStub();
   }
-  function wt422Snap(owner,c){return {id:owner,name:userNameOf(owner),borrowed:true,card:{id:String(c.dbId),ownedId:String(c.id),name:c.name,ovr:c.ovr||c.realOvr||0,pos:c.pos||c.position||'',bt:wtbSnap(c)}};}
+  function wt422Snap(owner,c){return {id:owner,name:userNameOf(owner),borrowed:true,card:{id:String(c.dbId),ownedId:String(c.id),name:c.name,ovr:c.ovr||c.realOvr||0,pos:c.pos||c.position||'',bt:wtbSnap(c),meta:dt517WTMeta(c)}};}
   function wt422HTML(cur){
     wt422Reset();var fs=(wt422Friends||[]).filter(f=>dt427Connected(syncId,f.code)),lv=cur&&cur.levels||[1,2,3];if(lv.indexOf(wt422Star)<0)wt422Star=lv[0];
     var h='<div class="wt422-borrow"><p>Mượn tối đa 2 thẻ từ 2 người dùng khác nhau (mỗi người 1 thẻ). Không cần kết bạn hoặc online. Chỉ hồ sơ đang hiển thị mới được chọn. Con tự trả lời lần lượt mọi câu hỏi; thẻ mượn không bị tiêu hao hay nâng cấp.</p>';
@@ -38342,7 +38435,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
   function wtMe(){
     var c = battleOwnedCards().filter(function(p){ return String(p.dbId) === wtMy; })[0]; if(!c) return null;
     var bt = null; try{ bt = wtbSnap(c); }catch(e){}   // chỉ số chiến đấu thực (đã nâng cấp): để máy khác dựng đúng thẻ này trong trận Boss
-    return { id: syncId, name: userNameOf(syncId), card: { id: String(c.dbId), name: c.name, ovr: c.ovr || c.realOvr || 0, pos: c.pos || c.position || '', bt: bt } };
+    return { id: syncId, name: userNameOf(syncId), card: { id: String(c.dbId), name: c.name, ovr: c.ovr || c.realOvr || 0, pos: c.pos || c.position || '', bt: bt, meta:dt517WTMeta(c) } };
   }
   function wtMembers(room){ var o = []; for(var i = 0; i < 3; i++){ var m = room && room.slots && room.slots[i]; if(m && m.id) o.push(i); } return o; }
   function wtSeatHTML(room, i){
@@ -38358,7 +38451,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
   }
   function wtStubHTML(cur){
     if(wtCode && wtRoom){
-      if(wt422Is(wtRoom))return '<p class="wt-kick">Đội hình mượn · chỉ con điều khiển</p>'+wtMembers(wtRoom).map(function(i){var m=wtRoom.slots[i];return '<div class="wt-seat"><div><b>'+uEsc(m.name)+(i?' · Mượn':' · Của con')+'</b><small>'+uEsc(m.card.name)+'</small></div><span class="wt-ovr">'+(m.card.ovr|0)+'</span></div>';}).join('')+'<p class="wt-boss">Con tự trả lời mọi câu hỏi, không cần chờ bạn online.</p><div class="wt-row">'+wtFightBtns()+'<button type="button" class="wt-btn alt" data-wt-act="leave">Đóng đội hình</button></div>';
+      if(wt422Is(wtRoom))return '<p class="wt-kick">Đội hình mượn · chỉ con điều khiển</p>'+wtMembers(wtRoom).map(function(i){var m=wtRoom.slots[i];return '<div class="wt-seat"><div><b>'+uEsc(m.name)+(i?' · Mượn':' · Của con')+'</b><small>'+uEsc(m.card.name)+'</small></div><span class="wt-ovr">'+(m.card.ovr|0)+'</span></div>';}).join('')+'<p class="wt-boss">Con tự trả lời mọi câu hỏi, không cần chờ bạn online.</p><div class="wt-row">'+wtFightBtns()+'<button type="button" class="wt-btn alt" data-wt-act="leave">Đóng đội hình</button></div>'+(wtErr?'<p class="wt-err" role="alert">'+uEsc(wtErr)+'</p>':'');
       var n = wtMembers(wtRoom).length, host = wtRoom.host === syncId, locked = wtRoom.state === 'locked';
       return '<p class="wt-kick">Mã phòng · gửi cho bạn bè</p><div class="wt-code" aria-label="Mã phòng">' + uEsc(wtCode) + '</div>'
         + [0, 1, 2].map(function(i){ return wtSeatHTML(wtRoom, i); }).join('') + wtDiffHTML(cur, host, locked)
@@ -38959,12 +39052,25 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
   function wtbTries(room){ return Math.max(1, parseInt(room && room.boss && room.boss.tries, 10) || 3); }
 
   /* ---- dựng thẻ cho engine từ ảnh chụp trong phòng: máy nào cũng ra cùng chỉ số ---- */
-  function wtbCard(m, hpMul){
-    var q = sa462Lookup(m.id) || { name: m.name || '?', pos: m.pos || '' }, bt = m.bt || {};
-    var K = (BATTLE_CONFIG.formula && BATTLE_CONFIG.formula.armorK) || 400, ar = +bt.ar || 0;
-    var battle = Object.assign({}, q.battle || {}, { element: bt.el || (q.battle && q.battle.element) || '', rarity: bt.ra || (q.battle && q.battle.rarity) || '',
-      cp: +bt.cp || 0, hp: Math.max(1, Math.round((+bt.hp || 1) * (hpMul || 1))), armor: ar, armorPct: Math.round(ar / (ar + K) * 1000) / 10 });
-    return Object.assign({}, q, { ovr: m.ovr | 0, realOvr: m.ovr | 0, battle: battle });
+  function dt517WTMeta(c){
+    if(!c)return {};
+    var out={name:String(c.name||''),pos:String(c.pos||c.position||'')};
+    ['image','background','nationFlag','nation','club','clubLogo','rarity','realOvr','shirtNumber','shirtName','playerKey','sourceDbId'].forEach(k=>{if(['number','string'].includes(typeof c[k]))out[k]=c[k];});
+    if(c.stats||c.realStats)out.stats=Object.assign({},c.stats||c.realStats);
+    if(c.sa)out.sa=JSON.parse(JSON.stringify(c.sa));
+    if(c.playstyles)out.playstyles=c.playstyles;
+    if(c.battle)out.battle=Object.assign({},c.battle);
+    return out;
+  }
+  function dt517WTValid(bt){return !!bt&&bt.el&&Number.isFinite(Number(bt.cp))&&Number(bt.cp)>0&&Number.isFinite(Number(bt.hp))&&Number(bt.hp)>0&&Number.isFinite(Number(bt.ar));}
+  function wtbCard(m,hpMul,locked){
+    var q=sa462Lookup(m.id)||{},meta=m.meta||locked?.meta||{},bt=m.bt;
+    if(!dt517WTValid(bt))throw Error('Thiếu chỉ số đã lưu của '+(m.name||locked?.name||q.name||'cầu thủ')+'. Hãy tải lại dữ liệu trận.');
+    var K=(BATTLE_CONFIG.formula&&BATTLE_CONFIG.formula.armorK)||400,ar=+bt.ar;
+    // Existing snapshots keep their combat stats; missing catalog entries only affect visual metadata.
+    var src=Object.assign({},q,meta),battle=Object.assign({},q.battle||{},meta.battle||{},{element:bt.el,rarity:bt.ra||(q.battle&&q.battle.rarity)||'LIVE',cp:+bt.cp,hp:Math.max(1,Math.round(+bt.hp*(hpMul||1))),armor:ar,armorPct:Math.round(ar/(ar+K)*1000)/10});
+    var stats=Object.assign({},src.realStats||{},src.stats||{});STAT_KEYS.forEach(k=>{if(!Number.isFinite(Number(stats[k])))stats[k]=0;});
+    return Object.assign({},src,{id:String(m.id),dbId:String(m.id),name:m.name||locked?.name||src.name||'Cầu thủ đã khóa',pos:m.pos||locked?.pos||src.pos||'',stats:stats,ovr:m.ovr|0,realOvr:m.ovr|0,ovrBonus:0,battle:battle});
   }
   function wtbSnap(c){   // chỉ số chiến đấu THỰC (đã nâng cấp) của thẻ đang sở hữu → ảnh chụp gọn để lưu vào phòng
     var b = effectiveBattleStats(c) || c.battle || {};
@@ -38980,8 +39086,9 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
     return { el: b.element || '', ra: bossRarity, cp: Math.round((+b.cp || 0) * pm), hp: Math.max(1, Math.round((+b.hp || 1) * (+mult || 1) * pm)), ar: +b.armor || 0 };
   }
   function wtbSlotSnap(m){   // phòng cũ chưa có ảnh chụp chỉ số → lấy chỉ số gốc trong CSDL
-    var c = m.card || {}; if(c.bt) return c.bt;
+    var c = m.card || {}; if(dt517WTValid(c.bt)) return c.bt;
     var q = sa462Lookup(c.id), b = (q && q.battle) || {};
+    if(!q||!dt517WTValid({el:b.element,cp:b.cp,hp:b.hp,ar:b.armor}))throw Error('Không còn chỉ số gốc của '+(c.name||'thẻ đã khóa')+'. Tải lại dữ liệu hoặc lập đội mới.');
     return { el: b.element || '', ra: b.rarity || '', cp: +b.cp || 0, hp: Math.round(+b.hp) || 1, ar: +b.armor || 0 };
   }
   function wtbMakeInit(room){
@@ -38989,15 +39096,15 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
     weeks.forEach(function(w, i){ if(w.ws === room.ws) wi = i; });
     var qt = Math.min(1, 0.4 + 0.6 * (weeks.length > 1 ? wi / (weeks.length - 1) : 0.5));
     var init = { sa466Seed:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2), v: wt422Is(room)?3:2, cap:wtStarOf(room)>=4?15:12, n: wtMembers(room).length, at: { '.sv': 'timestamp' }, qt: qt, hi: quizMachineHighChance(qt), sk: qt, mine: {}, boss: {} };
-    wtMembers(room).forEach(function(i){ var m = room.slots[i], c = m.card; init.mine['m' + i] = { id: c.id, ovr: c.ovr | 0, bt: wtbSlotSnap(m) }; });
-    wtList(boss.boss).forEach(function(o, i){ if(i > 2) return; var bt = wtbBossSnap(o, boss.mult, boss.pct); if(bt) init.boss['b' + i] = { id: o.id, ovr: o.ovr | 0, bt: bt }; });
+    wtMembers(room).forEach(function(i){ var m = room.slots[i], c = m.card; init.mine['m' + i] = { id: c.id, name:c.name||'', pos:c.pos||'', ovr: c.ovr | 0, bt: wtbSlotSnap(m),meta:c.meta||dt517WTMeta(sa462Lookup(c.id)) }; });
+    wtList(boss.boss).forEach(function(o, i){ if(i > 2) return; var bt = wtbBossSnap(o, boss.mult, boss.pct); if(bt) init.boss['b' + i] = { id: o.id, ovr: o.ovr | 0, bt: bt,meta:dt517WTMeta(sa462Lookup(o.id)) }; });
     if(!Object.keys(init.boss).length) throw new Error('Thiếu dữ liệu thẻ Boss của chặng này');
     if(!Object.keys(init.mine).length) throw new Error('Thiếu dữ liệu thẻ của đội');
     return init;
   }
   function wtbBuild(W, init){
     var duo = init.n === 2, hpMul = duo ? WTB_TUNE.duo.hp : 1;   // đội 2 bé: «Thế đồng đội» tăng Thể lực
-    var mine = [0, 1, 2].map(function(i){ var m = init.mine && init.mine['m' + i]; return m ? wtbCard(m, hpMul) : null; });
+    var mine = [0, 1, 2].map(function(i){ var m = init.mine && init.mine['m' + i]; return m ? wtbCard(m,hpMul,W.room?.slots?.[i]?.card) : null; });
     var boss = [0, 1, 2].map(function(i){ var m = init.boss && init.boss['b' + i]; return m ? wtbCard(m) : null; });
     var b = createBattle3(mine, boss, init.v>=3?(parseInt(qzHash(String(W.code)+":"+W.att),36)%2===0?0:1):0);
     b.quizMode = true; b.quizT = init.qt || 0.5; b.machineHigh = init.hi || 0.1;
@@ -39079,12 +39186,15 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
     if(room.state !== 'locked' || !room.boss) return wtbFail('Boss chưa sẵn sàng. Đợi cả đội nộp bài nhé.');
     var seat = wtSlotOf(room); if(seat === undefined) return wtbFail('Con không còn trong phòng này.');
     if(wtbWon(room)) return wtbFail('Đội đã hạ Boss tuần này rồi! 🏆');
-    if(!wtAttPay(wtCode, wtbAttOf(room))) return wtbFail(wtNoTurn());
+    var att=wtbAttOf(room),savedFight=wtbFight(room,att),resume=!!savedFight.init;
+    if(!(resume&&wt422Is(room)&&room.host===syncId)&&!wtAttPay(wtCode,att))return wtbFail(wtNoTurn());
     if(wtPoll){ clearInterval(wtPoll); wtPoll = 0; }
     wtbStop();
     var W = wtb = { code: wtCode, seat: seat, att: wtbAttOf(room), room: room, f: {}, b: null, applied: 0, queue: [], playing: false, flowing: false, hold: false, since: Date.now(), panelKey: '', hp: [], cards: [], gone: 0, unitsOk: 0, duo: false, enraged: 0, pre: false, entered: 0, entering: false, finVis: 0, st: null };
     try{   // dựng sân đấu 3v3 ngay (đội các bé + đội Boss), chờ cả phòng vào rồi bắt đầu
-      wtbBuild(W, wtbMakeInit(room)); W.pre = true; wtbaRender(W); W.unitsOk = 1;
+      W.f=savedFight;wtbBuild(W,resume?savedFight.init:wtbMakeInit(room)); W.pre=!resume;
+      if(resume&&Object.keys(savedFight.ev||{}).length)W.entered=1; // no repeated entrance on a resumed fight
+      wtbaRender(W); W.unitsOk=1;wtRoom=room;wtErr='';
     }catch(e){ try{ console.error('[WorldTour/arena]', e); }catch(x){} wtbStop(); return wtbFail('Chưa dựng được sân đấu: ' + ((e && e.message) || e)); }
     wtbBeat(W); wtbBeatIv = setInterval(function(){ wtbBeat(wtb); }, WTB_BEAT_MS); wtbIv = setInterval(wtbTick, 1000);
     wtbTick();
@@ -39113,7 +39223,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
       W.room = room; wtRoom = room;
       var att = wtbAttOf(room);
       if(att !== W.att){   // có người bấm «Thử lại» → sang lần mới
-        if(!wtAttPay(W.code, att)){ wtbStop(); wtbFail(wtNoTurn()); await wtRender(); return; }   // mỗi người tự trừ 1 🎟️ cho lần thử mới
+        if(!(wt422Is(room)&&room.host===syncId&&wtbFight(room,att).init)&&!wtAttPay(W.code,att)){ wtbStop(); wtbFail(wtNoTurn()); await wtRender(); return; }   // mỗi người tự trừ 1 🎟️ cho lần thử mới
         W.att = att; W.unitsOk = 0; W.duo = false; W.enraged = 0; W.pre = false; W.entered = 0; W.entering = false; W.b = null; W.init = null; W.applied = 0; W.queue = []; W.flow = -1; W.autoSeq = -1; W.panelKey = ''; W.finished = 0; W.claimed = 0; W.flowing = false; W.hold = false; W.since = Date.now();
         wtbBeat(W);
       }
@@ -39629,7 +39739,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
         : '<button type="button" class="wt-btn" style="' + gold + '" data-wt-act="claim">🎁 Nhận thẻ thưởng</button>';
     }
     if(f.res && !f.res.win && att >= tries) return '<span class="wt-boss">💪 Đã dùng hết ' + tries + ' lần thử tuần này</span>';
-    return '<button type="button" class="wt-btn" style="' + gold + '" data-wt-act="fight">⚔️ Vào trận (lần ' + att + '/' + tries + ')</button>';
+    return '<button type="button" class="wt-btn" style="' + gold + '" data-wt-act="fight">'+(f.init&&!f.res?'▶ Tiếp tục trận':'⚔️ Vào trận')+' (lần ' + att + '/' + tries + ')</button>';
   }
 
   /* ---- bắt đầu trận / thử lại ---- */
@@ -39640,6 +39750,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
       if(!rx.ok || !rx.room){ wtbDiag(W, '📶 Chưa kết nối được, con bấm «Bắt đầu trận» lại nhé.'); return; }
       var room = rx.room;
       if(wtbAttOf(room) !== W.att) return;
+      if(wtbFight(room,W.att).init){W.panelKey='';await wtbTick();return;}
       var init = wtbMakeInit(room);
       var ok = await wtbCas(W.code + '/fight/a' + W.att + '/init', init);
       if(ok === null) wtbDiag(W, '📶 Mất kết nối khi bắt đầu trận, con bấm lại nhé.');
@@ -39647,6 +39758,7 @@ function a404Bind(){var d=a404El('dialog');if(!d||d.dataset.bound)return;d.datas
       wtbReport(W, e, 'start');
       try{ if(typeof triggerToast === 'function') triggerToast('low', '⚠️ Chưa vào trận được: ' + ((e && e.message) || e)); }catch(x){}
     }
+    if(wtb===W){W.panelKey='';var sb=document.getElementById('wtba-start');if(sb)sb.disabled=false;}
     await wtbTick();
   }
   async function wtbRetry(){
@@ -40653,7 +40765,7 @@ function dt41OriginalBuildCoachRuntimeTables(){
         + '<div class="se-meta">' + (opp.home ? '🏠 Sân nhà' : '✈️ Sân khách') + ' · OVR đối thủ ' + opp.team.ovr + (sty ? ' · ' + sty.ic + ' ' + sty.name : '') + '</div>'
         + '<div class="se-meta">📅 Tuần ' + sFmt(ws) + '–' + sFmt(sAdd(ws, 6)) + ' · ' + pts + ' điểm'
         + (stt === 'live' ? ' (đang tích)' : '') + ' · mốc 0% = ' + sFormBase() + ' điểm' + ' · phong độ đội <b class="se-f ' + ar.cls + '">' + ar.ic + ' ' + (fm >= 0 ? '+' : '') + fm.toFixed(1).replace('.', ',') + '%</b></div>';
-      if(stt === 'open' && live){
+      if(live){
         h += '<button type="button" class="se-go" id="season-join">▶ Tiếp tục trận đang đấu</button><div class="se-meta">Đội hình đã chốt riêng cho trận này; thay đổi hoặc bán cầu thủ chỉ áp dụng từ trận sau.</div>';
       } else if(stt === 'open'){
         if(left > 0) h += '<button type="button" class="se-go" id="season-join">⚽ Tham gia vòng đấu</button><div class="se-meta">Hôm nay còn ' + left + '/' + cfg.maxWatch + ' trận được xem</div>';
@@ -40958,7 +41070,7 @@ function dt41OriginalBuildCoachRuntimeTables(){
   function sOpenLineup(r, keep){
     var cfg = sCfg(), st = sLoad(), se = sCurrent(st, cfg);
     if(!se) return;
-    if(se.rounds[r] && se.rounds[r].live){ sMatchOpen(r); return; }
+    if(se.rounds[r] && se.rounds[r].live){ sMatchOpen(r,true); return; }
     if(!keep) seAnthemPlay();
     lpRound = r;
     var keepRep = false, repScroll = 0;
@@ -41929,9 +42041,9 @@ function dt41OriginalBuildCoachRuntimeTables(){
     out.stats={};SE_STAT_KEYS.forEach(function(k,i){out.stats[k]=Number((pl.st||[])[i])||out.ovr;});return out;
   }
   function s452SnapshotMatch(m,owned){
-    var changed=false;if(!m||m.mode!=='league'||!m.teams||!m.teams[0])return false;
-    var t=m.teams[0],by=Object.create(null);(owned||[]).forEach(function(p){if(p&&p.id)by[p.id]=p;});
-    t.pitch.concat(t.bench||[],t.out||[]).forEach(function(pl){if(!pl||pl.snap)return;var source=by[pl.id]||(pl.d&&sa462Lookup(pl.d))||{};if(sa462Unresolved({dbId:pl.d})&&!source.sa)return;pl.snap=s452CardSnapshot(pl,source);if(typeof pl.e!=='string')pl.e=pl.snap.battle&&pl.snap.battle.element||'';changed=true;});
+    var changed=false;if(!m||!m.teams||!m.teams[mMe(m)])return false;
+    var t=m.teams[mMe(m)],by=Object.create(null);(owned||[]).forEach(function(p){if(p&&p.id)by[p.id]=p;});
+    t.pitch.concat(t.bench||[],t.out||[]).forEach(function(pl){if(!pl||pl.snap)return;var source=by[pl.id]||(pl.d&&sa462Lookup(pl.d))||{};pl.snap=s452CardSnapshot(pl,source);if(typeof pl.e!=='string')pl.e=pl.snap.battle&&pl.snap.battle.element||'';changed=true;});
     return changed;
   }
   function sBuildMatch(st, se, r, lu){
@@ -41963,12 +42075,15 @@ function dt41OriginalBuildCoachRuntimeTables(){
       if(!t) return;
       t.pitch = sArr(t.pitch); t.bench = sArr(t.bench).filter(Boolean); t.out = sArr(t.out).filter(Boolean); t.slots = sArr(t.slots);
       t.subs = t.subs || 0;
+      if(!SE_STYLE[t.style])t.style='default';
       if(typeof t.maxSubs !== 'number') t.maxSubs = 7;   // trận bắt đầu trước khi có tham số lượt thay: giữ luật cũ
       if(typeof t.human !== 'boolean') t.human = (m.teams.indexOf(t) === 0 && !m.mode);   // trận giải đấu cũ: đội 0 là của bé
       t.pitch.concat(t.bench, t.out).forEach(function(p){ if(p){ p.st = sArr(p.st); if(typeof p.stam !== 'number') p.stam = 100; if(typeof p.mins !== 'number') p.mins = 0; if(typeof p.fit !== 'number') p.fit = 1; } });
     });
     m.log.forEach(function(x){ x.pa = sArr(x.pa); x.pd = sArr(x.pd); x.oppSubs = sArr(x.oppSubs); x.g = sArr(x.g); if(x.scores) x.scores = sArr(x.scores); if(x.oks) x.oks = sArr(x.oks); });
     if(!m.mode) m.mode = 'league'; if(!m.stage) m.stage = 'reg'; if(m.me !== 1) m.me = 0;
+    if(!m.phase||m.phase==='q'&&!m.cur)m.phase='break';
+    if(m.i>0||m.log.length)m.introDone=true;
     if(m.pso){ m.pso.order = sArr(m.pso.order).map(sArr); m.pso.kicks = sArr(m.pso.kicks).filter(Boolean); m.pso.sc = sArr(m.pso.sc); while(m.pso.sc.length < 2) m.pso.sc.push(0); }
     if(m.last){ m.last.partA = sArr(m.last.partA); m.last.partD = sArr(m.last.partD); }
     if(m.cur){ m.cur.ia = sArr(m.cur.ia); m.cur.id = sArr(m.cur.id); }
@@ -42947,7 +43062,7 @@ function dt41OriginalBuildCoachRuntimeTables(){
   }
   function sIntroHTML(m){
     var t0 = mT(m), t1 = oT(m), mineBy = {};
-    hydratePlayers(loadPlayers()).forEach(function(p){ if(p) mineBy[p.id] = p; });
+    t0.pitch.concat(t0.bench||[],t0.out||[]).forEach(function(p){if(p)mineBy[p.id]=p.snap||s452CardSnapshot(p,sa462Lookup(p.d)||{});});
     var fmPos = function(t){ return (FORMATIONS.filter(function(x){ return x.id === t.fid; })[0] || FORMATIONS[0]).positions; };
     var lay = inSolve(fmPos(t0), fmPos(t1));   // vị trí thẻ không che nhau + cỡ thẻ lớn nhất có thể
     var cards = '';
@@ -43056,8 +43171,11 @@ function dt41OriginalBuildCoachRuntimeTables(){
   }
   function sIntroRender(){
     var c = sMC; if(!c) return; c.introSkip = false; c.kicking = false;
-    if(!seSfxWarmDone){seSfxWarmDone=true;seSfxWarm();}
-    sMatchShow(sIntroHTML(c.m)); inSize(); sIntroRun(c.tok);
+    try{if(!seSfxWarmDone){seSfxWarmDone=true;seSfxWarm();}}catch(e){console.warn('[DreamTeam/intro-audio]',e);}
+    sMatchShow(sIntroHTML(c.m));
+    function ready(){if(sMC!==c||c.kicking||c.m.introDone)return;var kb=sEl('in-kick');if(!kb)return;c.introSkip=true;inReveal(Array.from(document.querySelectorAll('#in-wrap .in-card')));kb.disabled=false;kb.classList.add('ready');var sk=sEl('in-skip');if(sk)sk.style.display='none';var cap=sEl('in-cap');if(cap)cap.textContent='Hai đội đã sẵn sàng! Bấm KICK OFF để bắt đầu trận đấu.';}
+    try{inSize();Promise.resolve(sIntroRun(c.tok)).catch(ready);}catch(e){ready();}
+    setTimeout(()=>{var kb=sEl('in-kick');if(kb&&kb.disabled)ready();},15000);
   }
   /* tiếng còi trọng tài: một tiếng ngắn + một tiếng dài, cộng tiếng khán giả (tổng hợp bằng WebAudio, không cần file) */
   function sWhistle(){
@@ -43085,7 +43203,7 @@ function dt41OriginalBuildCoachRuntimeTables(){
     seAnthemStop();
     var c = sMC; if(!c || c.kicking) return; c.kicking = true; var tok = c.tok, m = c.m;
     var kb = sEl('in-kick'); if(kb){ kb.disabled = true; kb.classList.remove('ready'); kb.classList.add('go'); kb.textContent = '📣 Pííí!'; }
-    seSfxUnlock();seSfxBedStart(c);seMatchEvent('kickoff',c);
+    try{seSfxUnlock();seSfxBedStart(c);seMatchEvent('kickoff',c);}catch(e){console.warn('[DreamTeam/kickoff-audio]',e);}
     await new Promise(function(r){ setTimeout(r, 1000); }); if(!sAlive(tok)) return;
     m.introDone = true; sSave(c.st);
     sMatchNext();
@@ -43094,7 +43212,7 @@ function dt41OriginalBuildCoachRuntimeTables(){
   function mxMineBy(){   // bản đồ id → cầu thủ của bé (dựng một lần cho mỗi trận) để vẽ thẻ trên sân
     var c = sMC; if(c && c.mineBy) return c.mineBy;
     var by = {};
-    try{ hydratePlayers(loadPlayers()).forEach(function(p){ if(p) by[p.id] = p; }); }catch(e){}
+    if(c&&c.m){var team=mT(c.m);team.pitch.concat(team.bench||[],team.out||[]).forEach(function(p){if(p)by[p.id]=p.snap||s452CardSnapshot(p,sa462Lookup(p.d)||{});});}
     if(c) c.mineBy = by;
     return by;
   }
@@ -44456,10 +44574,10 @@ function dt41OriginalBuildCoachRuntimeTables(){
     Array.prototype.forEach.call(g, function(e){ e.style.setProperty('--sbw', w + 'px'); });
   }
   window.addEventListener('resize', function(){ try{ sSubBenchSize(); }catch(e){} });
-  function sMatchOpen(r){
+  function sMatchOpen(r,resume){
     var cfg = sCfg(), st = sLoad(), se = sCurrent(st, cfg); if(!se) return;
     var rd = se.rounds[r]; if(!rd || !rd.live){ seasonRender(); return; }
-    var m = sFixLive(rd.live); if(s452SnapshotMatch(m,hydratePlayers(loadPlayers())))sSave(st); try{ sWxProbe(sWx(m).url, function(){}); }catch(e){} sTok++; sMC = {st:st, se:se, rd:rd, m:m, r:r, tok:sTok, sel:null}; MX_ME = mMe(m);
+    var m=sFixLive(rd.live); rd.live=m; var changed=s452SnapshotMatch(m,[]);if(resume&&!m.introDone){m.introDone=true;changed=true;}if(changed)sSave(st); try{ sWxProbe(sWx(m).url, function(){}); }catch(e){} sTok++; sMC = {st:st, se:se, rd:rd, m:m, r:r, tok:sTok, sel:null}; MX_ME = mMe(m);
     document.body.classList.add('se-match');
     if(!m.introDone && m.i === 0 && !m.cur) seAnthemPlay();
     if(m.cur && m.phase === 'q'){ var rec = seResolve(m, 1, false); rec.skipped = true; comEnsure(m); comPush(m, comOutcome(m, rec)); m.phase = 'break'; m.note = 'Câu hỏi đang dở đã bị bỏ lỡ (1 điểm).'; sSave(st); }
@@ -44616,6 +44734,22 @@ function dt41OriginalBuildCoachRuntimeTables(){
     }
   }
   async function sMatchNext(auto){
+    var c=sMC;if(!c||c.busy)return;
+    if(c.lv)return dt517MatchNext0(auto);
+    try{return await dt517MatchNext0(auto);}
+    catch(e){
+      console.error('[DreamTeam/season-resume]',e);if(sMC!==c)return;c.busy=false;c.skip=true;
+      try{mxQuizLeave();}catch(_){}document.body.classList.remove('is-quiz-active');
+      try{sBrkStop(c);seSfxStopAll();comStopSpeech();}catch(_){}
+      // Reopen from the last saved checkpoint, not the possibly half-mutated in-memory state.
+      var host=sEl('season-match');if(host){
+        host.innerHTML='<div class="panel"><p role="alert">Chưa hiển thị được tình huống. Trận đã lưu, không mất lượt đấu.</p><div class="se-btns"><button type="button" class="se-btn" id="dt517-resume-match">Tiếp tục trận đã lưu</button><button type="button" class="se-btn ghost" id="dt517-back-match">Quay lại đấu trường</button></div></div>';
+        sEl('dt517-resume-match').onclick=()=>{sTok++;sMC=null;if(c.fr)sFrOpen();else sMatchOpen(c.r,true);};
+        sEl('dt517-back-match').onclick=()=>{sTok++;sMC=null;document.body.classList.remove('se-match');seasonRender();};
+      }
+    }
+  }
+  async function dt517MatchNext0(auto){
     seAnthemStop();
     sScrollToPitch();   // auto = true: hết giờ nghỉ, tự chạy (bỏ lựa chọn chưa xác nhận, không hỏi lại)
     var c = sMC; if(c && c.lv) return frlGo(auto);
@@ -44745,7 +44879,7 @@ function dt41OriginalBuildCoachRuntimeTables(){
     var t = e.target && e.target.closest ? e.target : null; if(!t) return;
     if(t.closest('#season-join')){
       var st = sLoad(), se = sCurrent(st, sCfg()); if(!se) return;
-      var nx = sNextRound(se); if(nx >= 0) sOpenLineup(nx);
+      var nx=sNextRound(se);if(nx>=0){if(se.rounds[nx]?.live)sMatchOpen(nx,true);else sOpenLineup(nx);}
       return;
     }
     var b = t.closest('#season-modal [data-se]');
@@ -44976,7 +45110,7 @@ function dt41OriginalBuildCoachRuntimeTables(){
   }
   function sFrOpen(){
     var st = sLoad(), f = frState(st); if(!f.live){ seasonRender(); return; }
-    var m = sFixLive(f.live); f.live = m; if(m.mode === 'ghost' && seDone(m)) seAdvance(m);
+    var m = sFixLive(f.live); f.live = m; if(s452SnapshotMatch(m,[]))sSave(st); if(m.mode === 'ghost' && seDone(m)) seAdvance(m);
     try{ sWxProbe(sWx(m).url, function(){}); }catch(e){}
     sTok++; sMC = {st:st, se:null, rd:f, m:m, r:-1, tok:sTok, sel:null, fr:true}; MX_ME = mMe(m); document.body.classList.add('se-match');
     if(m.cur && m.phase === 'q'){ var rec = seResolve(m, 1, false); rec.skipped = true; comEnsure(m); comPush(m, comOutcome(m, rec)); m.phase = 'break'; m.note = 'Câu hỏi đang dở đã bị bỏ lỡ (1 điểm).'; sSave(st); }
@@ -47493,7 +47627,7 @@ html:not(.dt-ready-check) .chk input:checked + .chk-box::after{content:"✓"!imp
 .dt43-vfx canvas{display:block;width:100%;height:100%;transform-origin:center;}
 .dt43-defence{z-index:36}.dt43-vfx canvas{object-fit:contain}.dt43-title{position:absolute;transform:translateX(-50%);pointer-events:none;z-index:38;}
 @media(prefers-reduced-motion:reduce){.dt43-vfx,.dt43-title{display:none!important;}}
-/* V46.5.16 arena compositing: background → cards → full foreground VFX → damage/title. */
+/* V46.5.18 arena compositing: background → cards → full foreground VFX → damage/title. */
 .dt513-stage{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block;image-rendering:auto;}
 .dt513-stage-front{z-index:35;}
 /* Cinematic overscan is temporary, clipped to the viewport in JS, and never captures touch input. */
