@@ -1227,50 +1227,37 @@
     }
   }
 
-  /* Viền kim loại ánh vàng dịu nhẹ dọc 2 mép cạnh trái & phải (đã giảm hào quang chói) */
-  .fc-card.sig::before{
-    content: ''; position: absolute; inset: -1px; z-index: 0; pointer-events: none; border-radius: 9% / 6.5%;
-    background:
-      linear-gradient(to top, rgba(255,255,255,.6) 0%, rgba(254,240,138,.5) 25%, rgba(250,204,21,.3) 55%, transparent 100%),
-      linear-gradient(to top, rgba(255,255,255,.6) 0%, rgba(254,240,138,.5) 25%, rgba(250,204,21,.3) 55%, transparent 100%);
-    background-size: 2.5px 100%, 2.5px 100%;
-    background-position: left center, right center;
-    background-repeat: no-repeat;
-    opacity: .35;
-    animation: fcSigFlameGlow 2.5s ease-in-out infinite alternate;
-  }
-  @keyframes fcSigFlameGlow{
-    0%{ opacity: .25; filter: none; }
-    100%{ opacity: .45; filter: drop-shadow(0 0 3px rgba(250,204,21,.3)); }
-  }
-
-  /* Luồng bóng loáng trắng vàng neon bốc từ đáy lên trên cùng của bề mặt thẻ; chu kỳ 9s (từ dưới lên 5s, nghỉ 4s) */
+  /* Nền thẻ SIG: hologram bóng loáng, chu kỳ 7s (quét xuống, rồi quét lên).
+     Thứ tự lớp: nền 0 → hologram và viền lửa 1 → ảnh cầu thủ 2 → chỉ số, tên, huy hiệu 3 trở lên. */
+  .fc-card.sig::before,
   .fc-card.sig::after{
-    content: ''; position: absolute; inset: 1.2% 2.4%; z-index: 5; pointer-events: none; border-radius: 8% / 5.5%;
-    background: linear-gradient(0deg,
-      transparent 25%,
-      rgba(254, 240, 138, 0.2) 36%,
-      rgba(255, 255, 255, 0.95) 48%,
-      rgba(254, 240, 138, 0.75) 52%,
-      rgba(250, 204, 21, 0.25) 62%,
-      transparent 75%
-    );
-    background-size: 100% 260%;
-    background-position: 0 170%;
-    background-repeat: no-repeat;
-    opacity: .88;
-    animation: fcSigGlossRise 9s ease-in-out infinite;
-    border: 1px solid rgba(254, 240, 138, 0.5);
+    content:''; position:absolute; inset:1.2% 2.4%; z-index:1; pointer-events:none;
+    border-radius:8% / 5.5%; background-size:100% 300%; background-repeat:no-repeat;
+    mix-blend-mode:screen;
   }
-  @keyframes fcSigGlossRise{
-    0%{ background-position: 0 170%; }
-    55.56%, 100%{ background-position: 0 -90%; }
+  /* Luồng từ trên xuống */
+  .fc-card.sig::before{
+    background-image:linear-gradient(177deg, transparent 33%, rgba(56,189,248,.28) 40%, rgba(192,132,252,.46) 46%,
+      rgba(255,255,255,.88) 50%, rgba(253,224,71,.46) 54%, rgba(244,114,182,.28) 60%, transparent 67%);
+    background-position:0% 125%;
+    animation:fcSigHoloDown 7s ease-in-out infinite;
   }
+  /* Luồng từ dưới lên */
+  .fc-card.sig::after{
+    background-image:linear-gradient(3deg, transparent 33%, rgba(244,114,182,.28) 40%, rgba(253,224,71,.46) 46%,
+      rgba(255,255,255,.84) 50%, rgba(45,212,191,.44) 54%, rgba(167,139,250,.30) 60%, transparent 67%);
+    background-position:0% -25%;
+    border:1px solid rgba(254,240,138,.5);
+    animation:fcSigHoloUp 7s ease-in-out infinite;
+  }
+  @keyframes fcSigHoloDown{ 0%{ background-position:0% 125%; } 46%,100%{ background-position:0% -25%; } }
+  @keyframes fcSigHoloUp{ 0%,50%{ background-position:0% -25%; } 96%,100%{ background-position:0% 125%; } }
+  .fc-card.sig .fc-render{ z-index:2; }
 
   /* Hệ thống SVG các line lửa trắng vàng neon bắt đầu từ giữa bottom rồi tỏa ra 2 bên mép thẻ SIG bốc cháy liên tiếp */
   .fc-card.sig .fc-sig-fire{
     position: absolute; inset: 0; width: 100%; height: 100%;
-    pointer-events: none; z-index: 6; overflow: visible;
+    pointer-events: none; z-index: 1; overflow: visible;
   }
   .fc-card.sig .fc-sig-fire path{
     fill: none;
@@ -1355,6 +1342,8 @@
     .fc-card.sig .fc-fire-line{
       animation: none !important;
     }
+    .fc-card.sig::before,
+    .fc-card.sig::after{ background-position:50% 50% !important; opacity:.18; }
   }
   .fc-card.no-bg{ background:linear-gradient(170deg,#1b2f55,#0B1B2A 60%,#2a2110); border-radius:8% / 5.5%; border:2px solid #8A5A00; }
   .fc-card .fc-bg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
@@ -10133,7 +10122,7 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:max(16px,
 .fc-element[data-dt-el="moc"]{background-image:var(--dt-element-moc)!important}.fc-element[data-dt-el="thuy"]{background-image:var(--dt-element-thuy)!important}.fc-element[data-dt-el="hoa"]{background-image:var(--dt-element-hoa)!important}.fc-element[data-dt-el="tho"]{background-image:var(--dt-element-tho)!important}.fc-element[data-dt-el="kim"]{background-image:var(--dt-element-kim)!important}
 /* Static glints in large collections: original full effects are retained in combat and reveal. */
 .card-grid .fc-card.rare::after,.card-grid .fc-card.icon::after,.card-grid .fc-card.sig::after,.card-grid .fc-card.sig::before,.card-grid .fc-card.sig,.card-grid .fc-card.up,.card-grid .fc-card .fc-beam-line,.card-grid .fc-card .fc-sig-fire path{animation:none!important;}
-.card-grid .fc-card.rare::after,.card-grid .fc-card.icon::after,.card-grid .fc-card.sig::after{background-position:50% 50%;opacity:.13;}
+.card-grid .fc-card.rare::after,.card-grid .fc-card.icon::after,.card-grid .fc-card.sig::after,.card-grid .fc-card.sig::before{background-position:50% 50%;opacity:.13;}
 .card-grid .fc-card .fc-icon-beam,.card-grid .fc-card .fc-sig-fire{opacity:.35;}
 .card-grid .fc-card{filter:drop-shadow(0 2px 5px #0006);}
 .card-grid .fc-card.icon{filter:drop-shadow(0 0 4px #efc16a70)}.card-grid .fc-card.sig{filter:drop-shadow(0 0 5px #c9a5f770)}
@@ -14607,7 +14596,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
   var IK4041_DEFAULT = {"schema":1,"revision":3,"categories":{"player":{"enabled":true,"baseUrl":"https://ik.imagekit.io/dreamteams/dreamteam-players/"},"background":{"enabled":true,"baseUrl":"https://ik.imagekit.io/dreamteams/dreamteam-players/"},"club":{"enabled":true,"baseUrl":"https://ik.imagekit.io/dreamteams/dreamteam-players/"},"flag":{"enabled":true,"baseUrl":"https://ik.imagekit.io/dreamteams/dreamteam-players/"},"playstyle":{"enabled":true,"baseUrl":"https://ik.imagekit.io/dreamteams/dreamteam-players/"},"trait":{"enabled":true,"baseUrl":"https://ik.imagekit.io/dreamteams/dreamteam-players/"},"app_background":{"enabled":true,"baseUrl":"https://ik.imagekit.io/dreamteams/Background/"},"arena":{"enabled":true,"baseUrl":"https://ik.imagekit.io/dreamteams/Sandau/"},"penalty":{"enabled":true,"baseUrl":"https://ik.imagekit.io/dreamteams/sut%20pen/"},"ui":{"enabled":true,"baseUrl":"https://ik.imagekit.io/dreamteams/dreamteam-asset/DreamTeam_Heroic_Academy_51_Icons/"},"maze":{"enabled":true,"baseUrl":"https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v36_vietnam_maze_complete_38/"},"lava":{"enabled":true,"baseUrl":"https://ik.imagekit.io/dreamteams/dreamteam-minigame/Lava_Trail_Asset_Pack_25/"},"abyss":{"enabled":true,"baseUrl":"https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/"},"west":{"enabled":true,"baseUrl":"https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v39_wild_west_36_assets/"},"match_ball":{"enabled":true,"baseUrl":"https://ik.imagekit.io/dreamteams/dreamteam-asset/DreamTeam_Season_Ball_Assets/"}},"overrides":{"traitlogo_23_16~png":"https://ik.imagekit.io/dreamteams/dreamteam-players/traitlogo_23_16.png","sandau11~jpg":"https://ik.imagekit.io/dreamteams/Sandau/sandau11.jpg?updatedAt=1796636064455","nav_season~png":"https://ik.imagekit.io/dreamteams/dreamteam-asset/DreamTeam_Heroic_Academy_51_Icons/nav_season.png?updatedAt=1796639586146","abyss_celestial_bg~png":"https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v38_sky_abyss_44_assets/abyss_celestial_bg.png?updatedAt=1796636627547","west_horse~png":"https://ik.imagekit.io/dreamteams/dreamteam-minigame/dreamteam_v39_wild_west_36_assets/west_horse.png","lava_river_loop~gif":"https://ik.imagekit.io/dreamteams/dreamteam-minigame/Lava_Trail_Asset_Pack_25/lava_river_loop.gif?updatedAt=1796636634704","sutuyluc1~gif":"https://ik.imagekit.io/dreamteams/dreamteam-asset/DreamTeam_Season_Ball_Assets/sutuyluc1.gif?updatedAt=1796639345759","MISSPEN37~gif":"https://ik.imagekit.io/dreamteams/sut%20pen/MISSPEN37.gif?updatedAt=1796635378687","hinhnen50~jpg":"https://ik.imagekit.io/dreamteams/Background/hinhnen50.jpg?updatedAt=1796635148257","hinhnen37~png":"https://ik.imagekit.io/dreamteams/Background/hinhnen37.png"},"penaltyIds":{"goal":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33],"miss":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,37]}};
   var IK4041_CONFIG = IK4041_DEFAULT;
   var IK4041_CACHE = 'dreamteam_asset_config_ik4041';
-  var IK4041_PATTERNS = {"player":"^player_[a-z0-9_\\-]+\\.(?:png|jpe?g|webp)$","background":"^bg_23_[a-z0-9_\\-]+\\.(?:png|jpe?g|webp)$","club":"^club_23_(?:dark_)?\\d+\\.(?:png|jpe?g|webp)$","flag":"^flags_23_[a-z0-9_\\-]+\\.(?:png|jpe?g|webp)$","playstyle":"^playstyle_256_[a-z0-9_\\-]+\\.(?:png|jpe?g|webp)$","trait":"^traitlogo_23_[a-z0-9_\\-]+\\.(?:png|jpe?g|webp)$"};
+  var IK4041_PATTERNS = {"player":"^player_[a-z0-9_\\-]+\\.(?:png|jpe?g|webp)$","background":"^bg_[0-9]{2}_[a-z0-9_\\-]+\\.(?:png|jpe?g|webp)$","club":"^club_23_(?:dark_)?\\d+\\.(?:png|jpe?g|webp)$","flag":"^flags_23_[a-z0-9_\\-]+\\.(?:png|jpe?g|webp)$","playstyle":"^playstyle_256_[a-z0-9_\\-]+\\.(?:png|jpe?g|webp)$","trait":"^traitlogo_23_[a-z0-9_\\-]+\\.(?:png|jpe?g|webp)$"};
   Object.assign(IK4041_PATTERNS,{app_background:'^hinhnen[0-9]{1,2}\\.(?:png|jpe?g)$',arena:'^sandau[0-9]{1,2}\\.(?:png|jpe?g)$',penalty:'^(?:pen|MISSPEN)[0-9]{1,3}\\.gif$'});
   Object.assign(IK4041_PATTERNS,{"ui":"^(?:admin\\.png|ball_charge\\.png|ball_classic\\.png|ball_gold\\.png|ball_hoa\\.png|ball_kim\\.png|ball_moc\\.png|ball_tho\\.png|ball_thuy\\.png|check\\.png|chest\\.png|coin\\.png|dice\\.png|element_hoa\\.png|element_kim\\.png|element_moc\\.png|element_tho\\.png|element_thuy\\.png|energy\\.png|fail\\.png|fragment\\.png|fx_impact\\.png|fx_powerup\\.png|fx_sparkle\\.png|fx_speed\\.png|fx_vortex\\.png|gift\\.png|heal\\.png|heart\\.png|lock\\.png|nav_badges\\.png|nav_battle\\.png|nav_shoot\\.png|nav_skills\\.png|nav_squad\\.png|nav_week\\.png|potion\\.png|power\\.png|refresh\\.png|settings\\.png|shield\\.png|speed\\.png|star\\.png|streak\\.png|target\\.png|ticket\\.png|timer\\.png|training\\.png|unlock\\.png|upgrade\\.png|warning\\.png|nav_season\\.png)$","maze":"^(?:maze_ambient\\.mp3|maze_crystal\\.png|maze_door_activate\\.gif|maze_door_locked\\.png|maze_door_open\\.gif|maze_door_open\\.mp3|maze_door_opened\\.png|maze_door_reject\\.gif|maze_drums_loop\\.mp3|maze_energy\\.mp3|maze_energy_trail\\.gif|maze_enter\\.mp3|maze_entrance\\.png|maze_epic_loop\\.mp3|maze_exit\\.mp3|maze_exit\\.png|maze_exit_activate\\.gif|maze_fail\\.mp3|maze_floor_seamless_01\\.png|maze_floor_seamless_02\\.png|maze_floor_seamless_03\\.png|maze_guardian_lan\\.png|maze_guardian_long\\.png|maze_guardian_phung\\.png|maze_guardian_quy\\.png|maze_key\\.png|maze_key_collect\\.mp3|maze_lan_theme\\.mp3|maze_light_halo\\.png|maze_long_theme\\.mp3|maze_lotus_altar\\.png|maze_melody_loop\\.mp3|maze_mist\\.gif|maze_moss_overlay\\.png|maze_pack\\.png|maze_pack_charge\\.gif|maze_pack_charge\\.mp3|maze_particles\\.gif|maze_phung_theme\\.mp3|maze_player_release\\.gif|maze_pulse_loop\\.mp3|maze_quy_theme\\.mp3|maze_release\\.mp3|maze_torch\\.gif|maze_urgent\\.mp3|maze_victory\\.gif|maze_victory\\.mp3|maze_walk\\.mp3|maze_wall_00\\.png|maze_wall_01\\.png|maze_wall_02\\.png|maze_wall_03\\.png|maze_wall_04\\.png|maze_wall_05\\.png|maze_wall_06\\.png|maze_wall_07\\.png|maze_wall_08\\.png|maze_wall_09\\.png|maze_wall_10\\.png|maze_wall_11\\.png|maze_wall_12\\.png|maze_wall_13\\.png|maze_wall_14\\.png|maze_wall_15\\.png|maze_wall_shadow\\.png|maze_word_correct\\.png|maze_word_idle\\.png|maze_word_place\\.mp3|maze_word_wrong\\.png|maze_wrong\\.mp3)$","lava":"^(?:lava_ambient\\.mp3|lava_ash\\.gif|lava_bank_finish\\.png|lava_bank_start\\.png|lava_bubble\\.gif|lava_burn\\.mp3|lava_card_burn\\.gif|lava_checkpoint\\.png|lava_collect\\.mp3|lava_crack\\.mp3|lava_crystal\\.png|lava_embers\\.gif|lava_fail\\.gif|lava_fail\\.mp3|lava_gate\\.png|lava_jump\\.mp3|lava_jump_trail\\.gif|lava_land\\.mp3|lava_land_safe\\.gif|lava_pack\\.png|lava_pack_charge\\.gif|lava_river_loop\\.gif|lava_smoke\\.gif|lava_spawn\\.gif|lava_spawn\\.mp3|lava_splash\\.gif|lava_splash\\.mp3|lava_tile_correct\\.png|lava_tile_crack\\.gif|lava_tile_destroy\\.gif|lava_tile_idle\\.png|lava_tile_reachable\\.png|lava_tile_wrong\\.png|lava_victory\\.gif|lava_victory\\.mp3|lava_word_complete\\.mp3)$","abyss":"^(?:abyss_ambient_loop\\.mp3|abyss_bank_finish\\.png|abyss_bank_start\\.png|abyss_boulder\\.png|abyss_burst\\.gif|abyss_canyon_bg\\.png|abyss_canyon_theme\\.mp3|abyss_celestial_bg\\.png|abyss_celestial_theme\\.mp3|abyss_charge\\.gif|abyss_chest\\.png|abyss_cloud_loop\\.gif|abyss_debris\\.gif|abyss_drums_loop\\.mp3|abyss_eagle\\.gif|abyss_epic_loop\\.mp3|abyss_gate\\.png|abyss_geyser\\.gif|abyss_guardian\\.gif|abyss_landing\\.gif|abyss_lightning\\.gif|abyss_melody_loop\\.mp3|abyss_platform\\.png|abyss_portal\\.gif|abyss_pulse_loop\\.mp3|abyss_roots\\.png|abyss_sfx_charge\\.mp3|abyss_sfx_crack\\.mp3|abyss_sfx_eagle\\.mp3|abyss_sfx_fall\\.mp3|abyss_sfx_flight\\.mp3|abyss_sfx_guardian\\.mp3|abyss_sfx_impact\\.mp3|abyss_sfx_jump\\.mp3|abyss_sfx_land\\.mp3|abyss_sfx_thunder\\.mp3|abyss_sfx_victory\\.mp3|abyss_sfx_vortex\\.mp3|abyss_shadow\\.png|abyss_trail\\.gif|abyss_valley_bg\\.png|abyss_valley_theme\\.mp3|abyss_vortex\\.gif|abyss_wings\\.png)$","west":"^(?:west_barrel\\.png|west_bell\\.png|west_bottle\\.png|west_bucket\\.png|west_cactus_pot\\.png|west_calm_ambient_loop\\.mp3|west_calm_melody_loop\\.mp3|west_calm_rhythm_loop\\.mp3|west_can\\.png|west_chicken\\.png|west_cowboy_action\\.png|west_cowboy_idle\\.png|west_dust\\.gif|west_glass\\.gif|west_gold\\.gif|west_hat_stand\\.png|west_horse\\.png|west_lantern\\.png|west_main_street_bg\\.png|west_pop\\.gif|west_poster\\.png|west_sfx_bell\\.mp3|west_sfx_clatter\\.mp3|west_sfx_comic\\.mp3|west_sfx_glass\\.mp3|west_sfx_pop\\.mp3|west_sfx_splash\\.mp3|west_sfx_victory\\.mp3|west_sheriff_range_bg\\.png|west_sign\\.png|west_splash\\.gif|west_stable_yard_bg\\.png|west_target_rack\\.png|west_target_table\\.png|west_wheel\\.png|west_wood\\.gif)$","match_ball":"^(?:Batdinh\\.gif|chandung\\.gif|chuyen1\\.gif|chuyen2\\.gif|chuyen3\\.gif|cualong\\.gif|daybong\\.gif|debong\\.gif|dobong\\.gif|stand\\.gif|sutchuong\\.gif|sutthuong\\.gif|sutuyluc1\\.gif|sutuyluc2\\.gif)$"});
   function ik4041Category(name){return Object.keys(IK4041_PATTERNS).find(function(k){return new RegExp(IK4041_PATTERNS[k],'i').test(name);})||'';}
@@ -15297,7 +15286,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
         return '<div class="fc-card' + (p.background ? '' : ' no-bg') + (String(ovr).length > 2 ? ' ovr3' : '') + rarCls_c + '">' +
           (p.background ? '<img class="fc-bg" src="' + cdn(p.background) + '" alt="" onerror="this.remove()">' : '') +
           beamSvg_c +
-          (p.image ? '<img class="fc-render' + (/^bg_/.test(p.image) ? ' fc-full' : '') + '" src="' + cdn(p.image) + '" alt="" loading="lazy" onerror="this.remove()">' : '') +
+          (p.image ? '<img class="fc-render' + (/^bg_/.test(p.image) && (!p.background || p.background === p.image) ? ' fc-full' : '') + '" src="' + cdn(p.image) + '" alt="" loading="lazy" onerror="this.remove()">' : '') +
           '<div class="fc-ovr"><b>' + ovr + '</b><span>' + uEsc(p.pos || '') + '</span></div>' +
           '<div class="fc-name"><span style="--nf:7.4;--nfit:7.4">' + uEsc(p.name || '') + '</span></div></div>';
       }
@@ -21601,7 +21590,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
       + bg
       + beamSvg
       + (p.image
-          ? '<img class="fc-render'+(/^bg_/.test(p.image) ? ' fc-full' : '')+'" src="'+cdnUrl(p.image)+'" alt="'+name+'" data-ini="'+escHtml(initialsOf(p.name || '?'))+'" loading="lazy" onerror="window.fcRenderFail(this)">'
+          ? '<img class="fc-render'+(/^bg_/.test(p.image) && (!p.background || p.background === p.image) ? ' fc-full' : '')+'" src="'+cdnUrl(p.image)+'" alt="'+name+'" data-ini="'+escHtml(initialsOf(p.name || '?'))+'" loading="lazy" onerror="window.fcRenderFail(this)">'
           : '')
       + '<div class="fc-ovr"><b>'+ovr+'</b><span>'+escHtml(p.pos || '')+'</span></div>'
       + upChip
@@ -21920,6 +21909,29 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
     return Math.round(sum / Math.max(SQUAD_OVR_SLOTS, squad.pitch.length));
   }
 
+  /* Xếp thẻ đầy đủ trên sân cỏ 4:3: chia hàng đều theo chiều dọc, cỡ thẻ vừa đủ để không đè nhau.
+     Trả về {x, y, w} theo % của sân, đúng thứ tự positions. */
+  function fcPitchLayout(positions){
+    var out = [], rows = [];
+    positions.map(function(p, i){ return {p:p, i:i}; }).sort(function(a, b){ return a.p.y - b.p.y; }).forEach(function(o){
+      var r = rows[rows.length - 1];
+      if(r && o.p.y - r[0].p.y <= 9) r.push(o); else rows.push([o]);
+    });
+    var step = 98 / Math.max(1, rows.length);
+    var w = Math.min(12.5, step * 0.94 * 0.75 * 0.74);   // chiều cao thẻ ≤ 94% một hàng; tỷ lệ thẻ ~0.74 trên sân 4:3
+    rows.forEach(function(r, k){
+      var y = 1 + step * (k + 0.5);
+      var half = 24 + 19 * Math.max(0, Math.min(1, (y - 20) / 65));   // nửa bề rộng mặt cỏ tại độ cao này (phối cảnh)
+      r.sort(function(a, b){ return a.p.x - b.p.x; });
+      var xs = r.map(function(o){ return 50 + (o.p.x - 50) / 50 * (half + 7); }), gap = w + 1;
+      for(var n = 0; n < 12; n++) for(var j = 1; j < xs.length; j++){
+        var lack = gap - (xs[j] - xs[j - 1]);
+        if(lack > 0){ xs[j - 1] -= lack / 2; xs[j] += lack / 2; }
+      }
+      r.forEach(function(o, j){ out[o.i] = {x:+xs[j].toFixed(2), y:+y.toFixed(2), w:+w.toFixed(2)}; });
+    });
+    return out;
+  }
   function renderPitch(){
     var squad = loadSquad();
     var formation = currentFormation(squad);
@@ -21993,17 +22005,18 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
       }
     }
 
-    var ipadFormation=DTTacticalArena.ipadOffsets(safePositions.map(function(p,i){var q=DTTacticalArena.single(p.x,p.y);return {q:q,w:DTTacticalArena.lineupSize(q.depth),gk:p.pos==='GK',team:0,refY:formation.positions[i].y};}),true);
+    var lay = fcPitchLayout(formation.positions);
     var slotsHtml = formation.positions.map(function(posObj, i){
-      var sp0 = safePositions[i] || posObj, sp = DTTacticalArena.single(sp0.x,sp0.y), pw=DTTacticalArena.lineupSize(sp.depth);
+      var sp = lay[i];
       var id = squad.pitch[i];
       var filled = !!id;
       var main = filled ? players.find(function(p){ return p.id===id; }) : null;
       var hasArt = !!(filled && cdnReady() && main);
-      var inner = filled ? DTTacticalArena.sticker(main, cdnUrl, main&&main.name, posObj.pos) : '<span class="slot-plus">+</span>';
+      var card = hasArt ? slotArtHTML(main) : '';
+      var inner = filled ? (card || DTTacticalArena.sticker(main, cdnUrl, main&&main.name, posObj.pos)) : '<span class="slot-plus">+</span>';
       var fx = filled ? playerFx(main) : [], pen = main ? posPen(main, posObj.pos) : 0;
-      return '<div class="pitch-slot'+(filled?' filled':'')+(fx.length?' has-fx fx-'+fx[0]:'')+'" data-slot-type="pitch" data-slot-index="'+i+'" style="left:'+sp.x+'%;top:'+sp.y+'%;--dt-player-w:'+pw.toFixed(2)+'%;'+DTTacticalArena.ipadStyle(sp,pw,true,ipadFormation[i])+'">'
-        + '<div class="slot-circle'+(hasArt?' has-art':'')+'">'+inner+'</div>'
+      return '<div class="pitch-slot'+(filled?' filled':'')+(fx.length?' has-fx fx-'+fx[0]:'')+'" data-slot-type="pitch" data-slot-index="'+i+'" style="left:'+sp.x+'%;top:'+sp.y+'%;--dt-ipad-x:'+sp.x+'%;--dt-ipad-y:'+sp.y+'%;--fc-w:'+sp.w+'%">'
+        + '<div class="slot-circle'+(hasArt?' has-art':'')+(card?' has-card':'')+'">'+inner+'</div>'
         + (pen ? '<div class="slot-off '+posSev(pen)+'" title="Chơi lệch vị trí: trừ '+pen+'% sức mạnh">−'+pen+'%</div>' : '')
         + '<div class="slot-label">'+posObj.pos+'</div>'
         + '</div>';
@@ -22376,7 +22389,7 @@ html.dbcd-loading #auth-screen .lg-admin-btn{ bottom:calc(68px + env(safe-area-i
       url='';
     }
     if(!file)file='Nền thẻ';
-    var label=file.replace(/[.](png|webp|jpe?g|gif|avif)$/i,'').replace(/^bg_23_/i,'').replace(/[_-]+/g,' ').trim()||file;
+    var label=file.replace(/[.](png|webp|jpe?g|gif|avif)$/i,'').replace(/^bg_[0-9]{2}_/i,'').replace(/[_-]+/g,' ').trim()||file;
     return {key:key,label:label,url:url,file:file};
   }
   function dt518BgCatalog(items,filter){
@@ -41420,7 +41433,7 @@ function dt41OriginalBuildCoachRuntimeTables(){
   var lpSel = null, lpFlash = null, lpRound = 0, lpPicking = false;   // thay người trong popup: ô đang chọn ('pitch:3' / 'bench:1'), thẻ vừa đổi, vòng đang mở, đang mở bảng chọn từ kho
   function lpSlot(x, fm, label, wx, pos, ref){
     var p = x.p, v = sWxPctEl(wx, lpEl(p)), pen = x.slot ? posPen(p, x.slot) : 0;
-    return '<div class="lp-slot sl-wrap' + (pos ? '' : ' static') + (lpFlash && lpFlash.indexOf(x.id) >= 0 ? ' lp-flash' : '') + '"' + (ref ? ' data-lref="' + ref + '"' : '') + (pos ? ' style="' + pos + '"' : '') + ' title="' + escHtml(p.name || '') + '"><div class="sl-card" data-id="' + escHtml(x.id) + '"><div class="sl-inner"><div class="sl-back"><i>⚽</i><small>' + escHtml(label) + '</small></div>'  + (pos ? '<div class="sl-face dt-sticker-face">' + DTTacticalArena.sticker(p,cdnUrl,p.name,label) + '<div class="sl-form ' + fm.arrow.cls + '"><b>' + fm.arrow.ic + '</b></div></div>' : sCardFace(x, fm, true)) + '</div></div>' 
+    return '<div class="lp-slot sl-wrap' + (pos ? '' : ' static') + (lpFlash && lpFlash.indexOf(x.id) >= 0 ? ' lp-flash' : '') + '"' + (ref ? ' data-lref="' + ref + '"' : '') + (pos ? ' style="' + pos + '"' : '') + ' title="' + escHtml(p.name || '') + '"><div class="sl-card" data-id="' + escHtml(x.id) + '"><div class="sl-inner"><div class="sl-back"><i>⚽</i><small>' + escHtml(label) + '</small></div>'  + sCardFace(x, fm, true) + '</div></div>' 
       + (pen ? '<span class="lp-off ' + posSev(pen) + '" title="Chơi lệch vị trí: trừ ' + pen + '% sức mạnh">−' + pen + '%</span>' : '')
       + (v ? '<span class="lp-wxdot ' + (v > 0 ? 'up' : 'dn') + '" aria-label="Thời tiết ' + (v > 0 ? 'có lợi' : 'bất lợi') + '">' + (v > 0 ? '▲' : '▼') + '</span>' : '') + '</div>';
   }
@@ -41677,11 +41690,11 @@ function dt41OriginalBuildCoachRuntimeTables(){
     var ys = lu.f.positions.map(function(q){ return q.y; }), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
     var slots = '', ordered = [];
     SEASON_GROUPS.forEach(function(g){ lu.starters.forEach(function(x, i){ if(sGroupOf(x.slot) === g.k) ordered.push({x:x, i:i}); }); });
-    var ipadPrep=DTTacticalArena.ipadOffsets(lu.f.positions.map(function(p){var q=DTTacticalArena.single(Math.max(11,Math.min(89,p.x)),9+(p.y-y0)/Math.max(1,y1-y0)*77);return {q:q,w:DTTacticalArena.lineupSize(q.depth),gk:p.pos==='GK',team:0,refY:p.y};}),true);
+    var lpLay = fcPitchLayout(lu.f.positions);
     ordered.forEach(function(o){
       var ps = lu.f.positions[o.i] || {x:50, y:50}, X = Math.max(11, Math.min(89, ps.x)), Y = 9 + (ps.y - y0) / Math.max(1, y1 - y0) * 77;
-      var pp = DTTacticalArena.single(X,Y), pw=DTTacticalArena.lineupSize(pp.depth);
-      slots += lpSlot(o.x, form.per[o.x.id], o.x.slot, rd.wx, 'left:' + pp.x.toFixed(2) + '%;top:' + pp.y.toFixed(2) + '%;--dt-player-w:' + pw.toFixed(2) + '%;' + DTTacticalArena.ipadStyle(pp,pw,true,ipadPrep[o.i]), 'pitch:' + o.i);
+      var q = lpLay[o.i] || {x:X, y:Y, w:9};
+      slots += lpSlot(o.x, form.per[o.x.id], o.x.slot, rd.wx, 'left:' + q.x + '%;top:' + q.y + '%;--dt-ipad-x:' + q.x + '%;--dt-ipad-y:' + q.y + '%;--fc-w:' + q.w + '%', 'pitch:' + o.i);
     });
     var bench = lu.bench.map(function(x, i){ return x&&x.p?lpSlot(x, form.per[x.id], 'Dự bị', rd.wx, '', 'bench:' + i):'<div class="lp-slot static" style="opacity:.65"><small>Dự bị trống</small></div>'; }).join('');
     h += '<div class="lp-tabs" role="tablist"><button type="button" class="' + (keepRep ? '' : 'on') + '" data-lp="field">🏟 Sân đấu</button><button type="button" class="' + (keepRep ? 'on' : '') + '" data-lp="report">🕵️ Báo cáo scout</button></div><div class="lp-grid ' + (keepRep ? 'lp-show-report' : 'lp-show-field') + '"><div class="lp-report">' + lpScout(se, st, r, lu, form, opp, rd, theirs, cur) + '</div>'
@@ -42679,6 +42692,25 @@ function dt41OriginalBuildCoachRuntimeTables(){
   function sFindP(t, id){ var all = t.pitch.concat(t.bench, t.out || []); for(var i = 0; i < all.length; i++) if(all[i].id === id) return all[i]; return null; }
   function sNm(t, id){ var p = sFindP(t, id); return p ? escHtml(p.n) : '?'; }
   function sEffOvr(p){ return Math.round(p.o * p.fit * (1 + p.f / 100) * seFat(p.stam) * (1 + sWxPct(SE_WX_CUR, p) / 100)); }
+  function sCardOvr(p){ return (p.snap && p.snap.ovr) || p.o; }
+  function sFormMark(p){
+    var c = sArrow(p.f).cls, two = c === 'uu' || c === 'dd';
+    function one(x){ var d = c === 'n' ? 'M1.5 6H10M6.5 2L10.5 6L6.5 10' : (c.charAt(0) === 'u' ? 'M6 11V2.5M2 6L6 2L10 6' : 'M6 1V9.5M2 6L6 10L10 6'); return '<path transform="translate(' + x + ' 0)" d="' + d + '"/>'; }
+    return '<svg class="mf-ar ' + c + '" viewBox="0 0 ' + (two ? 22 : 12) + ' 12" aria-label="phong độ ' + sArrow(p.f).ic + '">' + one(0) + (two ? one(10) : '') + '</svg>';
+  }
+  function sRingCls(pl, pos, mine, by){   // màu viền theo tuyến đang đá + hiệu ứng theo hạng thẻ
+    var g = pos === 'GK' ? 'gk' : ({GK:'gk', D:'df', M:'mf', F:'fw'}[SE_GROUP[pos]] || 'mf');
+    var base = (pl.d ? sa462Lookup(pl.d) : null) || pl.snap || (mine && by[pl.id]) || null;
+    var x = base || {}, bt = x.battle || {}, r = String(bt.rarity || x.rarity || '').toUpperCase();
+    if(r === 'SA') r = 'SIG';
+    if(['LIVE','RARE','ICON','SIG'].indexOf(r) < 0){ var bg = String(x.background || '');
+      r = (bt.isLegend || /icon/i.test(bg)) ? 'ICON' : (/sig/i.test(bg) ? 'SIG' : (/rare|toty|tots|ballondor/i.test(bg) ? 'RARE' : 'LIVE')); }
+    return ' rg-' + g + ' rr-' + r.toLowerCase();
+  }
+  function mxBadges(p, pos){
+    return '<span class="mx-tags"><span class="mx-cb"><small>' + escHtml(pos) + '</small><b>' + sCardOvr(p) + '</b></span>'
+      + '<span class="mx-mf"><small>' + sFormMark(p) + '</small><b>' + sEffOvr(p) + '</b></span></span>';
+  }
   function sStamCls(v){ return v >= 60 ? '#34D399' : (v >= 35 ? '#FBBF24' : '#F87171'); }
   function dt41OriginalStyleInfo(id){ return SEASON_STYLES.filter(function(x){ return x.id === id; })[0] || SEASON_STYLES[3]; }
   function sAvgStam(t){ var s = 0; t.pitch.forEach(function(p){ s += p.stam; }); return Math.round(s / t.pitch.length); }
@@ -43825,7 +43857,7 @@ function dt41OriginalBuildCoachRuntimeTables(){
     var h = '', by = mxMineBy(), lay = sMC.mxLay = mxLayout(m);
     [0, 1].forEach(function(side){
       m.teams[side].pitch.forEach(function(pl, i){
-        h += '<div class="mx-d s' + (side === MX_ME ? 0 : 1) + (pl.gone ? ' gone' : '') + '" data-s="' + side + '" data-i="' + i + '" title="' + escHtml(comShort(pl)) + '" style="--sc:' + sStamCls(pl.stam) + '"><div class="mx-c">' + inSticker(pl, side === MX_ME ? 0 : 1, by) + '</div><b class="mx-o">' + sEffOvr(pl) + '</b></div>';
+        h += '<div class="mx-d s' + (side === MX_ME ? 0 : 1) + (pl.gone ? ' gone' : '') + sRingCls(pl, m.teams[side].slots[i] || pl.pos, side === MX_ME, by) + '" data-s="' + side + '" data-i="' + i + '" title="' + escHtml(comShort(pl)) + '" style="--sc:' + sStamCls(pl.stam) + '"><div class="mx-c">' + inSticker(pl, side === MX_ME ? 0 : 1, by) + '</div>' + mxBadges(pl, m.teams[side].slots[i] || pl.pos) + '</div>';
       });
     });
     return '<div class="mx-pitch" style="--cwp:' + (lay.cc * 100).toFixed(2) + '%">' + sGrassHTML(m) + '<svg class="mx-fx" viewBox="0 0 68 105" preserveAspectRatio="none" aria-hidden="true"></svg><div class="mx-net n0"></div><div class="mx-net n1"></div>'
@@ -43866,7 +43898,7 @@ function dt41OriginalBuildCoachRuntimeTables(){
     D.ball.style.setProperty('--d', '0s'); D.ball.style.setProperty('--mx33-delay','0ms'); D.ball.style.transform = mxPx(D, D.bx, D.by);
   }
   function mxRefresh(D, m){   // thể lực / chỉ số hiệu dụng thay đổi sau mỗi tình huống
-    [0, 1].forEach(function(s){ m.teams[s].pitch.forEach(function(pl, i){ var e = D.pl[s][i]; if(!e) return; e.style.setProperty('--sc', sStamCls(pl.stam)); var o = e.querySelector('.mx-o'); if(o) o.textContent = sEffOvr(pl); }); });
+    [0, 1].forEach(function(s){ m.teams[s].pitch.forEach(function(pl, i){ var e = D.pl[s][i]; if(!e) return; e.style.setProperty('--sc', sStamCls(pl.stam)); var o = e.querySelector('.mx-tags'); if(o) o.outerHTML = mxBadges(pl, m.teams[s].slots[i] || pl.pos); }); });
   }
   function mxLater(D, ms, fn){ if(reducedMotion()){ fn(); return; } D.timers.push(setTimeout(function(){ if(!mx32Live(D))return;try{fn();}catch(e){if(window.console)console.warn('match animation',e);} }, mx34ms(ms))); }
   function mxClearT(D){ D.timers.forEach(clearTimeout); D.timers = []; mx32Cancel(D); }
@@ -45003,11 +45035,11 @@ function dt41OriginalBuildCoachRuntimeTables(){
       if(sel && sel.k === 'p' && selP && !n){ var ft = SE_HOOK.fit(p, t.slots[sIdxOf(t.pitch, sel.id)]); hint = ft >= 0.97 ? '✅ hợp vị trí' : '⚠ lệch −' + pct(ft) + '%'; }
       if(n) hint = '⬆ vào sân';
       return '<button type="button" class="sb-t' + (isSel ? ' sel' : '') + (n ? ' in' : '') + '" data-mt="sel" data-k="b" data-i="' + i + '" aria-pressed="' + isSel + '" aria-label="' + escHtml(p.n) + ', dự bị ' + escHtml(p.pos) + ', thể lực ' + Math.round(p.stam) + '%"' + (ro ? ' disabled' : '') + '>'
-        + (n ? '<span class="sb-num">' + n + '</span>' : '') + '<span class="sb-art">' + inArt(p, 0, by) + '</span>'
-        + '<span class="sb-meta"><b>' + escHtml(p.pos) + '</b><em>' + sEffOvr(p) + '</em></span><span class="sb-bar"><i style="width:' + Math.round(p.stam) + '%;background:' + sStamCls(p.stam) + '"></i></span><span class="sb-tag">' + hint + '</span></button>';
+        + (n ? '<span class="sb-num">' + n + '</span>' : '') + '<span class="sb-art"><span class="sb-ph' + sRingCls(p, p.pos, true, by) + '">' + inSticker(p, 0, by) + mxBadges(p, p.pos) + '</span></span>'
+        + '<span class="sb-nm">' + escHtml(comShort(p)) + '</span><span class="sb-bar"><i style="width:' + Math.round(p.stam) + '%;background:' + sStamCls(p.stam) + '"></i></span><span class="sb-tag">' + hint + '</span></button>';
     }
     function otile(p){   // người đã rút khỏi sân: vẫn nằm trên ghế dự bị nhưng mờ đi, không chọn được
-      return '<div class="sb-t off" aria-label="' + escHtml(p.n) + ', đã rút khỏi sân"><span class="sb-art">' + inArt(p, 0, by) + '</span><span class="sb-meta"><b>' + escHtml(p.pos) + '</b><em>' + sEffOvr(p) + '</em></span><span class="sb-tag">↩ đã rút khỏi sân</span></div>';
+      return '<div class="sb-t off" aria-label="' + escHtml(p.n) + ', đã rút khỏi sân"><span class="sb-art"><span class="sb-ph' + sRingCls(p, p.pos, true, by) + '">' + inSticker(p, 0, by) + mxBadges(p, p.pos) + '</span></span><span class="sb-nm">' + escHtml(comShort(p)) + '</span><span class="sb-tag">↩ đã rút khỏi sân</span></div>';
     }
     var h = '<div class="se-card mt-sub"><h4>🔁 Thay người &amp; đổi chỗ <small>(đã thay ' + t.subs + '/' + seMaxSubs(t) + (pend.length ? ' · đang chọn ' + pend.length : '') + ')</small></h4>';
     if(ro) h += '<p class="sf-note">🔒 Đang diễn ra tình huống. Thay người và đổi chỗ làm được khi tình huống kết thúc.</p>';
@@ -48662,5 +48694,50 @@ html.dt429-ready-celestial_energy_badge body .dt429-action-icon[data-dt429="cele
 }
 @media(prefers-reduced-motion:reduce){.dt-tactical-pitch .dt-wx-light{animation:none!important}}
 
+</style>
+<style id="match-ovr-badges">
+/* Trận đấu: hai khối bằng nhau ở đáy ảnh cầu thủ (trái: vị trí + OVR thẻ, phải: phong độ + OVR trong trận). Cỡ chữ theo bề rộng ảnh. */
+#season-match .mx-d,#season-match .sb-ph{ container-type:inline-size; }
+#season-match .sb-ph{ display:block; position:relative; }
+#season-match .mx-tags{ position:absolute; z-index:5; left:50%; bottom:-3%; transform:translateX(-50%); display:grid; grid-template-columns:1fr 1fr; gap:1.5px; width:max(51cqw,27px); pointer-events:none; }
+#season-match .mx-cb,#season-match .mx-mf{ display:flex; flex-direction:column; align-items:center; line-height:1; padding:.75px 0; border-radius:4px; border:1px solid rgba(255,255,255,.45); color:#fff; font-weight:900; font-size:clamp(5.6px,7.9cqw,9px); text-shadow:0 0 2px #000,0 1px 3px #000; white-space:nowrap; }
+#season-match .mx-cb{ background:rgba(15,23,42,.35); }
+#season-match .mx-mf{ background:rgba(37,99,235,.35); }
+#season-match .mx-d.s1 .mx-mf{ background:rgba(220,38,38,.35); }
+#season-match .mx-tags small{ display:flex; align-items:center; justify-content:center; align-self:stretch; height:1.15em; font-size:.85em; }
+#season-match .mx-cb small{ color:#FDE68A; }
+#season-match .mx-mf small{ margin:-1.5px 0 .75px; height:calc(1.15em + 1.5px); background:rgba(15,23,42,.25); border-radius:4px 4px 1.5px 1.5px; }
+#season-match .mf-ar{ height:1.05em; width:auto; fill:none; stroke:currentColor; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; }
+#season-match .mf-ar.uu,#season-match .mf-ar.u{ color:#4ADE80; }
+#season-match .mf-ar.n{ color:#fff; }
+#season-match .mf-ar.d{ color:#FBBF24; }
+#season-match .mf-ar.dd{ color:#F87171; }
+#season-match .sb-t{ background:transparent; border-color:transparent; box-shadow:none; padding:4px 5px; }
+#season-match .sb-nm{ display:block; margin-top:2px; text-align:center; font-size:11px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+</style>
+<style id="match-ring-tiers">
+/* Viền ảnh cầu thủ theo màu tuyến; quầng sáng đứng yên theo màu hạng thẻ (LIVE không phát sáng). */
+#season-match .rg-gk{ --rc:#FFEB3B; } #season-match .rg-df{ --rc:#22D3EE; } #season-match .rg-mf{ --rc:#22C55E; } #season-match .rg-fw{ --rc:#FF7A00; }
+#season-match .rr-live .dt-sticker-cutout,#season-match .mx-d.sad.rr-live .dt-sticker-cutout{ filter:drop-shadow(1.4px 0 0 var(--rc)) drop-shadow(-1.4px 0 0 var(--rc)) drop-shadow(0 1.4px 0 var(--rc)) drop-shadow(0 -1.4px 0 var(--rc)) drop-shadow(0 2px 2px #071322b0); }
+#season-match .rr-rare .dt-sticker-cutout{ filter:drop-shadow(1.4px 0 0 var(--rc)) drop-shadow(-1.4px 0 0 var(--rc)) drop-shadow(0 1.4px 0 var(--rc)) drop-shadow(0 -1.4px 0 var(--rc)) drop-shadow(0 0 3px #FFFFFF) drop-shadow(0 0 8px #FFFFFF); }
+#season-match .rr-icon .dt-sticker-cutout{ filter:drop-shadow(1.4px 0 0 var(--rc)) drop-shadow(-1.4px 0 0 var(--rc)) drop-shadow(0 1.4px 0 var(--rc)) drop-shadow(0 -1.4px 0 var(--rc)) drop-shadow(0 0 3px #FFC400) drop-shadow(0 0 8px #FFC400); }
+#season-match .rr-sig .dt-sticker-cutout{ filter:drop-shadow(1.4px 0 0 var(--rc)) drop-shadow(-1.4px 0 0 var(--rc)) drop-shadow(0 1.4px 0 var(--rc)) drop-shadow(0 -1.4px 0 var(--rc)) drop-shadow(1.2px 0 0 #050505) drop-shadow(-1.2px 0 0 #050505) drop-shadow(0 1.2px 0 #050505) drop-shadow(0 -1.2px 0 #050505) drop-shadow(0 0 3px #E5E4E2) drop-shadow(0 0 8px #E5E4E2); }
+#season-match .mx-d.on.rr-live .dt-sticker-cutout{ filter:drop-shadow(1.4px 0 0 var(--rc)) drop-shadow(-1.4px 0 0 var(--rc)) drop-shadow(0 1.4px 0 var(--rc)) drop-shadow(0 -1.4px 0 var(--rc)) drop-shadow(0 0 3px #ffe36b) drop-shadow(0 0 8px #ffe36b); }
+</style>
+<style id="squad-full-cards">
+/* Sân ở màn Đội hình: hiện đầy đủ thiết kế thẻ */
+#pitch-wrap .pitch-slot.filled .slot-circle.has-card{ aspect-ratio:auto!important; height:auto!important; width:92%!important; margin:0 auto!important; background:transparent!important; border:0!important; box-shadow:none!important; border-radius:0!important; }
+#pitch-wrap .pitch-slot .slot-circle.has-card .fc-card{ display:block; width:100%; }
+/* Đội hình & Sân đấu: giữ sân cỏ 4:3 như cũ, chỉ chỉnh cỡ thẻ */
+#pitch-wrap .pitch-slot, #season-modal .lp-pitch .lp-slot{ width:var(--fc-w,11%)!important; min-width:0!important; }
+#pitch-wrap .pitch-slot.filled .slot-label{ position:absolute!important; z-index:4; top:2%!important; right:2%; margin:0!important; width:auto!important; padding:0 3px; font-size:clamp(7px,.9vw,10px); }
+#pitch-wrap .pitch-slot .slot-circle.has-card{ width:100%!important; }
+#pitch-wrap .fc-card .fc-ovr b, #season-modal .lp-pitch .fc-card .fc-ovr b{ font-size:17.5cqw; }
+#pitch-wrap .fc-card .fc-ovr span, #season-modal .lp-pitch .fc-card .fc-ovr span{ font-size:9.8cqw; }
+/* Đội hình Mùa giải (popup trước trận): thẻ đầy đủ thay cho ảnh tách nền */
+#season-modal .lp-pitch .lp-slot .sl-card{ aspect-ratio:var(--fc-ar,.74)!important; }
+#season-modal .lp-pitch .sl-art .fc-card{ display:block; width:100%; }
+#season-modal .lp-pitch .lp-slot .sl-form{ top:0!important; bottom:auto!important; }
+#season-modal .lp-pitch .lp-slot.lp-sel .fc-card{ filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px #ffe074); }
 </style>
 </body></html>
