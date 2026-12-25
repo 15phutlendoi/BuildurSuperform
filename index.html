@@ -43860,7 +43860,7 @@ function dt41OriginalBuildCoachRuntimeTables(){
         h += '<div class="mx-d s' + (side === MX_ME ? 0 : 1) + (pl.gone ? ' gone' : '') + sRingCls(pl, m.teams[side].slots[i] || pl.pos, side === MX_ME, by) + '" data-s="' + side + '" data-i="' + i + '" title="' + escHtml(comShort(pl)) + '" style="--sc:' + sStamCls(pl.stam) + '"><div class="mx-c">' + inSticker(pl, side === MX_ME ? 0 : 1, by) + '</div>' + mxBadges(pl, m.teams[side].slots[i] || pl.pos) + '</div>';
       });
     });
-    return '<div class="mx-pitch" style="--cwp:' + (lay.cc * 100).toFixed(2) + '%">' + sGrassHTML(m) + '<svg class="mx-fx" viewBox="0 0 68 105" preserveAspectRatio="none" aria-hidden="true"></svg><div class="mx-net n0"></div><div class="mx-net n1"></div>'
+    return '<div class="mx-pitch" style="--cwp:' + (lay.cc * 100).toFixed(2) + '%">' + sGrassHTML(m) + '<svg class="mx-fx" viewBox="0 0 68 105" preserveAspectRatio="none" aria-hidden="true"></svg><svg class="mx-runs" preserveAspectRatio="none" aria-hidden="true"></svg><div class="mx-net n0"></div><div class="mx-net n1"></div>'
       + '<span class="mx-wx">' + sWx(m).ic + ' ' + sWx(m).name + '</span><span class="mx-tag t1">🟥 ' + escHtml(oT(m).name) + '</span><span class="mx-tag t0">🟦 ' + escHtml(mT(m).name) + '</span>'
       + h + '<div class="mx-ball"><i class="mx-sh"></i><div class="mx-bi"><div class="mx-bl-aura" aria-hidden="true"><i class="bl-tail"></i><i class="bl-glow"></i><i class="bl-core"></i><i class="bl-lightning"></i><i class="bl-ring"></i></div><span class="mx-br">⚽</span><img class="mx32-gif" alt="" aria-hidden="true" draggable="false"></div></div></div>';
   }
@@ -43880,7 +43880,34 @@ function dt41OriginalBuildCoachRuntimeTables(){
     if(!D.W && window.requestAnimationFrame) requestAnimationFrame(function(){ if(c.dir === D) mxRelayout(D); });
     return D;
   }
+  /* Bóng xa thì nhỏ, gần thì to: cùng tỷ lệ phối cảnh với cầu thủ (giữa sân = 1) */
+  function mxBallScale(y){ var mid=DTTacticalArena.size(12.5,50); return +(DTTacticalArena.size(12.5,y)/mid).toFixed(3); }
+  function mxBallPx(D, x, y){ return mxPx(D, x, y) + ' scale(' + mxBallScale(y) + ')'; }
   function mxPx(D, x, y, farGK, playerWidth, dx){ var q=DTTacticalArena.project(x,y), lift=farGK?DTTacticalArena.farKeeperLift(y):0; if(playerWidth!=null&&DTTacticalArena.isPadWide())q=DTTacticalArena.widePoint(q,playerWidth,false,dx); return 'translate3d(' + (q.x * D.W / 100).toFixed(1) + 'px,' + (q.y * D.H / 100).toFixed(1) + 'px,0) translate(-50%,-'+(50+lift).toFixed(2)+'%)'; }
+  /* Cầu thủ giữ một bề rộng cố định, xa/gần chỉ thu phóng bằng transform để chuyển động mượt */
+  function mxPBase(D){ return DTTacticalArena.size(D.cw,75,false); }
+  function mxPlayerTf(D,x,y,farGK,pw,dx){ return mxPx(D,x,y,farGK,pw,dx) + ' scale(' + (pw / mxPBase(D)).toFixed(3) + ')'; }
+  /* Đường di chuyển mảnh theo màu tuyến, nằm dưới toàn bộ thẻ */
+  var MX_RUN_COL={'rg-gk':'#FFEB3B','rg-df':'#22D3EE','rg-mf':'#22C55E','rg-fw':'#FF7A00'};
+  function mxScreenPt(D,x,y,pw,dx){ var q=DTTacticalArena.project(x,y); if(DTTacticalArena.isPadWide())q=DTTacticalArena.widePoint(q,pw,false,dx); return {x:q.x*D.W/100, y:q.y*D.H/100}; }
+  function mxRun(D,e,s,i,from,to){
+    var svg=D.runs||(D.runs=D.el.querySelector('.mx-runs')); if(!svg||!D.W||!svg.animate)return;
+    var col='#fff'; Object.keys(MX_RUN_COL).forEach(function(k){ if(e.classList.contains(k)) col=MX_RUN_COL[k]; });
+    requestAnimationFrame(function(){   // đọc thời gian sau khi các lệnh khác đã chỉnh xong nhịp chạy
+      if(!e.isConnected)return;
+      var sec=function(v){ return (parseFloat(v)||0)*1000; };
+      var du=sec(e.style.getPropertyValue('--d')), dl=sec(e.style.getPropertyValue('--dl')), ease=e.style.getPropertyValue('--e').trim()||'cubic-bezier(.45,.05,.25,1)';
+      if(!du)return;
+      var h=e.offsetWidth/.84, lift=function(p){ return (p.y+h*.3).toFixed(1); };
+      svg.setAttribute('viewBox','0 0 '+D.W+' '+D.H);
+      var key=s+':'+i, old=svg.querySelector('[data-k="'+key+'"]'); if(old)old.remove();
+      var l=document.createElementNS('http://www.w3.org/2000/svg','line');
+      l.setAttribute('data-k',key); l.setAttribute('x1',from.x.toFixed(1)); l.setAttribute('y1',lift(from)); l.setAttribute('x2',to.x.toFixed(1)); l.setAttribute('y2',lift(to)); l.setAttribute('pathLength','1'); l.style.stroke=col;
+      svg.appendChild(l);
+      l.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:du,delay:dl,easing:ease,fill:'both'});
+      var out=l.animate([{opacity:.95},{opacity:0}],{duration:500,delay:dl+du+1200,fill:'forwards'}); out.onfinish=function(){ l.remove(); };
+    });
+  }
   function mxPadDx(D,s,i,x,y){
     var b=D.base&&D.base[s]&&D.base[s][i],dx=D.padDx&&D.padDx[s]&&D.padDx[s][i]||0;
     if(!b)return 0;
@@ -43894,8 +43921,8 @@ function dt41OriginalBuildCoachRuntimeTables(){
       D.padDx=[[],[]];DTTacticalArena.ipadOffsets(items,false).forEach(function(v,k){D.padDx[keys[k][0]][keys[k][1]]=v;});
     }else D.padDx=null;
     var vis=D.W*DTTacticalArena.size(D.cw,50)/100;el.style.setProperty('--cw', Math.round(vis) + 'px'); el.style.setProperty('--dw', Math.round(D.W * 0.035) + 'px'); el.style.setProperty('--mx32-card', Math.max(16,D.W*Math.min(6.5,Math.max(3,D.cw*.395))/100) + 'px');
-    [0, 1].forEach(function(s){ D.pl[s].forEach(function(e, i){ if(!e) return; e.style.setProperty('--d', '0s'); e.style.setProperty('--dl', '0s'); var pw=DTTacticalArena.size(D.cw,D.pos[s][i].y,D.grp[s][i]==='GK');e.style.setProperty('--dt-player-w',pw.toFixed(2)+'%'); var farGK=s!==MX_ME&&D.grp[s][i]==='GK'; e.style.transform = mxPx(D, D.pos[s][i].x, D.pos[s][i].y,farGK,pw,mxPadDx(D,s,i,D.pos[s][i].x,D.pos[s][i].y)); e.style.zIndex = 10 + Math.round(D.pos[s][i].y / 5)+(farGK?9:0); }); });
-    D.ball.style.setProperty('--d', '0s'); D.ball.style.setProperty('--mx33-delay','0ms'); D.ball.style.transform = mxPx(D, D.bx, D.by);
+    [0, 1].forEach(function(s){ D.pl[s].forEach(function(e, i){ if(!e) return; e.style.setProperty('--d', '0s'); e.style.setProperty('--dl', '0s'); var pw=DTTacticalArena.size(D.cw,D.pos[s][i].y,D.grp[s][i]==='GK');e.style.setProperty('--dt-player-w',mxPBase(D).toFixed(2)+'%'); var farGK=s!==MX_ME&&D.grp[s][i]==='GK'; e.style.transform = mxPlayerTf(D, D.pos[s][i].x, D.pos[s][i].y,farGK,pw,mxPadDx(D,s,i,D.pos[s][i].x,D.pos[s][i].y)); e.style.zIndex = 10 + Math.round(D.pos[s][i].y / 5)+(farGK?9:0); }); });
+    D.ball.style.setProperty('--d', '0s'); D.ball.style.setProperty('--mx33-delay','0ms'); D.ball.style.transform = mxBallPx(D, D.bx, D.by);
   }
   function mxRefresh(D, m){   // thể lực / chỉ số hiệu dụng thay đổi sau mỗi tình huống
     [0, 1].forEach(function(s){ m.teams[s].pitch.forEach(function(pl, i){ var e = D.pl[s][i]; if(!e) return; e.style.setProperty('--sc', sStamCls(pl.stam)); var o = e.querySelector('.mx-tags'); if(o) o.outerHTML = mxBadges(pl, m.teams[s].slots[i] || pl.pos); }); });
@@ -43916,11 +43943,14 @@ function dt41OriginalBuildCoachRuntimeTables(){
     x = Math.max(D.cw / 2 + 0.5, Math.min(100 - D.cw / 2 - 0.5, x)); y = Math.max(D.ch / 2 + 0.5, Math.min(100 - D.ch / 2 - 0.5, y));
     var o = D.pos[s][i], d = Math.sqrt(Math.pow((x - o.x) * 0.68, 2) + Math.pow((y - o.y) * 1.05, 2)), rm = reducedMotion();
     var du = rm ? 0 : (dur != null ? dur : Math.max(0.55, Math.min(1.7, d / 26 + 0.4)));
+    var px0 = o.x, py0 = o.y;
     o.x = x; o.y = y;
     if(D.v33Moves)D.v33Moves.push({s:s,i:i,e:e,d:du,dl:rm?0:(dl||0)});
     D.v33End=Math.max(D.v33End||0,(du+(rm?0:(dl||0)))*1000+35);
     e.style.removeProperty('--e');
-    e.style.setProperty('--d', mx34ms(du) + 's'); e.style.setProperty('--dl', mx34ms(rm ? 0 : (dl || 0)) + 's'); var pw=DTTacticalArena.size(D.cw,y,D.grp[s][i]==='GK');e.style.setProperty('--dt-player-w',pw.toFixed(2)+'%'); var farGK=s!==MX_ME&&D.grp[s][i]==='GK'; e.style.transform = mxPx(D, x, y,farGK,pw,mxPadDx(D,s,i,x,y)); var isPart = e.classList.contains('on'), baseZ = (s === 0 ? 16 : 10) + (isPart ? 44 : 0) + Math.round(y / 25)+(farGK?9:0); if(s === 0 && isPart) baseZ += 6; e.style.zIndex = baseZ;
+    e.style.setProperty('--d', mx34ms(du) + 's'); e.style.setProperty('--dl', mx34ms(rm ? 0 : (dl || 0)) + 's'); var pw=DTTacticalArena.size(D.cw,y,D.grp[s][i]==='GK');e.style.setProperty('--dt-player-w',mxPBase(D).toFixed(2)+'%'); var farGK=s!==MX_ME&&D.grp[s][i]==='GK'; e.style.transform = mxPlayerTf(D, x, y,farGK,pw,mxPadDx(D,s,i,x,y)); var isPart = e.classList.contains('on'), baseZ = (s === 0 ? 16 : 10) + (isPart ? 44 : 0) + Math.round(y / 25)+(farGK?9:0); if(s === 0 && isPart) baseZ += 6; e.style.zIndex = baseZ;
+    var X = D.X, involved = X && ((s === X.att && X.ia && X.ia.indexOf(i) >= 0) || (s === X.def && X.id && X.id.indexOf(i) >= 0) || e.classList.contains('on'));
+    if(involved && !D.idle && !rm && !soft && d > 2) mxRun(D, e, s, i, mxScreenPt(D, px0, py0, DTTacticalArena.size(D.cw,py0,D.grp[s][i]==='GK'), mxPadDx(D,s,i,px0,py0)), mxScreenPt(D, x, y, pw, mxPadDx(D,s,i,x,y)));
     if(d > 1 && !rm && !soft){ e.classList.add('mv'); clearTimeout(e._mt); e._mt = setTimeout(function(){ e.classList.remove('mv'); }, mx34ms((du + (dl || 0)) * 1000 + 80)); }
   }
   var MX_EASE = {pass:'cubic-bezier(.2,.65,.35,1)', shot:'cubic-bezier(.04,.8,.2,1)', goal:'cubic-bezier(.05,.75,.25,1)', lob:'cubic-bezier(.4,0,.3,1)', roll:'cubic-bezier(.3,.1,.3,1)'};
@@ -44115,7 +44145,7 @@ function dt41OriginalBuildCoachRuntimeTables(){
     if(kick&&!rm){moves.filter(function(q){return q.s===kick.s&&q.i===kick.i;}).forEach(function(q){q.e.style.setProperty('--dl',mx34ms(150)+'ms');});}
     if(arrival&&X){var near=null,nd=Infinity;moves.forEach(function(q){if(q.s!==X.att||q.i===kickerIdx)return;var p=D.pos[q.s][q.i],f=mxFeetAt(D,q.s,p.x,p.y),d=Math.hypot(f.x-x,f.y-y);if(d<nd){near=q;nd=d;}});if(near&&nd<12){near.e.style.setProperty('--d',mx34ms(du)+'s');near.e.style.setProperty('--dl',mx34ms(delay)+'ms');}}
     D.v33End=Math.max(D.v33End||0,delay+du*1000+(arrival?430:0)+40);
-    D.ball.style.setProperty('--d',mx34ms(du)+'s');D.ball.style.setProperty('--e',ease);D.ball.style.setProperty('--mx33-delay',mx34ms(delay)+'ms');D.ball.style.transform=mxPx(D,x,y);
+    D.ball.style.setProperty('--d',mx34ms(du)+'s');D.ball.style.setProperty('--e',ease);D.ball.style.setProperty('--mx33-delay',mx34ms(delay)+'ms');D.ball.style.transform=mxBallPx(D,x,y);
     D.br.style.transform='none';
     if(D.bi.getAnimations)D.bi.getAnimations().forEach(function(a){a.cancel();});if(D.sh.getAnimations)D.sh.getAnimations().forEach(function(a){a.cancel();});
     if(!rm && D.bi.animate && arc){
@@ -44135,7 +44165,7 @@ function dt41OriginalBuildCoachRuntimeTables(){
     var hasCoords = (x0 != null && y0 != null && x1 != null && y1 != null);
     (function f(t){
       if(t - t0 > ms || D.c.dir !== D) return;
-      if(t - last > (fx === 'pass' || fx === 'lob' ? 42 : 28)){
+      if(t - last > (fx === 'pass' || fx === 'lob' ? 65 : 48)){
         last = t;
         var p = Math.min(1, Math.max(0, (t - t0) / ms));
         var curX, curY;
@@ -44150,6 +44180,7 @@ function dt41OriginalBuildCoachRuntimeTables(){
           curY = (r.top + r.height / 2 - pr.top) / pr.height * 100;
         }
         var g = document.createElement('i'); g.className = 'mx-gh ' + fx;
+        g.style.scale = mxBallScale(hasCoords ? y0 + (y1 - y0) * p : D.by);
         g.style.left = curX.toFixed(2) + '%'; g.style.top = curY.toFixed(2) + '%';
         D.el.insertBefore(g, D.ball);
         var a = g.animate([
@@ -44199,7 +44230,7 @@ function dt41OriginalBuildCoachRuntimeTables(){
   }
   function mxFeetAt(D, s, x, y){ var f = s === MX_ME ? -1 : 1; return {x:x + D.cw * 0.3, y:y + f * D.ch * 0.55}; }
   function mxTrail(D, x1, y1, x2, y2, kind){   // đường chuyền / đường chạy / đường sút vẽ dần trên sân rồi mờ đi
-    if(reducedMotion() || !D.svg || !D.svg.ownerDocument.createElementNS) return;
+    if(kind === 'run' || reducedMotion() || !D.svg || !D.svg.ownerDocument.createElementNS) return;
     var ns = 'http://www.w3.org/2000/svg', l = document.createElementNS(ns, 'line'), dot = document.createElementNS(ns, 'circle'), g = D.svg;
     var p1=DTTacticalArena.project(x1,y1),p2=DTTacticalArena.project(x2,y2);x1=p1.x;y1=p1.y;x2=p2.x;y2=p2.y; function c(v, k){ return (Math.max(0, Math.min(100, v)) * k).toFixed(2); }
     l.setAttribute('x1', c(x1, 0.68)); l.setAttribute('y1', c(y1, 1.05)); l.setAttribute('x2', c(x2, 0.68)); l.setAttribute('y2', c(y2, 1.05)); l.setAttribute('pathLength', '1'); l.setAttribute('class', 'tr ' + kind);
@@ -48638,7 +48669,7 @@ html.dt429-ready-celestial_energy_badge body .dt429-action-icon[data-dt429="cele
 #season-match .in-pitch .in-card{aspect-ratio:.84!important}
 #season-match .in-pitch .in-back,#season-match .in-pitch .in-face{border:0!important;box-shadow:none!important;background:transparent!important;overflow:visible!important}
 #season-match .in-pitch .in-back i{font-size:clamp(10px,1.4vw,20px)}
-#season-match .mx-d{width:calc(var(--dt-player-w,7.5%) * var(--dt-sprite-scale,1))!important;transition-property:opacity,transform,width!important}
+#season-match .mx-d{width:calc(var(--dt-player-w,7.5%) * var(--dt-sprite-scale,1))!important;transition-property:opacity,transform!important}
 #season-match .mx-c{aspect-ratio:.84!important}
 #season-match .mx-o{font-size:clamp(8px,1.05vw,13px)!important;min-width:1.7em!important;height:1.3em!important;right:-8%!important;bottom:0!important;border-width:1px!important;padding:0 2px!important;}
 #season-match .mx-d.on .dt-sticker-cutout{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 4px #ffe36b) drop-shadow(0 0 6px #ffe36b)}
@@ -48728,6 +48759,9 @@ html.dt429-ready-celestial_energy_badge body .dt429-action-icon[data-dt429="cele
 /* Sân ở màn Đội hình: hiện đầy đủ thiết kế thẻ */
 #pitch-wrap .pitch-slot.filled .slot-circle.has-card{ aspect-ratio:auto!important; height:auto!important; width:92%!important; margin:0 auto!important; background:transparent!important; border:0!important; box-shadow:none!important; border-radius:0!important; }
 #pitch-wrap .pitch-slot .slot-circle.has-card .fc-card{ display:block; width:100%; }
+/* Đường di chuyển cầu thủ: trên mặt cỏ, dưới mọi thẻ (thẻ có z-index từ 10) */
+#season-match .mx-runs{ position:absolute; inset:0; width:100%; height:100%; z-index:5; pointer-events:none; overflow:visible; }
+#season-match .mx-runs line{ fill:none; stroke-width:1.5px; stroke-linecap:round; stroke-dasharray:1; }
 /* Đội hình & Sân đấu: giữ sân cỏ 4:3 như cũ, chỉ chỉnh cỡ thẻ */
 #pitch-wrap .pitch-slot, #season-modal .lp-pitch .lp-slot{ width:var(--fc-w,11%)!important; min-width:0!important; }
 #pitch-wrap .pitch-slot.filled .slot-label{ position:absolute!important; z-index:4; top:2%!important; right:2%; margin:0!important; width:auto!important; padding:0 3px; font-size:clamp(7px,.9vw,10px); }
